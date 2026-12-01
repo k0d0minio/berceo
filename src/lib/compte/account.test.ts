@@ -30,6 +30,9 @@ vi.mock("@/lib/admin/accounts", () => ({
   deleteAccount: m.deleteAccount,
 }));
 vi.mock("@/lib/abonnements/subscriptions", () => ({ endAtPeriodEnd: m.endAtPeriodEnd }));
+vi.mock("@/lib/admin/journal", () => ({
+  fullName: (p: { firstName: string; lastName: string }) => `${p.firstName} ${p.lastName}`,
+}));
 
 const { deleteOwnAccount, pauseOwnAccount, resumeOwnAccount } = await import("./account");
 

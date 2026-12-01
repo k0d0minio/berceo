@@ -1106,6 +1106,32 @@ crédit ». No end of a garde writes a credit.
 - **Words:** `src/content/admin.ts` (the guide's « Le backoffice » lines verbatim), the suspended
   message in `src/content/comptes.ts`, the contact frame in `src/content/emails.ts`.
 
+## The account's own acts
+
+JAM-651. At the bottom of the profile page of both spaces (`/espace/famille/profil`,
+`/espace/professionnelle/profil`), the block « Mon compte » (`src/components/compte/account-block.tsx`)
+holds three acts, each behind a confirmation. The actions are
+`src/app/(portail)/espace/compte/actions.ts`; the writes are `src/lib/compte/account.ts`, which
+calls the founders' acts of **The back-office** with the holder as the author, so the journal
+names her.
+
+- **Se déconnecter:** the header's sign-out.
+- **Suspendre mon compte:** a pause. It is the founders' suspension with `suspended_by` set to her
+  own id (`isOwnPause` in `src/lib/auth/suspension.ts`), so every reader holds her out as it holds
+  out a suspended account. A garde to come or under way refuses it, before anything changes, and
+  again in the update's SQL (`refuseUpcoming`). A family's subscription stops renewing first
+  (`endAtPeriodEnd` in `src/lib/abonnements/subscriptions.ts`: Stripe's `cancel_at_period_end`);
+  a refusal from Stripe stops the act. Her sessions end, and the sign-in page says the account is
+  suspended.
+- **The way back:** her sign-in keeps the session for one page, `/connexion/pause`, which offers
+  « Réactiver mon compte » (`reactivateAccount` with `ownPause`: it lifts only her own pause) and
+  sign-out. The guard and the sign-in page send her own pause there. A founder's suspension still
+  ends the session at `/connexion/suspendu`. The subscription does not come back.
+- **Supprimer mon compte:** confirmed by her last name. The same refusals, then the pause, then
+  the founders' anonymisation. The sign-in page says the account is deleted. A professional's
+  registration fee is not refunded.
+- **Words:** `monCompte`, `pause` and the two sign-in notices in `src/content/comptes.ts`.
+
 ## The vitrine
 
 - **The deck's screens (JAM-327).** The site follows Surya's deck `Direction artistique
