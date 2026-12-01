@@ -39,6 +39,15 @@ export const common = catalogue({
         label: "Consultation sommeil",
         href: "/consultation-sommeil",
       },
+      /**
+       * The brands' page (JAM-628). It exists only where the environment has a
+       * contact address, like « Contact ».
+       */
+      partenaires: {
+        /** @relecture Surya — nom de la page des partenaires. */
+        label: "Nos partenaires",
+        href: "/nos-partenaires",
+      },
       inscriptionFamille: {
         label: "Inscription famille",
         href: "/inscription-famille",
