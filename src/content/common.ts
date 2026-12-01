@@ -90,12 +90,12 @@ export const common = catalogue({
     },
 
     /**
-     * The two calls to action of D-25. "Gardienne de la nuit" is a button only
+     * The two calls to action of D-25. "moonie" (JAM-625) is a button only
      * where the text above has said these are health professionals; everywhere
      * else it is "Trouver une professionnelle".
      */
     cta: {
-      trouverGardienne: "Trouver votre gardienne de la nuit",
+      trouverMoonie: "Trouver votre moonie",
       trouverProfessionnelle: "Trouver une professionnelle",
       /** The professional's door, the guide's recommended wording (vitrine). */
       rejoindreReseau: "Rejoindre le réseau",

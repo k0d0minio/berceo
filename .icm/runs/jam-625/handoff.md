@@ -2,11 +2,11 @@
 
 ## Next action
 
-<What the next session, or the operator, does first.>
+The operator tests the preview and ticks Ready to merge on pull request #176. Then `release JAM-625`.
 
 ## How to test
 
-<1 to 3 short sentences that can be said aloud: where to go on the preview, what to do, what the operator must see.>
+Open the home page of the preview. The taupe block below the first screen has the title « Les moonies » and the client's text. On « Qui sommes-nous », the button says « Trouver une moonie ».
 
 ## Blockers
 
@@ -14,4 +14,4 @@
 
 ## Do not touch
 
-- none
+- `src/content/paiement.ts`, `tarifs.ts`, `demandes.ts`: another session edits them. They do not contain the term.

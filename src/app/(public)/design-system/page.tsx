@@ -268,8 +268,8 @@ export default function DesignSystemPage() {
         <StripedSection>
           <h3 className="font-display text-h2">{t.striped.blockTitle}</h3>
           <p className="text-intro">{c.professionnelles}</p>
-          {/* D-25: the text above names the professionals, so this CTA may say "gardienne". */}
-          <Button variant="taupe">{c.cta.trouverGardienne}</Button>
+          {/* D-25: the text above names the professionals, so this CTA may say "moonie". */}
+          <Button variant="taupe">{c.cta.trouverMoonie}</Button>
         </StripedSection>
       </div>
 
@@ -358,9 +358,9 @@ export default function DesignSystemPage() {
 
         <Slide n="15" legend={e.legendes.blocTaupe}>
           <Card tone="taupe" className="items-start gap-5 px-6 md:px-16 md:py-12">
-            <h3 className="font-display text-h2 text-balance">{home.gardiennesDeLaNuit.title}</h3>
-            <p className="max-w-4xl">{home.gardiennesDeLaNuit.text}</p>
-            <Button variant="taupe">{home.gardiennesDeLaNuit.bouton}</Button>
+            <h3 className="font-display text-h2 text-balance">{home.moonies.title}</h3>
+            <p className="max-w-4xl">{home.moonies.text}</p>
+            <Button variant="taupe">{home.moonies.bouton}</Button>
           </Card>
         </Slide>
 
