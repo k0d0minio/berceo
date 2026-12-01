@@ -20,7 +20,7 @@ const STAR_PATH =
 type StarTone = "sauge" | "beurre"
 
 const starTones: Record<StarTone, { filled: string; empty: string }> = {
-  sauge: { filled: "text-sauge", empty: "text-perle" },
+  sauge: { filled: "text-icone", empty: "text-perle" },
   beurre: { filled: "text-beurre", empty: "text-taupe" },
 }
 
@@ -129,7 +129,7 @@ function GivenRating({
   const t = words(avis).donne
   return (
     <section className={cn("flex flex-col gap-3", className)}>
-      <h2 className="text-h3 font-bold text-sauge">{t.titre}</h2>
+      <h2 className="text-h3 font-bold text-taupe">{t.titre}</h2>
       <p className="text-legende text-taupe">{fill(t.date, { date })}</p>
       <dl className="flex flex-col gap-2">
         {labels.map((label, i) => (
@@ -150,7 +150,7 @@ function OwnNote({ note, className }: { note: Note; className?: string }) {
   const t = words(avis).note
   return (
     <section className={cn("flex max-w-2xl flex-col gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8", className)}>
-      <h2 className="text-h3 font-bold text-sauge">{t.vous}</h2>
+      <h2 className="text-h3 font-bold text-taupe">{t.vous}</h2>
       <NoteDisplay note={note} />
       <p className="text-legende text-taupe">{t.explication}</p>
     </section>

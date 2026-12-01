@@ -42,7 +42,7 @@ export default function TarifsPage() {
         ornaments={[LuneIcon, CoeursIcon]}
       />
 
-      <VitrineSection title={t.abonnements.title} tone="perle">
+      <VitrineSection title={t.abonnements.title}>
         <div className="flex max-w-3xl flex-col gap-4 text-taupe">
           {t.abonnements.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
@@ -51,15 +51,15 @@ export default function TarifsPage() {
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((plan) => (
             <li key={plan.name}>
-              <Card className="h-full">
+              <Card tone="sauge" className="h-full">
                 <CardHeader>
-                  <h3 className="text-h3 font-bold text-sauge">
+                  <h3 className="text-h3 font-bold">
                     {plan.name}
                   </h3>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-2">
                   <p>{plan.duree}</p>
-                  <p className="font-display text-h2 whitespace-nowrap text-sauge">
+                  <p className="font-display text-h2 whitespace-nowrap">
                     {plan.prix}
                   </p>
                   {plan.parMois ? <p>{plan.parMois}</p> : null}
@@ -71,9 +71,9 @@ export default function TarifsPage() {
 
         <div className="grid max-w-3xl gap-6">
           {blocks.map((block) => (
-            <Card key={block.title}>
+            <Card key={block.title} tone="sauge">
               <CardHeader>
-                <h2 className="text-h3 font-bold text-sauge">
+                <h2 className="text-h3 font-bold">
                   {block.title}
                 </h2>
               </CardHeader>
@@ -86,14 +86,14 @@ export default function TarifsPage() {
           ))}
         </div>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-          <Button asChild variant="sauge" className="self-start">
+          <Button asChild variant="blanc" className="self-start">
             <Link href={c.pages.inscriptionFamille.href}>
               {c.cta.trouverProfessionnelle}
             </Link>
           </Button>
           <Link
             href={c.pages.faq.href}
-            className="font-semibold text-sauge underline underline-offset-4"
+            className="font-semibold text-taupe underline underline-offset-4"
           >
             {t.faq}
           </Link>

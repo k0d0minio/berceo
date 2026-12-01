@@ -92,7 +92,7 @@ function AcceptAnswer({ recap, onAccept }: { recap: Recap; onAccept: () => Promi
           <p className="font-semibold">{fill(t.famille.horaires.titre, { prenom: recap.prenom })}</p>
           <ul className="flex flex-col gap-1">
             {adapted.map((ligne) => (
-              <li key={ligne} className="font-semibold text-sauge">
+              <li key={ligne} className="font-semibold text-taupe">
                 {ligne}
               </li>
             ))}

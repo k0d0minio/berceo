@@ -67,12 +67,12 @@ export default async function AdminPage() {
             key={block.key}
             className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8"
           >
-            <h2 className="text-h3 font-bold text-sauge">{a.vueEnsemble.blocs[block.key]}</h2>
-            <p className="font-display text-h1 text-sauge">{block.n}</p>
+            <h2 className="text-h3 font-bold text-taupe">{a.vueEnsemble.blocs[block.key]}</h2>
+            <p className="font-display text-h1 text-taupe">{block.n}</p>
             <p className="text-corps text-taupe">{a.vueEnsemble.precisions[block.key]}</p>
             <Link
               href={block.href}
-              className="self-start text-corps font-semibold text-sauge underline underline-offset-4"
+              className="self-start text-corps font-semibold text-taupe underline underline-offset-4"
             >
               {a.vueEnsemble.voir}
               <span className="sr-only">{` : ${a.vueEnsemble.blocs[block.key]}`}</span>
@@ -80,7 +80,7 @@ export default async function AdminPage() {
             {block.key === "paiements" && toRefund > 0 ? (
               <Link
                 href={listHref(ADMIN_PAYMENTS_PATH, { statut: TO_REFUND })}
-                className="self-start text-corps font-semibold text-sauge underline underline-offset-4"
+                className="self-start text-corps font-semibold text-taupe underline underline-offset-4"
               >
                 {fill(a.vueEnsemble.aRembourser, { n: String(toRefund) })}
               </Link>

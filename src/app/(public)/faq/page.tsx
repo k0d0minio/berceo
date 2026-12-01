@@ -21,12 +21,8 @@ export default function FaqPage() {
     <>
       <PageHeader title={t.title} intro={t.intro} />
 
-      {t.groups.map((group, index) => (
-        <VitrineSection
-          key={group.title}
-          title={group.title}
-          tone={index % 2 === 0 ? "perle" : "blanc"}
-        >
+      {t.groups.map((group) => (
+        <VitrineSection key={group.title} title={group.title}>
           <div className="grid gap-10 md:grid-cols-2">
             {group.items.map((item) => (
               <div key={item.question} className="flex flex-col gap-3">
@@ -40,7 +36,7 @@ export default function FaqPage() {
                       href={
                         c.pages[item.link.page as keyof typeof c.pages].href
                       }
-                      className="self-start font-semibold text-sauge underline underline-offset-4"
+                      className="self-start font-semibold text-taupe underline underline-offset-4"
                     >
                       {item.link.label}
                     </Link>

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const JOURNAL = ADMIN_JOURNAL_PATH;
-const link = "text-corps font-semibold text-sauge underline underline-offset-4";
+const link = "text-corps font-semibold text-taupe underline underline-offset-4";
 
 /*
  * "Journal des actions administratives" (verification-back-office): every

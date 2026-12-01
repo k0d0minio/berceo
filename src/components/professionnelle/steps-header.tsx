@@ -41,7 +41,7 @@ function StepsHeader({ current, done }: { current: Step; done: readonly Step[] }
               aria-current={isCurrent ? "step" : undefined}
               className={cn(
                 "flex items-center gap-3 rounded-carte border border-solid px-4 py-3 text-corps",
-                isCurrent ? "border-sauge bg-blanc text-sauge" : "border-blanc bg-blanc text-taupe",
+                isCurrent ? "border-sauge bg-blanc text-taupe" : "border-blanc bg-blanc text-taupe",
               )}
             >
               <span

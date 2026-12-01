@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-const link = "w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4";
+const link = "w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4";
 
 /** One fact of a booking card: an icon of 24 px in taupe, then its line, as the request card does. */
 function Fact({ icon: Icon, children }: { icon: IconComponent; children: React.ReactNode }) {
@@ -65,7 +65,7 @@ function List({
   if (items.length === 0) return null;
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-display text-h2 text-sauge">{title}</h2>
+      <h2 className="font-display text-h2 text-taupe">{title}</h2>
       <CardField className="max-w-4xl">
         <ul className="grid gap-6 md:grid-cols-2">
           {items.map(({ id, request, professional, garde, nightRateEur }) => (
@@ -78,7 +78,7 @@ function List({
                 <div className="flex items-center gap-4">
                   <ProfessionalPhoto photoId={professional.photoId} prenom={professional.firstName} className="size-14" />
                   <div className="flex min-w-0 flex-col gap-1">
-                    <p className="text-corps font-bold break-words text-sauge">{professional.firstName}</p>
+                    <p className="text-corps font-bold break-words text-taupe">{professional.firstName}</p>
                     <p className="text-corps text-taupe">{professionLabel(professional.profession)}</p>
                   </div>
                 </div>
@@ -97,7 +97,7 @@ function List({
                     {childrenLine(request.childAges)}
                   </Fact>
                   <Fact icon={EuroIcon}>
-                    <span className="font-semibold text-sauge">{rateLine(nightRateEur)}</span>
+                    <span className="font-semibold text-taupe">{rateLine(nightRateEur)}</span>
                   </Fact>
                 </ul>
                 {canRate({ ...request, status: garde.status }, rated.has(id), now) ? (

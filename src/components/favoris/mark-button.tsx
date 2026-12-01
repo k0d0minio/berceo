@@ -31,7 +31,7 @@ function Submit({ marked, prenom, compact }: { marked: boolean; prenom: string; 
       title={compact ? label : undefined}
       className="w-fit"
     >
-      <HeartIcon aria-hidden="true" className={cn(marked && "text-sauge")} />
+      <HeartIcon aria-hidden="true" className={cn(marked && "text-icone")} />
       {compact ? null : marked ? t.retirer : t.ajouter}
     </Button>
   )

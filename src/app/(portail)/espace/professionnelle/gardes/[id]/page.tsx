@@ -138,7 +138,7 @@ export default async function GardePage({
       </div>
       {/* White cards on the pearl page (JAM-327). */}
       <section className="flex max-w-2xl flex-col gap-4 rounded-carte bg-blanc px-6 py-6 md:px-8">
-        <h2 className="text-h3 font-bold text-sauge">{t.gardes.famille}</h2>
+        <h2 className="text-h3 font-bold text-taupe">{t.gardes.famille}</h2>
         <dl className="flex flex-col gap-4">
           <Row label={t.gardes.nom}>{`${family.firstName} ${family.lastName}`}</Row>
           <Row label={words(avis).note.famille}>

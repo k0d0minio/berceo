@@ -27,7 +27,7 @@ function BookingsTable({ rows }: { rows: AdminBookingRow[] }) {
 
   const person = (who: AdminBookingRow["family"]) => (
     <>
-      <Link href={adminUserPath(who.id)} className="text-sauge underline underline-offset-4">
+      <Link href={adminUserPath(who.id)} className="text-taupe underline underline-offset-4">
         {who.name}
       </Link>
       {who.suspended ? <span className="block text-legende font-semibold">{t.suspendu}</span> : null}

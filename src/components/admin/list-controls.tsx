@@ -4,7 +4,7 @@ import { admin } from "@/content/admin"
 import { fill, words } from "@/content/locale"
 import { cn } from "@/lib/utils"
 
-const link = "text-corps font-semibold text-sauge underline underline-offset-4"
+const link = "text-corps font-semibold text-taupe underline underline-offset-4"
 
 /** A list's address with these parameters, empty ones left out. */
 export function listHref(path: string, params: Record<string, string | null | undefined>): string {

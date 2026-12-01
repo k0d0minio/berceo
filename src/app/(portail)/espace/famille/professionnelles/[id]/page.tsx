@@ -123,17 +123,17 @@ export default async function ProfilProfessionnellePage({
         <div className="flex flex-wrap items-center gap-6">
           <ProfessionalPhoto photoId={profile.photoId} prenom={profile.firstName} className="size-28" />
           <div className="flex flex-col gap-1">
-            <h2 className="font-display text-h2 text-sauge uppercase">{profile.firstName}</h2>
+            <h2 className="font-display text-h2 text-taupe uppercase">{profile.firstName}</h2>
             <p className="text-corps text-taupe">{professionLabel(profile.profession)}</p>
             <p className="text-legende font-semibold text-taupe">{r.profil.verifie}</p>
           </div>
         </div>
         <NoteDisplay note={profile.note} />
         {profile.nightRateEur ? (
-          <p className="text-corps font-semibold text-sauge">{rateLine(profile.nightRateEur)}</p>
+          <p className="text-corps font-semibold text-taupe">{rateLine(profile.nightRateEur)}</p>
         ) : null}
         {profile.extraHourRateEur ? (
-          <p className="text-corps font-semibold text-sauge">{extraHourLine(profile.extraHourRateEur)}</p>
+          <p className="text-corps font-semibold text-taupe">{extraHourLine(profile.extraHourRateEur)}</p>
         ) : null}
         <dl className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">

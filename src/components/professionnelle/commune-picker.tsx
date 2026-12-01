@@ -80,7 +80,7 @@ function CommunePicker({
                 <button
                   type="button"
                   onClick={() => setSelected((current) => current.filter((n) => n !== nis))}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-capsule border border-solid border-sauge bg-blanc px-4 text-corps text-sauge"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-capsule border border-solid border-sauge bg-blanc px-4 text-corps text-taupe"
                   aria-label={fill(t.retirerCommune, { commune: name })}
                 >
                   {name}

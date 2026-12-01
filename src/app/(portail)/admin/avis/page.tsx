@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-const link = "self-start text-corps font-semibold text-sauge underline underline-offset-4";
+const link = "self-start text-corps font-semibold text-taupe underline underline-offset-4";
 
 /*
  * « Avis après les gardes » (avis-etoiles, G-03, D-118): every rating, published

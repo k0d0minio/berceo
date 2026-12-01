@@ -68,7 +68,7 @@ export default async function AbonnementsPage({
         <SubscriptionsTable rows={rows} />
       )}
       <Pager page={page} pages={pages} href={(n) => href(n)} />
-      <h2 className="font-display text-h3 text-sauge">{t.nuits.titre}</h2>
+      <h2 className="font-display text-h3 text-taupe">{t.nuits.titre}</h2>
       {nights.rows.length === 0 ? (
         <EmptyState icon={LuneIcon} text={t.nuits.vide} />
       ) : (

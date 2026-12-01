@@ -32,11 +32,11 @@ export default function PartenairesPage() {
     <>
       <PageHeader title={t.title} intro={t.intro} ornaments={[CoeursIcon, EnvoiIcon]} />
       <VitrineSection title={t.annonces.titre}>
-        <div className="rounded-carte bg-perle px-6 py-12 text-center">
-          <p className="text-corps text-taupe">{t.annonces.vide}</p>
+        <div className="rounded-carte bg-sauge px-6 py-12 text-center text-blanc">
+          <p className="text-corps">{t.annonces.vide}</p>
         </div>
       </VitrineSection>
-      <VitrineSection title={t.formulaire.titre} tone="perle">
+      <VitrineSection title={t.formulaire.titre}>
         <div className="mx-auto w-full max-w-2xl rounded-carte bg-blanc px-6 py-8 md:px-10 md:py-10">
           <p className="mb-6 text-corps text-taupe">{t.formulaire.intro}</p>
           <ContactForm action={sendPartnership} t={t} brand />

@@ -37,7 +37,7 @@ function CommuneShare({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={fill(t.ouvrirDe, { commune })}
-          className="text-corps font-semibold text-sauge underline underline-offset-4"
+          className="text-corps font-semibold text-taupe underline underline-offset-4"
         >
           {t.ouvrir}
         </a>

@@ -46,7 +46,7 @@ const CARD = "flex min-w-0 flex-col gap-5 rounded-carte bg-blanc px-6 py-8 text-
 
 /* The deck's outlined sage capsule, drawn at the foot of the link it belongs to. */
 const CAPSULE =
-  "mt-auto inline-flex min-h-12 items-center justify-center self-center rounded-capsule border border-solid border-sauge px-7 text-bouton font-semibold text-sauge"
+  "mt-auto inline-flex min-h-12 items-center justify-center self-center rounded-capsule border border-solid border-sauge px-7 text-bouton font-semibold text-taupe"
 
 function CardFrame({
   href,

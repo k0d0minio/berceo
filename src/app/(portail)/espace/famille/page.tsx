@@ -78,7 +78,7 @@ export default async function EspaceFamillePage() {
     <SpaceShell user={user}>
       {commune ? null : (
         <section className="flex max-w-2xl flex-col items-start gap-4 rounded-carte bg-blanc px-6 py-6 md:px-8">
-          <h2 className="text-h3 font-bold text-sauge">{f.completer.titre}</h2>
+          <h2 className="text-h3 font-bold text-taupe">{f.completer.titre}</h2>
           <p className="text-corps text-taupe">{f.completer.texte}</p>
           <Button asChild>
             <Link href={PROFILE_PATH}>{f.completer.lien}</Link>
@@ -86,7 +86,7 @@ export default async function EspaceFamillePage() {
         </section>
       )}
       <section className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-        <h2 className="text-h3 font-bold text-sauge">{a.accueil.titre}</h2>
+        <h2 className="text-h3 font-bold text-taupe">{a.accueil.titre}</h2>
         {running ? (
           <>
             {state === "grace" || state === "suspendue" ? (
@@ -104,7 +104,7 @@ export default async function EspaceFamillePage() {
             ) : null}
             <Link
               href={SUBSCRIPTION_PATH}
-              className="w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4"
+              className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
             >
               {a.accueil.gerer}
             </Link>
@@ -114,7 +114,7 @@ export default async function EspaceFamillePage() {
             <p className="text-corps text-taupe">{pass.booked ? a.espace.uneNuit.reservee : a.espace.uneNuit.active}</p>
             <Link
               href={SUBSCRIPTION_PATH}
-              className="w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4"
+              className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
             >
               {a.accueil.gerer}
             </Link>
@@ -127,7 +127,7 @@ export default async function EspaceFamillePage() {
             </form>
             <Link
               href={SUBSCRIPTION_PATH}
-              className="w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4"
+              className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
             >
               {a.accueil.autreFormule}
             </Link>
@@ -142,7 +142,7 @@ export default async function EspaceFamillePage() {
             </form>
             <Link
               href={SUBSCRIPTION_PATH}
-              className="w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4"
+              className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
             >
               {a.accueil.autreFormule}
             </Link>
@@ -167,26 +167,26 @@ export default async function EspaceFamillePage() {
       </div>
       <Link
         href={SEARCH_PATH}
-        className="w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4"
+        className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
       >
         {words(recherche).nav}
       </Link>
       <Link
         href={FAMILY_PROFESSIONALS_PATH}
-        className="w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4"
+        className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
       >
         {words(favoris).nav}
       </Link>
       <Link
         href={FAMILY_REQUESTS_PATH}
-        className="w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4"
+        className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
       >
         {d.famille.titre}
       </Link>
       {sleepConsultationEnabled() ? (
         <Link
           href={FAMILY_SLEEP_CONSULTATION_PATH}
-          className="w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4"
+          className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
         >
           {words(consultationSommeil).espace.lien}
         </Link>

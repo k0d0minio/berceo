@@ -52,7 +52,7 @@ function PortalShell({
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="flex items-center gap-2 rounded-capsule px-3 py-2 font-display text-nav whitespace-nowrap transition-colors duration-200 ease-out hover:bg-beurre hover:text-sauge"
+                    className="flex items-center gap-2 rounded-capsule px-3 py-2 font-display text-nav whitespace-nowrap transition-colors duration-200 ease-out hover:bg-beurre hover:text-taupe"
                   >
                     {item.label}
                     {item.badge && item.badge.count > 0 ? <Badge {...item.badge} /> : null}

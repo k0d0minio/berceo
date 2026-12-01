@@ -143,7 +143,7 @@ export default async function DemandePage({
                 ? `${PAYMENT_RETURN_PATH}?session_id=${query.session}`
                 : familyRequestPath(request.id)
             }
-            className="w-fit text-corps font-semibold text-sauge underline underline-offset-4"
+            className="w-fit text-corps font-semibold text-taupe underline underline-offset-4"
           >
             {p.retour.actualiser}
           </Link>
@@ -199,7 +199,7 @@ export default async function DemandePage({
               ? `${PAYMENT_RETURN_PATH}?session_id=${query.session}`
               : familyRequestPath(request.id)
           }
-          className="w-fit text-corps font-semibold text-sauge underline underline-offset-4"
+          className="w-fit text-corps font-semibold text-taupe underline underline-offset-4"
         >
           {p.retour.actualiser}
         </Link>
@@ -222,7 +222,7 @@ export default async function DemandePage({
 
       {open ? (
         <section className="flex max-w-4xl flex-col gap-4">
-          <h2 className="font-display text-h2 text-sauge">{r.famille.reponsesTitre}</h2>
+          <h2 className="font-display text-h2 text-taupe">{r.famille.reponsesTitre}</h2>
           {answers.length === 0 ? (
             <EmptyState icon={MobileIcon} text={r.famille.aucuneReponse} />
           ) : (
@@ -246,7 +246,7 @@ export default async function DemandePage({
                           <div className="flex items-center gap-4">
                             <ProfessionalPhoto photoId={answer.photoId} prenom={answer.firstName} className="size-16" />
                             <div className="flex flex-col gap-1">
-                              <h3 className="text-h3 font-bold text-sauge">{answer.firstName}</h3>
+                              <h3 className="text-h3 font-bold text-taupe">{answer.firstName}</h3>
                               <p className="text-corps text-taupe">{professionLabel(answer.profession)}</p>
                             </div>
                           </div>
@@ -254,9 +254,9 @@ export default async function DemandePage({
                           <div className="flex items-start gap-3 text-corps">
                             <EuroIcon aria-hidden className="mt-0.5 size-6 shrink-0 text-taupe" />
                             <div className="flex min-w-0 flex-col">
-                              <p className="font-semibold text-sauge">{rateLine(answer.nightRateEur)}</p>
+                              <p className="font-semibold text-taupe">{rateLine(answer.nightRateEur)}</p>
                               {answer.extraHourRateEur ? (
-                                <p className="font-semibold text-sauge">{extraHourLine(answer.extraHourRateEur)}</p>
+                                <p className="font-semibold text-taupe">{extraHourLine(answer.extraHourRateEur)}</p>
                               ) : null}
                             </div>
                           </div>
@@ -264,7 +264,7 @@ export default async function DemandePage({
                           <div className="flex flex-wrap items-center gap-3">
                             <Link
                               href={professionalProfilePath(answer.profileId, request.id)}
-                              className="w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4"
+                              className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
                             >
                               {r.famille.voirProfil}
                             </Link>
@@ -272,7 +272,7 @@ export default async function DemandePage({
                               <Link
                                 href={conversationPath("famille", conversationIds.get(answer.applicationId)!)}
                                 prefetch={false}
-                                className="w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4"
+                                className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
                               >
                                 {fill(m.liens.ecrire, { prenom: answer.firstName })}
                               </Link>

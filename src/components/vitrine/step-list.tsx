@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils"
  * A journey in steps (the guide: three at most, a title and one or two
  * sentences each); the words come in as props. The list stays ordered for a
  * screen reader, but no number is drawn: the DA has no numbered badges
- * (JAM-300). Each step is a white card of 32 px, with one of Surya's icons
- * at the DA's service size, 40 to 56 px, when the caller gives them
- * (JAM-327).
+ * (JAM-300). Each step is a sage card of 32 px with white text, on a white
+ * band (JAM-641), with one of Surya's icons in butter yellow at the DA's
+ * service size, 40 to 56 px, when the caller gives them (JAM-327).
  *
  * From md the steps sit side by side and share three rows (a subgrid): the
  * icons, the titles on one line, and the paragraphs start together however
@@ -31,11 +31,11 @@ function StepList({
           <li
             key={step.title}
             className={cn(
-              "flex flex-col gap-3 rounded-carte bg-blanc p-6 md:grid md:grid-rows-subgrid md:p-8",
+              "flex flex-col gap-3 rounded-carte bg-sauge p-6 text-blanc [--ring:var(--blanc)] md:grid md:grid-rows-subgrid md:p-8",
               icons ? "md:row-span-3" : "md:row-span-2"
             )}
           >
-            {Icon ? <Icon aria-hidden className="size-12 text-sauge" /> : null}
+            {Icon ? <Icon aria-hidden className="size-12 text-beurre" /> : null}
             <h3 className="font-sans text-h3 font-bold text-balance">
               {step.title}
             </h3>

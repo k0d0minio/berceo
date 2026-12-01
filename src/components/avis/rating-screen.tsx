@@ -61,7 +61,7 @@ function RatingScreen({
           <RatingForm action={action} labels={labels} />
         </>
       )}
-      <Link href={backHref} className="self-start text-corps font-semibold text-sauge underline underline-offset-4">
+      <Link href={backHref} className="self-start text-corps font-semibold text-taupe underline underline-offset-4">
         {f.retour}
       </Link>
     </>

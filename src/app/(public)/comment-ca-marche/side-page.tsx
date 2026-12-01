@@ -68,7 +68,7 @@ export function SidePage({ side }: { side: Side }) {
         }
       />
 
-      <VitrineSection title={page.stepsTitle} tone="perle">
+      <VitrineSection title={page.stepsTitle}>
         <StepList steps={page.steps} icons={stepIcons[side]} />
       </VitrineSection>
 
