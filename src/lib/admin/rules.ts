@@ -262,17 +262,6 @@ export function reportOutcome(facts: ReportFacts): ReportOutcome {
   return "conserves";
 }
 
-/**
- * Whether a founder may grant a credit of the fee (annulations-back-office):
- * on a garde in litige, or whose fee the family's own cancellation or absence
- * left at Berceo, while the fee is paid and the garde has no live credit.
- * `grantCreditStatement` holds the same rule in its SQL.
- */
-export function canGrantCredit(facts: ReportFacts): boolean {
-  if (facts.fee !== "payee" || facts.creditOrigin) return false;
-  return facts.disputed || facts.side === "famille";
-}
-
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** A `?compte=` or `?famille=` value: an account id, anything else ignored. */

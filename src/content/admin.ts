@@ -545,8 +545,6 @@ export const admin = catalogue({
       reservations: "Réservations",
       signalements: "Signalements",
       paiements: "Paiements",
-      /** @relecture Surya — la liste des crédits Berceo (annulations-back-office). */
-      creditsBerceo: "Crédits",
       abonnements: "Abonnements",
       codesPromo: "Codes promo",
       avis: "Avis",
@@ -565,8 +563,6 @@ export const admin = catalogue({
         paiements: "Paiements récents",
         /** @relecture Surya — le bloc des abonnements (abonnements-back-office). */
         abonnements: "Abonnements actifs",
-        /** @relecture Surya — le bloc des crédits Berceo (annulations-back-office). */
-        creditsBerceo: "Crédits disponibles",
       },
       /** @relecture Surya — ce que chaque chiffre compte (D-133). */
       precisions: {
@@ -575,10 +571,7 @@ export const admin = catalogue({
         signalements: "Gardes annulées et absences signalées, pas encore traitées",
         paiements: "Frais de service payés ces 7 derniers jours",
         abonnements: "Abonnements en cours, période de grâce comprise",
-        creditsBerceo: "Crédits Berceo ni utilisés, ni annulés, ni expirés",
       },
-      /** @relecture Surya — ce que les crédits disponibles peuvent encore régler (annulations-back-office). */
-      resteCredits: "{montant} € à utiliser en tout",
       /** @relecture Surya — le lien de chaque bloc. */
       voir: "Voir la liste complète",
       /** @relecture Surya — les frais encore dus, dans le bloc des paiements (D-164). */
@@ -823,7 +816,7 @@ export const admin = catalogue({
       annulation: {
         titre: "Annuler la garde du {date} pour Berceo",
         description:
-          "La garde entre {famille} et {professionnelle} est annulée. Les frais de service payés deviennent un crédit Berceo de la famille. Les deux parties reçoivent un e-mail, sans votre note. L'action est inscrite au journal et ne peut pas être annulée.",
+          "La garde entre {famille} et {professionnelle} est annulée. Les deux parties reçoivent un e-mail, sans votre note. L'action est inscrite au journal et ne peut pas être annulée.",
         motif: "Note",
         motifAide: "500 caractères au plus. La note reste interne à Berceo.",
         oui: "Oui, annuler la garde",
@@ -849,7 +842,7 @@ export const admin = catalogue({
       titre: "Signalements",
       /** @relecture Surya — ce que la page montre, le litige (annulations-table), et où rembourser. */
       intro:
-        "Chaque garde annulée par une famille, une professionnelle ou Berceo, et chaque absence signalée, la plus récente en premier. Une absence contestée est un litige : aucun crédit n'est accordé d'office, l'équipe Berceo décide. Sur un litige, ou sur des frais conservés par Berceo, vous pouvez accorder un crédit des frais. Les frais ne sont jamais remboursés d'office : le remboursement se fait depuis la page des paiements.",
+        "Chaque garde annulée par une famille, une professionnelle ou Berceo, et chaque absence signalée, la plus récente en premier. Une absence contestée est un litige : l'équipe Berceo décide. Les frais payés avant leur suppression ne sont jamais remboursés d'office : le remboursement se fait depuis la page des paiements.",
       /** @relecture Surya — colonnes. */
       colonnes: {
         date: "Signalé le",
@@ -904,23 +897,6 @@ export const admin = catalogue({
         aRembourser: "À rembourser",
         aucun: "Aucuns frais",
       },
-      /** @relecture Surya — accorder un crédit des frais (annulations-back-office), et sa confirmation (D-24). */
-      accorder: "Accorder un crédit",
-      accord: {
-        titre: "Accorder un crédit à {nom}",
-        description:
-          "Un crédit Berceo de {montant}, valable 24 mois, est ajouté au compte de la famille. Elle reçoit un e-mail, sans votre note. Sur un litige, le signalement est marqué comme traité. L'action est inscrite au journal et ne peut pas être annulée.",
-        motif: "Note",
-        motifAide: "500 caractères au plus. La note reste interne à Berceo.",
-        oui: "Oui, accorder le crédit",
-        non: "Non, ne rien changer",
-      },
-      /** @relecture Surya — résultats du bouton. */
-      accordResultats: {
-        ok: "Le crédit est accordé. La famille est prévenue.",
-        refuse: "Ce crédit ne peut plus être accordé. Rechargez la page.",
-        generique: "Une erreur est survenue. Réessayez dans un instant.",
-      },
       /** @relecture Surya — l'absence a été contestée : la garde est en litige (annulations-table). */
       litige: "Litige : signalement contesté le {date}",
       /** @relecture Surya — le suivi. */
@@ -942,41 +918,6 @@ export const admin = catalogue({
       videTous: "Aucun signalement.",
       /** @relecture Surya — aucun litige (annulations-back-office). */
       videLitige: "Aucun litige.",
-    },
-
-    /** @relecture Surya — la liste des crédits Berceo (annulations-back-office). */
-    creditsBerceo: {
-      titre: "Crédits",
-      intro:
-        "Chaque crédit Berceo, le plus récent en premier : né d'une annulation ou d'une absence selon le tableau, ou offert par l'équipe Berceo. Un crédit dure 24 mois et règle les frais de service d'une prochaine réservation.",
-      resume: "{n} crédits disponibles, {montant} € à utiliser en tout.",
-      colonnes: {
-        date: "Émis le",
-        famille: "Famille",
-        montant: "Montant",
-        origine: "Origine",
-        garde: "Garde",
-        expiration: "Expire le",
-        utilise: "Utilisé",
-        etat: "État",
-      },
-      etats: {
-        disponible: "Disponible",
-        utilise: "Utilisé",
-        annule: "Annulé",
-        expire: "Expiré",
-      },
-      origines: {
-        annulation_famille: "Garde annulée par la famille",
-        annulation_professionnelle: "Garde annulée par la professionnelle",
-        absence_professionnelle: "Absence de la professionnelle",
-        annulation_berceo: "Garde annulée par Berceo",
-        geste_berceo: "Offert par Berceo",
-      },
-      offertPar: "Par {nom} : {note}",
-      sansGarde: "Aucune",
-      compteSupprime: "Compte supprimé",
-      vide: "Aucun crédit n'existe encore.",
     },
 
     /** La liste des communes et le lien à partager de chacune (JAM-361). */

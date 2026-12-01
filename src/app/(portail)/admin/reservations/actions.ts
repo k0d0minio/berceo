@@ -8,7 +8,6 @@ import { ADMIN_BOOKINGS_PATH, ADMIN_REPORTS_PATH, ADMIN_USERS_PATH } from "@/lib
 import { checkReason, NOTE_MAX, UUID, type ReasonError } from "@/lib/admin/rules";
 import { currentUser } from "@/lib/auth/current-user";
 import { SPACES } from "@/lib/auth/routing";
-import { ADMIN_CREDITS_PATH } from "@/lib/credits/paths";
 import { cancelGardeForBerceo, logError } from "@/lib/gardes/gardes";
 import { notifyCancellation } from "@/lib/gardes/notify";
 import { siteOrigin } from "@/lib/site-origin";
@@ -47,7 +46,6 @@ export async function cancelForBerceoAction(bookingId: string, note: string): Pr
   revalidatePath(SPACES.admin);
   revalidatePath(ADMIN_BOOKINGS_PATH);
   revalidatePath(ADMIN_REPORTS_PATH);
-  revalidatePath(ADMIN_CREDITS_PATH);
   revalidatePath(ADMIN_USERS_PATH, "layout");
   revalidatePath(SPACES.parent, "layout");
   revalidatePath(SPACES.professionnel, "layout");
