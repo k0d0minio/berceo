@@ -1,9 +1,9 @@
 import type { PaymentStatus, RefundReason } from "@/db/schema";
 
 /**
- * The service fee's rules that need neither the database nor Stripe: the
- * amount (D-99), how long a Checkout stays open and how a stale one reads
- * (D-92), which payments a refund accepts and the key that makes it happen
+ * The service fee's rules that need neither the database nor Stripe. The
+ * family pays no fee since JAM-623; these rules read the fees paid before it:
+ * how a stale Checkout reads (D-92), which payments a refund accepts and the key that makes it happen
  * once (D-94), and the page of the admin list. Pure, so the tests hold them
  * to the spec; `./payments.ts` holds them again in its SQL.
  */
@@ -13,38 +13,11 @@ export function isSessionId(value: string | null | undefined): value is string {
   return typeof value === "string" && /^cs_(test|live)_[A-Za-z0-9]+$/.test(value);
 }
 
-/** The fee: 3 % of the night rate, all-in, VAT included (D-2, D-99). */
-export const FEE_PERCENT = 3;
-
-/**
- * The fee in cents for a whole-euro rate: rate × 3 cents is exactly 3 % of it,
- * never rounded, from 300 cents for 100 €. The rate has no ceiling
- * (profil-tarifs). Its floor stays 100 €: an answer given before the 130 €
- * floor keeps its rate and can still be booked.
- */
-export function feeCents(nightRateEur: number): number {
-  if (!Number.isInteger(nightRateEur) || nightRateEur < 100) {
-    throw new RangeError(`night rate out of range: ${nightRateEur}`);
-  }
-  return nightRateEur * FEE_PERCENT;
-}
-
 /** « 4,11 »: cents as French euros, a comma and always two decimals (the € is the catalogue's). */
 export function eurosFromCents(cents: number): string {
   const euros = Math.trunc(cents / 100);
   const rest = String(Math.abs(cents % 100)).padStart(2, "0");
   return `${euros},${rest}`;
-}
-
-/** A Checkout lasts 30 minutes, Stripe's minimum (D-92). */
-export const CHECKOUT_MINUTES = 30;
-
-/**
- * When a Checkout opened now closes. A minute of margin over Stripe's floor,
- * since Stripe measures it from its own clock when the session is created.
- */
-export function checkoutExpiry(now: Date): Date {
-  return new Date(now.getTime() + (CHECKOUT_MINUTES + 1) * 60_000);
 }
 
 /**

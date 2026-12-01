@@ -23,19 +23,16 @@ export const metadata = pageMetadata(t.meta, c.pages.tarifs.href);
  * The one-night plan first (feedback round 2, JAM-304), then the four family
  * subscriptions in the devis' order, each longer than a month with its price
  * per month (JAM-581), then the professional's
- * night rate from 130 €, paid to her directly, and the 3 % fee with its
- * refund rule (feedback round 1, D-1, D-2). Three cards to a row at most: five
- * in one row are too narrow for a price at the H2 size (JAM-461).
+ * night rate from 130 €, paid to her directly (feedback round 1, D-1). No
+ * service fee: the subscriptions are enough (JAM-623). Three cards to a row at
+ * most: five in one row are too narrow for a price at the H2 size (JAM-461).
  */
 export default function TarifsPage() {
   const cards = [
     { ...a.uneNuit, parMois: null },
     ...PLANS.map((plan) => ({ ...planWords(plan), parMois: monthlyLine(plan) })),
   ];
-  const blocks = [
-    { title: t.tarif.title, paragraphs: t.tarif.paragraphs },
-    { title: t.frais.title, paragraphs: t.frais.paragraphs },
-  ];
+  const blocks = [{ title: t.tarif.title, paragraphs: t.tarif.paragraphs }];
 
   return (
     <>
@@ -72,7 +69,7 @@ export default function TarifsPage() {
           ))}
         </ul>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid max-w-3xl gap-6">
           {blocks.map((block) => (
             <Card key={block.title} tone="sauge">
               <CardHeader>

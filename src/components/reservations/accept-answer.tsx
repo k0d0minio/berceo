@@ -5,24 +5,19 @@ import { useId, useState, useTransition } from "react"
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 import { fill, words } from "@/content/locale"
-import { paiement } from "@/content/paiement"
 import { reservations } from "@/content/reservations"
 
 /*
  * « Accepter et réserver » opens « Récapitulatif de votre garde » (the guide,
  * « La réservation »): the date, the hours, the duration, her first name, her
- * profession, her rates (the extra hour's too, profil-tarifs) and the 3 % service fee, the line saying the family
- * pays her directly (D-1), then the guide's two fee sentences and where the
- * fee is paid (frais-de-service). Confirming is green, going back red (D-24).
- * No word about insurance (D-8). Confirming opens Stripe's page; the booking
- * is made by the payment, on the server, which holds every rule again (D-102).
- * Her Berceo credit pays first (credits-au-paiement): the dialog names its
- * part and the rest Stripe asks. A credit that pays the whole fee opens no
- * Stripe page, and the dialog says so. The server reads her balance again.
- * An answer that proposes a different start (JAM-306) shows each night's
+ * profession, her rates (the extra hour's too, profil-tarifs), and the line
+ * saying the family pays her directly (D-1). Confirming is green, going back
+ * red (D-24). No word about insurance (D-8). Confirming books the garde at
+ * once, with no service fee and no Stripe page (JAM-623); the server holds
+ * every rule again. An answer that proposes a different start (JAM-306) shows each night's
  * proposal and a checkbox, « J'accepte l'horaire proposé par [Prénom] »: the
  * family confirms only once it is ticked. The action carries what she
- * confirmed, and the server opens the payment only for that proposal.
+ * confirmed, and the server books only that proposal.
  */
 
 export type Recap = {
@@ -37,12 +32,6 @@ export type Recap = {
   tarif: string
   /** « 15 € par heure supplémentaire »; absent on an answer given before profil-tarifs. */
   tarifHeure?: string
-  /** « 4,11 € », computed on the server from the answer's rate (D-99). */
-  frais: string
-  /** The part her Berceo credit pays, « 2,00 € »; absent when it pays nothing. */
-  credit?: string
-  /** What Stripe asks after the credit, « 2,11 € »; null when the credit pays it all. */
-  reste?: string | null
   /**
    * The nights whose start she proposes to change, one line each (JAM-306);
    * absent or empty for an answer at the family's times.
@@ -52,7 +41,6 @@ export type Recap = {
 
 function AcceptAnswer({ recap, onAccept }: { recap: Recap; onAccept: () => Promise<void> }) {
   const t = words(reservations)
-  const f = words(paiement).recapitulatif
   const l = t.recapitulatif.libelles
   const [pending, startTransition] = useTransition()
   const adapted = recap.horairesAdaptes ?? []
@@ -69,15 +57,7 @@ function AcceptAnswer({ recap, onAccept }: { recap: Recap; onAccept: () => Promi
     [l.profession, recap.profession],
     [l.tarif, recap.tarif],
     ...(recap.tarifHeure ? [[l.tarifHeure, recap.tarifHeure] as [string, string]] : []),
-    [f.frais, recap.frais],
-    ...(recap.credit
-      ? [
-          [f.credit, recap.credit] as [string, string],
-          ...(recap.reste ? [[f.reste, recap.reste] as [string, string]] : []),
-        ]
-      : []),
   ]
-  const creditPaysAll = Boolean(recap.credit) && !recap.reste
 
   return (
     <ConfirmDialog
@@ -85,7 +65,7 @@ function AcceptAnswer({ recap, onAccept }: { recap: Recap; onAccept: () => Promi
       title={t.recapitulatif.titre}
       description={t.recapitulatif.paiement}
       action={{
-        label: creditPaysAll ? f.confirmerCredit : f.confirmer,
+        label: t.recapitulatif.confirmer,
         tone: "confirmation",
         onSelect: (event) => {
           // The adapted start is accepted in words, never by default (JAM-306): the dialog stays open until it is.
@@ -139,11 +119,6 @@ function AcceptAnswer({ recap, onAccept }: { recap: Recap; onAccept: () => Promi
           ) : null}
         </div>
       ) : null}
-      <div className="flex flex-col gap-2 text-legende text-taupe">
-        <p>{f.prelevement}</p>
-        <p>{f.remboursement}</p>
-        <p>{creditPaysAll ? f.creditTotal : recap.credit ? f.stripeReste : f.stripe}</p>
-      </div>
     </ConfirmDialog>
   )
 }

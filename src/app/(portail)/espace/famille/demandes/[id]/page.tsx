@@ -36,10 +36,8 @@ import { PROFILE_PATH } from "@/lib/famille/paths";
 import { requestHasAddress } from "@/lib/famille/request-address";
 import { conversationsOfAnswers } from "@/lib/messagerie/conversations";
 import { conversationPath } from "@/lib/messagerie/paths";
-import { creditShares } from "@/lib/credits/credits";
-import { creditRecap, feeLine } from "@/lib/paiements/format";
 import { PAYMENT_RETURN_PATH } from "@/lib/paiements/paths";
-import { feeCents, isSessionId } from "@/lib/paiements/rules";
+import { isSessionId } from "@/lib/paiements/rules";
 import { answersEver, familyAnswers } from "@/lib/reservations/answers";
 import { gardeState } from "@/lib/gardes/rules";
 import { bookingOfRequest } from "@/lib/reservations/bookings";
@@ -114,7 +112,7 @@ function message(notice: Notice): string | null {
  * answer yet is the taupe empty state. An answer that proposes a different
  * start (JAM-306) carries the mark « Horaire adapté » and the start asked for,
  * the start proposed and the new end; its récapitulatif gives the adapted
- * hours and asks the family to accept them before the payment.
+ * hours and asks the family to accept them before the booking.
  */
 export default async function DemandePage({
   params,
@@ -189,13 +187,7 @@ export default async function DemandePage({
       ),
     };
   };
-  const [conversationIds, shares] = await Promise.all([
-    conversationsOfAnswers(user.id, answers.map((answer) => answer.applicationId)),
-    // The part her Berceo credit would pay on each answer's fee, for the récapitulatif (credits-au-paiement).
-    mayBook && hasAddress
-      ? creditShares(user.id, answers.map((answer) => feeCents(answer.nightRateEur)), now)
-      : Promise.resolve(new Map<number, number>()),
-  ]);
+  const conversationIds = await conversationsOfAnswers(user.id, answers.map((answer) => answer.applicationId));
 
   return (
     <SpaceShell user={user} title={t.meta.detail}>
@@ -296,8 +288,6 @@ export default async function DemandePage({
                                   tarifHeure: answer.extraHourRateEur
                                     ? extraHourLine(answer.extraHourRateEur)
                                     : undefined,
-                                  frais: feeLine(answer.nightRateEur),
-                                  ...creditRecap(answer.nightRateEur, shares),
                                 }}
                                 onAccept={acceptAnswerAction.bind(
                                   null,

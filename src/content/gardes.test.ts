@@ -12,9 +12,9 @@ import { gardes } from "./gardes";
 /**
  * Spec (cycle-de-garde-et-annulation, D-19, D-8, D-2, D-24): every new word of
  * the garde's life lives in the catalogue, follows the guide's rules (no
- * exclamation mark, em dash or ellipsis, no insurance wording), names no price
- * but the 3 % (D-2), and, being ours, waits for Surya: each entry carries
- * `@relecture`.
+ * exclamation mark, em dash or ellipsis, no insurance wording), names no price,
+ * no service fee and no credit (JAM-623), and, being ours, waits for Surya:
+ * each entry carries `@relecture`.
  */
 function strings(value: unknown): string[] {
   if (typeof value === "string") return [value];
@@ -42,10 +42,10 @@ describe("the garde's catalogue", () => {
     expect(text.toLowerCase()).not.toMatch(/assurance|assuré|couverte/);
   });
 
-  it("names no price but the 3 %", () => {
+  it("names no price, no service fee and no credit (JAM-623)", () => {
     for (const text of garde) {
-      expect(text).not.toMatch(/€/);
-      for (const percent of text.match(/\d+\s?%/g) ?? []) expect(percent).toBe("3 %");
+      expect(text).not.toMatch(/€|\d\s?%/);
+      expect(text.toLowerCase()).not.toMatch(/frais|crédit/);
     }
   });
 

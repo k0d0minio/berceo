@@ -3,7 +3,6 @@ import Link from "next/link";
 import type * as React from "react";
 
 import { BebeIcon, CalendrierIcon, LieuIcon, LuneIcon, type IconComponent } from "@/components/berceo-icons";
-import { CreditsBlock } from "@/components/credits/credits-block";
 import { GardeStateMark } from "@/components/gardes/garde-state";
 import { EuroIcon } from "@/components/icons";
 import { ProfessionalPhoto } from "@/components/reservations/professional-photo";
@@ -18,7 +17,6 @@ import { requireAccess } from "@/lib/auth/guard";
 import { familyRatingPath } from "@/lib/avis/paths";
 import { ratingsGiven } from "@/lib/avis/ratings";
 import { canRate } from "@/lib/avis/rules";
-import { familyCredits } from "@/lib/credits/credits";
 import { cardTitle, childrenLine, nightLine, placeLine } from "@/lib/demandes/format";
 import { hasNightStarted } from "@/lib/demandes/rules";
 import { gardeState } from "@/lib/gardes/rules";
@@ -127,13 +125,12 @@ function List({
  * ones, latest first, each with its state (D-109). This is where she finds the professionals she already
  * booked and sends them a new request in priority (cahier des charges D-07,
  * « Contact récurrent »), and « Laisser un avis » on a terminée garde she has
- * not rated, for 14 days (avis-etoiles, D-117). « Mes crédits » under the
- * intro shows her balance and each Berceo credit with its expiry (credits-registre).
+ * not rated, for 14 days (avis-etoiles, D-117).
  */
 export default async function ReservationsPage() {
   const user = await requireAccess(FAMILY_BOOKINGS_PATH);
   const now = new Date();
-  const [all, wallet] = await Promise.all([familyBookings(user.id), familyCredits(user.id, now)]);
+  const all = await familyBookings(user.id);
   const started = (b: FamilyBooking) => hasNightStarted(b.request.nightDate, b.request.startTime, now);
   const coming = all.filter((b) => !started(b));
   const past = all.filter(started).reverse();
@@ -142,7 +139,6 @@ export default async function ReservationsPage() {
   return (
     <SpaceShell user={user} title={t.reservationsFamille.titre}>
       <p className="max-w-2xl text-intro text-taupe">{t.reservationsFamille.intro}</p>
-      <CreditsBlock list={wallet.list} balanceCents={wallet.balanceCents} />
       {all.length === 0 ? <EmptyState icon={LuneIcon} text={t.reservationsFamille.vide} /> : null}
       <List title={t.reservationsFamille.aVenir} items={coming} rated={rated} now={now} />
       <List title={t.reservationsFamille.passees} items={past} rated={rated} now={now} />

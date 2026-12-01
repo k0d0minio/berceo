@@ -86,18 +86,18 @@ export const faq = catalogue({
           {
             question: "Combien coûte une garde de nuit ?",
             answer:
-              "Vous choisissez un abonnement de 1 à 12 mois. Chaque professionnelle fixe son tarif de nuit, à partir de 130 €. Des frais de service de 3 % sont prélevés à la confirmation de la réservation.",
+              "Vous choisissez un abonnement de 1 à 12 mois. Chaque professionnelle fixe son tarif de nuit, à partir de 130 €.",
             link: { label: "Consulter les tarifs", page: "tarifs" },
           },
           {
             question: "Comment se passe le paiement ?",
             answer:
-              "Vous rémunérez la professionnelle directement, après la garde. Berceo ne perçoit que les frais de service de 3 %, prélevés à la confirmation de la réservation.",
+              "Vous rémunérez la professionnelle directement, après la garde. Berceo ne perçoit que le prix de votre abonnement.",
           },
           {
             question: "Que se passe-t-il en cas d'annulation ?",
             answer:
-              "Si vous annulez plus de 24 heures avant le début de la garde, vos frais de service deviennent un crédit Berceo, valable 24 mois pour une prochaine réservation. Moins de 24 heures avant, ils restent acquis à Berceo. Si la professionnelle annule ou ne se présente pas, vos frais deviennent un crédit Berceo. En cas de difficulté, contactez l'équipe Berceo.",
+              "Vous pouvez annuler une garde jusqu'à son heure de début, depuis votre réservation. La professionnelle est prévenue par e-mail. Si elle annule ou ne se présente pas, vous pouvez republier votre demande. En cas de difficulté, contactez l'équipe Berceo.",
           },
         ],
       },

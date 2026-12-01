@@ -87,12 +87,12 @@ export default function AccueilPage() {
       <VitrineSection className="pt-6 md:pt-8">
         <Card tone="taupe" className="items-start gap-5 px-6 md:px-16 md:py-12">
           <h2 className="font-display text-h2 text-balance max-md:text-[1.625rem]">
-            {t.gardiennesDeLaNuit.title}
+            {t.moonies.title}
           </h2>
-          <p className="max-w-4xl">{t.gardiennesDeLaNuit.text}</p>
+          <p className="max-w-4xl">{t.moonies.text}</p>
           <Button asChild variant="taupe">
             <Link href={c.pages.commentCaMarche.href}>
-              {t.gardiennesDeLaNuit.bouton}
+              {t.moonies.bouton}
             </Link>
           </Button>
         </Card>

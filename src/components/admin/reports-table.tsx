@@ -6,13 +6,12 @@ import { gardes } from "@/content/gardes"
 import { fill, words } from "@/content/locale"
 import type { AdminReportRow } from "@/lib/admin/lists"
 import { adminUserPath } from "@/lib/admin/paths"
-import { canGrantCredit, delayVerdict, reportOutcome, type ReportFacts } from "@/lib/admin/rules"
+import { delayVerdict, reportOutcome, type ReportFacts } from "@/lib/admin/rules"
 import { formatDate, formatTime } from "@/lib/demandes/format"
 import { ADMIN_PAYMENTS_PATH } from "@/lib/paiements/paths"
 import { eurosFromCents } from "@/lib/paiements/rules"
 import { agreedStartLine } from "@/lib/reservations/format"
 
-import { GrantCreditButton } from "./grant-credit-button"
 import { MarkHandledButton } from "./mark-handled-button"
 
 const day = new Intl.DateTimeFormat("fr-BE", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Brussels" })
@@ -25,9 +24,8 @@ const day = new Intl.DateTimeFormat("fr-BE", { dateStyle: "short", timeStyle: "s
  * contested (annulations-table), the reason the cancelling side chose
  * (annulations-delai-et-motif) or the founders' note on a cancellation by
  * Berceo, the delay that applied (the hours before the start, and the line
- * of the table, annulations-back-office), the fee and what became of it, with
- * « Accorder un crédit » where the founders may grant one and the way to the
- * refund (D-101), and the follow-up: « Marquer comme traité », or who did.
+ * of the table, annulations-back-office), a fee paid before JAM-623 and what
+ * became of it, with the way to the refund (D-101), and the follow-up: « Marquer comme traité », or who did.
  */
 function ReportsTable({ rows }: { rows: AdminReportRow[] }) {
   const a = words(admin)
@@ -100,15 +98,6 @@ function ReportsTable({ rows }: { rows: AdminReportRow[] }) {
                     {fill(p.montant, { montant: eurosFromCents(row.fee.amountCents) })}
                     <span className="block text-legende">{p.statuts[row.fee.status]}</span>
                     <span className="block text-legende font-semibold">{t.resultats[reportOutcome(facts(row))]}</span>
-                    {canGrantCredit(facts(row)) ? (
-                      <div className="mt-2">
-                        <GrantCreditButton
-                          bookingId={row.id}
-                          family={row.family.name}
-                          amount={fill(p.montant, { montant: eurosFromCents(row.fee.amountCents) })}
-                        />
-                      </div>
-                    ) : null}
                     <Link href={ADMIN_PAYMENTS_PATH} className="block text-legende text-taupe underline underline-offset-4">
                       {t.lienPaiements}
                     </Link>

@@ -23,7 +23,7 @@ function PublicFooter() {
     t.pages.quiSommesNous,
     t.pages.faq,
     ...(sleepConsultationEnabled() ? [t.pages.consultationSommeil] : []),
-    ...(contactEnabled() ? [t.nav.contact] : []),
+    ...(contactEnabled() ? [t.nav.contact, t.pages.partenaires] : []),
     t.pages.inscriptionFamille,
     t.pages.inscriptionProfessionnelle,
     t.pages.conditionsGenerales,

@@ -24,15 +24,16 @@ import { notSuspended, suspended } from "@/lib/auth/suspension";
 import { bonneGardeStatement } from "@/lib/messagerie/conversations";
 
 import { photoId } from "./answers";
-import { acceptRefusal, effectiveStart, type AcceptRefusal } from "./rules";
+import { acceptRefusal, effectiveStart, proposalsSignature, type AcceptRefusal } from "./rules";
 
 /**
  * Every read and write of a booking. Accepting an answer is the one write, in
  * one transaction; the reads give each side only its own bookings, and the
  * professional reads the family's name, phone and address only on her own
- * booking (D-15, D-72). « Accepter et réserver » opens the fee's Checkout
- * (`src/lib/paiements/`); only a paid payment books, through `acceptAnswer`
- * (D-102).
+ * booking (D-15, D-72). « Accepter et réserver » books at once, through
+ * `bookAnswer` or `bookSeries`: the family pays no service fee (JAM-623). A
+ * fee paid before JAM-623 still books through `acceptAnswer` with its payment
+ * (`src/lib/paiements/`, D-102).
  */
 
 export type AcceptCheck =
@@ -50,9 +51,8 @@ export type AcceptCheck =
   | { ok: false; reason: AcceptRefusal | "introuvable" };
 
 /**
- * Whether the family may book this answer now, with what the fee needs: the
- * night and the rate the answer froze (D-74). The Checkout is opened only on
- * `ok`; `acceptAnswer` reads it again when the payment lands.
+ * Whether the family may book this answer now, with the night and the rate
+ * the answer froze (D-74). `acceptAnswer` reads the rules again in its batch.
  */
 export async function acceptCheck(
   userId: string,
@@ -131,7 +131,7 @@ export type SeriesAcceptCheck =
  * (JAM-302): every open night ahead of the series must hold this
  * professional's waiting answer, and each night must pass `acceptCheck`. The
  * nights come back in night order, with the rate each answer froze, for the
- * one Checkout of all the nights.
+ * booking of all the nights.
  */
 export async function acceptSeriesCheck(
   userId: string,
@@ -184,13 +184,14 @@ export type AcceptResult =
   | { ok: false; reason: AcceptRefusal | "introuvable" | "conflit" };
 
 /**
- * The booking a paid fee makes (D-102). The rules are read first for a precise
- * answer, then the batch holds them again, statement by statement, in one
- * transaction, the payment row locked first:
+ * The booking of an answer: at once on « Accepter et réserver » (`paymentId`
+ * null, JAM-623), or by a fee paid before JAM-623 (D-102). The rules are read
+ * first for a precise answer, then the batch holds them again, statement by
+ * statement, in one transaction, the payment row (if any) locked first:
  *
  * 1. the chosen answer becomes `retenue`, only if it still waits, its
  *    professional is still validated and not suspended (D-134), the request is hers, open and ahead,
- *    its proposed start is ahead too, and `paymentId` is her fee for this very
+ *    its proposed start is ahead too, and a `paymentId` is her fee for this very
  *    answer, paid, and opened after she last answered: an answer given again
  *    since, with a proposal the family did not confirm, is not booked (JAM-306);
  * 2. the booking is made from that answer (its rate, D-74), only if step 1
@@ -200,7 +201,7 @@ export type AcceptResult =
  *    start: `start_time` becomes the start the two sides agreed on, and
  *    `requested_start_time` keeps the family's (JAM-306), 4. the other waiting answers on it
  *    `non_retenue` (returned, to be told), 5. her waiting answers on other
- *    requests that night `retiree` (D-73), 6. the payment points at the
+ *    requests that night `retiree` (D-73), 6. a payment points at the
  *    booking: each only if the booking exists; 7. Berceo's « excellente
  *    garde » in the booked answer's conversation (messagerie).
  *
@@ -212,10 +213,10 @@ export async function acceptAnswer(
   userId: string,
   requestId: string,
   applicationId: string,
-  paymentId: string,
+  paymentId: string | null,
   now: Date,
 ): Promise<AcceptResult> {
-  if (!UUID.test(paymentId)) return { ok: false, reason: "introuvable" };
+  if (paymentId !== null && !UUID.test(paymentId)) return { ok: false, reason: "introuvable" };
   const check = await acceptCheck(userId, requestId, applicationId, now);
   if (!check.ok) return check;
 
@@ -225,7 +226,7 @@ export async function acceptAnswer(
     const [, , made, , declined] = await db.batch([
       // Holds the payment row until the booking commits, so a refund cannot
       // land between the check below and the link in the last statement.
-      db.execute(sql`select id from payments where id = ${paymentId} for update`),
+      db.execute(paymentId ? sql`select id from payments where id = ${paymentId} for update` : sql`select 1`),
       db
         .update(careRequestApplications)
         .set({ status: "retenue", updatedAt: now })
@@ -261,8 +262,8 @@ export async function acceptAnswer(
             ),
             // A start she proposed before the family's must be ahead too (JAM-306).
             proposedStartAhead(requestId),
-            // The click never books: only her paid fee for this answer (D-102).
-            exists(
+            // A fee paid before JAM-623 books only its own answer (D-102); a click books at once.
+            paymentId === null ? sql`true` : exists(
               db
                 .select({ id: payments.id })
                 .from(payments)
@@ -297,7 +298,7 @@ export async function acceptAnswer(
       bookingSetsTheStart(requestId, applicationId, now),
       acceptDeclinesOthers(requestId, applicationId, now),
       db.execute(acceptWithdrawsHersThatNight(requestId, at)),
-      db.execute(sql`
+      db.execute(paymentId === null ? sql`select 1` : sql`
         update payments p
         set booking_id = b.id, updated_at = ${at}::timestamptz
         from bookings b
@@ -570,4 +571,65 @@ export async function professionalBooking(
 
   const { firstName, lastName, phone, ...booking } = row;
   return { ...booking, family: { firstName, lastName, phone, address: await bookingAddress(id, userId) } };
+}
+
+/**
+ * « Accepter et réserver » (JAM-623): the family books the answer at once,
+ * with no service fee. The answer proposes a different start (JAM-306) only
+ * when `confirmedProposals` is that proposal: the family confirmed the adapted
+ * time it read. Otherwise the refusal is « horaires ». A night of a regular
+ * request is booked with all its nights (`bookSeries`).
+ */
+export async function bookAnswer(
+  userId: string,
+  requestId: string,
+  applicationId: string,
+  confirmedProposals: string,
+  now: Date,
+): Promise<AcceptResult> {
+  const check = await acceptCheck(userId, requestId, applicationId, now);
+  if (!check.ok) return check;
+  if (check.seriesWhole) return { ok: false, reason: "indisponible" };
+  if (proposalsSignature([{ requestId, proposedStartTime: check.proposedStartTime }]) !== confirmedProposals) {
+    return { ok: false, reason: "horaires" };
+  }
+  return acceptAnswer(userId, requestId, applicationId, null, now);
+}
+
+export type SeriesBookResult =
+  | { ok: true; bookingIds: string[]; declined: string[] }
+  | { ok: false; reason: AcceptRefusal | "introuvable" | "conflit" };
+
+/**
+ * « Accepter et réserver » on a regular request (JAM-302, JAM-623): every open
+ * night ahead with this professional is booked at once, night by night, with
+ * no service fee. The nights' proposed starts must be the ones the family
+ * confirmed (JAM-306). A night that another booking took meanwhile stays
+ * unbooked; the result names the nights booked.
+ */
+export async function bookSeries(
+  userId: string,
+  seriesId: string,
+  profileId: string,
+  confirmedProposals: string,
+  now: Date,
+): Promise<SeriesBookResult> {
+  const check = await acceptSeriesCheck(userId, seriesId, profileId, now);
+  if (!check.ok) return check;
+  if (proposalsSignature(check.nights) !== confirmedProposals) return { ok: false, reason: "horaires" };
+
+  const bookingIds: string[] = [];
+  const declined: string[] = [];
+  let refusal: AcceptResult | null = null;
+  for (const night of check.nights) {
+    const booked = await acceptAnswer(userId, night.requestId, night.applicationId, null, now);
+    if (booked.ok) {
+      bookingIds.push(booked.bookingId);
+      declined.push(...booked.declined);
+    } else {
+      refusal ??= booked;
+    }
+  }
+  if (bookingIds.length === 0) return refusal && !refusal.ok ? refusal : { ok: false, reason: "conflit" };
+  return { ok: true, bookingIds, declined };
 }
