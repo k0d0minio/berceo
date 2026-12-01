@@ -687,7 +687,6 @@ describe("the founders' cancellation e-mails (annulations-back-office)", () => {
     expect(email.text).not.toMatch(/crédit/);
   });
 });
-});
 
 /**
  * Spec (JAM-349): the e-mail of a proposed start changed in place. One line
