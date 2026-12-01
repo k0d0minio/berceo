@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-651/je-suis-sur-mon-compte-famille-dans-mon-profil-je-ne-sais-pas
 - branch: contact/jam-651-je-suis-sur-mon-compte-famille-dans-mon
 - lane: spine
-- pr: pending
+- pr: #181
 - started: 2026-12-01
