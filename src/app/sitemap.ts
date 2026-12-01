@@ -34,12 +34,12 @@ const professionals = unstable_cache(validProfessionals, ["sitemap-professionnel
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // The contact page exists only where the environment has a contact address (JAM-327).
+  // The contact page and « Nos partenaires » exist only where the environment has a contact address (JAM-327, JAM-628).
   // The sleep consultation exists only where the environment has the calendar's address (JAM-305).
   const pagesOfSite = [
     ...vitrine,
     ...(sleepConsultationEnabled() ? [pages.consultationSommeil.href] : []),
-    ...(contactEnabled() ? [CONTACT_PATH] : []),
+    ...(contactEnabled() ? [CONTACT_PATH, pages.partenaires.href] : []),
   ];
   return sitemapPaths(pagesOfSite, await professionals()).map((path) => ({
     url: new URL(path, siteUrl).toString(),

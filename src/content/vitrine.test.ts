@@ -10,6 +10,7 @@ import { contact } from "./contact";
 import { faq } from "./faq";
 import { legal } from "./legal";
 import { words } from "./locale";
+import { partenaires } from "./partenaires";
 import { photos } from "./photos";
 import { quiSommesNous } from "./qui-sommes-nous";
 import { tarifs } from "./tarifs";
@@ -35,6 +36,7 @@ const surfaces = {
   contact: words(contact),
   faq: words(faq),
   legal: words(legal),
+  partenaires: words(partenaires),
   photos: words(photos),
   quiSommesNous: words(quiSommesNous),
   tarifs: words(tarifs),
@@ -169,6 +171,7 @@ describe("the vitrine's titles and meta descriptions", () => {
     surfaces.faq.meta,
     surfaces.quiSommesNous.meta,
     surfaces.contact.meta,
+    surfaces.partenaires.meta,
     surfaces.consultationSommeil.meta,
     surfaces.charte.meta,
     surfaces.legal.conditionsGenerales.meta,

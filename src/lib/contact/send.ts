@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 
 import { contact } from "@/content/contact";
+import { partenaires } from "@/content/partenaires";
 import { fill, words } from "@/content/locale";
 import { sendEmail } from "@/lib/email/send";
 import { escapeHtml } from "@/lib/email/templates";
@@ -10,7 +11,14 @@ import { countInWindow } from "@/lib/settings";
 
 import { contactRecipient, limitSecret } from "./config";
 import { CONTACT_LIMIT_PREFIX, limitKey, visitorAddress, windowExpiry, withinLimit } from "./rate-limit";
-import { contactErrors, readContact, type ContactError, type ContactField } from "./rules";
+import {
+  contactErrors,
+  partnerErrors,
+  readContact,
+  readPartner,
+  type ContactError,
+  type ContactField,
+} from "./rules";
 
 /*
  * The contact form's server action (JAM-327). It sends one e-mail through
@@ -25,6 +33,10 @@ import { contactErrors, readContact, type ContactError, type ContactField } from
  * and hashed with a key at once: it is never stored and never logged. If the
  * counter cannot be read, the limit stays closed: no e-mail leaves and the
  * form shows the failed send.
+ *
+ * The partners' form of « Nos partenaires » (JAM-628) goes the same way, to
+ * the same address and under the same limit: one counter for each visitor
+ * across both forms. Its e-mail names the brand in the subject.
  */
 
 export type ContactState = {
@@ -32,18 +44,15 @@ export type ContactState = {
   failed?: boolean;
   limited?: boolean;
   errors?: Partial<Record<ContactField, ContactError>>;
-  values?: { nom: string; email: string; message: string };
+  values?: { nom: string; email: string; message: string; marque?: string };
 };
 
-export async function sendContact(_state: ContactState, form: FormData): Promise<ContactState> {
-  const { trap, ...input } = readContact(form);
-  if (trap) return { sent: true };
+type Mail = { subject: string; from: string; message: string; replyTo: string };
 
-  const errors = contactErrors(input);
-  if (Object.keys(errors).length > 0) return { errors, values: input };
-
+/** The limit, then the one e-mail. Each failure keeps what was typed. */
+async function deliver(mail: Mail, values: NonNullable<ContactState["values"]>): Promise<ContactState> {
   const to = contactRecipient();
-  if (!to) return { failed: true, values: input };
+  if (!to) return { failed: true, values };
 
   try {
     const now = new Date();
@@ -53,30 +62,66 @@ export async function sendContact(_state: ContactState, form: FormData): Promise
       now,
       expiredAt: windowExpiry(now),
     });
-    if (!withinLimit(count)) return { limited: true, values: input };
+    if (!withinLimit(count)) return { limited: true, values };
   } catch (error) {
     console.error("contact: the send limit was not read", error);
-    return { failed: true, values: input };
+    return { failed: true, values };
   }
 
-  const t = words(contact).courriel;
-  const from = fill(t.de, { nom: input.nom, email: input.email });
-  // The subject is one line: a name holds no line break after this.
-  const subject = fill(t.objet, { nom: input.nom }).replace(/\s+/g, " ");
   try {
     await sendEmail(
       to,
       {
-        subject,
-        text: `${from}\n\n${input.message}`,
-        html: `<p>${escapeHtml(from)}</p><p style="white-space:pre-wrap">${escapeHtml(input.message)}</p>`,
+        // The subject is one line: a name holds no line break after this.
+        subject: mail.subject.replace(/\s+/g, " "),
+        text: `${mail.from}\n\n${mail.message}`,
+        html: `<p>${escapeHtml(mail.from)}</p><p style="white-space:pre-wrap">${escapeHtml(mail.message)}</p>`,
       },
       undefined,
-      { replyTo: input.email },
+      { replyTo: mail.replyTo },
     );
   } catch (error) {
     console.error("contact: the message was not sent", error);
-    return { failed: true, values: input };
+    return { failed: true, values };
   }
   return { sent: true };
+}
+
+export async function sendContact(_state: ContactState, form: FormData): Promise<ContactState> {
+  const { trap, ...input } = readContact(form);
+  if (trap) return { sent: true };
+
+  const errors = contactErrors(input);
+  if (Object.keys(errors).length > 0) return { errors, values: input };
+
+  const t = words(contact).courriel;
+  return deliver(
+    {
+      subject: fill(t.objet, { nom: input.nom }),
+      from: fill(t.de, { nom: input.nom, email: input.email }),
+      message: input.message,
+      replyTo: input.email,
+    },
+    input,
+  );
+}
+
+/** The partners' form of « Nos partenaires » (JAM-628). */
+export async function sendPartnership(_state: ContactState, form: FormData): Promise<ContactState> {
+  const { trap, ...input } = readPartner(form);
+  if (trap) return { sent: true };
+
+  const errors = partnerErrors(input);
+  if (Object.keys(errors).length > 0) return { errors, values: input };
+
+  const t = words(partenaires).courriel;
+  return deliver(
+    {
+      subject: fill(t.objet, { marque: input.marque }),
+      from: fill(t.de, { nom: input.nom, marque: input.marque, email: input.email }),
+      message: input.message,
+      replyTo: input.email,
+    },
+    input,
+  );
 }

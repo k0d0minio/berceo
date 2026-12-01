@@ -6,7 +6,7 @@ import { Field, FieldError, FormMessage } from "@/components/auth/field"
 import { Button } from "@/components/ui/button"
 import { contact } from "@/content/contact"
 import { words } from "@/content/locale"
-import { MESSAGE_MAX, TRAP_FIELD } from "@/lib/contact/rules"
+import { BRAND_MAX, MESSAGE_MAX, TRAP_FIELD } from "@/lib/contact/rules"
 import type { ContactState } from "@/lib/contact/send"
 
 /*
@@ -16,14 +16,38 @@ import type { ContactState } from "@/lib/contact/send"
  * after a failed send, or a message past the send limit (JAM-341), it keeps
  * what was typed. The trap field is off screen
  * and out of the tab order: a person never fills it.
+ *
+ * The partners' form of « Nos partenaires » (JAM-628) is this form with its
+ * own words and one more field, the brand.
  */
+type FormWords = {
+  champs: { nom: string; marque?: string; email: string; message: string; messageAide: string }
+  bouton: string
+  enCours: string
+  confirmation: string
+  erreurs: {
+    nom: string
+    marque?: string
+    email: string
+    message: string
+    messageLong: string
+    envoi: string
+    limite: string
+  }
+}
+
 function ContactForm({
   action,
+  t = words(contact),
+  brand = false,
 }: {
   action: (state: ContactState, form: FormData) => Promise<ContactState>
+  /** The form's words: the contact form's by default. */
+  t?: FormWords
+  /** Whether the form asks for the brand (the partners' form). */
+  brand?: boolean
 }) {
   const [state, submit, pending] = useActionState(action, {})
-  const t = words(contact)
 
   if (state.sent) return <FormMessage>{t.confirmation}</FormMessage>
 
@@ -41,6 +65,17 @@ function ContactForm({
         error={state.errors?.nom ? t.erreurs.nom : undefined}
         required
       />
+      {brand ? (
+        <Field
+          name="marque"
+          label={t.champs.marque ?? ""}
+          autoComplete="organization"
+          maxLength={BRAND_MAX}
+          defaultValue={state.values?.marque}
+          error={state.errors?.marque ? t.erreurs.marque : undefined}
+          required
+        />
+      ) : null}
       <Field
         name="email"
         type="email"

@@ -48,7 +48,7 @@ Where the build runs: `.icm/environments.md`.
 | [src/app/layout.tsx](src/app/layout.tsx) | The light root layout; `metadataBase` is production. |
 | [src/components/ui/](src/components/ui/) | shadcn components retuned to the DA, plus `confirm-dialog`, `striped-section`, `translucent-block`, `input`, `card-field` (the sage zone white cards sit on) and `empty-state`. |
 | [src/components/berceo-icons.tsx](src/components/berceo-icons.tsx) | Surya's 18 icons, inlined, `currentColor`. |
-| [src/lib/contact/](src/lib/contact/), [src/components/contact/](src/components/contact/) | The contact form: its rules, its server action, the `CONTACT_EMAIL` setting. See "The vitrine". |
+| [src/lib/contact/](src/lib/contact/), [src/components/contact/](src/components/contact/) | The contact form and the brands' form of « Nos partenaires »: their rules, their server actions, the `CONTACT_EMAIL` setting. See "The vitrine". |
 | [src/components/shell/](src/components/shell/) | Public header and footer, the portal shell, the mobile menu, the sign-out dialog. |
 | [src/components/berceo-logo.tsx](src/components/berceo-logo.tsx) | Wordmark and logomark, inlined so they take `currentColor`. |
 | [public/logos/](public/logos/) | Brand pack. SVG is what the site uses; PNG for raster; `.ai` is the source. |
@@ -1158,6 +1158,14 @@ crédit ». No end of a garde writes a credit.
   most, and each read removes the rows whose hour is over. With no address or no secret, all
   visitors share one counter. If the counter cannot be read, no e-mail leaves.
   `.icm/setup/contact-email.md` has the setup act.
+- **« Nos partenaires » is the brands' page (JAM-628).** `/nos-partenaires` has a section for
+  the partners' advertisements (one line until the first partner arrives) and the brands'
+  form: name, brand (120 characters at most), e-mail address and message. `sendPartnership`
+  (`src/lib/contact/send.ts`) uses the contact form's path: the same trap field, the same
+  rules, the same address `CONTACT_EMAIL` and the same counter of 5 messages for each hour.
+  The e-mail names the brand in its subject. The page follows « Contact »: where
+  `CONTACT_EMAIL` is empty it answers 404, and the footer and the sitemap do not name it. The
+  header does not name it (slide 19).
 - **Indexed on production only.** See AGENTS.md if that needs reversing.
 
 ## Notes
