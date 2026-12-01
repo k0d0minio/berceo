@@ -1,5 +1,5 @@
 # Status jam-651
 
-- phase: define
-- blocked: yes — waits for Spec approved
+- phase: build
+- blocked: no
 - updated: 2026-12-01
