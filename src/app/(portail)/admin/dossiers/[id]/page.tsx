@@ -10,6 +10,7 @@ import { DocumentView } from "@/components/admin/document-view";
 import { JournalTable } from "@/components/admin/journal-table";
 import { ProfileStatusBadge } from "@/components/admin/profile-status-badge";
 import { DocumentIcon } from "@/components/berceo-icons";
+import { FeeState } from "@/components/frais-inscription/fee-state";
 import { EmptyState } from "@/components/ui/empty-state";
 import { admin } from "@/content/admin";
 import { fill, words } from "@/content/locale";
@@ -19,6 +20,7 @@ import { fullName, journalFor } from "@/lib/admin/journal";
 import { ADMIN_FILES_PATH } from "@/lib/admin/paths";
 import { isHeldStudent } from "@/lib/admin/rules";
 import { requireAccess } from "@/lib/auth/guard";
+import { adminFeeOf } from "@/lib/frais-inscription/fees";
 import { SPACES } from "@/lib/auth/routing";
 import { communeName } from "@/lib/communes";
 import { loadFileById } from "@/lib/professionnelle/file";
@@ -69,10 +71,11 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
   if (!file) notFound();
   const { profile } = file;
 
-  const [[owner], history, admitted] = await Promise.all([
+  const [[owner], history, admitted, fee] = await Promise.all([
     db.select().from(users).where(eq(users.id, profile.userId)).limit(1),
     journalFor(profile.userId),
     studentsAdmitted(),
+    adminFeeOf(profile.userId),
   ]);
   if (!owner) notFound();
 
@@ -103,6 +106,9 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
           <ProfileStatusBadge status={profile.status} />
         </Row>
         {profile.reviewReason ? <Row label={a.dossier.champs.motif}>{profile.reviewReason}</Row> : null}
+        <Row label={a.fraisInscription.champ}>
+          <FeeState state={fee} />
+        </Row>
       </dl>
 
       <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.profil}</h2>

@@ -38,6 +38,15 @@ export const admin = catalogue({
     },
 
     /** La page d'un dossier. */
+    /** L'état des frais d'inscription d'une professionnelle (JAM-630), sur son dossier et sa fiche. */
+    fraisInscription: {
+      /** @relecture Surya */
+      champ: "Frais d'inscription",
+      payee: "Payés le {date}",
+      dispensee: "Dispensée (dossier envoyé avant les frais)",
+      nonPayee: "Non payés",
+    },
+
     dossier: {
       /** @relecture Surya — titre de la page, le nom de la professionnelle. */
       titre: "Dossier de {nom}",

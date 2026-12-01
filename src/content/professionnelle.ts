@@ -224,6 +224,50 @@ export const professionnelle = catalogue({
         "Berceo n'accueille pas encore les étudiantes sages-femmes. Votre dossier est bien reçu et reste en attente jusqu'à ce que ce soit le cas. Vous n'avez rien à faire.",
     },
 
+    /**
+     * Les frais d'inscription (JAM-630) : le bloc de l'espace d'une professionnelle
+     * validée qui ne les a pas encore payés. Le texte est celui de la cliente
+     * (ticket JAM-630), sans le point d'exclamation, émojis gardés (réponse Q4,
+     * Jamie, 2026-12-01).
+     */
+    frais: {
+      /** @relecture Surya — titre du bloc. */
+      titre: "Frais d'inscription",
+      /** @relecture Surya — la ligne qui remplace « valide » tant que les frais ne sont pas payés. */
+      valideAPayer:
+        "Votre profil Berceo a été validé. Pour accéder aux demandes de garde dans votre zone, réglez vos frais d'inscription.",
+      /** Le texte de la cliente (JAM-630), « ! » remplacé par un point. */
+      texte: [
+        "Rejoignez l'aventure Berceo dès ses débuts. 🌙",
+        "Pour le lancement de notre plateforme, nous proposons aux premières professionnelles qui nous rejoignent un tarif d'inscription préférentiel de 14,90\u00a0€.",
+        "Berceo est né d'une conviction : aucun parent ne devrait avoir à tout porter seul.",
+        "Nous voulons créer un véritable réseau de confiance qui permette aux familles de trouver le bon relais, au bon moment. Que ce soit à la naissance, durant les premiers mois ou tout au long des premières années de leur enfant, nous souhaitons leur offrir la possibilité d'être accompagnées, soutenues et de pouvoir souffler quand elles en ressentent le besoin.",
+        "Mais Berceo, c'est aussi une aventure que nous construisons avec vous, les professionnelles. Nous voulons mettre en lumière vos compétences, valoriser vos métiers, faciliter vos rencontres avec les familles et vous permettre de développer votre activité.",
+        "En nous rejoignant dès le lancement, vous ne faites pas simplement le choix de vous inscrire sur une plateforme : vous prenez part à un projet en construction, vous contribuez à faire grandir une communauté et à faire évoluer la manière dont les familles peuvent être accompagnées.",
+        "Ces 14,90\u00a0€ représentent notre tarif préférentiel de lancement, une façon de remercier celles qui choisissent de nous faire confiance dès le début de cette aventure.",
+        "Merci de contribuer, avec nous, à faire grandir Berceo. 🤍",
+      ],
+      /** @relecture Surya — le montant, à côté du bouton. */
+      montant: "14,90\u00a0€, paiement unique",
+      /**
+       * @relecture Ligne d'attente : les conditions générales des professionnelles
+       * mises à jour ne sont pas encore disponibles (JAM-630). À remplacer par le
+       * lien vers le texte réel.
+       */
+      conditions: "[Conditions générales des professionnelles mises à jour : texte à venir]",
+      /** @relecture Surya — le bouton qui ouvre Stripe Checkout. */
+      bouton: "Payer les frais d'inscription",
+      /** @relecture Surya — les retours du paiement. */
+      retours: {
+        payee: "Merci. Vos frais d'inscription sont réglés. Vous pouvez désormais accéder aux demandes de garde dans votre zone.",
+        enCours: "Votre paiement est en cours de confirmation. Actualisez la page dans quelques instants.",
+        abandonne: "Le paiement n'a pas abouti. Vous pouvez réessayer quand vous le souhaitez.",
+        erreur: "La page de paiement n'a pas pu s'ouvrir. Réessayez dans quelques instants.",
+      },
+      /** @relecture Surya — le lien qui relit le paiement en cours. */
+      actualiser: "Actualiser",
+    },
+
     /** Répondre à une demande de complément (D-50). */
     renvoi: {
       /** @relecture Surya — en tête de la page du dossier. */

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 
 import { OwnNote } from "@/components/avis/stars";
 import { FormMessage } from "@/components/auth/field";
+import { FeeBlock } from "@/components/frais-inscription/fee-block";
 import { SpaceShell } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { comptes } from "@/content/comptes";
@@ -17,11 +18,15 @@ import { SPACES, withQuery } from "@/lib/auth/routing";
 import { noteOfUser } from "@/lib/avis/ratings";
 import { PROFESSIONAL_REQUESTS_PATH } from "@/lib/demandes/paths";
 import { AVAILABILITY_PATH } from "@/lib/disponibilites/paths";
+import { feeOwedNow } from "@/lib/frais-inscription/fees";
+import { FEE_RETURN_PATH } from "@/lib/frais-inscription/paths";
+import { isSessionId } from "@/lib/paiements/rules";
 import { PROFESSIONAL_BOOKINGS_PATH } from "@/lib/reservations/paths";
 import { loadFile } from "@/lib/professionnelle/file";
 import { firstIncompleteStep } from "@/lib/professionnelle/rules";
 import { studentsAdmitted } from "@/lib/settings";
 
+import { startFeeAction } from "./frais-inscription/actions";
 import { ONBOARDING } from "./inscription/step";
 
 const t = words(comptes);
@@ -47,11 +52,20 @@ export const dynamic = "force-dynamic";
  * requests in her communes (demande-de-garde), to « Mes disponibilités »
  * (disponibilites-indicatives) and to her gardes (candidature-et-reservation),
  * and shows her own note and gardes count (avis-etoiles, D-121).
+ * A validated professional who owes the registration fee (JAM-630) sees the
+ * fee block in place of those links, and the notice of her payment's return.
  */
+const FEE_NOTICES = ["payee", "enCours", "abandonne", "erreur"] as const;
+type FeeNotice = (typeof FEE_NOTICES)[number];
+
+function feeNotice(value: string | undefined): FeeNotice | null {
+  return FEE_NOTICES.find((notice) => notice === value) ?? null;
+}
+
 export default async function EspaceProfessionnellePage({
   searchParams,
 }: {
-  searchParams: Promise<{ envoye?: string; renvoye?: string }>;
+  searchParams: Promise<{ envoye?: string; renvoye?: string; frais?: string; session_id?: string }>;
 }) {
   const params = await searchParams;
   const user = await requireAccess(withQuery(SPACES.professionnel, params));
@@ -63,9 +77,13 @@ export default async function EspaceProfessionnellePage({
   const justSent = params.envoye === "1";
   const justResent = params.renvoye === "1";
   const held = isHeldStudent(file.profile, await studentsAdmitted());
+  const owesFee = status === "valide" && (await feeOwedNow(user.id));
+  const notice = feeNotice(params.frais);
   const line =
     status === "valide"
-      ? p.messages.valide
+      ? owesFee
+        ? p.frais.valideAPayer
+        : p.messages.valide
       : status === "refuse"
         ? p.messages.refuse
         : status === "complement_demande"
@@ -80,12 +98,29 @@ export default async function EspaceProfessionnellePage({
     <SpaceShell user={user}>
       {justSent && status === "en_attente" ? <FormMessage>{p.messages.envoye}</FormMessage> : null}
       {justResent && status === "en_attente" ? <FormMessage>{p.renvoi.envoye}</FormMessage> : null}
+      {notice ? (
+        <FormMessage>
+          {p.frais.retours[notice]}
+          {notice === "enCours" && isSessionId(params.session_id) ? (
+            <>
+              {" "}
+              <a
+                href={`${FEE_RETURN_PATH}?session_id=${encodeURIComponent(params.session_id)}`}
+                className="font-semibold text-taupe underline underline-offset-4"
+              >
+                {p.frais.actualiser}
+              </a>
+            </>
+          ) : null}
+        </FormMessage>
+      ) : null}
       <p className="max-w-2xl text-intro text-taupe">{line}</p>
       {showReason ? (
         <p className="max-w-2xl text-corps text-taupe">{fill(p.messages.motif, { motif: showReason })}</p>
       ) : null}
+      {owesFee ? <FeeBlock words={p.frais} action={startFeeAction} /> : null}
       <div className="flex flex-wrap gap-3">
-        {status === "valide" ? (
+        {status === "valide" && !owesFee ? (
           <>
             <Button asChild>
               <Link href={PROFESSIONAL_REQUESTS_PATH}>{d.professionnelle.lien}</Link>
