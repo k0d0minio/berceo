@@ -37,7 +37,7 @@ function QueueTable({ rows, studentsAdmitted }: { rows: QueueRow[]; studentsAdmi
             <TableHead>{t.colonnes.documents}</TableHead>
             <TableHead>{t.colonnes.statut}</TableHead>
             <TableHead>
-              <span className="sr-only">{t.colonnes.action}</span>
+              <span className="sr-only">{t.colonneAction}</span>
             </TableHead>
           </TableRow>
         </TableHeader>
