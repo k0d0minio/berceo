@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-623/supprimer-les-frais-de-service-de-3percent-les-abonnements-suffisent
 - branch: contact/jam-623-supprimer-les-frais-de-service-de-3-les
 - lane: spine
-- pr: pending
+- pr: #180
 - started: 2026-12-01
