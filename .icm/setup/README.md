@@ -47,3 +47,24 @@ It printed no line `SETUP:`. On this evidence a session ticked on 2026-11-27 the
 of `vercel-uat.md` for `promote.sh status` and the box of `actions-promote.md`.
 
 A box that needs a person's act or a test the session cannot do stays empty.
+
+Jamie, 2026-12-01, in the chat of the rc40 update (k0d0minio/berceo#174): "Let's get this
+setup properly I want berceo fully setup". On that word a session ticked these items, each
+with the evidence that it read on 2026-12-01:
+- `uat.project`: each box of `vercel-uat.md` is ticked, and uat.berceo.be serves `main`.
+- `uat.auto-assign`: the Vercel API answers `auto_assign: false` for the project `berceo`.
+- `uat.variables`, `rb.env`: `baxter_env.py drift berceo uat --names`: "the keyring and each
+  target agree". The request button shows on UAT, and its route answers 400 to an empty POST.
+- `uat.release-pr`: the release pull request #93 exists. `promote.sh status` reads UAT with no
+  `SETUP:` line.
+- `db.neon` and the four boxes of `databases.md`: the build log of the preview of #174 has
+  "db.sh: the migration of the preview database, before the build" and "all 41 journal
+  entries are applied". The job `code` is green. The Neon project `uat-berceo` has the
+  branches `main` and `preview` and no branch for a pull request.
+- `ct.baxter`: `baxter_tool run checktest storyboards` lists 12 storyboards of berceo.
+- `ct.seed-run`: Jamie ran the seed on 2026-11-27 ("parent -> admin"). The admin checktest
+  passes on UAT (#165).
+- `close.ci`: the checks of #174 are green, `icm-gate` aside.
+- `sleep-consultation-url.md`, the box of the calendar: on UAT, « Choisir un créneau » shows
+  the Calendly calendar in the page.
+The session set the Actions variable `TURBO_TEAM` = `kodominio`.

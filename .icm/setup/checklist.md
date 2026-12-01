@@ -26,26 +26,26 @@ when it is done. A session does not tick a box of (J) or (B).
 - [ ] (J) Settings, Actions, General: "Allow GitHub Actions to create and approve pull requests" is on. (`actions-promote.md`) `gh.pr-permission`
 
 ## Vercel and UAT
-- [ ] (J or B) The Vercel project is linked to this repo. The custom environment `uat` follows `main`, with the domain `uat.<domain>` and its DNS record. (`vercel-uat.md`) `uat.project`
-- [ ] (J or B) "Auto-assign Custom Production Domains" is off. `promote.sh status` prints no `SETUP:` line. (`vercel-uat.md`) `uat.auto-assign`
-- [ ] (J) Each variable of the app is on `uat`, with sandbox keys only. `uat.variables`
-- [ ] (J) A merge to `main` opens or updates the release pull request. `uat.release-pr`
+- [x] (J or B) The Vercel project is linked to this repo. The custom environment `uat` follows `main`, with the domain `uat.<domain>` and its DNS record. (`vercel-uat.md`) `uat.project`
+- [x] (J or B) "Auto-assign Custom Production Domains" is off. `promote.sh status` prints no `SETUP:` line. (`vercel-uat.md`) `uat.auto-assign`
+- [x] (J) Each variable of the app is on `uat`, with sandbox keys only. `uat.variables`
+- [x] (J) A merge to `main` opens or updates the release pull request. `uat.release-pr`
 
 ## Database
 - [ ] (S) `package.json` has `"vercel-build": "bash .icm/_system/scripts/db.sh build"`: the Vercel build migrates first. (`databases.md`) `db.vercel-build`
-- [ ] (J) The databases, Neon Auth of the preview branch, the integration setting off, and the two strings on each Vercel environment (`databases.md`, steps 1 to 4). (`databases.md`) `db.neon`
+- [x] (J) The databases, Neon Auth of the preview branch, the integration setting off, and the two strings on each Vercel environment (`databases.md`, steps 1 to 4). (`databases.md`) `db.neon`
 - [ ] (J) The Actions secrets of the reset and the promotion (`databases.md`, step 5). (`databases.md`) `db.secrets`
 
 ## Request button
 - [ ] (S) The root layout has `<RequestButton />` after `{children}`. The form has the language of `.icm/project.json`. (`request-button.md`) `rb.layout`
 - [ ] (S) The route `app/api/baxter-request/route.ts` (or below `src/`, or in the app of a monorepo) exports `POST` again. (`request-button.md`) `rb.route`
 - [x] (S) Optional `user`. The Content-Security-Policy permits a POST to the same origin. TypeScript and ESLint accept `.icm/_system/request-button/`. On a local dev server the button shows, and an empty POST to the route gets 400. (`request-button.md`) `rb.config`
-- [ ] (J) Vercel `uat`: `BAXTER_REQUEST_ENV` = `uat` (not on production), and `BAXTER_REQUEST_LINEAR_API_KEY`. The label `requests.linear_label` exists in the team `JAM`. (`request-button.md`) `rb.env`
+- [x] (J) Vercel `uat`: `BAXTER_REQUEST_ENV` = `uat` (not on production), and `BAXTER_REQUEST_LINEAR_API_KEY`. The label `requests.linear_label` exists in the team `JAM`. (`request-button.md`) `rb.env`
 
 ## Checktest
 - [ ] (S) The seed script `seed:test-roles` of the contract in `checktest-accounts.md`. (`checktest-accounts.md`) `ct.seed`
-- [ ] (B) The test passwords are in the data of BAXTER, never in this repo. Storyboards exist for this repo. (`checktest-accounts.md`) `ct.baxter`
-- [ ] (J) After the checktest signs up the admin account on UAT, run the seed one time. The UAT database address comes from the keyring of BAXTER for that one command. Never write it in a file. (`checktest-accounts.md`) `ct.seed-run`
+- [x] (B) The test passwords are in the data of BAXTER, never in this repo. Storyboards exist for this repo. (`checktest-accounts.md`) `ct.baxter`
+- [x] (J) After the checktest signs up the admin account on UAT, run the seed one time. The UAT database address comes from the keyring of BAXTER for that one command. Never write it in a file. (`checktest-accounts.md`) `ct.seed-run`
 
 ## Linear
 - [ ] (B) The org `kodominio` is in the keyring of BAXTER. `li.org`
@@ -53,5 +53,5 @@ when it is done. A session does not tick a box of (J) or (B).
 - [x] (S) `linear.states` of `.icm/project.json`: the state names of the team `JAM`. An empty name: no state move at that event. `li.states`
 
 ## Close
-- [ ] (S) CI is green on the setup pull request, and the Vercel preview builds. `close.ci`
+- [x] (S) CI is green on the setup pull request, and the Vercel preview builds. `close.ci`
 - [ ] (J) Tick each box of the other files of `.icm/setup/` when its act is done. `close.acts`
