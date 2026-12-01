@@ -17,7 +17,7 @@ answers 404 and no link leads to it.
 - [x] Add `CONTACT_EMAIL` for Production, before the promotion of the release that has
       JAM-327.
 - [ ] Redeploy each environment. The header reads the variable at build.
-- [ ] Open `/contact` on UAT. Send one message. Make sure that it arrives, and that a reply
+- [x] Open `/contact` on UAT. Send one message. Make sure that it arrives, and that a reply
       goes to the writer's address.
 
 ## Notes
