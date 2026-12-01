@@ -1,5 +1,5 @@
 # Status jam-641
 
-- phase: build
+- phase: release
 - blocked: no
 - updated: 2026-12-01
