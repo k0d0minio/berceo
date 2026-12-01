@@ -84,6 +84,15 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
   const qualifications = file.documents.filter((d) => d.kind !== "photo");
   const none = <span>{a.dossier.aucune}</span>;
   const unset = a.dossier.nonRenseigne;
+  const decision = (
+    <DecisionPanel
+      profileId={profile.id}
+      name={name}
+      status={profile.status}
+      reviewedAt={profile.reviewedAt?.toISOString() ?? null}
+      held={isHeldStudent(profile, admitted)}
+    />
+  );
 
   return (
     <AdminShell user={user} title={fill(a.dossier.titre, { nom: name })} current="dossiers">
@@ -93,6 +102,10 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
       >
         {a.dossier.retour}
       </Link>
+
+      {/* The decisions at the top too, so a founder need not scroll the whole file (JAM-648). */}
+      <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.decision}</h2>
+      {decision}
 
       <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.identite}</h2>
       <dl className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8 text-corps text-taupe">
@@ -197,13 +210,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
       )}
 
       <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.decision}</h2>
-      <DecisionPanel
-        profileId={profile.id}
-        name={name}
-        status={profile.status}
-        reviewedAt={profile.reviewedAt?.toISOString() ?? null}
-        held={isHeldStudent(profile, admitted)}
-      />
+      {decision}
     </AdminShell>
   );
 }
