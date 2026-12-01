@@ -60,7 +60,7 @@ export default function ConsultationSommeilPage() {
         />
       </VitrineSection>
 
-      <VitrineSection title={t.etapes.title} tone="perle">
+      <VitrineSection title={t.etapes.title}>
         <StepList steps={t.etapes.items} icons={[CalendrierIcon, EnvoiIcon, LuneIcon]} />
       </VitrineSection>
     </>

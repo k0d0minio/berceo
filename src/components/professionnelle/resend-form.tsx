@@ -22,7 +22,7 @@ function ResendForm({ reason }: { reason: string | null }) {
       action={submit}
       className="flex max-w-2xl flex-col gap-4 rounded-carte bg-blanc p-8"
     >
-      <h2 className="text-h3 font-bold text-sauge">{t.renvoi.titre}</h2>
+      <h2 className="text-h3 font-bold text-taupe">{t.renvoi.titre}</h2>
       {reason ? <p className="max-w-2xl text-corps text-taupe">{fill(t.messages.motif, { motif: reason })}</p> : null}
       <p className="max-w-2xl text-corps text-taupe">{t.renvoi.aide}</p>
       {state.message ? (

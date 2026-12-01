@@ -13,7 +13,7 @@ import type { PromoCodeRow } from "@/lib/abonnements/promo-codes"
 import { eurosFromCents } from "@/lib/paiements/rules"
 
 const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "short", timeZone: "Europe/Brussels" })
-const link = "font-semibold text-sauge underline underline-offset-4"
+const link = "font-semibold text-taupe underline underline-offset-4"
 
 /*
  * The codes read from Stripe (JAM-304): the code, linked to Stripe, the

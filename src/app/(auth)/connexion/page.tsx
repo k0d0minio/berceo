@@ -56,11 +56,11 @@ export default async function ConnexionPage({ searchParams }: PageProps<"/connex
         <SignInForm action={signIn.bind(null, retour)} notice={notice} />
         <p className="text-corps text-taupe">
           {t.connexion.pasDeCompte}{" "}
-          <Link href={withReturn(pages.inscriptionFamille.href, retour)} className="text-sauge underline">
+          <Link href={withReturn(pages.inscriptionFamille.href, retour)} className="text-taupe underline">
             {pages.inscriptionFamille.label}
           </Link>
           {" · "}
-          <Link href={pages.inscriptionProfessionnelle.href} className="text-sauge underline">
+          <Link href={pages.inscriptionProfessionnelle.href} className="text-taupe underline">
             {pages.inscriptionProfessionnelle.label}
           </Link>
         </p>

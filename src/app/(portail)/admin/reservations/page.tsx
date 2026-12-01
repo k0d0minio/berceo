@@ -64,7 +64,7 @@ export default async function ReservationsPage({
           <p className="text-corps font-semibold text-taupe">{fill(t.deCompte, { nom: fullName(account) })}</p>
           <Link
             href={listHref(ADMIN_BOOKINGS_PATH, { etat })}
-            className="text-corps font-semibold text-sauge underline underline-offset-4"
+            className="text-corps font-semibold text-taupe underline underline-offset-4"
           >
             {t.toutesLesReservations}
           </Link>

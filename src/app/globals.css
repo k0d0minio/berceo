@@ -8,11 +8,19 @@
  * This file is the only place a colour value is written. Components name the
  * DA's colours (`bg-sauge`, `border-perle`…) or the shadcn contract below;
  * they never carry a hex. Only the charter palette of `Direction artistique
- * web.pdf` exists, plus the two confirmation colours (JAM-300). Text, filled
+ * web.pdf` exists, plus the two confirmation colours (JAM-300). Filled
  * controls and outlines use the charter's sage and taupe as the DA shows
  * them. The client accepts that they are below WCAG AA until after launch
  * (Jamie, 2026-11-18): JAM-300 replaces finition-accueil D-1, D-2 and D-24,
  * and src/app/contrast.test.ts is skipped (.icm/intake/README.md).
+ *
+ * Text colour follows the block's background (JAM-641, signed off by the
+ * client, Jamie 2026-12-01). Text is never sage. On white, pearl and butter
+ * it is the charter's dark grey, taupe (`text-taupe`, `text-foreground`). On
+ * taupe and sage it is white. Sage stays for surfaces, outlines and icons:
+ * an icon names `text-icone`, never `text-sauge` (src/app/text-colour.test.ts).
+ * Pearl is a small surface (a chip, a field, a calendar day): a section or a
+ * framed block is white, sage or striped.
  *
  * Tailwind's default palette is switched off so an off-brand `bg-red-500`
  * cannot creep in: the only colours that exist are the ones declared here.
@@ -29,6 +37,9 @@
   --color-taupe: var(--taupe); /* couleur de soutien, surface éditoriale, 15 % */
   --color-perle: var(--perle); /* fond discret, 5 % */
   --color-beurre: var(--beurre); /* couleur d'accent, survol, 5 % */
+
+  /* An icon in the identity colour: the one sage that `text-` may paint (JAM-641). */
+  --color-icone: var(--sauge);
 
   /*
    * Confirmation colours (the DA's "couleurs de confirmation"): only for an
@@ -172,7 +183,7 @@
   --baxter-font: var(--font-texte), sans-serif;
   --baxter-heading-font: var(--font-titre), sans-serif;
   --baxter-heading-transform: uppercase;
-  --baxter-heading-color: var(--sauge);
+  --baxter-heading-color: var(--taupe);
   --baxter-radius: 2rem;
   --baxter-field-radius: 1rem;
   --baxter-overlay: color-mix(in oklab, var(--taupe) 45%, transparent);

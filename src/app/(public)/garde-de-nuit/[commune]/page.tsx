@@ -89,7 +89,7 @@ export default async function CommunePage({ params }: { params: Promise<{ commun
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {[c.pages.commentCaMarche, c.pages.tarifs].map((page) => (
               <li key={page.href}>
-                <Link href={page.href} className="text-corps text-sauge underline underline-offset-4">
+                <Link href={page.href} className="text-corps text-taupe underline underline-offset-4">
                   {page.label}
                 </Link>
               </li>

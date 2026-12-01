@@ -100,7 +100,7 @@ function ProposalFields({
   const proposedBefore = changing && nights.some((night) => savedValue(night, saved) !== "");
   return (
     <details className="w-full text-corps text-taupe">
-      <summary className="w-fit cursor-pointer rounded-md font-semibold text-sauge underline underline-offset-4">
+      <summary className="w-fit cursor-pointer rounded-md font-semibold text-taupe underline underline-offset-4">
         {proposedBefore ? h.modifier : h.proposer}
       </summary>
       <div className="flex flex-col items-start gap-4 pt-3">

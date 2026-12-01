@@ -45,7 +45,7 @@ function CreditTable({ rows }: { rows: AdminCredit[] }) {
               <TableCell>{day.format(row.issuedAt)}</TableCell>
               <TableCell>
                 {row.family ? (
-                  <Link href={adminUserPath(row.family.id)} className="text-sauge underline underline-offset-4">
+                  <Link href={adminUserPath(row.family.id)} className="text-taupe underline underline-offset-4">
                     {row.family.name}
                   </Link>
                 ) : (

@@ -63,7 +63,7 @@ export default async function DemandesPage({
           <p className="text-corps font-semibold text-taupe">{fill(t.deCompte, { nom: fullName(family) })}</p>
           <Link
             href={listHref(ADMIN_REQUESTS_PATH, { etat })}
-            className="text-corps font-semibold text-sauge underline underline-offset-4"
+            className="text-corps font-semibold text-taupe underline underline-offset-4"
           >
             {t.toutesLesDemandes}
           </Link>

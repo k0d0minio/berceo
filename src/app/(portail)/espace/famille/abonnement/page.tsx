@@ -70,7 +70,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
               {" "}
               <a
                 href={`${SUBSCRIPTION_RETURN_PATH}?session_id=${encodeURIComponent(query.session_id)}`}
-                className="font-semibold text-sauge underline underline-offset-4"
+                className="font-semibold text-taupe underline underline-offset-4"
               >
                 {t.retour.actualiser}
               </a>
@@ -96,7 +96,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
             </section>
           ) : null}
           <section className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-            <h2 className="text-h3 font-bold text-sauge">
+            <h2 className="text-h3 font-bold text-taupe">
               {fill(t.espace.formule, { plan: planWords(running.plan).name })}
             </h2>
             <p className="text-corps text-taupe">
@@ -125,7 +125,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
         <>
           {pass ? (
             <section className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-              <h2 className="font-display text-h3 text-sauge">{fill(t.espace.formule, { plan: uneNuit.name })}</h2>
+              <h2 className="font-display text-h3 text-taupe">{fill(t.espace.formule, { plan: uneNuit.name })}</h2>
               <p className="text-corps text-taupe">{pass.booked ? t.espace.uneNuit.reservee : t.espace.uneNuit.active}</p>
             </section>
           ) : null}
@@ -134,7 +134,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
             {pass ? null : (
               <li>
                 <article className="flex h-full flex-col gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-                  <h2 className="font-display text-h3 text-sauge">{uneNuit.name}</h2>
+                  <h2 className="font-display text-h3 text-taupe">{uneNuit.name}</h2>
                   <p className="text-corps text-taupe">{t.espace.uneNuit.texte}</p>
                   <p className="text-corps font-semibold text-taupe">{uneNuit.prix}</p>
                   <form action={startNightPassAction} className="mt-auto">
@@ -149,7 +149,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
               return (
                 <li key={plan}>
                   <article className="flex h-full flex-col gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-                    <h2 className="text-h3 font-bold text-sauge">{name}</h2>
+                    <h2 className="text-h3 font-bold text-taupe">{name}</h2>
                     <p className="text-corps text-taupe">{fill(t.espace.duree, { duree })}</p>
                     <p className="text-corps font-semibold text-taupe">{prix}</p>
                     {parMois ? <p className="text-corps text-taupe">{parMois}</p> : null}
@@ -167,7 +167,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
         </>
       )}
 
-      <Link href={SPACES.parent} className="w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4">
+      <Link href={SPACES.parent} className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4">
         {words(comptes).espaces.navAccueil}
       </Link>
     </SpaceShell>

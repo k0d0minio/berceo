@@ -72,7 +72,7 @@ export function SeriesEntry({
           {from === "liste" ? (
             <Link
               href={professionalRequestPath(first.id)}
-              className="w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4"
+              className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
             >
               {t.boutons.voir}
             </Link>

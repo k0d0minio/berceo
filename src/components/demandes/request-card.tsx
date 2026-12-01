@@ -176,9 +176,9 @@ function RateFact({
   return (
     <Fact icon={EuroIcon}>
       {label ? <span className="block text-legende">{label}</span> : null}
-      <span className="block font-semibold text-sauge">{rateLine(rate)}</span>
+      <span className="block font-semibold text-taupe">{rateLine(rate)}</span>
       {extraHourRate ? (
-        <span className="block font-semibold text-sauge">{extraHourLine(extraHourRate)}</span>
+        <span className="block font-semibold text-taupe">{extraHourLine(extraHourRate)}</span>
       ) : null}
     </Fact>
   )

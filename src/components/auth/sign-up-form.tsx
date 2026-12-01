@@ -53,13 +53,13 @@ function SignUpForm({
           className="flex flex-col gap-3"
           aria-describedby={["champ-formule-aide", e.formule ? "champ-formule-erreur" : ""].filter(Boolean).join(" ")}
         >
-          <legend className="mb-3 text-h3 font-bold text-sauge">{plans.legende}</legend>
+          <legend className="mb-3 text-h3 font-bold text-taupe">{plans.legende}</legend>
           {/* The key re-applies the checked plan after a refused form (React resets it). */}
           <div key={`formule-${v?.formule ?? ""}`} className="grid gap-4 md:grid-cols-2">
             {plans.choices.map((plan) => (
               <label
                 key={plan.value}
-                className="flex cursor-pointer items-start gap-3 rounded-carte border-2 border-perle bg-perle px-6 py-5 has-[:checked]:border-sauge"
+                className="flex cursor-pointer items-start gap-3 rounded-carte border-2 border-perle bg-blanc px-6 py-5 has-[:checked]:border-sauge"
               >
                 <input
                   type="radio"
@@ -71,7 +71,7 @@ function SignUpForm({
                   className="mt-1.5 size-5 shrink-0 accent-sauge"
                 />
                 <span className="flex flex-col gap-1">
-                  <span className="text-h3 font-bold text-sauge">{plan.name}</span>
+                  <span className="text-h3 font-bold text-taupe">{plan.name}</span>
                   <span className="text-corps text-taupe">{plan.duree}</span>
                   <span className="text-corps font-semibold text-taupe">{plan.prix}</span>
                   {plan.parMois ? <span className="text-corps text-taupe">{plan.parMois}</span> : null}
@@ -162,11 +162,11 @@ function SignUpForm({
           />
           <span>
             {t.inscription.consentement.avant}
-            <Link href={pages.conditionsGenerales.href} className="text-sauge underline">
+            <Link href={pages.conditionsGenerales.href} className="text-taupe underline">
               {t.inscription.consentement.cgu}
             </Link>
             {t.inscription.consentement.entre}
-            <Link href={pages.confidentialite.href} className="text-sauge underline">
+            <Link href={pages.confidentialite.href} className="text-taupe underline">
               {t.inscription.consentement.confidentialite}
             </Link>
             {t.inscription.consentement.apres}
@@ -185,7 +185,7 @@ function SignUpForm({
 
       <p className="text-corps text-taupe">
         {t.inscription.dejaInscrit}{" "}
-        <Link href={signInHref} className="text-sauge underline">
+        <Link href={signInHref} className="text-taupe underline">
           {t.inscription.seConnecter}
         </Link>
       </p>

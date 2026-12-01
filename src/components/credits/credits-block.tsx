@@ -52,19 +52,19 @@ function CreditsBlock({ list, balanceCents }: { list: FamilyCredit[]; balanceCen
   const past = list.filter((credit) => credit.state !== "disponible");
   return (
     <section className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-      <h2 className="text-h3 font-bold text-sauge">{t.titre}</h2>
+      <h2 className="text-h3 font-bold text-taupe">{t.titre}</h2>
       <p className="text-corps text-taupe">{t.intro}</p>
       {list.length === 0 ? (
         <p className="text-corps text-taupe">{t.vide}</p>
       ) : (
         <>
-          <p className="text-corps font-semibold text-sauge">
+          <p className="text-corps font-semibold text-taupe">
             {fill(t.solde, { montant: eurosFromCents(balanceCents) })}
           </p>
           {usable.length > 0 ? <CreditList items={usable} /> : null}
           {past.length > 0 ? (
             <>
-              <h3 className="text-corps font-semibold text-sauge">{t.passes}</h3>
+              <h3 className="text-corps font-semibold text-taupe">{t.passes}</h3>
               <CreditList items={past} />
             </>
           ) : null}

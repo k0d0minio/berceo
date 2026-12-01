@@ -70,7 +70,7 @@ function AvailabilityCalendar({
       <div role="group" aria-label={p.calendrier} className="flex flex-col gap-4">
         {months.map((month) => (
           <div key={month.month} className="flex flex-col gap-0.5">
-            <p className="pb-1 text-h3 font-bold text-sauge">{monthHeading(month.month)}</p>
+            <p className="pb-1 text-h3 font-bold text-taupe">{monthHeading(month.month)}</p>
             <div aria-hidden="true" className="grid grid-cols-7 gap-0.5 pb-1 text-center text-legende text-taupe">
               {t.nuits.joursCourts.map((day) => (
                 <span key={day}>{day}</span>

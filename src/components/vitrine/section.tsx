@@ -4,13 +4,13 @@ import { cn } from "@/lib/utils"
 
 /*
  * One band of a vitrine page: full width, on one of the DA's surfaces, with
- * its content held to the site's width and an optional H2: sage on white and
- * pearl, white on the sage band (JAM-300). The sage band's body text lives in
- * white cards.
+ * its content held to the site's width and an optional H2: taupe on white,
+ * white on the sage band (JAM-641). The sage band's body text lives in white
+ * cards. There is no pearl band: a section is white, sage or striped
+ * (JAM-641).
  */
 const tones = {
-  blanc: { band: "bg-blanc", heading: "text-sauge" },
-  perle: { band: "bg-perle", heading: "text-sauge" },
+  blanc: { band: "bg-blanc", heading: "text-taupe" },
   sauge: { band: "bg-sauge", heading: "text-blanc" },
 } as const
 

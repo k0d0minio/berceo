@@ -36,7 +36,7 @@ function DocumentView({
         <span className="break-all">
           {label} : {fileName}
         </span>
-        <a href={src} target="_blank" rel="noopener noreferrer" className="font-semibold text-sauge underline underline-offset-4">
+        <a href={src} target="_blank" rel="noopener noreferrer" className="font-semibold text-taupe underline underline-offset-4">
           {t.ouvrir}
         </a>
       </figcaption>

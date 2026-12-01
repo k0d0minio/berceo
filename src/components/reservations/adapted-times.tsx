@@ -21,7 +21,7 @@ function AdaptedTimes({ prenom, lignes }: { prenom: string; lignes: readonly str
       <p className="font-semibold">{fill(h.titre, { prenom })}</p>
       <ul className="flex flex-col gap-1">
         {lignes.map((ligne) => (
-          <li key={ligne} className="font-semibold text-sauge">
+          <li key={ligne} className="font-semibold text-taupe">
             {ligne}
           </li>
         ))}

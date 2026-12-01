@@ -65,7 +65,7 @@ function Thread({
                   !berceo && !own && "bg-blanc"
                 )}
               >
-                <p className={cn("text-legende font-semibold", berceo ? "text-sauge" : own && "sr-only")}>
+                <p className={cn("text-legende font-semibold", berceo ? "text-taupe" : own && "sr-only")}>
                   {author}
                 </p>
                 <p className="text-corps break-words whitespace-pre-line">
@@ -74,7 +74,7 @@ function Thread({
               </div>
               <p className="px-2 text-legende text-taupe">
                 <time dateTime={message.createdAt.toISOString()}>{messageTime(message.createdAt)}</time>
-                {i === receipt ? <span className="font-semibold text-sauge"> · {t.conversation.lu}</span> : null}
+                {i === receipt ? <span className="font-semibold text-taupe"> · {t.conversation.lu}</span> : null}
               </p>
             </li>
             {reminders.has(i) ? (

@@ -75,12 +75,12 @@ function ReportsTable({ rows }: { rows: AdminReportRow[] }) {
                 {agreedStartLine(row) ? <span className="block text-legende">{agreedStartLine(row)}</span> : null}
               </TableCell>
               <TableCell>
-                <Link href={adminUserPath(row.family.id)} className="text-sauge underline underline-offset-4">
+                <Link href={adminUserPath(row.family.id)} className="text-taupe underline underline-offset-4">
                   {row.family.name}
                 </Link>
               </TableCell>
               <TableCell>
-                <Link href={adminUserPath(row.professional.id)} className="text-sauge underline underline-offset-4">
+                <Link href={adminUserPath(row.professional.id)} className="text-taupe underline underline-offset-4">
                   {row.professional.name}
                 </Link>
               </TableCell>
@@ -109,7 +109,7 @@ function ReportsTable({ rows }: { rows: AdminReportRow[] }) {
                         />
                       </div>
                     ) : null}
-                    <Link href={ADMIN_PAYMENTS_PATH} className="block text-legende text-sauge underline underline-offset-4">
+                    <Link href={ADMIN_PAYMENTS_PATH} className="block text-legende text-taupe underline underline-offset-4">
                       {t.lienPaiements}
                     </Link>
                   </>

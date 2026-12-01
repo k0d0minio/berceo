@@ -57,7 +57,7 @@ async function ConversationList({ userId, side }: { userId: string; side: Side }
                 className="flex flex-col gap-2 rounded-carte bg-blanc px-6 py-5 transition-colors duration-200 ease-out hover:bg-beurre md:px-8"
               >
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="text-h3 font-bold text-sauge">{row.firstName}</span>
+                  <span className="text-h3 font-bold text-taupe">{row.firstName}</span>
                   {row.unread ? <Mark className="bg-beurre">{t.liste.nonLu}</Mark> : null}
                   {!isConversationOpen(row, now) ? (
                     <Mark className="border border-solid border-taupe bg-blanc">{t.liste.fermee}</Mark>

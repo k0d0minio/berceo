@@ -42,7 +42,7 @@ function QueueTable({ rows, studentsAdmitted }: { rows: QueueRow[]; studentsAdmi
               <TableCell>
                 <Link
                   href={`/admin/dossiers/${row.profileId}`}
-                  className="font-semibold text-sauge underline underline-offset-4"
+                  className="font-semibold text-taupe underline underline-offset-4"
                 >
                   {row.firstName} {row.lastName}
                 </Link>

@@ -195,7 +195,7 @@ export default async function ReservationPage({
         <GardeStateMark state={state} />
         <div className="flex items-center gap-4">
           <ProfessionalPhoto photoId={professional.photoId} prenom={professional.firstName} className="size-16" />
-          <h2 className="text-h3 font-bold text-sauge">
+          <h2 className="text-h3 font-bold text-taupe">
             {cardTitle(request.communeIns, request.locality)}
           </h2>
         </div>

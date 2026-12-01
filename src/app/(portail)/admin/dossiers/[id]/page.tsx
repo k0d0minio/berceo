@@ -86,12 +86,12 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
     <AdminShell user={user} title={fill(a.dossier.titre, { nom: name })} current="dossiers">
       <Link
         href={ADMIN_FILES_PATH}
-        className="self-start text-corps font-semibold text-sauge underline underline-offset-4"
+        className="self-start text-corps font-semibold text-taupe underline underline-offset-4"
       >
         {a.dossier.retour}
       </Link>
 
-      <h2 className="font-display text-h2 text-sauge">{a.dossier.sections.identite}</h2>
+      <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.identite}</h2>
       <dl className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8 text-corps text-taupe">
         <Row label={a.dossier.champs.email}>{owner.email}</Row>
         <Row label={a.dossier.champs.telephone}>{owner.phone ?? unset}</Row>
@@ -105,7 +105,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         {profile.reviewReason ? <Row label={a.dossier.champs.motif}>{profile.reviewReason}</Row> : null}
       </dl>
 
-      <h2 className="font-display text-h2 text-sauge">{a.dossier.sections.profil}</h2>
+      <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.profil}</h2>
       <dl className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8 text-corps text-taupe">
         <Row label={a.dossier.champs.profession}>
           {profile.profession ? p.professions[profile.profession] : unset}
@@ -146,8 +146,8 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
       ) : null}
 
       {/* One functional icon of Surya's set on the files' heading (JAM-327). */}
-      <h2 className="flex items-center gap-3 font-display text-h2 text-sauge">
-        <DocumentIcon aria-hidden className="size-6 shrink-0 text-sauge" />
+      <h2 className="flex items-center gap-3 font-display text-h2 text-taupe">
+        <DocumentIcon aria-hidden className="size-6 shrink-0 text-icone" />
         {a.dossier.sections.justificatifs}
       </h2>
       {qualifications.length === 0 ? (
@@ -166,7 +166,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         </div>
       )}
 
-      <h2 className="font-display text-h2 text-sauge">{a.dossier.sections.declarations}</h2>
+      <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.declarations}</h2>
       {file.declarations.length === 0 ? (
         <p className="text-corps text-taupe">{a.dossier.aucune}</p>
       ) : (
@@ -183,14 +183,14 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         </ul>
       )}
 
-      <h2 className="font-display text-h2 text-sauge">{a.dossier.sections.historique}</h2>
+      <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.historique}</h2>
       {history.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={a.dossier.aucunHistorique} />
       ) : (
         <JournalTable entries={history} />
       )}
 
-      <h2 className="font-display text-h2 text-sauge">{a.dossier.sections.decision}</h2>
+      <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.decision}</h2>
       <DecisionPanel
         profileId={profile.id}
         name={name}

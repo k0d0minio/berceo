@@ -55,7 +55,7 @@ export default async function DisponibilitesPage() {
       <AvailabilityCalendar months={calendarMonths(range)} marked={marked} action={saveNightsAction} />
       <p className="max-w-2xl text-corps text-taupe">{p.aide}</p>
 
-      <h2 className="font-display text-h2 text-sauge">{p.apercu}</h2>
+      <h2 className="font-display text-h2 text-taupe">{p.apercu}</h2>
       <div className="max-w-md">
         <ProchainesDisponibilites nights={preview} />
       </div>

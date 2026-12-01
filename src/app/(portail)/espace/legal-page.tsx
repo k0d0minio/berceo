@@ -39,7 +39,7 @@ export async function SpaceLegalPage({
         <p className="text-intro">{t[page].placeholder}</p>
         {calendly ? (
           <>
-            <h2 className="font-display text-h2 text-sauge">{t.confidentialite.consultationSommeil.title}</h2>
+            <h2 className="font-display text-h2 text-taupe">{t.confidentialite.consultationSommeil.title}</h2>
             {t.confidentialite.consultationSommeil.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
