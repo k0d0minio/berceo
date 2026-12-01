@@ -2,16 +2,16 @@
 
 ## Next action
 
-<What the next session, or the operator, does first.>
+The operator ticks Spec approved in pull request #177. Then the operator says `build JAM-628`.
 
 ## How to test
 
-<1 to 3 short sentences that can be said aloud: where to go on the preview, what to do, what the operator must see.>
+On UAT, open « Nos partenaires » from the footer. Fill in the form with a test brand and send it. The mail arrives at the address of `CONTACT_EMAIL`, with the brand in the subject.
 
 ## Blockers
 
-- none
+- The Spec approved tick.
 
 ## Do not touch
 
-- none
+- `src/app/globals.css`, `src/content/accueil.ts`, `src/content/tarifs.ts`, `src/content/paiement.ts` and the Stripe code: other runs of 2026-12-01 change them.
