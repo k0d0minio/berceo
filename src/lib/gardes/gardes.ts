@@ -13,25 +13,21 @@ import {
   type PublishResult,
 } from "@/lib/demandes/requests";
 import { journalInsertAfter, type Person } from "@/lib/admin/journal";
-import { gardeCreditStatement, voidGardeCreditStatement } from "@/lib/credits/credits";
 import { nightAddressOf } from "@/lib/famille/request-address";
-import { bookingFees, type BookingFee } from "@/lib/paiements/payments";
 import { requestedStart } from "@/lib/reservations/rules";
-import { cancellationDelayHours } from "@/lib/settings";
 
-import { ABSENCE_HOURS_AFTER_END, canRepublish, CONTEST_HOURS, creditOriginOf, isReasonOf, reminderNight } from "./rules";
+import { ABSENCE_HOURS_AFTER_END, canRepublish, CONTEST_HOURS, isReasonOf, reminderNight } from "./rules";
 
 /**
  * The life of a garde after its booking (cycle-de-garde-et-annulation): the
  * only writes of a booking's status columns. Cancelling (D-105), reporting an
  * absence (D-106) and contesting one (annulations-table) are one transaction
  * each. Cancelling and reporting also cancel the booked request
- * (`src/lib/demandes/`, D-110), and write what the founders' table does with
- * the fee (`outcomeOf`): a credit through `src/lib/credits/`, or nothing when
- * the fee stays at Berceo. Contesting voids that credit. The rules of
+ * (`src/lib/demandes/`, D-110). No end of a garde moves money: the family pays
+ * no service fee and no end issues a credit (JAM-623). The rules of
  * ./rules.ts are held again in their SQL, so a second click, the other side at
  * the same moment, or a page left open past the start hour changes nothing.
- * No end of a garde calls Stripe: a refund is the founders' button (D-101).
+ * A fee paid before JAM-623 is refunded only by the founders' button (D-101).
  * The creation of a booking and both sides' reads stay in
  * `src/lib/reservations/bookings.ts`, and what the e-mails read in
  * `bookingNotice` (`src/lib/reservations/notices.ts`).
@@ -68,11 +64,8 @@ export type GardeWrite = { ok: true } | { ok: false };
  * Cancels her or his confirmed garde before its start hour (D-105): recorded
  * against `side`, with who clicked, when, and the reason chosen from the
  * side's list (annulations-delai-et-motif); its request is cancelled in the
- * same transaction. A reason outside the list cancels nothing. The founders'
- * table decides the fee in the same transaction (annulations-table): the
- * professional's cancellation turns it into a credit at any delay; the
- * family's does so only more than the founders' delay before the start hour,
- * and leaves it at Berceo within it. Returns ok only to the call that cancelled it.
+ * same transaction. A reason outside the list cancels nothing. Returns ok only
+ * to the call that cancelled it.
  */
 export async function cancelGarde(
   side: BookingSide,
@@ -83,12 +76,6 @@ export async function cancelGarde(
 ): Promise<GardeWrite> {
   if (!UUID.test(bookingId) || !isReasonOf(side, reason)) return { ok: false };
   const at = now.toISOString();
-  // The family's credit holds only before the delay: `isWithinDelay`, at the moment of this transaction.
-  const delay = side === "famille" ? await cancellationDelayHours() : 0;
-  const beforeDelay =
-    side === "famille"
-      ? sql`(r.night_date + r.start_time) - make_interval(hours => ${delay}::int) > ${localNow}`
-      : sql`true`;
   const [cancelled] = await db.batch([
     db.execute<{ id: string }>(sql`
       update bookings b
@@ -104,14 +91,6 @@ export async function cancelGarde(
       returning b.id
     `),
     db.execute(cancelBookedRequestStatement(bookingId, at)),
-    db.execute(
-      gardeCreditStatement(
-        bookingId,
-        creditOriginOf(side, "annulation"),
-        sql`${endedHere("annulation", side, userId, at)} and ${beforeDelay}`,
-        now,
-      ),
-    ),
   ]);
   return cancelled.rows.length > 0 ? { ok: true } : { ok: false };
 }
@@ -120,8 +99,7 @@ export async function cancelGarde(
  * A founder cancels a confirmed garde for Berceo (annulations-back-office: a
  * security concern, a fraud, a suspension), until the end of its night. The
  * garde is recorded against `berceo`, with the founder as who clicked and her
- * note, which only the founders read; its request is cancelled, the paid fee
- * becomes a credit of origin `annulation_berceo` (`outcomeOf`), and one
+ * note, which only the founders read; its request is cancelled, and one
  * journal entry names the family, the night, the professional and the note,
  * all in one transaction. A garde already ended, cancelled, or cancelled by a
  * second founder first changes nothing. The caller has checked the note.
@@ -166,37 +144,15 @@ export async function cancelGardeForBerceo(
       },
     ),
     db.execute(cancelBookedRequestStatement(bookingId, at)),
-    db.execute(
-      gardeCreditStatement(
-        bookingId,
-        creditOriginOf("berceo", "annulation"),
-        sql`b.status = 'annulee' and b.cancelled_by = 'berceo'::booking_side
-          and b.cancelled_at = ${at}::timestamptz and b.cancelled_by_user_id = ${admin.id}::uuid`,
-        now,
-      ),
-    ),
   ]);
   return journal.rows.length > 0 ? { ok: true } : { ok: false };
-}
-
-/**
- * The end this batch wrote, for the credit statement's `when`: the booking `b`
- * cancelled at `at` by `userId`, of `kind`, against `side`. A refused update
- * wrote nothing, so the credit statement finds nothing to credit.
- */
-function endedHere(kind: "annulation" | "absence", side: BookingSide, userId: string, at: string) {
-  return sql`b.status = 'annulee' and b.cancellation_kind = ${kind}::cancellation_kind
-    and b.cancelled_by = ${side}::booking_side
-    and b.cancelled_at = ${at}::timestamptz and b.cancelled_by_user_id = ${userId}::uuid`;
 }
 
 /**
  * Reports the other side absent (D-106), from the start hour until 24 hours
  * after the night ends: the garde is cancelled against the absent side, kind
  * `absence`, with who reported it and when; its request is cancelled in the
- * same transaction. The founders' table decides the fee there too
- * (annulations-table): the professional's absence turns it into a credit, the
- * family's leaves it at Berceo.
+ * same transaction.
  */
 export async function reportAbsence(
   side: BookingSide,
@@ -222,15 +178,6 @@ export async function reportAbsence(
       returning b.id
     `),
     db.execute(cancelBookedRequestStatement(bookingId, at)),
-    // Only the professional's absence turns the fee into a credit: the family's leaves it at Berceo.
-    db.execute(
-      gardeCreditStatement(
-        bookingId,
-        creditOriginOf(absent, "absence"),
-        absent === "professionnelle" ? endedHere("absence", absent, userId, at) : sql`false`,
-        now,
-      ),
-    ),
   ]);
   return reported.rows.length > 0 ? { ok: true } : { ok: false };
 }
@@ -238,9 +185,7 @@ export async function reportAbsence(
 /**
  * The side reported absent contests the report (annulations-table, the
  * answers [9.3]), once, for 24 hours after it: the garde enters « litige »,
- * with who contested and when, and returns to the founders' « À traiter ». The
- * credit the report issued is voided in the same transaction, its spent part
- * aside: no credit until the founders decide (`annulations-back-office`).
+ * with who contested and when, and returns to the founders' « À traiter ».
  */
 export async function contestAbsence(
   side: BookingSide,
@@ -264,13 +209,6 @@ export async function contestAbsence(
         and ${partyOf(side, userId)}
       returning b.id
     `),
-    db.execute(
-      voidGardeCreditStatement(
-        bookingId,
-        sql`b.disputed_at = ${at}::timestamptz and b.disputed_by_user_id = ${userId}::uuid`,
-        now,
-      ),
-    ),
   ]);
   return contested.rows.length > 0 ? { ok: true } : { ok: false };
 }
@@ -374,13 +312,4 @@ export async function claimReminder(bookingId: string, now: Date): Promise<boole
 /** Gives a claim back after a failed send, so the next call of the hour tries again. */
 export async function releaseReminder(bookingId: string): Promise<void> {
   await db.update(bookings).set({ reminderSentAt: null }).where(eq(bookings.id, bookingId));
-}
-
-// ---------------------------------------------------------------------------
-// Reads
-// ---------------------------------------------------------------------------
-
-/** The fee of one garde, for the fee line of each side's page. */
-export async function gardeFee(bookingId: string): Promise<BookingFee | null> {
-  return (await bookingFees([bookingId])).get(bookingId) ?? null;
 }

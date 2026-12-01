@@ -386,19 +386,8 @@ export function bookingFamilyEmail(input: {
    */
   nuits?: readonly { date: string; heure: string }[];
   url: string;
-  /**
-   * The fee when a Berceo credit paid some of it (credits-au-paiement): the
-   * fee, the credit's part, and what Stripe took (null when the credit paid it all).
-   */
-  credit?: { montant: string; credit: string; reste: string | null };
 }): RenderedEmail {
   const r = t.reservationFamille;
-  const credit = input.credit;
-  const creditLine = credit
-    ? credit.reste
-      ? fill(r.creditPartiel, { montant: credit.montant, credit: credit.credit, reste: credit.reste })
-      : fill(r.creditTotal, { montant: credit.montant })
-    : null;
   return {
     subject: fill(r.objet, { date: input.date }),
     ...layout({
@@ -411,7 +400,6 @@ export function bookingFamilyEmail(input: {
               nuits: dateList(input.nuits.map((night) => fill(r.nuit, night))),
             })
           : fill(r.corps, { prenom: input.professionnelle, date: input.date, heure: input.heure }),
-        ...(creditLine ? [creditLine] : []),
       ],
       cta: { label: r.cta, href: input.url },
       note: t.cadre,
