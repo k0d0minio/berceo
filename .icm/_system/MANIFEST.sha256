@@ -1,13 +1,13 @@
 41446b390ca20860ab4651f1b41d976458a4ec3b4c6df9865afba3d04f33643b  .claude/hooks/block-local-checks.sh
 fce493b5e27da1c9efae33b51da6f71f571c75bdbb6ad71b0a69e19d6916683d  .claude/hooks/confirm-git-writes.sh
 76a51cfa59286ef6725a250c852b0020347709c37faf1f98db22eb22fdc58d9a  .claude/hooks/guard-plaintext-secrets.sh
-e21712c34b8d366fae0595711f023fc840655fa89c2022f930da00ff285109b3  .icm/.copier-answers.yml
+fc201e32140588b86cee45de135bdca73f48137786f60184abff1fcdfc1991cd  .icm/.copier-answers.yml
 6e3e6760a8a8f0677bc3ee7a577d65e6814974e7c8cf3667b29bb6cad96a4a60  .icm/_system/.gitignore
 ecfc23e4c86403b30de55ff006a5036908574419e381866c2ff80b523358cbf5  .icm/_system/ROUTER.md
-3b595baa037f63f03eac6e48d09703c0c96742c0512f53b833eaeed13fad8075  .icm/_system/VERSION
+657d6369020970b62c280a5968a45d1d9a08521e42f349ced53e3ef0a75da662  .icm/_system/VERSION
 5a7dc6f386eebb7cb0d90d2c0485ba3e5db27ba69c27d4943edfe5d632de785b  .icm/_system/agents/review-shots/CONTEXT.md
 2043590e07b62af570e3f0ca9b72f71c8267656fef0bfbb88323492333689fde  .icm/_system/ci/check.sh
-2b8a2d79cc34f810e6c71ee7c576fc55f5497c4315e22218d16bd9d26a7921fc  .icm/_system/ci/code.sh
+1435f8e34232e7be530fe057e2dcb3866085892422eb10da5b3b70f2e089e506  .icm/_system/ci/code.sh
 3fa8fd678c31719b4925e89b7216ecf3a720e777b5b25e7c397585d5b505c17a  .icm/_system/ci/guards.sh
 ca388bc331c8e06433753f8eaacd0d88a1e9e294535fbd74a29f8a050610321f  .icm/_system/ci/husky.sh
 89aac0910503b040baddf66cfaf1a4c33261003032bd2c1f919adba6d1d5e36a  .icm/_system/ci/icm-only.sh
@@ -15,7 +15,7 @@ ca388bc331c8e06433753f8eaacd0d88a1e9e294535fbd74a29f8a050610321f  .icm/_system/c
 f9129d05a87a754441310c7a1c193d223672a707d1db19505c37912d79837ceb  .icm/_system/features/database.md
 2b6d27bfae6004521ed49c17701b871d9db50409a479454d460342b8981df696  .icm/_system/features/linear-writes.md
 0095c9023b37b601921a74c5981eeb0d7663bf7791bc4860ca41bf468b590e8c  .icm/_system/features/requests.md
-59244e185a6006b203af22853a5cb457c97172c4a05f65aa8dfad21a215a081e  .icm/_system/features/setup.md
+4a0c77db2abe0337ffcf4f4492f4ffb0baa61c254d00293128b5c346e640a233  .icm/_system/features/setup.md
 eb9b29153b9544ea7c64ac39895489b7842b055ea562cc132abf6eb1b457943b  .icm/_system/features/uat.md
 99c88f8ef2c64f33981ae159f865782b446650e3ece5d85b7f59b89567fb51e9  .icm/_system/hooks/dispatch.sh
 2669bdb21d4c9df514a6bfe1f3e649372b2afa55394d9b0c81689092c565d4e5  .icm/_system/hooks/route-request.sh
@@ -60,9 +60,9 @@ f8452f7fa35969e4b73391f7195bf285e330b4f27586a8c52c49246fb269363e  .icm/_system/s
 99584218a635a022289ae45542841350ed31fe18f32f580208f858a1b3806214  .icm/_system/scripts/release.sh
 e95578a75d757c6bfa3b4a8bfa6589bb2f9e8a00a31cfaf42a9496fbe46859b0  .icm/_system/scripts/resolve-run.sh
 26e6ab7d1ba0efe91d271c2244ad665aa4ed068c1a215acdf6aa5cf419bf03ed  .icm/_system/scripts/rollback.sh
-9bba5492c09f25567da781a6475ce9940b5140a7fb73d9ab5d6a5ffc067e0d21  .icm/_system/scripts/setup.sh
+8fcce63428faedaa744fb3d3a426875060665905140226a1f52682644e59a109  .icm/_system/scripts/setup.sh
 1f71e0765a4e69133c0fd1830859b7892e81286fce0ccdc64efe37b34f9e9141  .icm/_system/scripts/validate-spec.sh
-06fb5019c6392ff69c5d291d1231202b223d23a924d8736cee5271a8e3ac56de  .icm/_system/setup/items.json
+d81aef57aa6bf01d4f2e38ad165553b84a6d188b1219c9e7f199ea05943f286f  .icm/_system/setup/items.json
 1b8d4b8d472b790067aa6aeb962508cc358f75adf76a5d534200812bd0ceb789  .icm/_system/stages/build/CONTEXT.md
 82a73f838fd1415dbb6c6c69de16e20a4ae2f10690427ac2f7084de31563b338  .icm/_system/stages/define/CONTEXT.md
 fcd63eaec6bc0f9410eac6f56372aaa86b0ea062b442e7ba66c272159a399be8  .icm/_system/stages/release/CONTEXT.md

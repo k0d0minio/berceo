@@ -66,7 +66,7 @@
  },
  {
   "act": "github-checks.md",
-  "block": true,
+  "block": false,
   "fix": "GitHub \u2192 the repo \u2192 Settings \u2192 Rules \u2192 Rulesets: a ruleset on main with the required checks",
   "id": "gh.ruleset",
   "owner": "J",
@@ -78,7 +78,7 @@
    "code"
   ],
   "sec": "GitHub",
-  "text": "A ruleset on `main` makes these checks necessary: `secrets`, `workflows`, `icm-check` and `code`."
+  "text": "Optional (J decides for each repo, 1.0.0-rc38): a ruleset on `main` makes these checks necessary: `secrets`, `workflows`, `icm-check` and `code`."
  },
  {
   "act": "",
@@ -106,6 +106,20 @@
   ],
   "sec": "GitHub",
   "text": "Code security: Dependabot alerts on, and Dependabot security updates on."
+ },
+ {
+  "act": "github-checks.md",
+  "block": false,
+  "fix": "gh secret set TURBO_TOKEN; gh variable set TURBO_TEAM (the operator)",
+  "id": "gh.turbo-cache",
+  "owner": "J",
+  "probe": [
+   "secret",
+   "TURBO_TOKEN",
+   "var:TURBO_TEAM"
+  ],
+  "sec": "GitHub",
+  "text": "Optional, for a repo with `turbo.json` (1.0.0-rc40): the Actions secret `TURBO_TOKEN` and the Actions variable `TURBO_TEAM` give the job `code` the remote cache of turbo."
  },
  {
   "act": "actions-promote.md",
@@ -236,7 +250,7 @@
   "owner": "S",
   "probe": [
    "grep",
-   "src/app/layout.tsx app/layout.tsx",
+   "app/layout.tsx src/app/layout.tsx apps/*/app/layout.tsx apps/*/src/app/layout.tsx app/*/layout.tsx src/app/*/layout.tsx apps/*/app/*/layout.tsx apps/*/src/app/*/layout.tsx",
    "\u003cRequestButton"
   ],
   "sec": "Request button",
@@ -250,10 +264,10 @@
   "owner": "S",
   "probe": [
    "file",
-   "src/app/api/baxter-request/route.ts app/api/baxter-request/route.ts"
+   "app/api/baxter-request/route.ts src/app/api/baxter-request/route.ts apps/*/app/api/baxter-request/route.ts apps/*/src/app/api/baxter-request/route.ts"
   ],
   "sec": "Request button",
-  "text": "The route `app/api/baxter-request/route.ts` (or below `src/`) exports `POST` again."
+  "text": "The route `app/api/baxter-request/route.ts` (or below `src/`, or in the app of a monorepo) exports `POST` again."
  },
  {
   "act": "request-button.md",
