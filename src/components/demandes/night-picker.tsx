@@ -158,11 +158,11 @@ function NightPicker({
           aria-label={t.precedent}
           disabled={month <= firstMonth}
           onClick={() => showMonth(addDays(`${month}-01`, -1).slice(0, 7))}
-          className="flex size-11 items-center justify-center rounded-capsule text-sauge transition-colors duration-200 ease-out hover:bg-beurre disabled:pointer-events-none disabled:opacity-50"
+          className="flex size-11 items-center justify-center rounded-capsule text-icone transition-colors duration-200 ease-out hover:bg-beurre disabled:pointer-events-none disabled:opacity-50"
         >
           <CaretLeftIcon aria-hidden="true" className="size-6" />
         </button>
-        <p aria-live="polite" className="text-h3 font-bold text-sauge">
+        <p aria-live="polite" className="text-h3 font-bold text-taupe">
           {monthHeading(month)}
         </p>
         <button
@@ -170,7 +170,7 @@ function NightPicker({
           aria-label={t.suivant}
           disabled={month >= lastMonth}
           onClick={() => showMonth(firstOfNextMonth(month).slice(0, 7))}
-          className="flex size-11 items-center justify-center rounded-capsule text-sauge transition-colors duration-200 ease-out hover:bg-beurre disabled:pointer-events-none disabled:opacity-50"
+          className="flex size-11 items-center justify-center rounded-capsule text-icone transition-colors duration-200 ease-out hover:bg-beurre disabled:pointer-events-none disabled:opacity-50"
         >
           <CaretRightIcon aria-hidden="true" className="size-6" />
         </button>

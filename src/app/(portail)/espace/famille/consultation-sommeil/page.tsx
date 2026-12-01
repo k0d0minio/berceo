@@ -41,7 +41,7 @@ export default async function ConsultationSommeilFamillePage() {
       <p className="max-w-3xl text-intro text-taupe">{t.intro}</p>
       {/* A long text reads on white (DA, slide 14; JAM-327). */}
       <section className="flex flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-taupe md:px-10">
-        <h2 className="font-display text-h2 text-sauge">{t.rendezVous.title}</h2>
+        <h2 className="font-display text-h2 text-taupe">{t.rendezVous.title}</h2>
         {t.rendezVous.paragraphs.map((paragraph) => (
           <p key={paragraph} className="max-w-3xl">
             {paragraph}
@@ -61,7 +61,7 @@ export default async function ConsultationSommeilFamillePage() {
         />
       </section>
       <section className="flex flex-col gap-4">
-        <h2 className="font-display text-h2 text-sauge">{t.etapes.title}</h2>
+        <h2 className="font-display text-h2 text-taupe">{t.etapes.title}</h2>
         <StepList steps={t.etapes.items} icons={[CalendrierIcon, EnvoiIcon, LuneIcon]} />
       </section>
     </SpaceShell>

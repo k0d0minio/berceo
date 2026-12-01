@@ -128,12 +128,12 @@ describe("the writes of the two columns", () => {
   });
 
   it("books an answer only at the proposal the family confirmed", () => {
-    const payments = read(join("lib", "paiements", "payments.ts"));
-    // Both checkouts compare what the family confirmed with what the answer holds.
-    expect(payments.match(/proposalsSignature\(/g)).toHaveLength(2);
-    expect(payments.match(/reason: "horaires"/g)).toHaveLength(2);
-    // The booking refuses an answer given again after the fee was opened.
     const bookings = read(join("lib", "reservations", "bookings.ts"));
+    // Both bookings, one night and a regular request, compare what the family confirmed with
+    // what the answer holds (JAM-623: no Checkout, the click books).
+    expect(bookings.match(/proposalsSignature\(/g)).toHaveLength(2);
+    expect(bookings.match(/reason: "horaires"/g)).toHaveLength(2);
+    // A fee opened before JAM-623 books nothing for an answer given again after it.
     expect(bookings).toMatch(/\$\{careRequestApplications\.answeredAt\} <= \$\{payments\.createdAt\}/);
   });
 });

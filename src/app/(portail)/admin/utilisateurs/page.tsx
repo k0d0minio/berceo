@@ -57,7 +57,7 @@ export default async function UtilisateursPage({
       {q ? (
         <div className="flex flex-wrap items-center gap-6">
           <p className="text-corps text-taupe">{fill(t.resultats, { q })}</p>
-          <Link href={ADMIN_USERS_PATH} className="text-corps font-semibold text-sauge underline underline-offset-4">
+          <Link href={ADMIN_USERS_PATH} className="text-corps font-semibold text-taupe underline underline-offset-4">
             {t.effacer}
           </Link>
         </div>

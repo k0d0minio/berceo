@@ -11,8 +11,6 @@ import {
   canReportAbsence,
   canRepublish,
   CONTEST_HOURS,
-  creditOriginOf,
-  feeLine,
   gardeState,
   hoursBeforeStart,
   isAddressVisible,
@@ -22,11 +20,9 @@ import {
   isReminderTime,
   isWithinDelay,
   lateCancellationFrom,
-  outcomeOf,
   reminderNight,
   type ContestFacts,
   type GardeFacts,
-  type TableFacts,
 } from "./rules";
 
 /**
@@ -38,8 +34,8 @@ import {
  * ends; the family republishes an annulée garde whose night has not started;
  * the professional reads the address on a confirmed garde until the night
  * ends; the reminder leaves between 10:00 and 10:59 in Brussels, about
- * tomorrow's night. Written from the acceptance criteria. The fee follows the
- * founders' table: `outcomeOf` below (annulations-table).
+ * tomorrow's night. Written from the acceptance criteria. No end of a garde
+ * moves money (JAM-623).
  */
 
 // The night of 30 September 2026 from 20:00 ends on 1 October at 07:00 in Brussels (CEST, UTC+2).
@@ -173,124 +169,11 @@ describe("otherSide", () => {
   });
 });
 
-describe("feeLine", () => {
-  const byProfessional = { by: "professionnelle", kind: "annulation" } as const;
-  const byFamily = { by: "famille", kind: "annulation" } as const;
-  const professionalAbsent = { by: "professionnelle", kind: "absence" } as const;
-  const familyAbsent = { by: "famille", kind: "absence" } as const;
-
-  it("names the credit when the garde has a live one", () => {
-    expect(feeLine(byProfessional, false, "payee", true)).toBe("credit");
-    expect(feeLine(byFamily, false, "payee", true)).toBe("credit");
-    expect(feeLine(professionalAbsent, false, "payee", true)).toBe("credit");
-  });
-
-  it("says the fee stays when the family's cancellation or absence left it at Berceo", () => {
-    expect(feeLine(byFamily, false, "payee", false)).toBe("conserves");
-    expect(feeLine(familyAbsent, false, "payee", false)).toBe("conserves");
-  });
-
-  it("says the founders decide on a litige, whatever the fee", () => {
-    expect(feeLine(professionalAbsent, true, "payee", false)).toBe("litige");
-    expect(feeLine(familyAbsent, true, null, false)).toBe("litige");
-  });
-
-  it("says refunded once the founders refunded", () => {
-    expect(feeLine(byProfessional, false, "remboursee", false)).toBe("rembourses");
-  });
-
-  it("promises nothing on a professional's cancellation made before the table, the founders refund it", () => {
-    expect(feeLine(byProfessional, false, "payee", false)).toBeNull();
-    expect(feeLine(byProfessional, false, "remboursement_echoue", false)).toBeNull();
-  });
-
-  it("says nothing on a confirmed garde or without a paid fee", () => {
-    expect(feeLine(null, false, "payee", true)).toBeNull();
-    expect(feeLine(byProfessional, false, null, false)).toBeNull();
-    expect(feeLine(byFamily, false, "expiree", false)).toBeNull();
-  });
-});
-
-/**
- * Spec (annulations-table, the answers [9.2, 9.3]): one line of the founders'
- * table per end of a garde, with the delay from the settings. The family
- * cancels more than the delay before the start: a credit. Within it: the fee
- * stays. The professional cancels, at any delay: a credit. The professional is
- * reported absent: a credit. The family is reported absent: the fee stays. The
- * absent side contests: « litige », no credit. Berceo cancels: a credit. No
- * paid fee: nothing to do.
- */
-describe("outcomeOf, the founders' table", () => {
-  // The night of 30 September 2026 from 20:00 in Brussels; 24 hours before is 29 September at 20:00.
-  const base: TableFacts = {
-    by: "famille",
-    kind: "annulation",
-    nightDate: "2026-09-30",
-    startTime: "20:00:00",
-    at: new Date("2026-09-29T17:59:00Z"), // 19:59 the day before
-    disputed: false,
-    paid: true,
-  };
+describe("the edge of the cancellation delay", () => {
   const late = new Date("2026-09-29T18:00:00Z"); // 20:00 the day before
-  const night = new Date("2026-09-30T23:00:00Z"); // 01:00 during the night
-
-  it("credits the family who cancels more than the delay before the start", () => {
-    expect(outcomeOf(base, CANCELLATION_DELAY_HOURS)).toBe("credit");
-  });
-
-  it("keeps the fee when the family cancels within the delay", () => {
-    expect(outcomeOf({ ...base, at: late }, CANCELLATION_DELAY_HOURS)).toBe("conserve");
-    expect(outcomeOf({ ...base, at: new Date("2026-09-30T17:59:00Z") }, CANCELLATION_DELAY_HOURS)).toBe("conserve");
-  });
-
-  it("reads the founders' delay, not a fixed 24 hours", () => {
-    expect(outcomeOf({ ...base, at: late }, 1)).toBe("credit");
-    expect(outcomeOf({ ...base, at: new Date("2026-09-30T17:00:00Z") }, 1)).toBe("conserve");
-    expect(outcomeOf(base, 48)).toBe("conserve");
-  });
-
-  it("credits the professional's cancellation at any delay", () => {
-    for (const at of [base.at, late, new Date("2026-09-30T17:59:00Z")]) {
-      expect(outcomeOf({ ...base, by: "professionnelle", at }, CANCELLATION_DELAY_HOURS)).toBe("credit");
-    }
-  });
-
-  it("credits the professional's absence", () => {
-    expect(outcomeOf({ ...base, by: "professionnelle", kind: "absence", at: night }, CANCELLATION_DELAY_HOURS)).toBe(
-      "credit",
-    );
-  });
-
-  it("keeps the fee when the family is absent or the garde could not start at her home", () => {
-    expect(outcomeOf({ ...base, kind: "absence", at: night }, CANCELLATION_DELAY_HOURS)).toBe("conserve");
-  });
-
-  it("opens a litige, with no credit, when the absent side contests", () => {
-    for (const by of ["famille", "professionnelle"] as const) {
-      expect(outcomeOf({ ...base, by, kind: "absence", at: night, disputed: true }, CANCELLATION_DELAY_HOURS)).toBe(
-        "litige",
-      );
-    }
-  });
-
-  it("credits a cancellation by Berceo", () => {
-    expect(outcomeOf({ ...base, by: "berceo", at: late }, CANCELLATION_DELAY_HOURS)).toBe("credit");
-  });
-
-  it("does nothing for a garde with no paid fee", () => {
-    expect(outcomeOf({ ...base, paid: false }, CANCELLATION_DELAY_HOURS)).toBe("rien");
-    expect(outcomeOf({ ...base, by: "professionnelle", paid: false }, CANCELLATION_DELAY_HOURS)).toBe("rien");
-  });
-
-  it("names the origin of each credit", () => {
-    expect(creditOriginOf("famille", "annulation")).toBe("annulation_famille");
-    expect(creditOriginOf("professionnelle", "annulation")).toBe("annulation_professionnelle");
-    expect(creditOriginOf("professionnelle", "absence")).toBe("absence_professionnelle");
-    expect(creditOriginOf("berceo", "annulation")).toBe("annulation_berceo");
-  });
 
   it("agrees with the cancel dialog on the edge of the delay", () => {
-    expect(isWithinDelay("2026-09-30", "20:00:00", base.at, 24)).toBe(false);
+    expect(isWithinDelay("2026-09-30", "20:00:00", new Date("2026-09-29T17:59:00Z"), 24)).toBe(false);
     expect(isWithinDelay("2026-09-30", "20:00:00", late, 24)).toBe(true);
     expect(isLateCancellation(confirmed, late, 24)).toBe(true);
   });
@@ -414,7 +297,6 @@ describe("the reasons of a cancellation", () => {
  * Spec (annulations-back-office): a founder cancels a confirmed garde for
  * Berceo until the end of its night (Q5), and « Signalements » shows the whole
  * hours from a cancellation to the start hour, in Brussels wall-clock time (Q1).
- * A litige the founders closed with a credit of the fee reads as that credit.
  */
 describe("a cancellation for Berceo (annulations-back-office)", () => {
   it("is open before the start and while the night is under way, never after its end", () => {
@@ -426,10 +308,6 @@ describe("a cancellation for Berceo (annulations-back-office)", () => {
 
   it("never cancels a garde twice", () => {
     for (const now of [BEFORE_START, AT_START]) expect(canCancelForBerceo(cancelled, now)).toBe(false);
-  });
-
-  it("credits the family's fee with the origin annulation_berceo", () => {
-    expect(creditOriginOf("berceo", "annulation")).toBe("annulation_berceo");
   });
 });
 
@@ -448,17 +326,5 @@ describe("hoursBeforeStart", () => {
   it("reads Brussels wall-clock time across the change to winter time", () => {
     // 24 October 2026 at 20:00 (CEST) to 25 October 2026 at 20:00 (CET): 24 hours on the wall clock.
     expect(hoursBeforeStart("2026-10-25", "20:00:00", new Date("2026-10-24T18:00:00Z"))).toBe(24);
-  });
-});
-
-describe("feeLine after the founders' credit (annulations-back-office)", () => {
-  it("names the credit on a litige the founders closed with one", () => {
-    expect(feeLine({ by: "famille", kind: "absence" }, true, "payee", true)).toBe("credit");
-    expect(feeLine({ by: "professionnelle", kind: "absence" }, true, "payee", true)).toBe("credit");
-  });
-
-  it("names the credit of a cancellation by Berceo, and nothing without one", () => {
-    expect(feeLine({ by: "berceo", kind: "annulation" }, false, "payee", true)).toBe("credit");
-    expect(feeLine({ by: "berceo", kind: "annulation" }, false, null, false)).toBeNull();
   });
 });

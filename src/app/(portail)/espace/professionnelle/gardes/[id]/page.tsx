@@ -21,13 +21,11 @@ import { withQuery } from "@/lib/auth/routing";
 import { professionalRatingPath } from "@/lib/avis/paths";
 import { familyNotesOfRequests, NO_NOTE, ratingsGiven } from "@/lib/avis/ratings";
 import { canRate } from "@/lib/avis/rules";
-import { gardeCredits } from "@/lib/credits/credits";
 import { formatDate } from "@/lib/demandes/format";
 import { brusselsNow } from "@/lib/demandes/rules";
 import { conversationOfBooking } from "@/lib/messagerie/conversations";
 import { conversationPath } from "@/lib/messagerie/paths";
-import { gardeFee } from "@/lib/gardes/gardes";
-import { cancelledLine, disputeLine, feeText, reasonLine } from "@/lib/gardes/format";
+import { cancelledLine, disputeLine, reasonLine } from "@/lib/gardes/format";
 import { canCancel, canContest, canReportAbsence, gardeState, isAddressVisible } from "@/lib/gardes/rules";
 import { professionalBooking } from "@/lib/reservations/bookings";
 import { recapNight } from "@/lib/reservations/format";
@@ -81,8 +79,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
  * « Annuler la garde » until the start hour (D-105); « Signaler une absence »
  * from it until 24 hours after the night (D-106); « Contester ce signalement »
  * for 24 hours after the family reported her absent (annulations-table); once
- * cancelled, who and when, the litige, and what became of the family's fee
- * (the credit, the fee kept, the litige or the refund).
+ * cancelled, who and when, and the litige.
  *
  * The ratings (avis-etoiles): the family's note beside her name (D-118);
  * « Laisser un avis » while she may rate it, then the stars she gave, never
@@ -117,14 +114,10 @@ export default async function GardePage({
   const cancelled = cancelledLine(booking.garde, "professionnelle", family.firstName);
   const reason = reasonLine(booking.garde);
   const dispute = disputeLine(booking.garde);
-  const ended = booking.garde.status === "annulee";
-  const [familyNotes, given, fee, liveCredit] = await Promise.all([
+  const [familyNotes, given] = await Promise.all([
     familyNotesOfRequests([booking.request.id]),
     ratingsGiven("professionnelle", [booking.id]),
-    ended ? gardeFee(booking.id) : Promise.resolve(null),
-    ended ? gardeCredits([booking.id]) : Promise.resolve(null),
   ]);
-  const feeLine = feeText(booking.garde, fee?.status ?? null, liveCredit?.get(booking.id) ?? null, "professionnelle");
   const familyNote = familyNotes.get(booking.request.id) ?? NO_NOTE;
   const myRating = given.get(booking.id) ?? null;
 
@@ -142,11 +135,10 @@ export default async function GardePage({
         {cancelled ? <p className="text-corps font-semibold text-taupe">{cancelled}</p> : null}
         {reason ? <p className="text-corps text-taupe">{reason}</p> : null}
         {dispute ? <p className="text-corps font-semibold text-taupe">{dispute}</p> : null}
-        {feeLine ? <p className="text-corps text-taupe">{feeLine}</p> : null}
       </div>
       {/* White cards on the pearl page (JAM-327). */}
       <section className="flex max-w-2xl flex-col gap-4 rounded-carte bg-blanc px-6 py-6 md:px-8">
-        <h2 className="text-h3 font-bold text-sauge">{t.gardes.famille}</h2>
+        <h2 className="text-h3 font-bold text-taupe">{t.gardes.famille}</h2>
         <dl className="flex flex-col gap-4">
           <Row label={t.gardes.nom}>{`${family.firstName} ${family.lastName}`}</Row>
           <Row label={words(avis).note.famille}>

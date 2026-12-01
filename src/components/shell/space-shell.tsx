@@ -82,7 +82,7 @@ async function SpaceShell({
     >
       <div className="flex flex-col gap-6">
         {title ? <p className="text-intro text-taupe">{greeting}</p> : null}
-        <h1 className="font-display text-h1 text-sauge">{title ?? greeting}</h1>
+        <h1 className="font-display text-h1 text-taupe">{title ?? greeting}</h1>
         {children}
       </div>
     </PortalShell>

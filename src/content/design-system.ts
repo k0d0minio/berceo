@@ -144,7 +144,7 @@ export const designSystem = catalogue({
       },
       /** The deck's sample of slide 10. */
       bandeau: {
-        title: "Les Gardiennes",
+        title: "Les moonies",
         text: "Les professionnelles de santé qui veillent sur les premières nuits des familles.",
       },
       /** The deck's sample of slide 21. */

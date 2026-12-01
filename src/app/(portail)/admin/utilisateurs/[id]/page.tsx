@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "long", timeZone: "Europe/Brussels" });
-const link = "text-corps font-semibold text-sauge underline underline-offset-4";
+const link = "text-corps font-semibold text-taupe underline underline-offset-4";
 /* A white card of 32 px on the pearl page (JAM-327). */
 const card = "rounded-carte bg-blanc p-6 md:p-8";
 
@@ -55,8 +55,8 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 function Section({ title, icon: Icon, children }: { title: string; icon?: IconComponent; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="flex items-center gap-3 font-display text-h2 text-sauge">
-        {Icon ? <Icon aria-hidden className="size-6 shrink-0 text-sauge" /> : null}
+      <h2 className="flex items-center gap-3 font-display text-h2 text-taupe">
+        {Icon ? <Icon aria-hidden className="size-6 shrink-0 text-icone" /> : null}
         {title}
       </h2>
       {children}

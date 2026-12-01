@@ -106,7 +106,7 @@ export default async function EspaceProfessionnellePage({
               {" "}
               <a
                 href={`${FEE_RETURN_PATH}?session_id=${encodeURIComponent(params.session_id)}`}
-                className="font-semibold text-sauge underline underline-offset-4"
+                className="font-semibold text-taupe underline underline-offset-4"
               >
                 {p.frais.actualiser}
               </a>

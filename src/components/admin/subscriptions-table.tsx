@@ -9,7 +9,7 @@ import { adminUserPath } from "@/lib/admin/paths"
 import { eurosFromCents } from "@/lib/paiements/rules"
 
 const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "short", timeZone: "Europe/Brussels" })
-const link = "font-semibold text-sauge underline underline-offset-4"
+const link = "font-semibold text-taupe underline underline-offset-4"
 
 /*
  * Every subscription, newest first (abonnements-back-office): the family,

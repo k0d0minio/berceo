@@ -78,7 +78,7 @@ export default async function PrioritePage({
       <p className="max-w-2xl text-intro text-taupe">{fill(r.priorite.message, { prenom: profile.firstName })}</p>
 
       <section className="flex max-w-4xl flex-col gap-4">
-        <h2 className="font-display text-h2 text-sauge">{r.priorite.choisir}</h2>
+        <h2 className="font-display text-h2 text-taupe">{r.priorite.choisir}</h2>
         {candidates.length === 0 ? (
           <EmptyState icon={LuneIcon} text={r.priorite.aucune} />
         ) : (
@@ -104,7 +104,7 @@ export default async function PrioritePage({
       </section>
 
       <section className="flex max-w-4xl flex-col gap-4">
-        <h2 className="font-display text-h2 text-sauge">{r.priorite.nouvelle}</h2>
+        <h2 className="font-display text-h2 text-taupe">{r.priorite.nouvelle}</h2>
         <div className="flex flex-wrap gap-3">
           <Button asChild>
             <Link href={`${NEW_REQUEST_PATH}?${pour}`}>{d.boutons.publier}</Link>

@@ -28,7 +28,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader title={t.title} intro={t.intro} ornaments={[EnvoiIcon, CoeursIcon]} />
-      <div className="bg-perle px-4 py-12 md:py-20">
+      <div className="motif-raye px-4 py-12 md:py-20">
         <div className="mx-auto max-w-2xl rounded-carte bg-blanc px-6 py-8 md:px-10 md:py-10">
           <ContactForm action={sendContact} />
         </div>

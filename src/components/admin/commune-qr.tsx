@@ -2,7 +2,7 @@ import { admin } from "@/content/admin"
 import { fill, words } from "@/content/locale"
 import { communeQrPath } from "@/lib/admin/commune-qr"
 
-const link = "text-corps font-semibold text-sauge underline underline-offset-4"
+const link = "text-corps font-semibold text-taupe underline underline-offset-4"
 
 /** The side of the code on the page, in CSS pixels. */
 const SIZE = 160
@@ -20,7 +20,7 @@ function CommuneQr({ commune, slug }: { commune: string; slug: string }) {
 
   return (
     <details data-slot="commune-qr">
-      <summary className="cursor-pointer text-legende font-semibold text-sauge">{t.afficher}</summary>
+      <summary className="cursor-pointer text-legende font-semibold text-taupe">{t.afficher}</summary>
       <div className="flex flex-col gap-3 pt-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- a private image made per request by the admin route, never optimised */}
         <img

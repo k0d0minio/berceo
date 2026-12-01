@@ -18,7 +18,7 @@ function FeeBlock({
       aria-labelledby="frais-inscription"
       className="flex max-w-2xl flex-col gap-4 rounded-carte bg-blanc px-6 py-6 md:px-8"
     >
-      <h2 id="frais-inscription" className="font-display text-h3 text-sauge">
+      <h2 id="frais-inscription" className="font-display text-h3 text-taupe">
         {words.titre}
       </h2>
       {words.texte.map((paragraph, i) => (

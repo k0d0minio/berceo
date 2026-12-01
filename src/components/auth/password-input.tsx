@@ -24,7 +24,7 @@ function PasswordInput({ className, ...props }: Omit<React.ComponentProps<typeof
         onClick={() => setVisible((v) => !v)}
         aria-label={visible ? t.masquerLibelle : t.afficherLibelle}
         aria-controls={props.id}
-        className="absolute inset-y-0 right-0 rounded-capsule px-6 text-legende font-semibold text-sauge underline focus-visible:outline-2 focus-visible:outline-sauge"
+        className="absolute inset-y-0 right-0 rounded-capsule px-6 text-legende font-semibold text-taupe underline focus-visible:outline-2 focus-visible:outline-sauge"
       >
         {visible ? t.masquer : t.afficher}
       </button>

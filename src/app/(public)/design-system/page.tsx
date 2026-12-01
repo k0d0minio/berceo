@@ -103,9 +103,9 @@ const swatchClass: Record<string, string> = {
 };
 
 const levelClass: Record<string, string> = {
-  h1: "font-display text-h1 text-sauge",
-  h2: "font-display text-h2 text-sauge",
-  nav: "font-display text-nav text-sauge",
+  h1: "font-display text-h1 text-taupe",
+  h2: "font-display text-h2 text-taupe",
+  nav: "font-display text-nav text-taupe",
   h3: "font-sans text-h3 font-bold",
   intro: "text-intro",
   corps: "text-corps",
@@ -129,7 +129,7 @@ const backgrounds = [
   {
     variant: "sauge",
     band: "bg-sauge",
-    hover: "border-beurre bg-beurre text-sauge [transform:scale(1.03)]",
+    hover: "border-beurre bg-beurre text-taupe [transform:scale(1.03)]",
   },
   {
     variant: "taupe",
@@ -153,7 +153,7 @@ function Section({
 }) {
   return (
     <section className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 md:px-8 md:py-16">
-      <h2 className="font-display text-h2 text-sauge">{title}</h2>
+      <h2 className="font-display text-h2 text-taupe">{title}</h2>
       {children}
     </section>
   );
@@ -168,7 +168,7 @@ export default function DesignSystemPage() {
   return (
     <>
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pt-12 md:px-8 md:pt-20">
-        <h1 className="font-display text-h1 text-sauge">{t.meta.title}</h1>
+        <h1 className="font-display text-h1 text-taupe">{t.meta.title}</h1>
         <p className="max-w-2xl text-intro">{t.intro}</p>
       </div>
 
@@ -232,12 +232,11 @@ export default function DesignSystemPage() {
       </Section>
 
       <Section title={t.cards.title}>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {(
             [
               { label: t.cards.onBlanc, band: "bg-blanc border border-perle", tone: "sauge", button: "sauge" },
               { label: t.cards.onSauge, band: "bg-sauge", tone: "blanc", button: "blanc" },
-              { label: t.cards.onPerle, band: "bg-perle", tone: "blanc", button: "blanc" },
             ] as const
           ).map((example) => (
             <div key={example.label} className="flex flex-col gap-3">
@@ -262,14 +261,14 @@ export default function DesignSystemPage() {
       </Section>
 
       <div className="mx-auto max-w-6xl px-4 pt-12 md:px-8 md:pt-16">
-        <h2 className="font-display text-h2 text-sauge">{t.striped.title}</h2>
+        <h2 className="font-display text-h2 text-taupe">{t.striped.title}</h2>
       </div>
       <div className="py-8">
         <StripedSection>
           <h3 className="font-display text-h2">{t.striped.blockTitle}</h3>
           <p className="text-intro">{c.professionnelles}</p>
-          {/* D-25: the text above names the professionals, so this CTA may say "gardienne". */}
-          <Button variant="taupe">{c.cta.trouverGardienne}</Button>
+          {/* D-25: the text above names the professionals, so this CTA may say "moonie". */}
+          <Button variant="taupe">{c.cta.trouverMoonie}</Button>
         </StripedSection>
       </div>
 
@@ -290,7 +289,7 @@ export default function DesignSystemPage() {
 
       <Section title={t.icons.title}>
         <p className="max-w-2xl text-corps">{t.icons.text}</p>
-        <div className="flex flex-wrap items-end gap-8 text-sauge">
+        <div className="flex flex-wrap items-end gap-8 text-icone">
           <MenuIcon aria-hidden className="size-6" />
           <CheckIcon aria-hidden className="size-6" />
           <HeartIcon aria-hidden className="size-8" />
@@ -358,9 +357,9 @@ export default function DesignSystemPage() {
 
         <Slide n="15" legend={e.legendes.blocTaupe}>
           <Card tone="taupe" className="items-start gap-5 px-6 md:px-16 md:py-12">
-            <h3 className="font-display text-h2 text-balance">{home.gardiennesDeLaNuit.title}</h3>
-            <p className="max-w-4xl">{home.gardiennesDeLaNuit.text}</p>
-            <Button variant="taupe">{home.gardiennesDeLaNuit.bouton}</Button>
+            <h3 className="font-display text-h2 text-balance">{home.moonies.title}</h3>
+            <p className="max-w-4xl">{home.moonies.text}</p>
+            <Button variant="taupe">{home.moonies.bouton}</Button>
           </Card>
         </Slide>
 

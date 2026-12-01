@@ -75,8 +75,8 @@ function MobileMenu({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               {/* The logomark of the mobile navigation (DA, JAM-300). */}
-              <BerceoLogomark className="h-10 w-auto text-sauge" />
-              <DialogPrimitive.Title className="font-display text-nav text-sauge">
+              <BerceoLogomark className="h-10 w-auto text-icone" />
+              <DialogPrimitive.Title className="font-display text-nav text-taupe">
                 {labels.title}
               </DialogPrimitive.Title>
             </div>
@@ -93,7 +93,7 @@ function MobileMenu({
                   <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-center gap-2 rounded-capsule px-4 py-3 font-display text-nav text-sauge transition-colors duration-200 ease-out hover:bg-beurre"
+                    className="flex items-center gap-2 rounded-capsule px-4 py-3 font-display text-nav text-taupe transition-colors duration-200 ease-out hover:bg-beurre"
                   >
                     {link.label}
                     {link.badge && link.badge.count > 0 ? <Badge {...link.badge} /> : null}

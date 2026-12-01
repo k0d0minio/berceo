@@ -46,7 +46,7 @@ function errorText(error: ProfileError | undefined): string | undefined {
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-h3 font-bold text-sauge">{children}</h2>
+  return <h2 className="text-h3 font-bold text-taupe">{children}</h2>
 }
 
 function ProfileForm({

@@ -15,7 +15,6 @@ import { avis } from "@/content/avis";
 import { gardes } from "@/content/gardes";
 import { fill, words } from "@/content/locale";
 import { messagerie } from "@/content/messagerie";
-import { paiement } from "@/content/paiement";
 import { reservations } from "@/content/reservations";
 import { familyMay } from "@/lib/abonnements/rules";
 import { isSubscribed } from "@/lib/abonnements/subscriptions";
@@ -24,28 +23,23 @@ import { withQuery } from "@/lib/auth/routing";
 import { familyRatingPath } from "@/lib/avis/paths";
 import { ratingsGiven } from "@/lib/avis/ratings";
 import { canRate } from "@/lib/avis/rules";
-import { gardeCredits } from "@/lib/credits/credits";
 import { conversationOfBooking } from "@/lib/messagerie/conversations";
 import { conversationPath } from "@/lib/messagerie/paths";
 import { cardTitle, childrenLine, feedingLine, formatDate, formatTime } from "@/lib/demandes/format";
 import { brusselsNow } from "@/lib/demandes/rules";
 import { familyRequestPath } from "@/lib/demandes/paths";
 import { liveRequestOn } from "@/lib/demandes/requests";
-import { gardeFee } from "@/lib/gardes/gardes";
-import { eurosFromCents } from "@/lib/paiements/rules";
-import { cancelledLine, disputeLine, feeText, reasonLine } from "@/lib/gardes/format";
+import { cancelledLine, disputeLine, reasonLine } from "@/lib/gardes/format";
 import {
   canCancel,
   canContest,
   canReportAbsence,
   canRepublish,
   gardeState,
-  isLateCancellation,
 } from "@/lib/gardes/rules";
 import { familyBooking } from "@/lib/reservations/bookings";
 import { extraHourLine, professionLabel, rateLine, recapNight } from "@/lib/reservations/format";
 import { isAdapted, requestedStart } from "@/lib/reservations/rules";
-import { cancellationDelayHours } from "@/lib/settings";
 import {
   FAMILY_BOOKINGS_PATH,
   familyBookingPath,
@@ -97,15 +91,12 @@ export const dynamic = "force-dynamic";
  * family's booking, like an unknown one, is not found.
  *
  * The garde's life (cycle-de-garde-et-annulation): its state (D-109);
- * « Annuler la garde » until the start hour (D-105), its dialog saying what the
- * founders' table does with her fee at this moment (annulations-table);
+ * « Annuler la garde » until the start hour (D-105);
  * « Signaler une absence » from it until 24 hours after the night (D-106);
  * « Contester ce signalement » for 24 hours after the professional reported
- * her absent; once cancelled, who and when, the litige, the fee line (D-2: the
- * credit, the fee kept, the litige or the refund), and « Republier ma
+ * her absent; once cancelled, who and when, the litige, and « Republier ma
  * demande » until the night starts, or a link to her live request that night
- * (D-107). The récapitulatif names the fee and the part her Berceo credit
- * paid (credits-au-paiement).
+ * (D-107). No line names a fee (JAM-623).
  *
  * The rating (avis-etoiles): « Laisser un avis » while she may rate it, then
  * the stars she gave, never the professional's rating of her (D-117).
@@ -157,12 +148,7 @@ export default async function ReservationPage({
   const state = gardeState(facts, now);
   const republishable = canRepublish(facts, now);
   const cancellable = canCancel(facts, now);
-  const ended = booking.garde.status === "annulee";
-  const [fee, liveCredit, delay, liveRequest, given, subscribed] = await Promise.all([
-    // The fee and its credit part show on the récapitulatif (credits-au-paiement); once cancelled, its fate too.
-    gardeFee(booking.id),
-    ended ? gardeCredits([booking.id]) : Promise.resolve(null),
-    cancellable ? cancellationDelayHours() : Promise.resolve(null),
+  const [liveRequest, given, subscribed] = await Promise.all([
     republishable ? liveRequestOn(user.id, request.nightDate) : Promise.resolve(null),
     ratingsGiven("famille", [booking.id]),
     isSubscribed(user.id, now),
@@ -172,21 +158,7 @@ export default async function ReservationPage({
   const cancelled = cancelledLine(booking.garde, "famille", professional.firstName);
   const reason = reasonLine(booking.garde);
   const dispute = disputeLine(booking.garde);
-  const feeLine = feeText(booking.garde, ended ? (fee?.status ?? null) : null, liveCredit?.get(booking.id) ?? null, "famille");
-  const p = words(paiement).recapitulatif;
-  const euros = (cents: number) => fill(p.montant, { montant: eurosFromCents(cents) });
-  // A booking made before the fee existed has none, and no line.
-  const feeRows: [string, string][] = fee
-    ? [
-        [p.frais, euros(fee.amountCents)],
-        ...(fee.creditCents > 0 ? [[p.credit, euros(fee.creditCents)] as [string, string]] : []),
-      ]
-    : [];
-  // Within the founders' delay her fee stays at Berceo; before it, it becomes a credit (annulations-table).
-  const cancelDescription =
-    delay !== null && isLateCancellation(facts, now, delay)
-      ? fill(g.annulation.descriptionFamilleTardive, { prenom: professional.firstName, heures: String(delay) })
-      : fill(g.annulation.descriptionFamille, { prenom: professional.firstName });
+  const cancelDescription = fill(g.annulation.descriptionFamille, { prenom: professional.firstName });
 
   return (
     <SpaceShell user={user} title={t.recapitulatif.titre}>
@@ -195,12 +167,12 @@ export default async function ReservationPage({
         <GardeStateMark state={state} />
         <div className="flex items-center gap-4">
           <ProfessionalPhoto photoId={professional.photoId} prenom={professional.firstName} className="size-16" />
-          <h2 className="text-h3 font-bold text-sauge">
+          <h2 className="text-h3 font-bold text-taupe">
             {cardTitle(request.communeIns, request.locality)}
           </h2>
         </div>
         <dl className="flex flex-col gap-3">
-          {[...rows, ...feeRows].map(([label, value]) => (
+          {rows.map(([label, value]) => (
             <div key={label} className="flex flex-wrap justify-between gap-x-4">
               <dt className="text-corps font-semibold text-taupe">{label}</dt>
               <dd className="text-corps text-taupe">{value}</dd>
@@ -223,7 +195,6 @@ export default async function ReservationPage({
         {cancelled ? <p className="text-corps font-semibold text-taupe">{cancelled}</p> : null}
         {reason ? <p className="text-corps text-taupe">{reason}</p> : null}
         {dispute ? <p className="text-corps font-semibold text-taupe">{dispute}</p> : null}
-        {feeLine ? <p className="text-corps text-taupe">{feeLine}</p> : null}
       </article>
       {myRating ? (
         <GivenRating

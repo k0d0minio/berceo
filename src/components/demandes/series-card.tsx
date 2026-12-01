@@ -111,7 +111,7 @@ function SeriesCard({
             {href ? (
               <Link
                 href={href}
-                className="w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4"
+                className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
               >
                 {linkLabel ?? t.serie.voir}
               </Link>

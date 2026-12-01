@@ -3,10 +3,8 @@ import { describe, expect, it } from "vitest";
 import { paymentStatusEnum } from "@/db/schema";
 
 import {
-  checkoutExpiry,
   effectiveStatus,
   eurosFromCents,
-  feeCents,
   isRefundable,
   isSessionId,
   isToRefundFilter,
@@ -16,41 +14,22 @@ import {
 } from "./rules";
 
 /*
- * Spec (frais-de-service): the fee is 3 % of the answer's rate, exact, 3,00 €
- * to 9,00 € (D-99); a Checkout lasts 30 minutes and an open one past its
- * expiry reads as expired (D-92); a refund takes a paid fee only, once, and a
- * refund Stripe reports is recorded as the dashboard's or as failed (D-101,
- * D-94).
+ * Spec (frais-de-service, JAM-623): the family pays no fee since JAM-623. For
+ * a fee paid before it: an open Checkout past its expiry reads as expired
+ * (D-92); a refund takes a paid fee only, once, and a refund Stripe reports is
+ * recorded as the dashboard's or as failed (D-101, D-94).
  */
 
-describe("the amount (D-99)", () => {
-  it("is 3 % of the rate, in cents, never rounded", () => {
-    expect(feeCents(100)).toBe(300);
-    expect(feeCents(137)).toBe(411);
-    expect(feeCents(300)).toBe(900);
-  });
-
+describe("an amount in euros", () => {
   it("reads the French way, with the cents", () => {
-    expect(eurosFromCents(feeCents(137))).toBe("4,11");
-    expect(eurosFromCents(feeCents(100))).toBe("3,00");
-    expect(eurosFromCents(feeCents(300))).toBe("9,00");
-    expect(eurosFromCents(feeCents(150))).toBe("4,50");
-    expect(eurosFromCents(feeCents(450))).toBe("13,50");
-  });
-
-  it("refuses a rate under 100 €, or not whole, and has no ceiling (profil-tarifs)", () => {
-    expect(() => feeCents(99)).toThrow(RangeError);
-    expect(() => feeCents(150.5)).toThrow(RangeError);
-    expect(feeCents(1200)).toBe(3600);
+    expect(eurosFromCents(411)).toBe("4,11");
+    expect(eurosFromCents(300)).toBe("3,00");
+    expect(eurosFromCents(1350)).toBe("13,50");
   });
 });
 
 describe("an open Checkout (D-92)", () => {
   const now = new Date("2026-10-01T20:00:00Z");
-
-  it("lasts at least Stripe's 30 minutes", () => {
-    expect(checkoutExpiry(now).getTime() - now.getTime()).toBeGreaterThanOrEqual(30 * 60_000);
-  });
 
   it("reads as expired once its expiry has passed", () => {
     const expiresAt = new Date("2026-10-01T19:59:00Z");

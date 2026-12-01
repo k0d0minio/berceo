@@ -19,7 +19,6 @@ import { fill, words } from "@/content/locale";
 import { messagerie } from "@/content/messagerie";
 import { reservations } from "@/content/reservations";
 import { familyMay } from "@/lib/abonnements/rules";
-import { creditShares } from "@/lib/credits/credits";
 import { formatDate, nightLine } from "@/lib/demandes/format";
 import { FAMILY_REQUESTS_PATH, familyRequestPath } from "@/lib/demandes/paths";
 import { ownSeriesNights, type OwnRequest } from "@/lib/demandes/requests";
@@ -28,8 +27,6 @@ import { PROFILE_PATH } from "@/lib/famille/paths";
 import { requestHasAddress } from "@/lib/famille/request-address";
 import { conversationsOfAnswers } from "@/lib/messagerie/conversations";
 import { conversationPath } from "@/lib/messagerie/paths";
-import { seriesFeeRecap } from "@/lib/paiements/format";
-import { feeCents } from "@/lib/paiements/rules";
 import { answersEver, familySeriesAnswers, pendingCounts } from "@/lib/reservations/answers";
 import { bookingOfRequest } from "@/lib/reservations/bookings";
 import { adaptedLines, extraHourLine, professionLabel, rateLine, recapNight } from "@/lib/reservations/format";
@@ -46,8 +43,8 @@ const m = words(messagerie);
 /*
  * A regular request answered as one (JAM-302): every night in one card, then
  * « Les professionnelles qui ont répondu à votre demande », each one for all
- * the open nights, with « Accepter et réserver » for all of them at once and
- * one service fee (Q1). « Modifier ma demande » until a professional answers
+ * the open nights, with « Accepter et réserver » for all of them at once, with
+ * no service fee (Q1, JAM-623). « Modifier ma demande » until a professional answers
  * any night (Q4), « Annuler toutes les nuits » while a night is open.
  * « Republier ma demande » while an answer waits on an open night and no night
  * is booked (JAM-353): it declines each waiting answer of each open night and
@@ -57,7 +54,7 @@ const m = words(messagerie);
  * that proposes a different start for a night (JAM-306) names each such night
  * with the start asked for, the start proposed and the new end; its
  * récapitulatif gives the hours of the answer and asks the family to accept
- * them before the payment.
+ * them before the booking.
  */
 export async function SeriesRequest({
   userId,
@@ -89,19 +86,10 @@ export async function SeriesRequest({
   const waiting = openNights.reduce((sum, night) => sum + (pending.get(night.id) ?? 0), 0);
   const republishable = canRepublishSeries(nights, waiting, now);
   const mayRepublish = familyMay("publier", { subscribed });
-  const [conversationIds, shares] = await Promise.all([
-    conversationsOfAnswers(
-      userId,
-      answers.flatMap((answer) => answer.nights.map((night) => night.applicationId)),
-    ),
-    mayBook && hasAddress
-      ? creditShares(
-          userId,
-          answers.map((answer) => answer.nights.reduce((sum, night) => sum + feeCents(night.nightRateEur), 0)),
-          now,
-        )
-      : Promise.resolve(new Map<number, number>()),
-  ]);
+  const conversationIds = await conversationsOfAnswers(
+    userId,
+    answers.flatMap((answer) => answer.nights.map((night) => night.applicationId)),
+  );
   const first = openNights.at(0) ?? nights.at(0) ?? request;
   // Each night has its own start and extra hours (JAM-303). When they are the same, the summary
   // says them once. When they differ, each night's line carries its own hours and its end.
@@ -145,7 +133,7 @@ export async function SeriesRequest({
 
       {open ? (
         <section className="flex max-w-4xl flex-col gap-4">
-          <h2 className="font-display text-h2 text-sauge">{r.famille.reponsesTitre}</h2>
+          <h2 className="font-display text-h2 text-taupe">{r.famille.reponsesTitre}</h2>
           {answers.length === 0 ? (
             <EmptyState icon={MobileIcon} text={r.famille.aucuneReponse} />
           ) : (
@@ -163,7 +151,6 @@ export async function SeriesRequest({
               <CardField>
                 <ul className="grid gap-6 md:grid-cols-2">
                   {answers.map((answer) => {
-                    const total = answer.nights.reduce((sum, item) => sum + feeCents(item.nightRateEur), 0);
                     const adaptedTimes = adaptedLines(adaptedNights(answer.nights), true);
                     const conversationId = answer.nights
                       .map((item) => conversationIds.get(item.applicationId))
@@ -174,7 +161,7 @@ export async function SeriesRequest({
                           <div className="flex items-center gap-4">
                             <ProfessionalPhoto photoId={answer.photoId} prenom={answer.firstName} className="size-16" />
                             <div className="flex flex-col gap-1">
-                              <h3 className="text-h3 font-bold text-sauge">{answer.firstName}</h3>
+                              <h3 className="text-h3 font-bold text-taupe">{answer.firstName}</h3>
                               <p className="text-corps text-taupe">{professionLabel(answer.profession)}</p>
                             </div>
                           </div>
@@ -182,9 +169,9 @@ export async function SeriesRequest({
                           <div className="flex items-start gap-3 text-corps">
                             <EuroIcon aria-hidden className="mt-0.5 size-6 shrink-0 text-taupe" />
                             <div className="flex min-w-0 flex-col">
-                              <p className="font-semibold text-sauge">{rateLine(answer.nightRateEur)}</p>
+                              <p className="font-semibold text-taupe">{rateLine(answer.nightRateEur)}</p>
                               {answer.extraHourRateEur ? (
-                                <p className="font-semibold text-sauge">{extraHourLine(answer.extraHourRateEur)}</p>
+                                <p className="font-semibold text-taupe">{extraHourLine(answer.extraHourRateEur)}</p>
                               ) : null}
                             </div>
                           </div>
@@ -194,7 +181,7 @@ export async function SeriesRequest({
                               <Link
                                 href={conversationPath("famille", conversationId)}
                                 prefetch={false}
-                                className="w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4"
+                                className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
                               >
                                 {fill(m.liens.ecrire, { prenom: answer.firstName })}
                               </Link>
@@ -214,10 +201,6 @@ export async function SeriesRequest({
                                   tarifHeure: answer.extraHourRateEur
                                     ? extraHourLine(answer.extraHourRateEur)
                                     : undefined,
-                                  ...seriesFeeRecap(
-                                    answer.nights.map((item) => item.nightRateEur),
-                                    shares.get(total) ?? 0,
-                                  ),
                                 }}
                                 onAccept={acceptSeriesAction.bind(
                                   null,

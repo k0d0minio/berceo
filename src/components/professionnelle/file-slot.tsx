@@ -141,7 +141,7 @@ function FileSlot({
                 href={`/api/fichiers/${file.id}`}
                 target="_blank"
                 rel="noopener"
-                className="text-sauge underline"
+                className="text-taupe underline"
               >
                 {t.justificatifs.voir}
               </a>
@@ -174,7 +174,7 @@ function FileSlot({
         <label
           htmlFor={id}
           aria-hidden
-          className="inline-flex min-h-12 w-fit cursor-pointer items-center justify-center rounded-capsule border border-solid border-sauge bg-blanc px-7 text-bouton font-semibold text-sauge transition-[background-color,color] duration-200 ease-out peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sauge peer-disabled:cursor-default peer-disabled:opacity-50 peer-aria-invalid:border-destructive hover:bg-sauge hover:text-blanc"
+          className="inline-flex min-h-12 w-fit cursor-pointer items-center justify-center rounded-capsule border border-solid border-sauge bg-blanc px-7 text-bouton font-semibold text-taupe transition-[background-color,color] duration-200 ease-out peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sauge peer-disabled:cursor-default peer-disabled:opacity-50 peer-aria-invalid:border-destructive hover:bg-sauge hover:text-blanc"
         >
           {busy
             ? t.justificatifs.envoiEnCours

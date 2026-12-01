@@ -3,7 +3,6 @@ import Link from "next/link";
 import type * as React from "react";
 
 import { BebeIcon, CalendrierIcon, LieuIcon, LuneIcon, type IconComponent } from "@/components/berceo-icons";
-import { CreditsBlock } from "@/components/credits/credits-block";
 import { GardeStateMark } from "@/components/gardes/garde-state";
 import { EuroIcon } from "@/components/icons";
 import { ProfessionalPhoto } from "@/components/reservations/professional-photo";
@@ -18,7 +17,6 @@ import { requireAccess } from "@/lib/auth/guard";
 import { familyRatingPath } from "@/lib/avis/paths";
 import { ratingsGiven } from "@/lib/avis/ratings";
 import { canRate } from "@/lib/avis/rules";
-import { familyCredits } from "@/lib/credits/credits";
 import { cardTitle, childrenLine, nightLine, placeLine } from "@/lib/demandes/format";
 import { hasNightStarted } from "@/lib/demandes/rules";
 import { gardeState } from "@/lib/gardes/rules";
@@ -35,7 +33,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-const link = "w-fit rounded-md text-corps font-semibold text-sauge underline underline-offset-4";
+const link = "w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4";
 
 /** One fact of a booking card: an icon of 24 px in taupe, then its line, as the request card does. */
 function Fact({ icon: Icon, children }: { icon: IconComponent; children: React.ReactNode }) {
@@ -67,7 +65,7 @@ function List({
   if (items.length === 0) return null;
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-display text-h2 text-sauge">{title}</h2>
+      <h2 className="font-display text-h2 text-taupe">{title}</h2>
       <CardField className="max-w-4xl">
         <ul className="grid gap-6 md:grid-cols-2">
           {items.map(({ id, request, professional, garde, nightRateEur }) => (
@@ -80,7 +78,7 @@ function List({
                 <div className="flex items-center gap-4">
                   <ProfessionalPhoto photoId={professional.photoId} prenom={professional.firstName} className="size-14" />
                   <div className="flex min-w-0 flex-col gap-1">
-                    <p className="text-corps font-bold break-words text-sauge">{professional.firstName}</p>
+                    <p className="text-corps font-bold break-words text-taupe">{professional.firstName}</p>
                     <p className="text-corps text-taupe">{professionLabel(professional.profession)}</p>
                   </div>
                 </div>
@@ -99,7 +97,7 @@ function List({
                     {childrenLine(request.childAges)}
                   </Fact>
                   <Fact icon={EuroIcon}>
-                    <span className="font-semibold text-sauge">{rateLine(nightRateEur)}</span>
+                    <span className="font-semibold text-taupe">{rateLine(nightRateEur)}</span>
                   </Fact>
                 </ul>
                 {canRate({ ...request, status: garde.status }, rated.has(id), now) ? (
@@ -127,13 +125,12 @@ function List({
  * ones, latest first, each with its state (D-109). This is where she finds the professionals she already
  * booked and sends them a new request in priority (cahier des charges D-07,
  * « Contact récurrent »), and « Laisser un avis » on a terminée garde she has
- * not rated, for 14 days (avis-etoiles, D-117). « Mes crédits » under the
- * intro shows her balance and each Berceo credit with its expiry (credits-registre).
+ * not rated, for 14 days (avis-etoiles, D-117).
  */
 export default async function ReservationsPage() {
   const user = await requireAccess(FAMILY_BOOKINGS_PATH);
   const now = new Date();
-  const [all, wallet] = await Promise.all([familyBookings(user.id), familyCredits(user.id, now)]);
+  const all = await familyBookings(user.id);
   const started = (b: FamilyBooking) => hasNightStarted(b.request.nightDate, b.request.startTime, now);
   const coming = all.filter((b) => !started(b));
   const past = all.filter(started).reverse();
@@ -142,7 +139,6 @@ export default async function ReservationsPage() {
   return (
     <SpaceShell user={user} title={t.reservationsFamille.titre}>
       <p className="max-w-2xl text-intro text-taupe">{t.reservationsFamille.intro}</p>
-      <CreditsBlock list={wallet.list} balanceCents={wallet.balanceCents} />
       {all.length === 0 ? <EmptyState icon={LuneIcon} text={t.reservationsFamille.vide} /> : null}
       <List title={t.reservationsFamille.aVenir} items={coming} rated={rated} now={now} />
       <List title={t.reservationsFamille.passees} items={past} rated={rated} now={now} />

@@ -8,7 +8,6 @@ import {
   bookingProfessionalEmail,
   complementRequestedEmail,
   contactEmail,
-  creditGrantedEmail,
   escapeHtml,
   gardeCancelledByBerceoFamilyEmail,
   gardeCancelledByBerceoProfessionalEmail,
@@ -131,7 +130,6 @@ const all: [string, RenderedEmail][] = [
       prenom: "Julie",
       professionnelle: "Emma",
       date: "30/09/2026",
-      credited: true,
       url: `${SITE}/b`,
     }),
   ],
@@ -142,7 +140,6 @@ const all: [string, RenderedEmail][] = [
       prenom: "Julie",
       professionnelle: "Emma",
       date: "30/09/2026",
-      credited: true,
       republish: true,
       url: `${SITE}/b`,
     }),
@@ -150,17 +147,6 @@ const all: [string, RenderedEmail][] = [
   [
     "garde cancelled by Berceo (professional)",
     gardeCancelledByBerceoProfessionalEmail({ siteUrl: SITE, prenom: "Julie", prenomFamille: "Sophie", date: "30/09/2026", url: `${SITE}/g` }),
-  ],
-  [
-    "credit granted",
-    creditGrantedEmail({
-      siteUrl: SITE,
-      prenom: "Julie",
-      montant: "4,50 €",
-      date: "30/09/2026",
-      expiration: "19/11/2028",
-      url: `${SITE}/espace/famille`,
-    }),
   ],
   ["absence reported", absenceReportedEmail({ siteUrl: SITE, prenom: "Julie", auteur: "Emma", date: "30/09/2026", url: `${SITE}/b` })],
   [
@@ -462,7 +448,7 @@ describe("the fee's refund e-mail (frais-de-service, D-103)", () => {
     const email = refundFamilyEmail({ siteUrl: SITE, prenom: "Julie", date: "30/09/2026", montant: "4,11 €", url: `${SITE}/d` });
     expect(email.subject).toBe("Votre garde du 30/09/2026 n'a pas pu être confirmée");
     expect(email.text).toContain("La garde du 30/09/2026 n'a donc pas pu être réservée.");
-    expect(email.text).toContain("Les frais de service de 4,11 € vous sont intégralement remboursés.");
+    expect(email.text).toContain("La somme de 4,11 € vous est intégralement remboursée.");
     expect(email.text).toContain(`Voir ma demande : ${SITE}/d`);
   });
 
@@ -475,7 +461,7 @@ describe("the fee's refund e-mail (frais-de-service, D-103)", () => {
       credit: "2,00 €",
       url: `${SITE}/d`,
     });
-    expect(email.text).toContain("Les frais de service de 2,50 € vous sont intégralement remboursés.");
+    expect(email.text).toContain("La somme de 2,50 € vous est intégralement remboursée.");
     expect(email.text).toContain("La part réglée avec votre crédit Berceo, 2,00 €, revient à votre crédit.");
   });
 
@@ -488,28 +474,18 @@ describe("the fee's refund e-mail (frais-de-service, D-103)", () => {
       credit: "4,50 €",
       url: `${SITE}/d`,
     });
-    expect(email.text).not.toContain("intégralement remboursés");
+    expect(email.text).not.toContain("intégralement remboursée");
     expect(email.text).toContain("La part réglée avec votre crédit Berceo, 4,50 €, revient à votre crédit.");
   });
 });
 
-describe("the booking e-mail names the credit (credits-au-paiement)", () => {
+describe("the booking e-mail names no fee (JAM-623)", () => {
   const base = { siteUrl: SITE, prenom: "Julie", professionnelle: "Emma", date: "30/09/2026", heure: "20h00", url: `${SITE}/b` };
 
-  it("names the credit part and the rest Stripe took", () => {
-    const email = bookingFamilyEmail({ ...base, credit: { montant: "4,50 €", credit: "2,00 €", reste: "2,50 €" } });
-    expect(email.text).toContain(
-      "Vos frais de service de 4,50 € sont réglés : 2,00 € avec votre crédit Berceo et 2,50 € par Stripe.",
-    );
-  });
-
-  it("says the credit paid the whole fee", () => {
-    const email = bookingFamilyEmail({ ...base, credit: { montant: "4,50 €", credit: "4,50 €", reste: null } });
-    expect(email.text).toContain("Vos frais de service de 4,50 € sont réglés avec votre crédit Berceo.");
-  });
-
-  it("says nothing about a credit when none paid", () => {
-    expect(bookingFamilyEmail(base).text).not.toContain("crédit Berceo");
+  it("says nothing about a service fee or a credit", () => {
+    const text = bookingFamilyEmail(base).text;
+    expect(text).not.toContain("frais de service");
+    expect(text).not.toContain("crédit Berceo");
   });
 });
 
@@ -553,15 +529,13 @@ describe("the garde's e-mails (cycle-de-garde-et-annulation)", () => {
     expect(email.text).toContain(`Voir mes gardes : ${SITE}/g`);
   });
 
-  it("tells the family the professional cancelled, and names the credit her fee became", () => {
+  it("tells the family the professional cancelled, with no fee and no credit (JAM-623)", () => {
     const input = { siteUrl: SITE, prenom: "Julie", professionnelle: "Emma", date: "30/09/2026", url: `${SITE}/b` };
-    const credited = gardeCancelledByProfessionalEmail({ ...input, credited: true });
-    expect(credited.subject).toBe("Votre garde du 30/09/2026 est annulée");
-    expect(credited.text).toContain("Emma a annulé la garde du 30/09/2026.");
-    expect(credited.text).toContain("sont devenus un crédit Berceo, valable 24 mois");
-    expect(credited.text).toContain("republier votre demande");
-    expect(credited.text).not.toMatch(/rembours/);
-    expect(gardeCancelledByProfessionalEmail({ ...input, credited: false }).text).not.toMatch(/crédit|rembours/);
+    const email = gardeCancelledByProfessionalEmail(input);
+    expect(email.subject).toBe("Votre garde du 30/09/2026 est annulée");
+    expect(email.text).toContain("Emma a annulé la garde du 30/09/2026.");
+    expect(email.text).toContain("republier votre demande");
+    expect(email.text).not.toMatch(/crédit|frais|rembours/);
   });
 
   it("tells the absent side who reported the absence, for which night", () => {
@@ -676,7 +650,7 @@ describe("the failed renewal (abonnements-espace-echec-paiement)", () => {
   });
 });
 
-describe("the founders' cancellation and credit e-mails (annulations-back-office)", () => {
+describe("the founders' cancellation e-mails (annulations-back-office)", () => {
   const family = {
     siteUrl: SITE,
     prenom: "Julie",
@@ -685,17 +659,17 @@ describe("the founders' cancellation and credit e-mails (annulations-back-office
     url: `${SITE}/b`,
   };
 
-  it("tells the family Berceo cancelled, names her credit, and leads to her booking", () => {
-    const email = gardeCancelledByBerceoFamilyEmail({ ...family, credited: true, republish: true });
+  it("tells the family Berceo cancelled, with no credit, and leads to her booking", () => {
+    const email = gardeCancelledByBerceoFamilyEmail({ ...family, republish: true });
     expect(email.subject).toBe("Votre garde du 30/09/2026 est annulée");
     expect(email.text).toContain("L'équipe Berceo a annulé votre garde du 30/09/2026 avec Emma.");
-    expect(email.text).toContain("sont devenus un crédit Berceo, valable 24 mois");
+    expect(email.text).not.toMatch(/crédit|frais/);
     expect(email.text).toContain("republier votre demande");
     expect(email.text).toContain(`Voir ma réservation : ${SITE}/b`);
   });
 
-  it("names no credit without one, and no republishing once the night has started", () => {
-    const email = gardeCancelledByBerceoFamilyEmail({ ...family, credited: false, republish: false });
+  it("names no republishing once the night has started", () => {
+    const email = gardeCancelledByBerceoFamilyEmail({ ...family, republish: false });
     expect(email.text).not.toMatch(/crédit|republier|rembours/);
   });
 
@@ -711,21 +685,6 @@ describe("the founders' cancellation and credit e-mails (annulations-back-office
     expect(email.text).toContain("L'équipe Berceo a annulé la garde du 30/09/2026 chez Julie.");
     expect(email.text).toContain("Vous n'êtes plus attendue cette nuit-là.");
     expect(email.text).not.toMatch(/crédit/);
-  });
-
-  it("offers the family her credit: the amount, the night, the expiry and a link to her credits", () => {
-    const email = creditGrantedEmail({
-      siteUrl: SITE,
-      prenom: "Julie",
-      montant: "4,50 €",
-      date: "30/09/2026",
-      expiration: "19/11/2028",
-      url: `${SITE}/espace/famille`,
-    });
-    expect(email.subject).toBe("Un crédit Berceo vous est offert");
-    expect(email.text).toContain("L'équipe Berceo vous offre un crédit de 4,50 € pour votre garde du 30/09/2026.");
-    expect(email.text).toContain("valable jusqu'au 19/11/2028");
-    expect(email.text).toContain(`Voir mes crédits : ${SITE}/espace/famille`);
   });
 });
 

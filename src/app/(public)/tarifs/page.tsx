@@ -23,19 +23,16 @@ export const metadata = pageMetadata(t.meta, c.pages.tarifs.href);
  * The one-night plan first (feedback round 2, JAM-304), then the four family
  * subscriptions in the devis' order, each longer than a month with its price
  * per month (JAM-581), then the professional's
- * night rate from 130 €, paid to her directly, and the 3 % fee with its
- * refund rule (feedback round 1, D-1, D-2). Three cards to a row at most: five
- * in one row are too narrow for a price at the H2 size (JAM-461).
+ * night rate from 130 €, paid to her directly (feedback round 1, D-1). No
+ * service fee: the subscriptions are enough (JAM-623). Three cards to a row at
+ * most: five in one row are too narrow for a price at the H2 size (JAM-461).
  */
 export default function TarifsPage() {
   const cards = [
     { ...a.uneNuit, parMois: null },
     ...PLANS.map((plan) => ({ ...planWords(plan), parMois: monthlyLine(plan) })),
   ];
-  const blocks = [
-    { title: t.tarif.title, paragraphs: t.tarif.paragraphs },
-    { title: t.frais.title, paragraphs: t.frais.paragraphs },
-  ];
+  const blocks = [{ title: t.tarif.title, paragraphs: t.tarif.paragraphs }];
 
   return (
     <>
@@ -45,7 +42,7 @@ export default function TarifsPage() {
         ornaments={[LuneIcon, CoeursIcon]}
       />
 
-      <VitrineSection title={t.abonnements.title} tone="perle">
+      <VitrineSection title={t.abonnements.title}>
         <div className="flex max-w-3xl flex-col gap-4 text-taupe">
           {t.abonnements.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
@@ -54,15 +51,15 @@ export default function TarifsPage() {
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((plan) => (
             <li key={plan.name}>
-              <Card className="h-full">
+              <Card tone="sauge" className="h-full">
                 <CardHeader>
-                  <h3 className="text-h3 font-bold text-sauge">
+                  <h3 className="text-h3 font-bold">
                     {plan.name}
                   </h3>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-2">
                   <p>{plan.duree}</p>
-                  <p className="font-display text-h2 whitespace-nowrap text-sauge">
+                  <p className="font-display text-h2 whitespace-nowrap">
                     {plan.prix}
                   </p>
                   {plan.parMois ? <p>{plan.parMois}</p> : null}
@@ -72,11 +69,11 @@ export default function TarifsPage() {
           ))}
         </ul>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid max-w-3xl gap-6">
           {blocks.map((block) => (
-            <Card key={block.title}>
+            <Card key={block.title} tone="sauge">
               <CardHeader>
-                <h2 className="text-h3 font-bold text-sauge">
+                <h2 className="text-h3 font-bold">
                   {block.title}
                 </h2>
               </CardHeader>
@@ -89,14 +86,14 @@ export default function TarifsPage() {
           ))}
         </div>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-          <Button asChild variant="sauge" className="self-start">
+          <Button asChild variant="blanc" className="self-start">
             <Link href={c.pages.inscriptionFamille.href}>
               {c.cta.trouverProfessionnelle}
             </Link>
           </Button>
           <Link
             href={c.pages.faq.href}
-            className="font-semibold text-sauge underline underline-offset-4"
+            className="font-semibold text-taupe underline underline-offset-4"
           >
             {t.faq}
           </Link>

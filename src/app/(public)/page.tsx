@@ -76,7 +76,7 @@ export default function AccueilPage() {
           {t.premier.connexion.question}{" "}
           <Link
             href={SIGN_IN_PATH}
-            className="rounded-md font-semibold text-sauge underline underline-offset-4"
+            className="rounded-md font-semibold text-taupe underline underline-offset-4"
           >
             {t.premier.connexion.lien}
           </Link>
@@ -87,12 +87,12 @@ export default function AccueilPage() {
       <VitrineSection className="pt-6 md:pt-8">
         <Card tone="taupe" className="items-start gap-5 px-6 md:px-16 md:py-12">
           <h2 className="font-display text-h2 text-balance max-md:text-[1.625rem]">
-            {t.gardiennesDeLaNuit.title}
+            {t.moonies.title}
           </h2>
-          <p className="max-w-4xl">{t.gardiennesDeLaNuit.text}</p>
+          <p className="max-w-4xl">{t.moonies.text}</p>
           <Button asChild variant="taupe">
             <Link href={c.pages.commentCaMarche.href}>
-              {t.gardiennesDeLaNuit.bouton}
+              {t.moonies.bouton}
             </Link>
           </Button>
         </Card>
@@ -120,7 +120,7 @@ export default function AccueilPage() {
         </div>
       </section>
 
-      <VitrineSection title={t.etapes.title} tone="perle">
+      <VitrineSection title={t.etapes.title}>
         <StepList
           steps={t.etapes.steps}
           icons={[DocumentIcon, CoeursIcon, LuneIcon]}
@@ -129,7 +129,7 @@ export default function AccueilPage() {
           <li>
             <Link
               href={c.pages.commentCaMarche.href}
-              className="font-semibold text-sauge underline underline-offset-4"
+              className="font-semibold text-taupe underline underline-offset-4"
             >
               {t.etapes.liens.commentCaMarche}
             </Link>
@@ -137,7 +137,7 @@ export default function AccueilPage() {
           <li>
             <Link
               href={c.pages.tarifs.href}
-              className="font-semibold text-sauge underline underline-offset-4"
+              className="font-semibold text-taupe underline underline-offset-4"
             >
               {t.etapes.liens.tarifs}
             </Link>

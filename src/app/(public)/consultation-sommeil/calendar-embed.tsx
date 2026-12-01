@@ -85,17 +85,17 @@ export function CalendarEmbed({
           ref={confirmation}
           tabIndex={-1}
           role="status"
-          className="flex scroll-mt-24 flex-col gap-4 rounded-carte bg-perle p-6 text-taupe md:p-8"
+          className="flex scroll-mt-24 flex-col gap-4 rounded-carte bg-sauge p-6 text-blanc [--ring:var(--blanc)] md:p-8"
         >
           <h3 className="font-sans text-h3 font-bold text-balance">{labels.confirme.title}</h3>
           <p>{labels.confirme.text}</p>
           <div className="flex flex-wrap items-center gap-4">
             {homePath ? (
-              <Button asChild>
+              <Button asChild variant="sauge">
                 <Link href={homePath}>{labels.confirme.accueil}</Link>
               </Button>
             ) : null}
-            <Button asChild>
+            <Button asChild variant="sauge">
               <Link href={spacePath}>{labels.confirme.espace}</Link>
             </Button>
           </div>
