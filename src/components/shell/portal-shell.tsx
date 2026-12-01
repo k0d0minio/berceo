@@ -12,8 +12,10 @@ import { words } from "@/content/locale"
  * portal's navigation in white capitals (passed in — each feature brings its
  * own entries, a count beside one when it has one), and the page on pearl
  * below, where its white cards of 32 px show. From xl the navigation sits in
- * the header; below xl it opens from the menu button, because seven entries
- * in capitals need the full width. `actions` is the header's right-hand slot
+ * the header; below xl it opens from the menu button. The family's seven
+ * entries in capitals are wider than the header's row even at xl, so the
+ * list wraps onto a second line and never runs past the screen's edge
+ * (JAM-650). `actions` is the header's right-hand slot
  * (sign-out, later the account). `legal` is the footer's links at the bottom
  * of the screen: the general conditions and the privacy policy (round 2,
  * JAM-301).
@@ -46,8 +48,8 @@ function PortalShell({
             <BerceoLogomark className="h-12 w-auto" />
           </Link>
 
-          <nav aria-label={t.header.navLabel} className="hidden xl:block">
-            <ul className="flex items-center gap-1">
+          <nav aria-label={t.header.navLabel} className="hidden min-w-0 flex-1 xl:block">
+            <ul className="flex flex-wrap items-center justify-end gap-1">
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link
