@@ -12,7 +12,7 @@ import { NEW_DECLARATIONS_PATH } from "@/lib/professionnelle/paths";
 import { currentUser } from "./current-user";
 import { accessFor, landingFor, pathnameOf, signInWithReturn, withReturn } from "./routing";
 import { CODE_PATH } from "./second-factor";
-import { SUSPENDED_PATH } from "./suspension";
+import { isOwnPause, PAUSE_PATH, SUSPENDED_PATH } from "./suspension";
 
 /**
  * The server-side gate every space page calls with its own path. The proxy
@@ -45,7 +45,8 @@ export async function requireAccess(path: string): Promise<User> {
     if (accessFor(null, pathname).kind === "not-found") notFound();
     if (who.status === "no-row") redirect("/connexion?erreur=compte");
     // A suspended account's session ends here, and the sign-in page says why (D-134).
-    if (who.status === "suspended") redirect(SUSPENDED_PATH);
+    // Her own pause goes to the page that offers to lift it (JAM-651).
+    if (who.status === "suspended") redirect(isOwnPause(who.user) ? PAUSE_PATH : SUSPENDED_PATH);
     redirect(signInWithReturn(path));
   }
 

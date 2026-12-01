@@ -242,6 +242,10 @@ export const comptes = catalogue({
         "Votre inscription n'a pas pu être finalisée. Réessayez dans quelques minutes.",
       /** @relecture Surya — compte suspendu par l'équipe Berceo (back-office-admin, D-134). */
       suspendu: "Votre compte est suspendu. Vous ne pouvez pas vous connecter pour le moment.",
+      /** @relecture Surya — compte suspendu par sa titulaire, à la page de connexion (JAM-651). */
+      enPause: "Votre compte est suspendu. Connectez-vous pour le réactiver.",
+      /** @relecture Surya — compte supprimé par sa titulaire, à la page de connexion (JAM-651). */
+      supprime: "Votre compte est supprimé. Merci d'avoir fait confiance à Berceo.",
       /** @relecture Surya — erreur technique générique. */
       generique: "Une erreur est survenue. Réessayez dans quelques instants.",
     },
@@ -252,6 +256,70 @@ export const comptes = catalogue({
       un: "Un champ demande votre attention.",
       /** @relecture Surya — plusieurs champs bloquent l'envoi. */
       plusieurs: "{n} champs demandent votre attention.",
+    },
+
+    /** The page a sign-in lands on while the account's own pause stands (JAM-651). */
+    pause: {
+      /** @relecture Surya — titre de la page de réactivation. */
+      title: "Votre compte est suspendu",
+      /** @relecture Surya — texte de la page de réactivation. */
+      texte: "Vous avez suspendu votre compte. Réactivez-le pour retrouver votre espace.",
+      /** @relecture Surya — bouton de réactivation. */
+      reactiver: "Réactiver mon compte",
+      /** @relecture Surya — bouton pour partir sans réactiver. */
+      deconnecter: "Se déconnecter",
+      /** @relecture Surya — la réactivation a échoué. */
+      erreur: "Votre compte n'a pas pu être réactivé. Réessayez dans quelques instants.",
+    },
+
+    /** The block « Mon compte » at the bottom of the profile page, in both spaces (JAM-651). */
+    monCompte: {
+      /** @relecture Surya — titre du bloc. */
+      titre: "Mon compte",
+      /** @relecture Surya — introduction du bloc. */
+      intro: "Vous pouvez vous déconnecter, suspendre votre compte ou le supprimer.",
+      /** @relecture Surya — bouton de suspension. */
+      suspendre: "Suspendre mon compte",
+      /** @relecture Surya — bouton de suppression. */
+      supprimer: "Supprimer mon compte",
+      confirmation: {
+        /** @relecture Surya — titre de la confirmation de suspension. */
+        suspendreTitre: "Souhaitez-vous vraiment suspendre votre compte ?",
+        /** @relecture Surya — effets de la suspension pour une famille. */
+        suspendreFamille:
+          "Vos demandes ouvertes seront annulées et les professionnelles ne vous verront plus. Votre abonnement prendra fin à la fin de la période payée. Vous pourrez réactiver votre compte à votre prochaine connexion.",
+        /** @relecture Surya — effets de la suspension pour une professionnelle. */
+        suspendreProfessionnelle:
+          "Votre profil ne sera plus visible et vos réponses en attente seront retirées. Vous pourrez réactiver votre compte à votre prochaine connexion.",
+        /** @relecture Surya — confirmer la suspension. */
+        suspendreOui: "Oui, suspendre mon compte",
+        /** @relecture Surya — titre de la confirmation de suppression. */
+        supprimerTitre: "Souhaitez-vous vraiment supprimer votre compte ?",
+        /** @relecture Surya — effets de la suppression pour une famille. */
+        supprimerFamille:
+          "Vos informations seront effacées et vos demandes ouvertes annulées. Votre abonnement prendra fin à la fin de la période payée. La suppression est définitive.",
+        /** @relecture Surya — effets de la suppression pour une professionnelle. */
+        supprimerProfessionnelle:
+          "Vos informations et vos documents seront effacés et vos réponses en attente retirées. Les frais d'inscription ne sont pas remboursés. La suppression est définitive.",
+        /** @relecture Surya — champ du nom de famille. */
+        nom: "Pour confirmer, tapez votre nom de famille : {nom}",
+        /** @relecture Surya — confirmer la suppression. */
+        supprimerOui: "Oui, supprimer mon compte",
+        /** @relecture Surya — garder le compte. */
+        non: "Non, garder mon compte",
+      },
+      erreurs: {
+        /** @relecture Surya — une garde à venir bloque l'acte. */
+        gardesAVenir:
+          "Vous avez une garde à venir. Annulez d'abord vos gardes, puis réessayez.",
+        /** @relecture Surya — Stripe a refusé de mettre fin à l'abonnement. */
+        abonnement:
+          "Votre abonnement n'a pas pu être arrêté. Votre compte n'a pas changé. Réessayez dans quelques instants.",
+        /** @relecture Surya — nom de famille différent. */
+        nomDifferent: "Le nom de famille ne correspond pas à celui de votre compte.",
+        /** @relecture Surya — erreur technique générique. */
+        generique: "Une erreur est survenue. Réessayez dans quelques instants.",
+      },
     },
 
     espaces: {

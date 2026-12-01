@@ -336,11 +336,18 @@ export type SuspendResult = (ActResult & { ok: false }) | { ok: true; declined: 
  * of the declined answers come back so each professional is told; her open
  * sessions are ended after the commit (`currentUser()` refuses her anyway).
  */
-export async function suspendAccount(userId: string, admin: Person, now: Date): Promise<SuspendResult> {
+export async function suspendAccount(
+  userId: string,
+  admin: Person,
+  now: Date,
+  options: { refuseUpcoming?: boolean } = {},
+): Promise<SuspendResult> {
   const account = await facts(userId);
   if (!account) return { ok: false, error: "introuvable" };
   const refused = suspendRefusal(account);
   if (refused) return { ok: false, error: refused };
+  // Her own pause (JAM-651) waits until no garde is to come or under way; a founder's does not.
+  if (options.refuseUpcoming && (await upcomingGardes(userId)).length > 0) return { ok: false, error: "gardesAVenir" };
 
   let declined: string[];
   try {
@@ -349,7 +356,18 @@ export async function suspendAccount(userId: string, admin: Person, now: Date): 
         .update(users)
         .set({ suspendedAt: now, suspendedBy: admin.id, updatedAt: now })
         .where(
-          and(eq(users.id, userId), isNull(users.suspendedAt), isNull(users.deletedAt), sql`${users.role} <> 'admin'`),
+          and(
+            eq(users.id, userId),
+            isNull(users.suspendedAt),
+            isNull(users.deletedAt),
+            sql`${users.role} <> 'admin'`,
+            options.refuseUpcoming
+              ? sql`not exists (
+                  select 1 from ${bookings} join ${careRequests} on ${careRequests.id} = ${bookings.requestId}
+                  where ${bookingCondition("en-cours", userId)}
+                )`
+              : undefined,
+          ),
         )
         .returning({ id: users.id }),
       suspensionWithdrawsAnswers(userId, now),
@@ -363,7 +381,10 @@ export async function suspendAccount(userId: string, admin: Person, now: Date): 
     if (suspended.length === 0) {
       // Another founder acted first: say what the account is now.
       const current = await facts(userId);
-      return { ok: false, error: (current && suspendRefusal(current)) || "generique" };
+      const again = current && suspendRefusal(current);
+      if (again) return { ok: false, error: again };
+      if (options.refuseUpcoming && (await upcomingGardes(userId)).length > 0) return { ok: false, error: "gardesAVenir" };
+      return { ok: false, error: "generique" };
     }
     declined = declinedRows.map((row) => row.id);
   } catch (error) {
@@ -387,8 +408,16 @@ async function endSessions(authUserId: string): Promise<void> {
   }
 }
 
-/** « Réactiver le compte » (D-135): the suspension lifted and the entry written, in one statement. */
-export async function reactivateAccount(userId: string, admin: Person, now: Date): Promise<ActResult> {
+/**
+ * « Réactiver le compte » (D-135): the suspension lifted and the entry written, in one statement.
+ * `ownPause` (JAM-651) lifts only a pause the account made itself, never a founder's suspension.
+ */
+export async function reactivateAccount(
+  userId: string,
+  admin: Person,
+  now: Date,
+  options: { ownPause?: boolean } = {},
+): Promise<ActResult> {
   const account = await facts(userId);
   if (!account) return { ok: false, error: "introuvable" };
   const refused = reactivateRefusal(account);
@@ -400,6 +429,7 @@ export async function reactivateAccount(userId: string, admin: Person, now: Date
         update ${users}
         set suspended_at = null, suspended_by = null, updated_at = ${now.toISOString()}::timestamptz
         where id = ${userId} and suspended_at is not null and deleted_at is null and role <> 'admin'
+          ${options.ownPause ? sql`and suspended_by = ${userId}` : sql``}
         returning id
       )`,
       "lifted",

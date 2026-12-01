@@ -31,3 +31,20 @@ describe("notSuspended", () => {
     expect(SUSPENDED_PATH).toBe("/connexion/suspendu");
   });
 });
+
+describe("an account's own pause (JAM-651)", () => {
+  const at = new Date("2026-12-01T10:00:00Z");
+  const account = { id: "u-1", suspendedAt: at, suspendedBy: "u-1", deletedAt: null };
+
+  it("is a suspension its holder made", async () => {
+    const { isOwnPause } = await import("./suspension");
+    expect(isOwnPause(account)).toBe(true);
+  });
+
+  it("is not a founder's suspension, an active account or a deleted one", async () => {
+    const { isOwnPause } = await import("./suspension");
+    expect(isOwnPause({ ...account, suspendedBy: "u-admin" })).toBe(false);
+    expect(isOwnPause({ ...account, suspendedAt: null, suspendedBy: null })).toBe(false);
+    expect(isOwnPause({ ...account, deletedAt: at })).toBe(false);
+  });
+});

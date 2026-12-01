@@ -27,6 +27,18 @@ export function notSuspended(userId: AnyPgColumn | SQL): SQL {
 /** Where a suspended account lands: the route that ends its session and shows why. */
 export const SUSPENDED_PATH = "/connexion/suspendu";
 
+/** Where an account paused by its own holder lands: the page that offers to reactivate it (JAM-651). */
+export const PAUSE_PATH = "/connexion/pause";
+
+/**
+ * Whether the account's suspension is its own pause (JAM-651): its holder
+ * suspended it, so its holder may lift it. A founder's suspension and a
+ * deleted account are not.
+ */
+export function isOwnPause(user: { id: string; suspendedAt: Date | null; suspendedBy: string | null; deletedAt: Date | null }): boolean {
+  return user.suspendedAt !== null && user.deletedAt === null && user.suspendedBy === user.id;
+}
+
 /**
  * True only inside the batch that suspended `userId` at exactly `at`: the
  * statements a suspension carries (withdrawn answers, cancelled requests) take

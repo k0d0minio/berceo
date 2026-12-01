@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { FormMessage } from "@/components/auth/field";
+import { AccountBlock } from "@/components/compte/account-block";
 import { ProfileForm } from "@/components/famille/profile-form";
 import { SpaceShell } from "@/components/shell/space-shell";
 import { famille } from "@/content/famille";
@@ -25,6 +26,7 @@ export const dynamic = "force-dynamic";
 /*
  * The family's profile: her details, her commune and her private address.
  * `?completer=1` is where the request form sends her while no commune is saved.
+ * « Mon compte » at the bottom signs her out, pauses or deletes her account (JAM-651).
  */
 export default async function ProfilFamillePage({
   searchParams,
@@ -58,6 +60,7 @@ export default async function ProfilFamillePage({
           contexte: profile?.context ?? "",
         }}
       />
+      <AccountBlock side="famille" lastName={user.lastName} />
     </SpaceShell>
   );
 }

@@ -21,6 +21,7 @@ import {
 import { sendSignInCode } from "@/lib/auth/second-factor-send";
 import { checkSignInCode, isDeviceTrusted, trustDevice, type CodeCheck } from "@/lib/auth/second-factor-store";
 import { getAuth } from "@/lib/auth/server";
+import { isOwnPause, PAUSE_PATH } from "@/lib/auth/suspension";
 import {
   deleteOrphanIdentity,
   isEmailTaken,
@@ -252,6 +253,8 @@ export async function signIn(
     await getAuth().signOut();
     return { message: "inscriptionIncomplete", email };
   }
+  // Her own pause keeps the session for one page: the one that offers to lift it (JAM-651).
+  if (isOwnPause(row)) redirect(PAUSE_PATH);
   if (row.suspendedAt) {
     // A suspended account signs in to nothing (D-134): its new session ends at once.
     await getAuth().signOut();
