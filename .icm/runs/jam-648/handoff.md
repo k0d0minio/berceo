@@ -14,19 +14,22 @@ Le contrôle de validation fonctionne, mais il est difficile à trouver et son b
 - Le code de la décision (`decideFile`, `decide`, `DecisionPanel`) ne contient pas de faute. La capture du client : 0 erreur console, 0 requête en échec.
 - Les mêmes classes existent depuis JAM-300 : chaque fenêtre de confirmation avec un bouton vert a le même défaut, pas seulement celle-ci.
 
+## Décisions (Jamie, 2026-12-01, dans le chat : « Use the defaults »)
+
+- Q1 : texte blanc sur le bouton vert de confirmation, comme le bouton rouge. Cela vaut pour chaque fenêtre de confirmation du site.
+- Q2 : un bouton « Voir le dossier » sur chaque ligne de la file, et les boutons de décision aussi en haut du dossier.
+
 ## Next action
 
-Attendre les réponses à Q1 et Q2 (corps de la pull request #183). Puis `questions.sh JAM-648` et faire la correction choisie :
-- Q1 : la couleur du texte du ton `confirmation` dans `src/components/ui/confirm-dialog.tsx` (et le jeton dans `src/app/globals.css` si un nouveau jeton est nécessaire ; JAM-641 travaille aussi dans ce fichier).
-- Q2 : un lien bouton « Voir le dossier » dans `src/components/admin/queue-table.tsx`, et/ou le `DecisionPanel` aussi en haut de `src/app/(portail)/admin/dossiers/[id]/page.tsx`. Les mots dans `src/content/admin.ts`.
+L'opérateur teste la preview, coche **Ready to merge**, puis `release JAM-648`.
 
 ## How to test
 
-Sur la preview, connectez-vous en admin et ouvrez Dossiers. Ouvrez un dossier en attente et cliquez sur « Valider le profil ». Le bouton « Oui, confirmer » doit se lire clairement.
+Sur la preview, connectez-vous en admin et ouvrez Dossiers : chaque ligne a un bouton « Voir le dossier ». Le dossier montre les boutons de décision en haut et en bas. Cliquez sur « Valider le profil » : « Oui, confirmer » s'écrit en blanc et se lit.
 
 ## Blockers
 
-- Q1 et Q2 attendent la réponse de Jamie.
+- none
 
 ## Do not touch
 
