@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-625/pourrais-tu-remplacer-le-mot-gardiennes-de-la-nuit-par-moonies-stp
 - branch: contact/jam-625-pourrais-tu-remplacer-le-mot-gardiennes-de
 - lane: tweak
-- pr: pending
+- pr: #176
 - started: 2026-12-01
