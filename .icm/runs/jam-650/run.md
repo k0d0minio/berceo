@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-650/lorsque-je-suis-sur-mon-espace-famille-je-ne-sais-voir-les-pages-du
 - branch: contact/jam-650-lorsque-je-suis-sur-mon-espace-famille-je-ne
 - lane: bug
-- pr: pending
+- pr: #182
 - started: 2026-12-01
