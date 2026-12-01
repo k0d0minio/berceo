@@ -20,7 +20,7 @@ empty or is not an `https://` address, the page answers 404 and no link leads to
 - [ ] Redeploy each environment. Production: with the promotion of the release that has JAM-352.
 - [x] Open `/consultation-sommeil` on UAT and click « Choisir un créneau ». Make sure that the
       calendar shows in the page.
-- [ ] Make one test booking with an invented person. Make sure that « Votre rendez-vous est
+- [x] Make one test booking with an invented person. Make sure that « Votre rendez-vous est
       enregistré » shows above the calendar. Then cancel the booking in Calendly.
 
 ## The privacy page
