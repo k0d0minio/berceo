@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-628/nous-aimerions-une-page-nos-partenaires-en-plus-avec-un-formulaire
 - branch: contact/jam-628-nous-aimerions-une-page-nos-partenaires-en
 - lane: spine
-- pr: pending
+- pr: #177
 - started: 2026-12-01
