@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-630/peux-tu-ajouter-des-frais-dinscription-chez-les-pro-stp-de-base-on
 - branch: contact/jam-630-peux-tu-ajouter-des-frais-dinscription-chez
 - lane: spine
-- pr: pending
+- pr: #178
 - started: 2026-12-01
