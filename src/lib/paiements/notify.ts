@@ -48,7 +48,7 @@ export async function notifyRefund(paymentId: string, siteUrl: string): Promise<
     const notice = await refundNotice(paymentId);
     if (!notice) return;
     const path = notice.requestId ? familyRequestPath(notice.requestId) : FAMILY_REQUESTS_PATH;
-    const euros = (cents: number) => fill(words(paiement).recapitulatif.montant, { montant: eurosFromCents(cents) });
+    const euros = (cents: number) => fill(words(paiement).montant, { montant: eurosFromCents(cents) });
     // Stripe refunds the card part; the credit part goes back to her credit (credits-au-paiement).
     const cardCents = notice.amountCents - notice.creditCents;
     await sendEmail(

@@ -123,7 +123,7 @@ describe("a booking", () => {
     expect(declinedNotices).toHaveBeenCalledWith(["a2"]);
   });
 
-  it("names the credit part of the fee in the family's e-mail only (credits-au-paiement)", async () => {
+  it("names no service fee in either e-mail (JAM-623)", async () => {
     bookingNotice.mockResolvedValue({
       id: "b1",
       nightDate: "2026-09-30",
@@ -133,13 +133,12 @@ describe("a booking", () => {
     });
     declinedNotices.mockResolvedValue([]);
 
-    await notifyBooking("b1", [], SITE, { amountCents: 450, creditCents: 200 });
+    await notifyBooking("b1", [], SITE);
 
     const by = (to: string) => sendEmail.mock.calls.find(([address]) => address === to)!;
-    expect(by("sophie@example.be")[1].text).toContain(
-      "Vos frais de service de 4,50 € sont réglés : 2,00 € avec votre crédit Berceo et 2,50 € par Stripe.",
-    );
-    expect(by("emma@example.be")[1].text).not.toContain("avec votre crédit Berceo");
+    expect(by("sophie@example.be")[1].text).not.toContain("frais de service");
+    expect(by("sophie@example.be")[1].text).not.toContain("crédit Berceo");
+    expect(by("emma@example.be")[1].text).not.toContain("frais de service");
   });
 });
 

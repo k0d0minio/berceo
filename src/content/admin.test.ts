@@ -4,7 +4,6 @@ import {
   adminActionEnum,
   bookingSideEnum,
   cancellationKindEnum,
-  creditOriginEnum,
   paymentStatusEnum,
   refundReasonEnum,
 } from "@/db/schema";
@@ -65,9 +64,9 @@ describe("the guide's lines, verbatim", () => {
 });
 
 describe("the back-office's lines, verbatim (back-office-admin, D-19)", () => {
-  it("keeps the overview's title and its four blocks, and adds the subscriptions' and the credits' after them", () => {
+  it("keeps the overview's title and its four blocks, and adds the subscriptions' after them", () => {
     expect(a.vueEnsemble.titre).toBe("Vue d'ensemble");
-    const { abonnements, creditsBerceo, ...guide } = a.vueEnsemble.blocs;
+    const { abonnements, ...guide } = a.vueEnsemble.blocs;
     expect(Object.values(guide)).toEqual([
       "Dossiers en attente de validation",
       "Réservations en cours",
@@ -76,9 +75,7 @@ describe("the back-office's lines, verbatim (back-office-admin, D-19)", () => {
     ]);
     // Ours (abonnements-back-office), not the guide's.
     expect(abonnements).toBe("Abonnements actifs");
-    // Ours (annulations-back-office), not the guide's.
-    expect(creditsBerceo).toBe("Crédits disponibles");
-    expect(Object.keys(a.vueEnsemble.blocs).slice(-2)).toEqual(["abonnements", "creditsBerceo"]);
+    expect(Object.keys(a.vueEnsemble.blocs).at(-1)).toBe("abonnements");
   });
 
   it("keeps the search box and the actions on an account", () => {
@@ -143,22 +140,20 @@ describe("the catalogue covers every key the rules use", () => {
   });
 });
 
-describe("the founders' credits and cancellations (annulations-back-office)", () => {
-  it("names every credit origin and state on « Crédits »", () => {
-    for (const origin of creditOriginEnum.enumValues) expect(a.creditsBerceo.origines[origin]).toBeTruthy();
-    for (const state of ["disponible", "utilise", "annule", "expire"] as const) expect(a.creditsBerceo.etats[state]).toBeTruthy();
+describe("the founders' cancellations (annulations-back-office)", () => {
+  it("has no « Crédits » entry and no credit to grant (JAM-623)", () => {
+    expect(Object.keys(a.nav)).not.toContain("creditsBerceo");
+    expect(Object.keys(a.signalements)).not.toContain("accord");
   });
 
-  it("names the founder's note limit in each dialog and in the errors", () => {
-    expect(a.signalements.accord.motifAide).toContain("500");
+  it("names the founder's note limit in the dialog and in the errors", () => {
     expect(a.reservations.annulation.motifAide).toContain("500");
     expect(a.note.motifLong).toContain("500");
   });
 
-  it("names the family and the amount in the credit's confirmation, and the night in the cancellation's", () => {
-    expect(a.signalements.accord.titre).toContain("{nom}");
-    expect(a.signalements.accord.description).toContain("{montant}");
+  it("names the night in the cancellation's confirmation, and no credit (JAM-623)", () => {
     expect(a.reservations.annulation.titre).toContain("{date}");
+    expect(a.reservations.annulation.description).not.toMatch(/crédit|frais/i);
   });
 });
 

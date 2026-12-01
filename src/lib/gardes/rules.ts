@@ -2,8 +2,7 @@
  * The rules of a garde that do not need the database (D-105 to D-111): its
  * state read from the night and the clock, when each side may cancel it or
  * report the other absent, when the family may republish, when the professional
- * reads the address, what the founders' table does with the fee
- * (annulations-table), what the fee line says, and when the reminder leaves.
+ * reads the address, and when the reminder leaves.
  * Pure, so the pages, the server functions, the reminder route and the tests
  * read the same rules; `./gardes.ts` holds each of them again in the SQL of the
  * write it governs.
@@ -19,8 +18,6 @@ import type {
   CancellationAuthor,
   CancellationKind,
   CancellationReason,
-  CreditOrigin,
-  PaymentStatus,
 } from "@/db/schema";
 import { addDays, brusselsNow, endTime, hasNightEnded, hasNightStarted, toHourMinute } from "@/lib/demandes/rules";
 
@@ -186,54 +183,6 @@ export function reminderNight(now: Date): string {
 
 export type Cancellation = { by: CancellationAuthor; kind: CancellationKind };
 
-/** What the founders' table does with a garde's fee (the answers [9.2, 9.3]). */
-export type FeeOutcome = "credit" | "conserve" | "litige" | "rien";
-
-/** One end of a garde, as the table reads it. */
-export type TableFacts = {
-  /** The side responsible (who cancelled, or who was absent), or Berceo. */
-  by: CancellationAuthor;
-  kind: CancellationKind;
-  nightDate: string;
-  startTime: string;
-  /** When the garde was cancelled, or the absence reported. */
-  at: Date;
-  /** The side reported absent contested the report. */
-  disputed: boolean;
-  /** The fee was paid and is still held: no fee (a garde booked before it existed), nothing to do. */
-  paid: boolean;
-};
-
-/**
- * The line of the founders' table that applies (annulations-table, the
- * answers [9.2, 9.3]), with the delay of the settings:
- *
- * - The family cancels more than the delay before the start: a credit.
- * - The family cancels within the delay: the fee stays at Berceo.
- * - The professional cancels, at any delay: a credit.
- * - The professional is reported absent: a credit.
- * - The family is reported absent, or the garde could not start at her home: the fee stays.
- * - The absent side contests the report: « litige », no credit, the founders decide.
- * - Berceo cancels: a credit.
- *
- * A cancellation « d'un commun accord » follows the side who clicks. `./gardes.ts`
- * holds the same lines again in the SQL of the statement that ends the garde.
- */
-export function outcomeOf(facts: TableFacts, delayHours: number): FeeOutcome {
-  if (facts.kind === "absence" && facts.disputed) return "litige";
-  if (!facts.paid) return "rien";
-  if (facts.by === "berceo" || facts.by === "professionnelle") return "credit";
-  if (facts.kind === "absence") return "conserve";
-  return isWithinDelay(facts.nightDate, facts.startTime, facts.at, delayHours) ? "conserve" : "credit";
-}
-
-/** Why the credit of a table line exists: its `credit_origin`. */
-export function creditOriginOf(by: CancellationAuthor, kind: CancellationKind): CreditOrigin {
-  if (by === "berceo") return "annulation_berceo";
-  if (by === "famille") return "annulation_famille";
-  return kind === "absence" ? "absence_professionnelle" : "annulation_professionnelle";
-}
-
 /** What a garde page reads to decide whether the viewer may contest an absence. */
 export type ContestFacts = {
   status: BookingStatus;
@@ -252,33 +201,4 @@ export function canContest(garde: ContestFacts, viewer: BookingSide, now: Date):
   if (garde.status !== "annulee" || garde.cancellationKind !== "absence") return false;
   if (garde.cancelledBy !== viewer || garde.disputedAt || !garde.cancelledAt) return false;
   return now.getTime() < garde.cancelledAt.getTime() + CONTEST_HOURS * 3_600_000;
-}
-
-/** The fee line on a cancelled garde's page, or null when there is nothing to say. */
-export type FeeLine = "credit" | "conserves" | "litige" | "rembourses";
-
-/**
- * What each side reads about the 3 % once a garde ends early (D-2,
- * annulations-table): a litige says the founders decide, until they grant a
- * credit of the fee (annulations-back-office); a refunded fee says
- * so whoever refunded it; a live credit of the garde names the credit; a fee
- * the family's own cancellation or absence left at Berceo says it stays. A
- * professional's cancellation made before the table has no credit: nothing,
- * the founders refund it. No paid fee (a garde booked before the fee existed),
- * nothing.
- */
-export function feeLine(
-  cancellation: Cancellation | null,
-  disputed: boolean,
-  payment: PaymentStatus | null,
-  credited: boolean,
-): FeeLine | null {
-  if (!cancellation) return null;
-  // A litige the founders closed with a credit of the fee reads as that credit (annulations-back-office).
-  if (disputed && !credited) return "litige";
-  if (!payment) return null;
-  if (payment === "remboursee") return "rembourses";
-  if (credited) return "credit";
-  if (payment !== "payee" && payment !== "remboursement_echoue") return null;
-  return cancellation.by === "famille" ? "conserves" : null;
 }

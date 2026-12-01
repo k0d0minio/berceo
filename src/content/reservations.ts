@@ -244,6 +244,8 @@ export const reservations = catalogue({
       dureeSupplementairesTrente: "{n} heures et {extra} h 30 supplémentaires",
       /** @relecture Surya — la famille règle la garde directement, sans dire comment (D-1). */
       paiement: "Vous réglez la garde directement à la professionnelle.",
+      /** @relecture Surya — réponse qui confirme (vert, D-24) et réserve la garde tout de suite, sans frais (JAM-623). */
+      confirmer: "Confirmer la réservation",
       /** @relecture Surya — réponse qui renonce (rouge, D-24). */
       renoncer: "Revenir aux réponses",
     },

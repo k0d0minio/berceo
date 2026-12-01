@@ -386,19 +386,8 @@ export function bookingFamilyEmail(input: {
    */
   nuits?: readonly { date: string; heure: string }[];
   url: string;
-  /**
-   * The fee when a Berceo credit paid some of it (credits-au-paiement): the
-   * fee, the credit's part, and what Stripe took (null when the credit paid it all).
-   */
-  credit?: { montant: string; credit: string; reste: string | null };
 }): RenderedEmail {
   const r = t.reservationFamille;
-  const credit = input.credit;
-  const creditLine = credit
-    ? credit.reste
-      ? fill(r.creditPartiel, { montant: credit.montant, credit: credit.credit, reste: credit.reste })
-      : fill(r.creditTotal, { montant: credit.montant })
-    : null;
   return {
     subject: fill(r.objet, { date: input.date }),
     ...layout({
@@ -411,7 +400,6 @@ export function bookingFamilyEmail(input: {
               nuits: dateList(input.nuits.map((night) => fill(r.nuit, night))),
             })
           : fill(r.corps, { prenom: input.professionnelle, date: input.date, heure: input.heure }),
-        ...(creditLine ? [creditLine] : []),
       ],
       cta: { label: r.cta, href: input.url },
       note: t.cadre,
@@ -524,12 +512,9 @@ export function gardeCancelledByProfessionalEmail(input: {
   prenom: string;
   professionnelle: string;
   date: string;
-  /** Whether her fee became a credit (annulations-table): false for a garde booked before the fee existed. */
-  credited: boolean;
   url: string;
 }): RenderedEmail {
   const r = t.annulationParProfessionnelle;
-  const credit = input.credited ? [r.credit] : [];
   return {
     subject: fill(r.objet, { date: input.date }),
     ...layout({
@@ -537,7 +522,6 @@ export function gardeCancelledByProfessionalEmail(input: {
       prenom: input.prenom,
       paragraphs: [
         fill(r.corps, { prenom: input.professionnelle, date: input.date }),
-        ...credit,
         r.suite,
       ],
       cta: { label: r.cta, href: input.url },
@@ -547,16 +531,13 @@ export function gardeCancelledByProfessionalEmail(input: {
 
 /**
  * A founder cancelled the garde for Berceo (annulations-back-office): to the
- * family, naming the credit her fee became when there is one, and the way to
- * republish while the night has not started. Never the founders' note.
+ * family, with the way to republish while the night has not started. Never the founders' note.
  */
 export function gardeCancelledByBerceoFamilyEmail(input: {
   siteUrl: string;
   prenom: string;
   professionnelle: string;
   date: string;
-  /** Whether her fee became a credit: false for a garde booked before the fee existed. */
-  credited: boolean;
   /** Whether she can still republish: the night has not started. */
   republish: boolean;
   url: string;
@@ -569,7 +550,6 @@ export function gardeCancelledByBerceoFamilyEmail(input: {
       prenom: input.prenom,
       paragraphs: [
         fill(r.famille, { prenom: input.professionnelle, date: input.date }),
-        ...(input.credited ? [r.credit] : []),
         ...(input.republish ? [r.suite] : []),
       ],
       cta: { label: r.ctaFamille, href: input.url },
@@ -593,35 +573,6 @@ export function gardeCancelledByBerceoProfessionalEmail(input: {
       prenom: input.prenom,
       paragraphs: [fill(r.professionnelle, { prenomFamille: input.prenomFamille, date: input.date })],
       cta: { label: r.ctaProfessionnelle, href: input.url },
-    }),
-  };
-}
-
-/**
- * A founder granted the family a credit of a garde's fee (annulations-back-office):
- * the amount, the night, the expiry, and the way to « Mes crédits ». Never the
- * founders' note.
- */
-export function creditGrantedEmail(input: {
-  siteUrl: string;
-  prenom: string;
-  /** « 4,50 € ». */
-  montant: string;
-  date: string;
-  expiration: string;
-  url: string;
-}): RenderedEmail {
-  const r = t.creditOffert;
-  return {
-    subject: r.objet,
-    ...layout({
-      siteUrl: input.siteUrl,
-      prenom: input.prenom,
-      paragraphs: [
-        fill(r.corps, { montant: input.montant, date: input.date }),
-        fill(r.validite, { expiration: input.expiration }),
-      ],
-      cta: { label: r.cta, href: input.url },
     }),
   };
 }

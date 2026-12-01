@@ -15,7 +15,7 @@ import {
   type CancellationReason,
   type CreditOrigin,
 } from "@/db";
-import { gardeCredits, grantCreditStatement, grantedHere } from "@/lib/credits/credits";
+import { gardeCredits } from "@/lib/credits/credits";
 import { nightEnd as nightEndOf } from "@/lib/demandes/night-end";
 import { TIME_ZONE } from "@/lib/demandes/rules";
 import { gardeState, hoursBeforeStart, type GardeState } from "@/lib/gardes/rules";
@@ -30,9 +30,8 @@ import { LIST_PAGE_SIZE, UUID, type BookingFilter, type ReportFilter, type Reque
  * counts with the very condition its list filters on (D-133), exported here
  * once, so the number and the list cannot disagree. Read-only but for
  * « Marquer comme traité » (D-139), which writes the booking's handled marker
- * and its journal entry in one statement, and « Accorder un crédit »
- * (annulations-back-office), which writes the credit, the marker on a litige
- * and the journal entry in one transaction.
+ * and its journal entry in one statement. The fee and the credit of a garde
+ * are read only: they were written before JAM-623.
  */
 
 const familyUser = alias(users, "family_user");
@@ -417,43 +416,3 @@ export async function markReportHandled(bookingId: string, admin: Person, now: D
   return result.rows.length > 0;
 }
 
-/**
- * « Accorder un crédit » (annulations-back-office): a credit of the fee for the
- * family, on a garde in litige or whose fee her own cancellation or absence
- * left at Berceo, with the founder's note. One transaction writes the credit
- * (`grantCreditStatement`, which holds the rule), marks a litige handled, and
- * writes one journal entry naming the family, the night and the amount. A
- * second click or a second founder writes nothing. The caller has checked
- * the note.
- */
-export async function grantFeeCredit(bookingId: string, admin: Person, note: string, now: Date): Promise<boolean> {
-  if (!UUID.test(bookingId) || !UUID.test(admin.id) || note.trim().length === 0) return false;
-  const granted = grantedHere(bookingId, admin.id, now);
-  const [credit] = await db.batch([
-    db.execute<{ id: string }>(grantCreditStatement(bookingId, admin.id, note, now)),
-    db.execute(sql`
-      update bookings
-      set report_handled_at = ${now.toISOString()}::timestamptz, report_handled_by = ${admin.id}::uuid
-      where id = ${bookingId} and disputed_at is not null and report_handled_at is null and ${granted}
-    `),
-    journalInsertAfter(
-      sql`subject as (
-        select b.night_date, u.id, trim(u.first_name || ' ' || u.last_name) as name, p.amount_cents
-        from bookings b
-        join users u on u.id = b.family_user_id
-        join payments p on p.booking_id = b.id and p.status = 'payee'
-        where b.id = ${bookingId} and ${granted}
-      )`,
-      "subject",
-      {
-        action: "credit_accorde",
-        subject: { id: sql`subject.id`, name: sql`subject.name` },
-        admin,
-        detail: sql`to_char(subject.night_date, 'YYYY-MM-DD') || ', '
-          || replace(to_char(subject.amount_cents / 100.0, 'FM9999990.00'), '.', ',') || ' €, ' || ${note}::text`,
-        at: now,
-      },
-    ),
-  ]);
-  return credit.rows.length > 0;
-}

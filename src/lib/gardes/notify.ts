@@ -1,6 +1,5 @@
 import "server-only";
 
-import { gardeCredits } from "@/lib/credits/credits";
 import { formatDate, formatTime } from "@/lib/demandes/format";
 import { sendEmail } from "@/lib/email/send";
 import {
@@ -51,8 +50,6 @@ export async function notifyCancellation(bookingId: string, siteUrl: string): Pr
         key,
       );
     } else {
-      // The credit was written with the cancellation (annulations-table): name it only when it exists.
-      const credited = (await gardeCredits([bookingId])).has(bookingId);
       await sendEmail(
         notice.family.email,
         gardeCancelledByProfessionalEmail({
@@ -60,7 +57,6 @@ export async function notifyCancellation(bookingId: string, siteUrl: string): Pr
           prenom: notice.family.firstName,
           professionnelle: notice.professional.firstName,
           date,
-          credited,
           url: `${siteUrl}${familyBookingPath(bookingId)}`,
         }),
         key,
@@ -72,7 +68,7 @@ export async function notifyCancellation(bookingId: string, siteUrl: string): Pr
 }
 
 /**
- * Both e-mails of a cancellation by Berceo: the family's names her credit and,
+ * Both e-mails of a cancellation by Berceo: the family's names,
  * while the night has not started, the way to republish (D-107); the
  * professional's says she is no longer expected. One failed send does not stop
  * the other; each is logged with ids only.
@@ -83,7 +79,6 @@ async function notifyBerceoCancellation(
   date: string,
   siteUrl: string,
 ): Promise<void> {
-  const credited = (await gardeCredits([bookingId])).has(bookingId);
   // The new request goes out at the family's own start (JAM-306): `canRepublish` reads both starts.
   const republish = canRepublish({ ...notice, status: "annulee" }, new Date());
   const results = await Promise.allSettled([
@@ -94,7 +89,6 @@ async function notifyBerceoCancellation(
         prenom: notice.family.firstName,
         professionnelle: notice.professional.firstName,
         date,
-        credited,
         republish,
         url: `${siteUrl}${familyBookingPath(bookingId)}`,
       }),

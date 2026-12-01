@@ -27,11 +27,15 @@ import {
 } from "@/lib/demandes/requests";
 import { isEditable } from "@/lib/demandes/rules";
 import { answersEver, republishRequest, type RepublishResult } from "@/lib/reservations/answers";
-import { PAYMENT_RETURN_PATH } from "@/lib/paiements/paths";
-import { paymentDestination } from "@/lib/paiements/destination";
-import { startCheckout, startSeriesCheckout, type StartResult } from "@/lib/paiements/payments";
-import { notifyDeclined, notifyPriority, notifySeriesPriority } from "@/lib/reservations/notify";
-import { priorityPath } from "@/lib/reservations/paths";
+import { bookAnswer, bookSeries, type AcceptResult, type SeriesBookResult } from "@/lib/reservations/bookings";
+import {
+  notifyBooking,
+  notifyDeclined,
+  notifyPriority,
+  notifySeriesBooking,
+  notifySeriesPriority,
+} from "@/lib/reservations/notify";
+import { familyBookingPath, priorityPath } from "@/lib/reservations/paths";
 import { republishSeries } from "@/lib/reservations/republish-series";
 import type { RepublishSeriesResult } from "@/lib/reservations/republish-series-rules";
 import { publicProfile } from "@/lib/reservations/profiles";
@@ -267,12 +271,10 @@ export async function cancelSeriesAction(seriesId: string): Promise<void> {
 }
 
 /**
- * « Accepter et réserver », confirmed in the summary: opens the fee's Stripe
- * Checkout and sends her there (D-102). A credit that covers the fee books at
- * once, with no Checkout (credits-au-paiement). Nothing is booked here: the payment
- * books when Stripe reports it, through the webhook or the return page. A
- * refusal reads today's message; an earlier Checkout found paid is confirmed
- * instead of opening a second one.
+ * « Accepter et réserver », confirmed in the summary: books the garde at once,
+ * with no service fee and no Stripe page (JAM-623). The booking holds every
+ * rule again in its transaction. A refusal reads today's message on the
+ * request's page; a booking sends the e-mails after the response.
  */
 export async function acceptAnswerAction(
   requestId: string,
@@ -285,41 +287,29 @@ export async function acceptAnswerAction(
   if (!UUID.test(id)) notFound();
   if (!(await familyMayNow(user.id, "reserver", new Date()))) redirect(familyRequestPath(id));
 
-  let result: StartResult;
+  let result: AcceptResult;
   try {
-    result = await startCheckout({
-      user: { id: user.id, email: user.email },
-      requestId: id,
-      applicationId: String(applicationId),
-      siteUrl: await siteOrigin(),
-      now: new Date(),
-      confirmedProposals: String(confirmedProposals),
-    });
+    result = await bookAnswer(user.id, id, String(applicationId), String(confirmedProposals), new Date());
   } catch (error) {
-    logWriteError("checkout not opened", { userId: user.id, requestId: id }, error);
+    logWriteError("answer not booked", { userId: user.id, requestId: id }, error);
     redirect(`${familyRequestPath(id)}?paiement=erreur`);
   }
 
-  if (result.kind === "stripe") redirect(result.url);
-  // Her credit paid the whole fee: no Stripe page, the garde was settled at once (credits-au-paiement).
-  if (result.kind === "credit") {
-    revalidatePath(SPACES.parent, "layout");
-    redirect(paymentDestination(result.result, null));
-  }
-  if (result.kind === "dejaPaye") {
-    redirect(`${PAYMENT_RETURN_PATH}?session_id=${encodeURIComponent(result.sessionId)}`);
-  }
   // Its own key: « nonModifiable » here is about booking, not about editing.
-  if (result.kind === "refus") redirect(`${familyRequestPath(id)}?refus=${result.reason}`);
-  redirect(`${familyRequestPath(id)}?paiement=erreur`);
+  if (!result.ok) redirect(`${familyRequestPath(id)}?refus=${result.reason}`);
+
+  const origin = await siteOrigin();
+  const { bookingId, declined } = result;
+  after(() => notifyBooking(bookingId, declined, origin));
+  revalidatePath(SPACES.parent, "layout");
+  redirect(`${familyBookingPath(bookingId)}?confirmee=1`);
 }
 
 /**
- * « Accepter et réserver » on a regular request (JAM-302, Q1): one Checkout
- * for the fees of all its open nights with this professional. A credit that
- * covers them books at once. The payment books every night, through the
- * webhook or the return page. `requestId` is the night whose page she is on,
- * for the way back; every id is only a lookup key.
+ * « Accepter et réserver » on a regular request (JAM-302, JAM-623): books
+ * every open night with this professional at once, with no service fee.
+ * `requestId` is the night whose page she is on, for the way back; every id
+ * is only a lookup key.
  */
 export async function acceptSeriesAction(
   seriesId: string,
@@ -334,31 +324,21 @@ export async function acceptSeriesAction(
   if (!UUID.test(series) || !UUID.test(id)) notFound();
   if (!(await familyMayNow(user.id, "reserver", new Date()))) redirect(familyRequestPath(id));
 
-  let result: StartResult;
+  let result: SeriesBookResult;
   try {
-    result = await startSeriesCheckout({
-      user: { id: user.id, email: user.email },
-      seriesId: series,
-      profileId: String(profileId),
-      siteUrl: await siteOrigin(),
-      now: new Date(),
-      confirmedProposals: String(confirmedProposals),
-    });
+    result = await bookSeries(user.id, series, String(profileId), String(confirmedProposals), new Date());
   } catch (error) {
-    logWriteError("series checkout not opened", { userId: user.id, seriesId: series }, error);
+    logWriteError("series not booked", { userId: user.id, seriesId: series }, error);
     redirect(`${familyRequestPath(id)}?paiement=erreur`);
   }
 
-  if (result.kind === "stripe") redirect(result.url);
-  if (result.kind === "credit") {
-    revalidatePath(SPACES.parent, "layout");
-    redirect(paymentDestination(result.result, null));
-  }
-  if (result.kind === "dejaPaye") {
-    redirect(`${PAYMENT_RETURN_PATH}?session_id=${encodeURIComponent(result.sessionId)}`);
-  }
-  if (result.kind === "refus") redirect(`${familyRequestPath(id)}?refus=${result.reason}`);
-  redirect(`${familyRequestPath(id)}?paiement=erreur`);
+  if (!result.ok) redirect(`${familyRequestPath(id)}?refus=${result.reason}`);
+
+  const origin = await siteOrigin();
+  const { bookingIds, declined } = result;
+  after(() => notifySeriesBooking(bookingIds, declined, origin));
+  revalidatePath(SPACES.parent, "layout");
+  redirect(`${familyBookingPath(bookingIds[0])}?confirmee=1`);
 }
 
 /**

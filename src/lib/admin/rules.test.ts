@@ -6,7 +6,6 @@ import {
   NOTE_MAX,
   REASON_MAX,
   byOldestSubmission,
-  canGrantCredit,
   checkReason,
   delayVerdict,
   isHeldStudent,
@@ -204,22 +203,6 @@ describe("the founders' reports and credits (annulations-back-office)", () => {
     expect(reportOutcome({ ...familyLate, fee: "remboursee" })).toBe("rembourses");
     expect(reportOutcome({ ...professional, creditOrigin: null })).toBe("aRembourser");
     expect(reportOutcome({ ...familyLate, fee: null })).toBe("aucun");
-  });
-
-  it("offers a credit on a litige or a fee the family left at Berceo, paid, with no live credit", () => {
-    expect(canGrantCredit(familyLate)).toBe(true);
-    expect(canGrantCredit(familyAbsent)).toBe(true);
-    expect(canGrantCredit(contested)).toBe(true);
-    expect(canGrantCredit({ ...contested, side: "famille" })).toBe(true);
-  });
-
-  it("offers no credit twice, on a refunded fee, without a fee, or on the professional's or Berceo's side", () => {
-    expect(canGrantCredit(familyEarly)).toBe(false);
-    expect(canGrantCredit({ ...contested, creditOrigin: "geste_berceo" })).toBe(false);
-    expect(canGrantCredit({ ...familyLate, fee: "remboursee" })).toBe(false);
-    expect(canGrantCredit({ ...familyLate, fee: null })).toBe(false);
-    expect(canGrantCredit({ ...professional, creditOrigin: null })).toBe(false);
-    expect(canGrantCredit({ ...berceo, creditOrigin: null })).toBe(false);
   });
 
   it("holds the founders' note to 1 to 500 characters", () => {

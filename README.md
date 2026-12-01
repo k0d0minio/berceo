@@ -38,8 +38,8 @@ Where the build runs: `.icm/environments.md`.
 | [src/lib/messagerie/](src/lib/messagerie/), [src/components/messagerie/](src/components/messagerie/) | The conversation per answer: its rules, reads and writes, the send action, the new-message e-mail. See **The conversation** below. |
 | [src/lib/disponibilites/](src/lib/disponibilites/), [src/components/disponibilites/](src/components/disponibilites/) | The professional's indicative calendar and the « Prochaines disponibilités » block. See **The professional's availability** below. |
 | [src/lib/favoris/](src/lib/favoris/), [src/components/favoris/](src/components/favoris/) | A family's favourite professionals: the mark and its reads and writes, and the list « Mes professionnelles ». See **The favourites** below. |
-| [src/lib/credits/](src/lib/credits/), [src/components/credits/](src/components/credits/) | A family's Berceo credits: the ledger's rules, its only reads and writes, and the block « Mes crédits ». See **The credits** below. |
-| [src/lib/paiements/](src/lib/paiements/), [src/app/api/webhooks/stripe/](src/app/api/webhooks/stripe/) | The 3 % service fee through Stripe: the Checkout, the webhook, refunds, the founders' list. See **The service fee** below. |
+| [src/lib/credits/](src/lib/credits/) | The Berceo credits written before JAM-623: the statements the fees paid before it still need. See **The credits** below. |
+| [src/lib/paiements/](src/lib/paiements/), [src/app/api/webhooks/stripe/](src/app/api/webhooks/stripe/) | The service fee paid before JAM-623 through Stripe: the Checkouts still open, the webhook, refunds, the founders' list. The family pays no fee since JAM-623. See **The service fee** below. |
 | [src/lib/abonnements/](src/lib/abonnements/) | The four family subscriptions through Stripe: the plans, the Checkout in subscription mode, the row the webhook keeps true, `hasActiveSubscription`. See **The subscriptions** below. |
 | [src/app/api/health/route.ts](src/app/api/health/route.ts) | `GET /api/health` → `200 {"status":"ok"}`. |
 | [src/app/globals.css](src/app/globals.css) | The design system's tokens (colours, type scale, radii, stripes, transparency). The only file that holds a colour. |
@@ -106,10 +106,10 @@ vouvoiement, no exclamation mark, no em dash, no ellipsis, the validated lexicon
   `@relecture Surya — <why>` tag (on an object, it covers every entry inside it).
   `grep -rn @relecture src/content` is the list to send Surya.
 - **The rules are tested**: `src/content/vitrine.test.ts` fails on `!`, `…`, `—`, insurance
-  wording (D-8, bar the fee sentence on « Tarifs », which the founders wrote: D-8 is superseded
-  for that one line, Jamie, 2026-10-29), Facebook (D-23), an amount in euros other than the four subscription prices
-  and 130, a percentage other than 3, "sans abonnement" or "aucun abonnement", and a title or
-  description out of the guide's lengths (50–60, 140–160) or used twice.
+  wording (D-8), « frais de service » and any percentage (JAM-623), Facebook (D-23), an amount
+  in euros other than the four subscription prices, the one-night plan and 130, "sans
+  abonnement" or "aucun abonnement", and a title or
+description out of the guide's lengths (50–60, 140–160) or used twice.
 - **Adding a language**: add its code to `locales` in `locale.ts`, then add the same key to
   every `catalogue({ … })`. The type is derived from French, so a surface that misses the new
   locale, or a key inside it, fails the typecheck.
@@ -342,10 +342,8 @@ Accounts run on **Neon Auth** (Managed Better Auth, `@neondatabase/auth`), e-mai
   none (`answerSeries`, one answer row per night, one conversation on the last night's answer).
   A night she is booked keeps her out (`seriesAnswerState`, Q5). The family sees the
   professionals who cover every open night (`familySeriesAnswers`) and books one for all of them
-  with one Checkout (`startSeriesCheckout`): one `payments` row per night, one Stripe session,
-  her credit cut over the nights (`splitCreditPart`). The paid Checkout books each night
-  (`confirmPayment` → `settleSeries`), and each night then lives as its own garde (Q2). A refund
-  is one night's card part. A whole series is never republished, sent in priority after its
+  at once, with no service fee (`bookSeries`, JAM-623). Each night is booked by its own
+  `acceptAnswer`, and then lives as its own garde (Q2).  is one night's card part. A whole series is never republished, sent in priority after its
   publication, answered, withdrawn, booked or cancelled night by night. Any request, a whole
   series included, is no longer editable once a professional answered it (`answersEver`, Q4).
   Series published before JAM-302 keep `series_whole` false and work night by night (Q3).
@@ -391,8 +389,8 @@ Accounts run on **Neon Auth** (Managed Better Auth, `@neondatabase/auth`), e-mai
   declined on a cancel, a republish or an accept, hers withdrawn that night) have no pure twin
   in `rules.ts`: each statement is a named builder, held by `statements.test.ts` beside it
   (D-167). Both sides get the guide's confirmation, the others « not retained ».
-  The click only opens the fee's Checkout; `acceptAnswer` runs when the payment lands, and its
-  first statement requires that payment, paid (**The service fee**, D-102).
+  The click books at once, with no service fee (`bookAnswer`, JAM-623). `acceptAnswer` takes a
+  payment only for a Checkout opened before JAM-623 (**The service fee**, D-102).
 - **Republish and edit (D-70, D-76):** a request with a waiting answer cannot be edited;
   « Republier ma demande » declines the waiting answers and sends the request out again (the
   urgent e-mail at once, or the next digest, which carries a request republished since its last
@@ -432,9 +430,8 @@ Accounts run on **Neon Auth** (Managed Better Auth, `@neondatabase/auth`), e-mai
   proposal). The length of the night does not change, so the end moves with the start. She changes
   or removes a proposal by withdrawing and answering again. The family reads each adapted night on
   the answer card, on her profile opened from the request, and in the récapitulatif, where it
-  ticks « J'accepte l'horaire proposé par … » before the payment. The checkout opens only when
-  what the family confirmed is what the answer holds (`proposalsSignature`), and the booking
-  refuses an answer given again after the fee was opened. There is no refuse action: the family
+  ticks « J'accepte l'horaire proposé par … » before the booking. The booking is made only when
+  what the family confirmed is what the answer holds (`proposalsSignature`). There is no refuse action: the family
   does not book the answer. The booking writes the proposed start in `care_requests.start_time`
   and keeps the family's in `requested_start_time` (`bookingSetsTheStart`), so each reader of a
   booked night reads the agreed start: the gardes, the reminder, the cancellation delay, the
@@ -446,9 +443,9 @@ Accounts run on **Neon Auth** (Managed Better Auth, `@neondatabase/auth`), e-mai
   or removes the start she proposed on the answer itself, and she can add one after she answered:
   `changeProposal` for one night, `changeSeriesProposals` for a regular request, all its nights in
   one form and one statement. Her card has the form (`answer-footer.tsx`). A change is a new
-  answer for the two protections of JAM-306: it moves `answered_at`, so a fee opened on the
-  proposal of before books nothing (`acceptAnswer`), and the checkout refuses a confirmation that
-  is not the proposal the answer holds (`proposalsSignature`). It also moves `answer_count`, which
+  answer for the protections of JAM-306: it moves `answered_at`, so a fee opened before JAM-623
+  on the proposal of before books nothing (`acceptAnswer`), and the booking refuses a
+  confirmation that is not the proposal the answer holds (`proposalsSignature`). It also moves `answer_count`, which
   is in the key of the family's e-mail of the change (`notifyProposalChanged`, « [Prénom] a
   modifié l'heure de début proposée »): one e-mail for each change, with the requested start,
   the new start and the end of each night that changed, and one e-mail for a regular request. A value equal to the saved
@@ -506,12 +503,12 @@ in `src/lib/reservations/bookings.ts`.
   before the start hour, « En cours » until start + 11 h + the extra hours, « Terminée » after, all Brussels time,
   are read by `gardeState` at display time; no job changes a state. Both lists, both garde pages
   and the family's request page show it.
-- **Cancelling (D-105, D-2):** either side, from its garde page, until the start hour, through
+- **Cancelling (D-105):** either side, from its garde page, until the start hour, through
   the red confirmation dialog. One statement cancels the garde (who is responsible, who clicked,
   when) and its request (`cancelBookedRequestStatement` in `src/lib/demandes/`), which closes its
   conversations and frees the professional's night (`bookings_profile_night_key` counts
-  confirmed gardes only). The same batch writes what the founders' table does with the fee
-  (**The founders' table** below). No cancellation calls Stripe. The other side gets one e-mail.
+  confirmed gardes only). No end of a garde moves money: no fee, no credit (JAM-623). The other
+  side gets one e-mail.
 - **The reason (annulations-delai-et-motif, D-20):** the cancel dialog asks one reason from the
   side's short list (`CANCELLATION_REASONS` in `rules.ts`), never free text. The dialog stays
   open without one, and `cancelGarde` refuses a reason outside the side's list. The reason sits
@@ -520,31 +517,18 @@ in `src/lib/reservations/bookings.ts`.
 - **The cancellation delay (annulations-delai-et-motif, the answers [9.2]):** `app_settings`
   holds `delai_annulation_heures`, 24 by default, a whole number of hours from 1 to 168. A
   founder changes it under « Réglages » on `/admin/dossiers`, through a confirmation, with a
-  journal entry (`src/lib/settings/`). `isLateCancellation` in `rules.ts` takes it, and the
-  family's cancel dialog says from it whether her fee becomes a credit or stays at Berceo.
+  journal entry (`src/lib/settings/`). `isLateCancellation` in `rules.ts` takes it.
+  « Signalements » reads the hours before the start of each cancellation.
 - **Reporting an absence (D-106):** from the start hour until 24 h after the night, either side
   reports the other absent; the garde is cancelled against the absent side (kind `absence`), who
-  gets one e-mail. The same batch applies the founders' table. The founders read it under
-  `/admin/signalements` with every cancellation.
-- **The founders' table (annulations-table, the answers [9.2, 9.3]):** `outcomeOf` in `rules.ts`
-  returns the line that applies, and `rules.test.ts` holds one test per line. The family cancels
-  more than the delay before the start: a credit. Within the delay: the fee stays at Berceo. The
-  professional cancels, at any delay: a credit. The professional is reported absent: a credit.
-  The family is reported absent: the fee stays. A cancellation by Berceo: a credit
-  (`cancelGardeForBerceo`, annulations-back-office). A garde with no
-  paid fee: nothing. `cancelGarde` and `reportAbsence` hold the same lines in SQL. The credit is
-  one statement of their batch (`gardeCreditStatement` in `src/lib/credits/`), guarded on the end
-  this batch wrote and on a `payee` fee. A garde holds one live credit at most
-  (`credits_booking_live_key`).
+  gets one e-mail. The founders read it under `/admin/signalements` with every cancellation.
+- **The founders' table (annulations-table):** before JAM-623 it turned the fee into a credit,
+  kept it or refunded it. Since JAM-623 the family pays no fee, so the table has nothing to
+  decide. The credits it wrote before stay (**The credits**).
 - **The litige (annulations-table):** for 24 hours after an absence report (`CONTEST_HOURS`), the
   side reported absent may click « Contester ce signalement ». `contestAbsence` writes
-  `disputed_at` and `disputed_by_user_id`, clears the founders' handled marker, and voids the
-  credit the report issued (`voided_at`), in one batch. A litige issues no credit. Both garde
+  `disputed_at` and `disputed_by_user_id` and clears the founders' handled marker. Both garde
   pages and `/admin/signalements` show it. The founders decide, by hand.
-- **The fee line:** `feeLine` in `rules.ts`, on both garde pages. The litige, a refund, the live
-  credit (the family reads its amount and its expiry), or the fee kept after the family's own
-  cancellation or absence. A professional's cancellation made before the table has no credit and
-  shows nothing: it waits in « À rembourser ».
 - **Republishing (D-107, D-112):** on a cancelled garde whose night has not started, « Republier
   ma demande » publishes a new request for the same night through `publishRequest` (the
   cancelled request's commune and address, the urgent flag by the date window), or links to
@@ -646,77 +630,45 @@ the titles; `slugs.ts`: every address; `sitemap.ts`), all pure and tested, and t
 
 ## The service fee
 
-The 3 % fee (D-2), through Stripe Checkout, Bancontact and cards (frais-de-service). Berceo
-never touches the money for the night (D-1).
+The family pays no service fee since JAM-623 (the client's request, Jamie 2026-12-01): the
+subscriptions are enough. « Accepter et réserver » books the garde at once, with no Stripe page
+(**The answer and the booking**). No code opens a Checkout for a garde. Berceo never touches
+the money for the night (D-1).
 
-- **The amount (D-99):** 3 % of the chosen answer's frozen rate, computed on the server as
-  `rate × 3` cents (from 3,00 €, with no ceiling since profil-tarifs), all-in, VAT included; Stripe Tax is off. The summary
-  shows it with the Tarifs page's two sentences (`src/content/paiement.ts`).
-- **Paying (D-102, D-92):** « Confirmer et régler les frais de service » runs the booking rules,
-  closes the request's open Checkout if any (one per request, a partial unique index), opens a
-  30-minute Checkout and records it in `payments` as `en_attente`. Nothing about the request or
-  its answers changes while the family is on Stripe.
-- **The credit pays first (credits-au-paiement):** before the Checkout, her Berceo credit pays
-  its part (**The credits**). `payments.credit_cents` records it, and Stripe asks
-  `amount_cents - credit_cents`.
-  - A balance that covers the fee writes the row `payee` with no session and its takes
-    `confirmee`, in one batch. `settle` then books it at once. No Stripe page opens.
-  - A smaller balance holds its takes `reservee` in the batch that records the Checkout. A held
-    credit leaves her balance at once, so a second tab cannot spend it.
-  - The payment confirms the takes in the batch that writes `payee`. Every other way out of
-    `en_attente` (expired, abandoned, failed) gives them back in the batch that writes the status.
-    `startCheckout` first closes her own stale Checkouts that hold credit, for previews that get
-    no webhook.
-  - A Checkout that turned out paid after its credit went back books nothing. Its card part is
-    refunded (`creditPartHeld`).
-  - A cancellation that the founders' table turns into a credit issues the whole fee as a new
-    credit, 24 new months.
-  - The récapitulatif names the credit part and the rest before « Confirmer ». The garde's page,
-    the confirmation e-mail and `/admin/paiements` name the credit part too.
-- **The booking is made by the payment (D-102, D-103):** `confirmPayment` in
+The 3 % fee (D-2) existed before JAM-623. Its rows stay in `payments` with their recorded
+amounts, and the code below serves them only.
+
+- **A Checkout opened before JAM-623 (D-102, D-103):** `confirmPayment` in
   `src/lib/paiements/payments.ts` reads the session from Stripe, takes the row
-  `en_attente → payee` with one conditional update, then runs `acceptAnswer`, which books only
-  against that paid row. Two paths call it: the webhook `POST /api/webhooks/stripe` and the
-  return page `/espace/famille/reservations/paiement` (so previews, which Stripe cannot reach,
-  still book). Whichever wins sends the e-mails. A payment whose booking can no longer be made
-  is refunded in full at once and the family told (page and e-mail).
-- **Abandoning:** « Retour » on Stripe goes to `/espace/famille/reservations/paiement/abandon`,
-  which expires the Checkout; an unpaid one expires on its own after 30 minutes, and a row
-  `en_attente` past `expires_at` reads as expired without a cron.
+  `en_attente → payee` with one conditional update, then runs `acceptAnswer` against that paid
+  row. Two paths call it: the webhook `POST /api/webhooks/stripe` and the return page
+  `/espace/famille/reservations/paiement`. A payment whose booking can no longer be made is
+  refunded in full and the family told. « Retour » on Stripe goes to
+  `/espace/famille/reservations/paiement/abandon`. A row `en_attente` past `expires_at` reads as
+  expired without a cron.
+- **A credit part (credits-au-paiement):** a fee paid in part with a Berceo credit records it
+  in `payments.credit_cents`. The payment confirms the held takes. Every other way out of
+  `en_attente`, and every refund, gives them back in the batch that writes the status
+  (**The credits**).
 - **Refunds (D-101, D-94):** `refundFee(paymentId, reason, now, by?)` is the one refund: the whole
   fee, a `payee` row only (or a failed refund, to retry), one Stripe idempotency key per payment
-  and attempt. Reasons: `annulation_professionnelle` (a professional's cancellation before the
-  founders' table, **The garde's life**), `reservation_impossible`, `berceo` (the founders' button, one `frais_rembourses` journal
-  line), `stripe` (a refund made in Stripe's dashboard, synced by the webhook). A refund Stripe
-  reports failed reads `remboursement_echoue`. A fee that became a live credit is refused
-  before Stripe (`feeHasLiveCredit` from `src/lib/credits/`), so no fee is credited and refunded.
-  A fee a credit paid in part refunds its card part at Stripe, and its credit part goes back to
-  its credits in the same batch. A fee a credit paid whole calls no Stripe. A credit is never
-  refunded to a card (credits-au-paiement).
-- **The founders' list (D-93):** `/admin/paiements`, every fee newest first, 50 per page, with
-  « Rembourser les frais ». Families and professionals see no payment history.
-- **Fees still owed (D-162, D-164):** a `payee` or `remboursement_echoue` fee whose booking the
-  professional cancelled (kind `annulation`) is marked « À rembourser » on its row, listed by
-  `/admin/paiements?statut=a-rembourser`, and counted on the overview when there are any. One
-  condition, `awaitingRefund()` in `src/lib/paiements/payments.ts`, drives all three. It leaves
-  out a fee that became a live credit, so only a cancellation made before the founders' table
-  waits there. A fee turned into a credit reads « Devenus un crédit Berceo » and offers no
-  refund. The founders' refund still records `berceo` (D-163).
-- **Configuration (D-100):** `STRIPE_SECRET_KEY` (test key on Preview, live key on
-  Production only once the company's Stripe account exists) and `STRIPE_WEBHOOK_SECRET` (per
-  environment). In Stripe's dashboard, per account: enable Bancontact, and add the endpoint
-  `https://uat.berceo.be/api/webhooks/stripe` (test mode) or `https://www.berceo.be/api/webhooks/stripe`
-  (live) with the events `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
-  `checkout.session.async_payment_failed`, `checkout.session.expired`, `refund.created`,
-  `refund.updated`, `refund.failed`; its signing secret is that environment's
-  `STRIPE_WEBHOOK_SECRET`. The client pins the API version `2026-08-26.dahlia`.
-- **Words:** `src/content/paiement.ts`; the admin page in `src/content/admin.ts`; the refund
-  e-mail in `src/content/emails.ts`.
+  and attempt. Reasons: `annulation_professionnelle`, `reservation_impossible`, `berceo` (the
+  founders' button, one `frais_rembourses` journal line), `stripe` (a refund made in Stripe's
+  dashboard, synced by the webhook). A fee that became a live credit is refused before Stripe
+  (`feeHasLiveCredit`).
+- **The founders' list (D-93):** `/admin/paiements`, every fee paid before JAM-623, newest
+  first, 50 per page, with « Rembourser les frais ». « À rembourser » (D-162, D-164) lists the
+  fees a professional's cancellation left unrefunded (`awaitingRefund()`).
+- **Configuration (D-100):** `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` stay: the
+  subscriptions and the one-night plan use them too. The webhook keeps its Checkout events for
+  the fees paid before JAM-623. The client pins the API version `2026-08-26.dahlia`.
+- **Words:** `src/content/paiement.ts` (the return messages, no fee and no percentage); the
+  admin page in `src/content/admin.ts`; the refund e-mail in `src/content/emails.ts`.
 
 ## The subscriptions
 
 The four family plans of the devis (abonnements-familles), sold through Stripe Checkout in
-subscription mode (abonnements-catalogue-stripe). The 3 % fee does not change.
+subscription mode (abonnements-catalogue-stripe). The family pays no service fee (JAM-623).
 
 - **The plans:** Découverte (every month), Parenthèse (every 3 months), Sérénité (every 6
   months), Premium (every 12 months), at the prices of **The vitrine**, VAT included, Stripe
@@ -773,8 +725,7 @@ subscription mode (abonnements-catalogue-stripe). The 3 % fee does not change.
 - **What it opens (abonnements-acces):** `familyMay(action, { subscribed, booked })` in
   `rules.ts` is the one gate. `subscribed` is `hasActiveSubscription`, so the grace period
   opens everything and a pending first payment opens nothing. The seven actions: `publier`
-  (publish and republish), `modifier`, `reserver` (« Accepter et réserver », before the fee's
-  Checkout), `priorite`, `profil` (the full profile), `ecrire` and `favori` (the mark « mes
+  (publish and republish), `modifier`, `reserver` (« Accepter et réserver », before the booking), `priorite`, `profil` (the full profile), `ecrire` and `favori` (the mark « mes
   professionnelles »). `booked` opens `ecrire` in
   the booked answer's conversation, which closes when the night is over.
   `familyMayNow(userId, action, now)` reads it for a page or an action.
@@ -942,60 +893,17 @@ but the four subscriptions, 130 € and 3 % » for one price only: 14,75 €.
 
 ## The credits
 
-- **The credit (credits-registre):** a fee kept for a later garde, from the founders' table
-  (the answers [9.2]). It lasts 24 months from its issue, `CREDIT_MONTHS` in
-  `src/lib/credits/rules.ts`, a constant and not a founders' setting. The amount is the fee's,
-  in cents, never a night rate. The end of a garde issues the table's lines
-  (`gardeCreditStatement`, inside the batch of `src/lib/gardes/gardes.ts`, annulations-table).
-  The founders' hand (annulations-back-office) is `grantCreditStatement`, inside the batch of
-  `grantFeeCredit` in `src/lib/admin/lists.ts`.
-- **The table:** `credits`, one row per credit: the family, `amount_cents`, `spent_cents`, the
-  origin (`annulation_famille`, `annulation_professionnelle`, `absence_professionnelle`,
-  `annulation_berceo`, `geste_berceo`), the payment and the booking it comes from or the founder
-  who granted it, a note, `issued_at`, `expires_at` and `voided_at` (a contested absence). A
-  garde holds one live credit at most (`credits_booking_live_key`). A money record like a payment: every
-  link is set null on delete, never cascaded, so a deleted account never deletes a credit.
-  Checks hold the amount positive, `spent_cents` within it and the expiry after the issue.
-- **The rules, pure:** a credit reads `disponible` until its expiry, `expire` from it,
-  `annule` from its voiding, and `utilise` once spent to the last cent, whatever the clock.
-  `remainingCents` is what it can still pay, 0 once spent, voided or expired. `balanceCents` sums the remainders. `spendingPlan` picks
-  the credits that pay an amount, the earliest expiry first, then the earliest issue, each to its
-  remainder, and names the rest the Checkout takes (`credits-au-paiement`). `rules.test.ts`
-  holds them.
-- **The statements:** `familyCredits` reads every credit of a family at a moment, the earliest
-  expiry first, with its state, its remainder and her balance. `issueCredit` writes one at a
-  moment with its expiry. No code calls it yet. `gardeCreditStatement` and `voidGardeCreditStatement` are the end of a garde's
-  statements, `gardeCredits` the garde pages' read, and `feeHasLiveCredit` the fee's condition.
-- **The credit pays a fee (credits-au-paiement, Jamie 2026-10-29):** `planCreditPart` reads her
-  balance and takes `creditShare` of the fee: the whole fee when the balance covers it, equal or
-  above. Otherwise all it can, but Stripe never asks less than 0,50 € (`STRIPE_MIN_CENTS`), so the
-  credit then pays a little less. `spendingPlan` picks the credits. A partly spent credit keeps
-  its balance.
-- **The takes:** `credit_spends`, one row per credit a fee takes from: the credit, the payment,
-  the cents and a state, `reservee`, `confirmee` or `liberee`. A take adds to `spent_cents` in
-  the same statement (`holdStatements`), guarded on the spent amount the plan read. A take
-  whose credit changed writes 0 cents, and `credit_spends_cents_positive` rolls the whole batch
-  back (`isHoldConflict`). `confirmHoldStatement` confirms the takes once the fee is paid.
-  `releaseHoldStatement` gives them back once the fee closed unpaid or was refunded, and only
-  then: it reads any status but `en_attente` and `payee`. It is safe to repeat. A credit that
-  expired or was voided meanwhile gets its cents back and still pays nothing.
-- **The block:** « Mes crédits », `src/components/credits/credits-block.tsx`, on the family's
-  home under « Votre abonnement » and on « Mes réservations » under the intro. Her balance, then
-  each usable credit with what it can still pay and « valable jusqu'au » its expiry, then the
-  spent, voided and expired ones under « Crédits utilisés, annulés ou expirés », each with its origin. With no
-  credit, one line. Words in `src/content/credits.ts`, every one `@relecture`.
-- **The founders' hand (annulations-back-office):** on « Signalements », « Accorder un crédit »
-  on a garde in litige, or whose fee the family's own cancellation or absence left at Berceo
-  (`canGrantCredit` in `src/lib/admin/rules.ts`). The founder writes a note, 1 to 500
-  characters (`NOTE_MAX`), which only the founders read. One batch writes the credit of the
-  fee's amount, origin `geste_berceo`, with the founder and the note (`grantCreditStatement`, the
-  rule again in SQL: a `payee` fee, no live credit), marks a litige handled, and writes the
-  journal entry `credit_accorde`. The family gets one e-mail (`notifyCreditGranted` in
-  `src/lib/credits/notify.ts`), without the note.
-- **The founders' list:** `/admin/credits` (`ADMIN_CREDITS_PATH` in `src/lib/credits/paths.ts`),
-  every credit, newest first, 50 a page (`adminCredits`), under a line that counts the credits
-  that can still pay and what they can pay in all (`liveCreditSummary`). The overview's block
-  « Crédits disponibles » reads the same function (D-133). Read-only.
+No credit is issued, granted or spent since JAM-623 (Jamie, 2026-12-01): a Berceo credit was a
+service fee kept for a later garde, and the family pays no fee. The family sees no « Mes
+crédits ». The founders have no « Crédits » page, no overview block and no « Accorder un
+crédit ». No end of a garde writes a credit.
+
+- **The table:** `credits` and `credit_spends` stay, with the rows written before JAM-623. A
+  migration can remove them later.
+- **The statements left:** `src/lib/credits/credits.ts` keeps what the fees paid before JAM-623
+  need: `confirmHoldStatement`, `releaseHoldStatement`, `releaseHoldOfSessionStatement`,
+  `creditPartHeld` and `feeHasLiveCredit`. `gardeCredits` gives « Signalements » the credit of a
+  past garde. `src/lib/credits/rules.ts` keeps the pure rules of a credit and its tests.
 - **Hers alone:** only `src/lib/credits/` and the schema name the tables `credits` and
   `credit_spends`. `src/lib/credits/isolation.test.ts` holds that.
 
@@ -1107,15 +1015,15 @@ but the four subscriptions, 130 € and 3 % » for one price only: 14,75 €.
 
 - **Navigation (D-132):** every `/admin` page goes through `AdminShell`
   (`src/components/admin/admin-shell.tsx`): « Vue d'ensemble », Dossiers, Utilisateurs, Demandes,
-  Réservations, Signalements, Paiements, Crédits, Abonnements, Avis, Journal. All 404 to anyone but an
+  Réservations, Signalements, Paiements, Abonnements, Avis, Journal. All 404 to anyone but an
   admin (D-33).
   `/admin/absences` redirects permanently to `/admin/signalements`.
 - **« Vue d'ensemble » (D-133):** `/admin`, the guide's four blocks and a fifth, each a number
   and a link: the verification queue, `/admin/reservations?etat=en-cours` (confirmed gardes not
   ended), `/admin/signalements` (cancelled gardes and absences not marked handled),
-  `/admin/paiements?periode=7j` (fees paid in the last 7 days) and
-  `/admin/abonnements?statut=actifs` (the active subscriptions, abonnements-back-office), and a
-  sixth, `/admin/credits` (the credits that can still pay, and their total, annulations-back-office). Each
+  `/admin/paiements?periode=7j` (fees paid in the last 7 days, before JAM-623 only) and
+  `/admin/abonnements?statut=actifs` (the active subscriptions, abonnements-back-office). No
+  block counts credits since JAM-623. Each
   number is counted with the same exported condition its list filters on
   (`src/lib/admin/lists.ts`, `paymentCountSince` in `src/lib/paiements/payments.ts`,
   `subscriptionListCondition` in `src/lib/abonnements/subscriptions.ts`). The payments block adds
@@ -1156,14 +1064,14 @@ but the four subscriptions, 130 € and 3 % » for one price only: 14,75 €.
   on a cancellation by Berceo, the delay (the whole hours from the cancellation to the start,
   `hoursBeforeStart`, and « dans le délai » or « hors délai » for the family's cancellation,
   read from the credit that was written then and never from today's setting, `delayVerdict`),
-  and what became of the fee (`reportOutcome`), with « Accorder un crédit » where it applies.
+  and what became of a fee paid before JAM-623 (`reportOutcome`). No credit is granted
+  since JAM-623.
 - **Cancelling a garde for Berceo (annulations-back-office):** « Annuler la garde » on
   `/admin/reservations` and on an account's gardes, on a confirmed garde until the end of its
   night (`canCancelForBerceo`). The founder writes a note, 1 to 500 characters, which only the
   founders read. One batch (`cancelGardeForBerceo` in `src/lib/gardes/gardes.ts`) records the
   garde against `berceo` (a value of `booking_side`; `BookingSide` stays the two sides), with
-  the founder and `cancellation_note`, cancels its request, turns the paid fee into a credit of
-  origin `annulation_berceo`, and writes the journal entry `garde_annulee_berceo`. Both sides
+  the founder and `cancellation_note`, cancels its request, and writes the journal entry `garde_annulee_berceo`. Both sides
   read « Annulée par Berceo » and get one e-mail each, without the note. The family can
   republish while the night has not started.
 - **Words:** `src/content/admin.ts` (the guide's « Le backoffice » lines verbatim), the suspended
@@ -1187,12 +1095,12 @@ but the four subscriptions, 130 € and 3 % » for one price only: 14,75 €.
 - **Testimonials.** `testimonial-card.tsx` is the card of slide 27. It shows on
   `/design-system` only, with the deck's sample marked « Exemple ». No public page shows a
   testimonial before the founders supply a real one.
-- **Reassurance is the manual verification**, never insurance (D-8), bar the fee sentence on « Tarifs » (Jamie, 2026-10-29).
+- **Reassurance is the manual verification**, never insurance (D-8). The one exception, the fee sentence on « Tarifs », left with the fee (JAM-623).
 - **Prices**: the four family subscriptions of the devis (Découverte, 1 mois, 24,90 € ·
   Parenthèse, 3 mois, 59,90 € · Sérénité, 6 mois, 94,90 € · Premium, 12 mois, 159,90 €) in
   `src/content/abonnements.ts`, the professional's night rate from 130 € with no ceiling and her
-  rate for each extra hour (profil-tarifs), paid to her directly, and the 3 % service fee with its refund rule. The founders' feedback round 1
-  supersedes D-3 and D-4.
+  rate for each extra hour (profil-tarifs), paid to her directly. The founders' feedback round 1
+  supersedes D-3 and D-4. No service fee since JAM-623: the subscriptions are enough.
 - **The founders' story**: `/qui-sommes-nous` carries their first-person text of round 2
   (JAM-301), complete, in the layout of slide 26 under the title « Notre histoire »: taupe
   blocks on the stripes. It is indexed and in the sitemap.
