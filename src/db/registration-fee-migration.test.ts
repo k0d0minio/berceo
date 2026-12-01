@@ -34,7 +34,9 @@ describe("migration 0041_registration-fee", () => {
   });
 
   it("changes no existing table", () => {
-    expect(sql).not.toMatch(/\b(UPDATE|DROP|DELETE|SET DATA TYPE)\b/);
+    // The foreign key's `ON DELETE` and `ON UPDATE` actions are not statements.
+    const statements = sql.replace(/\bON (DELETE|UPDATE) (set null|no action|cascade|restrict)\b/gi, "");
+    expect(statements).not.toMatch(/\b(UPDATE|DROP|DELETE|SET DATA TYPE)\b/);
     expect(sql).not.toMatch(/ALTER TABLE "(?!registration_fees")/);
   });
 });
