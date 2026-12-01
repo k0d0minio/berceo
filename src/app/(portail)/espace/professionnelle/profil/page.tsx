@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
+import { AccountBlock } from "@/components/compte/account-block";
 import { DocumentsForm } from "@/components/professionnelle/documents-form";
 import { ProfileForm } from "@/components/professionnelle/profile-form";
 import { ReopenDialog } from "@/components/professionnelle/reopen-dialog";
@@ -39,7 +40,8 @@ const date = new Intl.DateTimeFormat("fr-BE", {
  * apply at once; a new profession or new documents go through
  * the reopening dialog first. Asked for a complément, she reads the reason at
  * the top and sends the file back once completed. A draft belongs in the
- * onboarding.
+ * onboarding. « Mon compte » at the bottom signs her out, pauses or deletes
+ * her account (JAM-651).
  */
 export default async function DossierPage() {
   const user = await requireAccess(`${SPACES.professionnel}/profil`);
@@ -98,6 +100,8 @@ export default async function DossierPage() {
           </li>
         ))}
       </ul>
+
+      <AccountBlock side="professionnelle" lastName={user.lastName} />
     </SpaceShell>
   );
 }

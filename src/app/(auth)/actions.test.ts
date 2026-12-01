@@ -482,3 +482,25 @@ describe("the code page's action (comptes-2fa)", () => {
     expect(m.checkSignInCode).not.toHaveBeenCalled();
   });
 });
+
+describe("a suspended account at sign-in (D-134, JAM-651)", () => {
+  beforeEach(() => {
+    m.signInEmail.mockResolvedValue({ data: { user: { id: "auth-1" } }, error: null });
+  });
+
+  it("sends an account paused by its own holder to the page that lifts the pause, session kept", async () => {
+    const at = new Date("2026-12-01T10:00:00Z");
+    m.userByAuthId.mockResolvedValue({ ...row("parent"), suspendedAt: at, suspendedBy: "u-parent", deletedAt: null });
+    expect(await outcome(signIn(null, {}, signInForm()))).toEqual({ redirect: "/connexion/pause" });
+    expect(m.signOut).not.toHaveBeenCalled();
+  });
+
+  it("ends the session of an account a founder suspended, and says so", async () => {
+    const at = new Date("2026-12-01T10:00:00Z");
+    m.userByAuthId.mockResolvedValue({ ...row("parent"), suspendedAt: at, suspendedBy: "u-admin", deletedAt: null });
+    expect(await outcome(signIn(null, {}, signInForm()))).toEqual({
+      state: { message: "suspendu", email: EMAIL },
+    });
+    expect(m.signOut).toHaveBeenCalledTimes(1);
+  });
+});

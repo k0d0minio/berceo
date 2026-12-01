@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { signIn } from "@/app/(auth)/actions";
 import { AuthPage } from "@/components/auth/auth-page";
@@ -10,6 +11,7 @@ import { words } from "@/content/locale";
 import { currentUser } from "@/lib/auth/current-user";
 import { redirectIfSignedIn } from "@/lib/auth/guard";
 import { safeReturnPath, withReturn } from "@/lib/auth/routing";
+import { isOwnPause, PAUSE_PATH } from "@/lib/auth/suspension";
 
 const t = words(comptes);
 const pages = words(common).pages;
@@ -35,9 +37,15 @@ export default async function ConnexionPage({ searchParams }: PageProps<"/connex
   await redirectIfSignedIn(retour);
 
   const who = await currentUser();
+  // Her own pause is lifted on its own page (JAM-651).
+  if (who.status === "suspended" && isOwnPause(who.user)) redirect(PAUSE_PATH);
   const notice =
     who.status === "suspended" || first(params.erreur) === "suspendu"
       ? t.erreurs.suspendu
+      : first(params.erreur) === "pause"
+      ? t.erreurs.enPause
+      : first(params.erreur) === "supprime"
+      ? t.erreurs.supprime
       : who.status === "no-row" || first(params.erreur) === "compte"
       ? t.erreurs.inscriptionIncomplete
       : first(params.lien) === "invalide"

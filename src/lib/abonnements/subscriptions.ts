@@ -471,6 +471,31 @@ export async function syncLiveSubscription(userId: string, now: Date): Promise<v
   if (live?.stripeSubscriptionId) await syncSubscription(live.stripeSubscriptionId, now);
 }
 
+/**
+ * The family's subscription stops renewing (JAM-651): Stripe ends it at the end
+ * of the period paid, and the row is synced. Her own pause and her own
+ * deletion call it first. True when nothing will renew any more: no live row,
+ * a row Stripe has no subscription for yet, or Stripe's yes. False when Stripe
+ * refuses, so the act that called it stops before it changes anything.
+ */
+export async function endAtPeriodEnd(userId: string, now: Date): Promise<boolean> {
+  const live = await liveSubscription(userId);
+  if (!live?.stripeSubscriptionId) return true;
+  try {
+    await stripe().subscriptions.update(live.stripeSubscriptionId, { cancel_at_period_end: true });
+  } catch (error) {
+    logError("subscription not set to end", { subscriptionRowId: live.id }, error);
+    return false;
+  }
+  try {
+    await syncSubscription(live.stripeSubscriptionId, now);
+  } catch (error) {
+    // Stripe holds the end; its webhook syncs the row later.
+    logError("subscription end not synced", { subscriptionRowId: live.id }, error);
+  }
+  return true;
+}
+
 // ---------------------------------------------------------------------------
 // The portal and the unpaid renewal
 // ---------------------------------------------------------------------------
