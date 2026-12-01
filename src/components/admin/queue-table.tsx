@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { DocumentIcon } from "@/components/berceo-icons"
+import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/ui/empty-state"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { admin } from "@/content/admin"
@@ -15,7 +16,8 @@ const KINDS: readonly DocumentKind[] = ["diplome", "attestation_inscription", "p
 
 /*
  * "Dossiers en attente de vérification" (the guide's title and columns):
- * every waiting file, oldest first, each row opening the file. On a phone the
+ * every waiting file, oldest first, each row opening the file through its name
+ * and through a visible « Voir le dossier » button (JAM-648). On a phone the
  * table scrolls inside its card; the page never does.
  */
 function QueueTable({ rows, studentsAdmitted }: { rows: QueueRow[]; studentsAdmitted: boolean }) {
@@ -34,6 +36,9 @@ function QueueTable({ rows, studentsAdmitted }: { rows: QueueRow[]; studentsAdmi
             <TableHead>{t.colonnes.date}</TableHead>
             <TableHead>{t.colonnes.documents}</TableHead>
             <TableHead>{t.colonnes.statut}</TableHead>
+            <TableHead>
+              <span className="sr-only">{t.colonneAction}</span>
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -58,6 +63,11 @@ function QueueTable({ rows, studentsAdmitted }: { rows: QueueRow[]; studentsAdmi
                 <span className="inline-flex rounded-capsule bg-perle px-3 py-1 text-legende whitespace-nowrap">
                   {t.statuts[queueStatus(row, studentsAdmitted)]}
                 </span>
+              </TableCell>
+              <TableCell>
+                <Button asChild variant="blanc">
+                  <Link href={`/admin/dossiers/${row.profileId}`}>{t.voir}</Link>
+                </Button>
               </TableCell>
             </TableRow>
           ))}

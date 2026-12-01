@@ -18,6 +18,10 @@ export const admin = catalogue({
         documents: "Documents déposés",
         statut: "Statut",
       },
+      /** @relecture Surya — lu par les lecteurs d'écran seulement : la colonne du bouton (JAM-648). */
+      colonneAction: "Action",
+      /** @relecture Surya — le bouton qui ouvre un dossier, sur chaque ligne (JAM-648). */
+      voir: "Voir le dossier",
       /** @relecture Surya — file vide. */
       vide: "Aucun dossier n'attend de vérification.",
       /** @relecture Surya — les quatre statuts de la file (D-50, D-52). */

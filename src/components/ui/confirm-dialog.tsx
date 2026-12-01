@@ -21,7 +21,9 @@ import { cn } from "@/lib/utils"
  * sensitive answer (cancel, refuse, leave), green for the confirming one. The
  * founders' « refuser » button is red too (Button `rouge`). The red also marks
  * form errors, through the `destructive` token (onboarding-retour-1). Each answer says which it is, so a
- * dialog reads the same whichever of the two actually runs the action.
+ * dialog reads the same whichever of the two actually runs the action. Both
+ * answers write in white: taupe on the green was near invisible and read as
+ * a disabled button (JAM-648, Jamie 2026-12-01).
  *
  * Focus is trapped in the dialog, Escape closes it, and focus goes back to the
  * trigger (Radix alert dialog). Focus starts on the `cancel` answer, the one
@@ -39,7 +41,7 @@ const toneClasses: Record<Tone, string> = {
   sensible:
     "border-rouge-confirmation bg-rouge-confirmation text-blanc hover:border-rouge-confirmation hover:bg-rouge-confirmation",
   confirmation:
-    "border-vert-confirmation bg-vert-confirmation text-taupe hover:border-vert-confirmation hover:bg-vert-confirmation",
+    "border-vert-confirmation bg-vert-confirmation text-blanc hover:border-vert-confirmation hover:bg-vert-confirmation",
 }
 
 /* The DA's button construction, with the confirmation fill instead of a background variant. */
