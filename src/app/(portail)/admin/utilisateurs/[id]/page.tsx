@@ -10,6 +10,7 @@ import { JournalTable } from "@/components/admin/journal-table";
 import { ProfileStatusBadge } from "@/components/admin/profile-status-badge";
 import { listHref } from "@/components/admin/list-controls";
 import { CalendrierIcon, DocumentIcon, type IconComponent } from "@/components/berceo-icons";
+import { FeeState } from "@/components/frais-inscription/fee-state";
 import { EmptyState } from "@/components/ui/empty-state";
 import { admin } from "@/content/admin";
 import { fill, words } from "@/content/locale";
@@ -22,6 +23,7 @@ import { fullName } from "@/lib/admin/journal";
 import { ADMIN_BOOKINGS_PATH, ADMIN_REQUESTS_PATH, adminFilePath, adminUserPath } from "@/lib/admin/paths";
 import { deleteRefusal, UUID } from "@/lib/admin/rules";
 import { requireAccess } from "@/lib/auth/guard";
+import { adminFeeOf } from "@/lib/frais-inscription/fees";
 import { formatDate } from "@/lib/demandes/format";
 import { zoneChoice } from "@/lib/professionnelle/rules";
 
@@ -80,6 +82,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
   const view = await accountView(id);
   if (!view) notFound();
   const subscription = view.user.role === "parent" ? await familySubscriptionLine(id, new Date()) : null;
+  const fee = view.professional ? await adminFeeOf(id) : null;
 
   const t = a.compte;
   const u = a.utilisateurs;
@@ -122,6 +125,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
                   <ProfileStatusBadge status={view.professional.status} />
                 </Link>
               </Row>
+              <Row label={a.fraisInscription.champ}>{fee ? <FeeState state={fee} /> : null}</Row>
               <Row label={t.champs.profession}>
                 {view.professional.profession ? p.professions[view.professional.profession] : t.nonRenseigne}
               </Row>

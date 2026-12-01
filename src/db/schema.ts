@@ -1189,6 +1189,64 @@ export const nightPasses = pgTable(
 );
 
 // ---------------------------------------------------------------------------
+// The professional's registration fee (JAM-630)
+// ---------------------------------------------------------------------------
+
+/**
+ * A registration fee row's life (JAM-630): `en_attente` while its Checkout is
+ * open, `payee` once Stripe reports the payment, `terminee` when the Checkout
+ * closed unpaid, `dispensee` for a professional who sent her file before the
+ * fee existed (set by the migration, never by Stripe).
+ */
+export const registrationFeeStatusEnum = pgEnum("registration_fee_status", [
+  "en_attente",
+  "payee",
+  "terminee",
+  "dispensee",
+]);
+
+/**
+ * One row per Checkout of the professional's one-off registration fee
+ * (JAM-630), and one `dispensee` row per professional exempted by the
+ * migration. A validated professional with no `payee` or `dispensee` row owes
+ * the fee. A money record like `night_passes`: the link to the user is set
+ * null, never cascaded. At most one Checkout open and one settled row per
+ * professional. `src/lib/frais-inscription/` alone reads and writes it.
+ */
+export const registrationFees = pgTable(
+  "registration_fees",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+    status: registrationFeeStatusEnum("status").notNull().default("en_attente"),
+    /** Null only on a `dispensee` row: no Checkout. */
+    stripeCheckoutSessionId: text("stripe_checkout_session_id").unique(),
+    stripePaymentIntentId: text("stripe_payment_intent_id"),
+    /** The amount paid in cents; set once paid. */
+    amountTotal: integer("amount_total"),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+    endedAt: timestamp("ended_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("registration_fees_one_open_checkout")
+      .on(table.userId)
+      .where(sql`${table.status} = 'en_attente'`),
+    uniqueIndex("registration_fees_one_settled")
+      .on(table.userId)
+      .where(sql`${table.status} IN ('payee', 'dispensee')`),
+    index("registration_fees_user_id_idx").on(table.userId),
+    check("registration_fees_paid", sql`(${table.status} = 'payee') = (${table.paidAt} IS NOT NULL)`),
+    check("registration_fees_ended", sql`(${table.status} = 'terminee') = (${table.endedAt} IS NOT NULL)`),
+    check(
+      "registration_fees_checkout",
+      sql`(${table.status} = 'dispensee') = (${table.stripeCheckoutSessionId} IS NULL)`,
+    ),
+  ],
+);
+
+// ---------------------------------------------------------------------------
 // Ratings
 // ---------------------------------------------------------------------------
 
@@ -1496,6 +1554,8 @@ export type SubscriptionPlan = (typeof subscriptionPlanEnum.enumValues)[number];
 export type SubscriptionStatus = (typeof subscriptionStatusEnum.enumValues)[number];
 export type NightPass = typeof nightPasses.$inferSelect;
 export type NightPassStatus = (typeof nightPassStatusEnum.enumValues)[number];
+export type RegistrationFee = typeof registrationFees.$inferSelect;
+export type RegistrationFeeStatus = (typeof registrationFeeStatusEnum.enumValues)[number];
 export type Rating = typeof ratings.$inferSelect;
 export type RatingSide = (typeof ratingSideEnum.enumValues)[number];
 export type Favourite = typeof favourites.$inferSelect;

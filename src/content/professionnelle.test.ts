@@ -134,3 +134,25 @@ describe("the declarations and the charter, in the founders' words (onboarding-r
     expect(declarationText("verifications", "cdc-2026-08-02")).toBe(t.textes.verifications);
   });
 });
+
+describe("the registration fee (JAM-630)", () => {
+  const t = professionnelle.fr.frais;
+  const prose = [...t.texte, t.montant, t.valideAPayer, ...Object.values(t.retours)].join(" ");
+
+  it("names 14,90 € and no other amount, with a no-break space (JAM-461)", () => {
+    const amounts = [...prose.matchAll(/(\d[\d\u00a0\u202f.,]*)\s*€/g)].map((m) => m[1].replace(/[\s\u00a0\u202f]/g, ""));
+    expect(amounts.length).toBeGreaterThan(0);
+    expect(amounts.filter((amount) => amount !== "14,90")).toEqual([]);
+    expect(prose).not.toMatch(/\d[^\S\u00a0\u202f]+€/);
+  });
+
+  it("keeps the client's text, the exclamation mark replaced (answer Q4, Jamie, 2026-12-01)", () => {
+    expect(t.texte[0]).toBe("Rejoignez l'aventure Berceo dès ses débuts. 🌙");
+    expect(t.texte.at(-1)).toBe("Merci de contribuer, avec nous, à faire grandir Berceo. 🤍");
+    expect(t.texte).toHaveLength(8);
+  });
+
+  it("shows a placeholder for the updated professional terms until their text arrives", () => {
+    expect(t.conditions).toMatch(/texte à venir/);
+  });
+});

@@ -855,6 +855,35 @@ but the four subscriptions, 130 € and 3 % » for one price only: 14,75 €.
   subscriptions shows them. With a restricted key, `STRIPE_SECRET_KEY` needs write access to
   Coupons and Promotion codes.
 
+## The professional's registration fee
+
+JAM-630. The client's request overrides the rule « no price but the four subscriptions, the
+one-night plan, 130 € and 3 % » for one more price only: 14,90 €, the professional's
+registration fee (Jamie, 2026-12-01: in scope for the launch).
+
+- **When:** after the founders validate her file (answer Q1, Jamie, 2026-12-01). The
+  onboarding and the file's review are free. A validated professional who owes the fee sees the
+  block « Frais d'inscription » on her home (`src/components/frais-inscription/fee-block.tsx`):
+  the client's text (`src/content/professionnelle.ts`, `frais`), the amount, a placeholder line
+  for the updated professional terms, and the button that opens Stripe Checkout.
+- **What it closes:** `requireAccess` (`src/lib/auth/guard.ts`) sends a professional who owes the
+  fee from the requests, the gardes, the availability and the messages, and from their actions,
+  to her home (`isFeeGated`, `feeOwed` in `src/lib/frais-inscription/rules.ts`). Her home, her
+  file and her profile stay open.
+- **The payment:** a one-off Checkout in payment mode. Its price id is
+  `STRIPE_PRICE_INSCRIPTION_PRO`: value in Vercel, never in git
+  (`.icm/setup/registration-fee-price.md`). No promotion code. The webhook tells the fee's
+  Checkout by its metadata (`kind: inscription_pro`). The return route
+  `/espace/professionnelle/frais-inscription/retour` syncs it too.
+- **The row:** `registration_fees`: `en_attente`, `payee`, `terminee` or `dispensee`. At most one
+  open Checkout and one settled row per professional. `src/lib/frais-inscription/fees.ts` holds
+  its only reads and writes. Migration 0041 gives a `dispensee` row to every professional whose
+  file left the draft before the fee existed (answer Q3).
+- **No refund:** Berceo refunds nothing by itself (answer Q2). The founders refund in Stripe if
+  they want to. The row stays `payee`.
+- **The founders:** the file page and the account page show the fee: paid with its date,
+  exempt, or not paid.
+
 ## The conversation
 
 - **One per answer (D-16, D-91):** `withConversation` in `src/lib/messagerie/conversations.ts`

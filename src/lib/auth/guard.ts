@@ -3,6 +3,9 @@ import "server-only";
 import { notFound, redirect } from "next/navigation";
 
 import type { User } from "@/db";
+import { feeOwedNow } from "@/lib/frais-inscription/fees";
+import { FEE_PATH } from "@/lib/frais-inscription/paths";
+import { isFeeGated } from "@/lib/frais-inscription/rules";
 import { mustRenewDeclarations } from "@/lib/professionnelle/declarations";
 import { NEW_DECLARATIONS_PATH } from "@/lib/professionnelle/paths";
 
@@ -55,6 +58,9 @@ export async function requireAccess(path: string): Promise<User> {
     (await mustRenewDeclarations(who.user.id))
   ) {
     redirect(NEW_DECLARATIONS_PATH);
+  }
+  if (who.user.role === "professionnel" && isFeeGated(pathname) && (await feeOwedNow(who.user.id))) {
+    redirect(FEE_PATH);
   }
   return who.user;
 }
