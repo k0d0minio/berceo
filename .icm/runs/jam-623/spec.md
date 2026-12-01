@@ -11,12 +11,14 @@ La cliente demande de supprimer les frais de service de 3 % : « Les abonnements
 
 ## Proposed change
 
+Jamie, 2026-12-01 : les frais sont retirés du système, pas seulement de leur mention. Aucune famille ne paie de frais de service.
+
 - **La réservation.** La famille accepte une réponse et la garde est réservée tout de suite. Aucune page Stripe, aucun récapitulatif des frais. Une demande régulière (série) suit la même règle : chaque nuit acceptée est réservée tout de suite. Les règles de l'acceptation restent : professionnelle validée, demande ouverte, nuit à venir, horaire proposé à jour (JAM-306), une seule réservation par demande et par nuit.
 - **Les textes.** Aucune page, aucun e-mail et aucun écran ne parle plus des frais de service ni des 3 %. Cela couvre « Tarifs », la FAQ, la demande, l'acceptation, la garde, l'annulation, l'absence, les e-mails et le back-office. Les phrases nouvelles portent `@relecture` pour Surya.
-- **Les crédits (Q1).** Défaut : les crédits quittent l'application. La famille ne voit plus « Mes crédits ». Les fondatrices ne voient plus « Crédits » et n'accordent plus de crédit. Aucune annulation ni absence ne crée un crédit. Les lignes de la base restent.
-- **Les annulations et les absences (Q2).** Défaut : l'annulation, le signalement d'absence, la contestation et le litige restent, sans effet sur de l'argent.
-- **Les paiements passés (Q3).** Défaut : la page des fondatrices « Paiements » reste pour les paiements passés, avec leurs montants enregistrés et le bouton de remboursement. Aucun nouveau paiement de frais n'est créé.
-- **La page « Tarifs » (Q4).** Défaut : le bloc « Les frais de service » disparaît. Le prix tient en deux éléments : l'abonnement et le tarif de la professionnelle.
+- **Les crédits (Q1, Jamie 2026-12-01).** les crédits quittent l'application. La famille ne voit plus « Mes crédits ». Les fondatrices ne voient plus « Crédits » et n'accordent plus de crédit. Aucune annulation ni absence ne crée un crédit. Les lignes de la base restent.
+- **Les annulations et les absences (Q2, Jamie 2026-12-01).** l'annulation, le signalement d'absence, la contestation et le litige restent, sans effet sur de l'argent.
+- **Les paiements passés (Q3, Jamie 2026-12-01).** la page des fondatrices « Paiements » reste pour les paiements passés, avec leurs montants enregistrés et le bouton de remboursement. Aucun nouveau paiement de frais n'est créé.
+- **La page « Tarifs » (Q4, Jamie 2026-12-01).** le bloc « Les frais de service » disparaît. Le prix tient en deux éléments : l'abonnement et le tarif de la professionnelle.
 - **Les règles du dépôt.** `CLAUDE.md` et `vitrine.test.ts` ne citent plus 3 % parmi les prix permis. `README.md` décrit la réservation sans frais.
 
 ## Acceptance criteria
@@ -40,5 +42,5 @@ La cliente demande de supprimer les frais de service de 3 % : « Les abonnements
 
 ## Open questions
 
-- Les questions Q1 à Q4 sont dans la pull request. Leurs défauts sont dans cette spec.
+- Les questions Q1 à Q4 ont leurs réponses (Jamie, 2026-12-01, dans le chat).
 - Le chevauchement avec JAM-630 : si JAM-630 change `src/lib/paiements/`, le second run fusionne `main` avant son build.
