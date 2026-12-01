@@ -352,16 +352,15 @@ export const demandes = catalogue({
     /**
      * Les conditions d'annulation, en petits caractères sur la page de la
      * demande (retour 2, JAM-301). Reprises du questionnaire des fondatrices
-     * (`.icm/docs/berceo-answers.pdf`, section 9, question 2), côté famille.
+     * (`.icm/docs/berceo-answers.pdf`, section 9, question 2), côté famille,
+     * sans les frais de service ni le crédit Berceo (JAM-623).
      * @relecture Surya — résumé des conditions d'annulation.
      */
     conditionsAnnulation: {
       titre: "Conditions d'annulation",
       lignes: [
         "Les deux parties peuvent annuler une réservation avant le début de la garde.",
-        "Si vous annulez plus de 24 heures avant le début de la garde, vos frais de service deviennent un crédit Berceo, valable 24 mois pour une prochaine réservation.",
-        "Si vous annulez moins de 24 heures avant le début de la garde, ou si la garde ne peut pas avoir lieu de votre fait, vos frais de service restent acquis à Berceo. Une éventuelle indemnisation de la professionnelle se règle directement entre vous et elle.",
-        "Si la professionnelle annule ou ne se présente pas, vos frais de service deviennent un crédit Berceo.",
+        "Si vous annulez moins de 24 heures avant le début de la garde, ou si la garde ne peut pas avoir lieu de votre fait, une éventuelle indemnisation de la professionnelle se règle directement entre vous et elle.",
         "Une annulation d'un commun accord suit la même règle des 24 heures.",
         "En cas de force majeure ou de litige, l'équipe Berceo examine la situation au cas par cas, conformément aux conditions générales.",
       ],

@@ -20,8 +20,9 @@ import { tarifs } from "./tarifs";
  * (D-19), no insurance (D-8), no Facebook group (D-23), no amount but the
  * four subscriptions, the one-night plan at 14,75 € (feedback round 2, JAM-304:
  * the client's request wins over the rule, Jamie, 2026-11-18), the 130 € floor
- * and the 3 % fee (feedback round 1, which supersedes D-3 and D-4), and the
- * guide's title and meta lengths.
+ * (feedback round 1, which supersedes D-3 and D-4), no service fee and no
+ * percentage (JAM-623, Jamie, 2026-12-01), and the guide's title and meta
+ * lengths.
  */
 
 const surfaces = {
@@ -66,17 +67,12 @@ const prose = all.filter(([path]) => !/\.(href|src)$/.test(path));
 const word = (pattern: string, flags = "iu") =>
   new RegExp(`(?<!\\p{L})(?:${pattern})(?!\\p{L})`, flags);
 
-/*
- * D-8 keeps every insurance wording out, bar one line: the fee sentence on
- * « Tarifs », which the founders wrote (Jamie, 2026-10-29).
- */
-const feeSentence = "tarifs.frais.paragraphs[0]";
-
 const banned: [string, RegExp, string[]][] = [
   ["exclamation mark", /!/, []],
   ["ellipsis", /…|\.\.\./, []],
   ["em dash", /—/, []],
-  ["insurance (D-8)", word("assurances?|assuré(?:e|es|s)?"), [feeSentence]],
+  ["insurance (D-8)", word("assurances?|assuré(?:e|es|s)?"), []],
+  ["service fee (JAM-623)", word("frais de service"), []],
   ["coverage (D-8)", word("couvert(?:e|es|s)?"), []],
   ["Facebook group (D-23)", word("facebook"), []],
 ];
@@ -94,14 +90,6 @@ describe("the vitrine's catalogue", () => {
       expect(offenders).toEqual([]);
     });
   }
-
-  it("names the insurance in the fee sentence, as the founders wrote it (Jamie, 2026-10-29)", () => {
-    const [path, text] = prose.find(([p]) => p === feeSentence) ?? [];
-    expect(path).toBe(feeSentence);
-    expect(text).toBe(
-      "Des frais de service de 3 % sont prélevés à la confirmation de chaque réservation. Ils couvrent le bon fonctionnement de la plateforme et l'assurance.",
-    );
-  });
 
   it("drops the intro the founders struck out (feedback round 1)", () => {
     const offenders = prose.filter(([, text]) =>
@@ -125,14 +113,8 @@ describe("the vitrine's catalogue", () => {
     ).toEqual([]);
   });
 
-  it("names no percentage but the 3 % fee (D-2)", () => {
-    const percents = prose.flatMap(([path, text]) =>
-      [...text.matchAll(/(\d[\d,]*)\s*%/g)].map(
-        (match) => [path, match[1]] as const,
-      ),
-    );
-    expect(percents.length).toBeGreaterThan(0);
-    expect(percents.filter(([, n]) => n !== "3")).toEqual([]);
+  it("names no percentage (JAM-623)", () => {
+    expect(prose.filter(([, text]) => /\d\s*%/.test(text))).toEqual([]);
   });
 
   it("never breaks a line between a number and its € or % (JAM-461)", () => {
@@ -146,7 +128,6 @@ describe("the vitrine's catalogue", () => {
     ).toEqual(
       ["24,90", "59,90", "94,90", "159,90", "14,75"].map((n) => `${n} €`),
     );
-    expect(surfaces.tarifs.intro).toContain("3 %");
   });
 
   it("never says there is no subscription (feedback round 1)", () => {
