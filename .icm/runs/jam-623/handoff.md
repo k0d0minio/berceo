@@ -2,16 +2,18 @@
 
 ## Next action
 
-<What the next session, or the operator, does first.>
+The operator answers Q1 to Q4 on the HUD card or in the body of pull request #180, then says `new JAM-623`. The session runs `questions.sh JAM-623`, puts the answers in `spec.md`, and runs `new-run.sh JAM-623 --refresh-body`. Then the operator ticks Spec approved and says `build JAM-623`.
 
 ## How to test
 
-<1 to 3 short sentences that can be said aloud: where to go on the preview, what to do, what the operator must see.>
+After the build, on the preview: sign in as a subscribed family, accept an answer, and see the garde in « Mes réservations » with no Stripe page. Open « Tarifs » and see no service fee.
 
 ## Blockers
 
-- none
+- Q1 to Q4 wait for the operator's answers.
+- Spec approved is not ticked.
 
 ## Do not touch
 
-- none
+- `src/db/schema.ts`, `drizzle/` and `src/app/api/webhooks/stripe/`: JAM-630 owns them.
+- `src/app/globals.css` and `src/content/accueil.ts`.
