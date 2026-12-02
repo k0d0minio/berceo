@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-629/pourrais-tu-rajouter-un-systeme-de-code-promo-sur-les-abonnements
 - branch: contact/jam-629-pourrais-tu-rajouter-un-systeme-de-code
 - lane: spine
-- pr: pending
+- pr: #187
 - started: 2026-12-02
