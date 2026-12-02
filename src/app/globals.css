@@ -70,12 +70,12 @@
   --color-ring: var(--ring);
 
   /*
-   * Type. The faces are bound in src/app/fonts.ts: --font-titre is Comodo's
-   * slot (Fredoka stands in until Surya delivers the files), --font-texte is
-   * Nunito. Nothing else names a typeface.
+   * Type. The faces are bound in src/app/fonts.ts: --font-titre is Comodo
+   * (JAM-640), --font-texte is Nunito. Nunito also sets the few signs that
+   * Comodo does not have. Nothing else names a typeface.
    */
-  --font-display: var(--font-titre);
-  --font-heading: var(--font-titre);
+  --font-display: var(--font-titre), var(--font-texte);
+  --font-heading: var(--font-titre), var(--font-texte);
   --font-sans: var(--font-texte);
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
 
@@ -181,7 +181,7 @@
   --baxter-status: var(--perle);
   --baxter-focus: var(--sauge);
   --baxter-font: var(--font-texte), sans-serif;
-  --baxter-heading-font: var(--font-titre), sans-serif;
+  --baxter-heading-font: var(--font-titre), var(--font-texte), sans-serif;
   --baxter-heading-transform: uppercase;
   --baxter-heading-color: var(--taupe);
   --baxter-radius: 2rem;
