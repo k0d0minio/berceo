@@ -337,7 +337,7 @@ export default function DesignSystemPage() {
             </div>
             <BerceoWordmark aria-hidden className="w-56 text-blanc" />
           </div>
-          <StripedSection blockClassName="max-w-4xl" ornament={<CoeursIcon />}>
+          <StripedSection ornament={<CoeursIcon />}>
             <h3 className="font-display text-h2 text-balance">{home.premier.title}</h3>
             <p className="max-w-2xl">{home.premier.text}</p>
             <Button variant="taupe">{home.premier.bouton}</Button>
@@ -427,7 +427,7 @@ export default function DesignSystemPage() {
         </Slide>
 
         <Slide n="26" legend={e.legendes.histoire}>
-          <StripedSection blockClassName="max-w-4xl">
+          <StripedSection>
             <h3 className="font-display text-h1 text-balance">{story.title}</h3>
             <p>{story.sections[0].paragraphs[0]}</p>
             <div className="flex flex-wrap gap-4">

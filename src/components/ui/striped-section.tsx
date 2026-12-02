@@ -11,8 +11,12 @@ import { cn } from "@/lib/utils"
  *
  * The block's text is aligned left, heading and button with it: the DA
  * never centres more than three lines, and a paragraph held to its 60 to 75
- * characters a line runs past three here (blocs-accueil D-19). Below md the
- * gutter and the padding tighten so the heading keeps to two lines.
+ * characters a line runs past three here (blocs-accueil D-19), so a long
+ * paragraph in the block carries its own measure (max-w-2xl).
+ *
+ * The block fills the site's content column: max-w-6xl with the gutters of
+ * every other band (px-4, md:px-8). So its edges line up with the taupe card
+ * of a VitrineSection, the header and the footer at each width (JAM-639).
  *
  * `ornament` is one of Surya's illustrative icons, butter yellow, at the
  * block's bottom right as on the deck's slides 19 and 26 (JAM-327). It is
@@ -33,27 +37,29 @@ function StripedSection({
     <section
       data-slot="striped-section"
       className={cn(
-        "motif-raye w-full px-3 py-16 md:px-4 md:py-24",
+        "motif-raye w-full py-16 md:py-24",
         className
       )}
       {...props}
     >
-      <div
-        data-slot="striped-section-block"
-        className={cn(
-          "relative mx-auto flex max-w-2xl flex-col items-start gap-6 rounded-carte bg-taupe p-6 text-blanc [--ring:var(--blanc)] md:p-12",
-          blockClassName
-        )}
-      >
-        {children}
-        {ornament ? (
-          <span
-            aria-hidden
-            className="pointer-events-none absolute right-8 bottom-8 text-beurre max-md:hidden [&>svg]:size-20"
-          >
-            {ornament}
-          </span>
-        ) : null}
+      <div className="mx-auto max-w-6xl px-4 md:px-8">
+        <div
+          data-slot="striped-section-block"
+          className={cn(
+            "relative flex flex-col items-start gap-6 rounded-carte bg-taupe p-6 text-blanc [--ring:var(--blanc)] md:p-12",
+            blockClassName
+          )}
+        >
+          {children}
+          {ornament ? (
+            <span
+              aria-hidden
+              className="pointer-events-none absolute right-8 bottom-8 text-beurre max-md:hidden [&>svg]:size-20"
+            >
+              {ornament}
+            </span>
+          ) : null}
+        </div>
       </div>
     </section>
   )
