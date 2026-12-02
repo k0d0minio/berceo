@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-640/retablir-la-police-comodo-sur-les-titres
 - branch: contact/jam-640-retablir-la-police-comodo-sur-les-titres
 - lane: tweak
-- pr: pending
+- pr: #191
 - started: 2026-12-02
