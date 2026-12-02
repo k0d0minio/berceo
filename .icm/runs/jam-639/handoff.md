@@ -2,11 +2,11 @@
 
 ## Next action
 
-<What the next session, or the operator, does first.>
+The operator tests the preview and ticks Ready to merge on pull request #184. Then `release JAM-639`.
 
 ## How to test
 
-<1 to 3 short sentences that can be said aloud: where to go on the preview, what to do, what the operator must see.>
+Open the home page of the preview on a computer. The first striped block, the block « Les moonies » and the last striped block have the same width and their edges line up. Make the window narrow as a phone: the three blocks keep the same side margins. « Notre histoire » has the same width.
 
 ## Blockers
 
