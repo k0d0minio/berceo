@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-631/pourrais-tu-generer-des-mails-automatiques-qui-seront-envoyes-lorsque
 - branch: contact/jam-631-pourrais-tu-generer-des-mails-automatiques
 - lane: spine
-- pr: pending
+- pr: #188
 - started: 2026-12-02
