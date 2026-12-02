@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-627/peux-tu-mettre-sur-labonnement-de-3-mois-que-cest-le-plus-populaire
 - branch: contact/jam-627-peux-tu-mettre-sur-labonnement-de-3-mois-que
 - lane: tweak
-- pr: pending
+- pr: #185
 - started: 2026-12-02
