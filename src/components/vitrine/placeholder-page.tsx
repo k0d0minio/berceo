@@ -7,6 +7,7 @@ import { TranslucentBlock } from "@/components/ui/translucent-block"
 import { Photo } from "@/components/vitrine/photo"
 import { words } from "@/content/locale"
 import { photos } from "@/content/photos"
+import { KeepWords } from "@/components/vitrine/keep-words"
 
 /*
  * A page that exists before its text does, to the DA's slide 29, « Site en
@@ -45,7 +46,7 @@ function PlaceholderPage({
           aria-hidden
           className="pointer-events-none absolute top-4 right-4 size-10 text-beurre md:size-14"
         />
-        <Title className="font-display text-h2 text-balance">{title}</Title>
+        <Title className="font-display text-h2 text-balance"><KeepWords text={title} /></Title>
         <p className="text-intro">{text}</p>
         {closing ? <p>{closing}</p> : null}
         {cta ? (

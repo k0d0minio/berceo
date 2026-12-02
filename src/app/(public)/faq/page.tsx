@@ -6,6 +6,7 @@ import { common } from "@/content/common";
 import { faq } from "@/content/faq";
 import { words } from "@/content/locale";
 import { pageMetadata } from "../page-metadata";
+import { KeepWords } from "@/components/vitrine/keep-words";
 
 const t = words(faq);
 const c = words(common);
@@ -27,7 +28,7 @@ export default function FaqPage() {
             {group.items.map((item) => (
               <div key={item.question} className="flex flex-col gap-3">
                 <h3 className="font-sans text-h3 font-bold">
-                  {item.question}
+                  <KeepWords text={item.question} />
                 </h3>
                 <div className="flex flex-col gap-3">
                   <p>{item.answer}</p>

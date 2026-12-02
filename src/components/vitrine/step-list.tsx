@@ -1,5 +1,6 @@
 import type { IconComponent } from "@/components/berceo-icons"
 import { cn } from "@/lib/utils"
+import { KeepWords } from "@/components/vitrine/keep-words"
 
 /*
  * A journey in steps (the guide: three at most, a title and one or two
@@ -37,7 +38,7 @@ function StepList({
           >
             {Icon ? <Icon aria-hidden className="size-12 text-beurre" /> : null}
             <h3 className="font-sans text-h3 font-bold text-balance">
-              {step.title}
+              <KeepWords text={step.title} />
             </h3>
             <p>{step.text}</p>
           </li>

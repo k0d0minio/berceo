@@ -22,6 +22,7 @@ import { words } from "@/content/locale";
 import { photos } from "@/content/photos";
 import { SIGN_IN_PATH } from "@/lib/auth/routing";
 import { pageMetadata } from "./page-metadata";
+import { KeepWords } from "@/components/vitrine/keep-words";
 
 const t = words(accueil);
 const c = words(common);
@@ -62,7 +63,7 @@ export default function AccueilPage() {
         ornament={<CoeursIcon />}
       >
         <h1 className="font-display text-h3 text-balance">
-          {t.premier.title}
+          <KeepWords text={t.premier.title} />
         </h1>
         <p className="max-w-2xl">{t.premier.text}</p>
         <Button asChild variant="taupe">
@@ -87,7 +88,7 @@ export default function AccueilPage() {
       <VitrineSection className="pt-6 md:pt-8">
         <Card tone="taupe" className="items-start gap-5 px-6 md:px-16 md:py-12">
           <h2 className="font-display text-h2 text-balance max-md:text-[1.625rem]">
-            {t.moonies.title}
+            <KeepWords text={t.moonies.title} />
           </h2>
           <p className="max-w-4xl">{t.moonies.text}</p>
           <Button asChild variant="taupe">
@@ -108,7 +109,7 @@ export default function AccueilPage() {
         <div className="mx-auto flex max-w-6xl justify-end px-4 py-16 md:px-8 md:py-28">
           <TranslucentBlock className="max-w-md gap-5">
             <h2 className="font-sans text-h3 font-bold tracking-wide text-balance uppercase">
-              {t.dormir.title}
+              <KeepWords text={t.dormir.title} />
             </h2>
             <p>{t.dormir.text}</p>
             <div className="flex justify-around pt-2">
@@ -157,7 +158,7 @@ export default function AccueilPage() {
       <StripedSection>
         {/* Below md this heading sets at 26 px: at 32 px its shortest two-line split needs 380 px, and a phone's block gives 318 (blocs-accueil D-20). */}
         <h2 className="font-display text-h2 text-balance max-md:text-[1.625rem]">
-          {t.professionnelles.title}
+          <KeepWords text={t.professionnelles.title} />
         </h2>
         <p>{t.professionnelles.text}</p>
         <Button asChild variant="taupe">

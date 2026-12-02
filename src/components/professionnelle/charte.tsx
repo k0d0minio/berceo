@@ -1,5 +1,6 @@
 import { charte } from "@/content/charte"
 import { words } from "@/content/locale"
+import { KeepWords } from "@/components/vitrine/keep-words"
 
 type Heading = "h1" | "h2" | "h3" | "h4"
 
@@ -24,7 +25,7 @@ function Charte({ level, id, hideTitle = false }: { level: 1 | 2; id?: string; h
     <div className="flex flex-col gap-8 text-corps text-taupe">
       {hideTitle ? null : (
         <Title id={id} className={`font-display ${level === 1 ? "text-h1" : "text-h2"} text-balance text-taupe`}>
-          {t.title}
+          <KeepWords text={t.title} />
         </Title>
       )}
 

@@ -6,6 +6,7 @@ import { common } from "@/content/common";
 import { words } from "@/content/locale";
 import { quiSommesNous } from "@/content/qui-sommes-nous";
 import { pageMetadata } from "../page-metadata";
+import { KeepWords } from "@/components/vitrine/keep-words";
 
 const t = words(quiSommesNous);
 const c = words(common);
@@ -22,7 +23,7 @@ function Section({ section }: { section: (typeof t.sections)[number] }) {
   const values: readonly { name: string; text: string }[] = section.values;
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-sans text-h3 font-bold text-balance">{section.title}</h2>
+      <h2 className="font-sans text-h3 font-bold text-balance"><KeepWords text={section.title} /></h2>
       {paragraphs.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
@@ -58,7 +59,7 @@ export default function QuiSommesNousPage() {
             aria-hidden
             className="pointer-events-none absolute -top-3 left-5 size-12 text-beurre md:left-7 md:size-14"
           />
-          <h1 className="relative font-display text-h1 text-balance">{t.title}</h1>
+          <h1 className="relative font-display text-h1 text-balance"><KeepWords text={t.title} /></h1>
         </div>
         <Section section={first} />
         <div className="flex flex-wrap items-center gap-4 pt-2">

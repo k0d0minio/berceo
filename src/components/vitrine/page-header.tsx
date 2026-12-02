@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { MobileIcon, OursonIcon, type IconComponent } from "@/components/berceo-icons"
 import { cn } from "@/lib/utils"
+import { KeepWords } from "@/components/vitrine/keep-words"
 
 type Ornament = IconComponent
 
@@ -41,7 +42,7 @@ function PageHeader({
             aria-hidden
             className="pointer-events-none absolute -top-7 right-0 size-10 text-beurre md:-top-9 md:size-14"
           />
-          <Title className="font-display text-h1 text-balance">{title}</Title>
+          <Title className="font-display text-h1 text-balance"><KeepWords text={title} /></Title>
           <Second
             aria-hidden
             className="pointer-events-none absolute -bottom-8 left-0 size-10 text-beurre md:-bottom-10 md:size-14"
