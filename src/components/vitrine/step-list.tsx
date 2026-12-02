@@ -1,6 +1,6 @@
 import type { IconComponent } from "@/components/berceo-icons"
 import { cn } from "@/lib/utils"
-import { KeepWords } from "@/components/vitrine/keep-words"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * A journey in steps (the guide: three at most, a title and one or two

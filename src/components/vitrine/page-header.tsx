@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { MobileIcon, OursonIcon, type IconComponent } from "@/components/berceo-icons"
 import { cn } from "@/lib/utils"
-import { KeepWords } from "@/components/vitrine/keep-words"
+import { KeepWords } from "@/components/ui/keep-words"
 
 type Ornament = IconComponent
 

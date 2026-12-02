@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { KeepWords } from "@/components/vitrine/keep-words"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * One band of a vitrine page: full width, on one of the DA's surfaces, with

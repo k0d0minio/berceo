@@ -1,6 +1,6 @@
 import { charte } from "@/content/charte"
 import { words } from "@/content/locale"
-import { KeepWords } from "@/components/vitrine/keep-words"
+import { KeepWords } from "@/components/ui/keep-words"
 
 type Heading = "h1" | "h2" | "h3" | "h4"
 

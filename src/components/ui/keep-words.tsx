@@ -1,4 +1,4 @@
-import { Fragment } from "react"
+import { Fragment, type ReactNode } from "react"
 
 /*
  * A title breaks between words only (JAM-642). CSS turns off the automatic
@@ -37,4 +37,9 @@ export function KeepWords({ text }: { text: string }) {
       {run.keep ? <span className="whitespace-nowrap">{run.text}</span> : run.text}
     </Fragment>
   ))
+}
+
+/* The same for a title that may be a string or other content: only a string changes. */
+export function keepWordsIn(node: ReactNode): ReactNode {
+  return typeof node === "string" ? <KeepWords text={node} /> : node
 }

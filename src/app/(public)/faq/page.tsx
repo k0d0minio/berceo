@@ -6,7 +6,7 @@ import { common } from "@/content/common";
 import { faq } from "@/content/faq";
 import { words } from "@/content/locale";
 import { pageMetadata } from "../page-metadata";
-import { KeepWords } from "@/components/vitrine/keep-words";
+import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(faq);
 const c = words(common);

@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
-import { KeepWords } from "@/components/vitrine/keep-words"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * The reassurance arguments as white cards (the DA puts white cards on sage

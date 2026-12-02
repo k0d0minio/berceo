@@ -7,7 +7,7 @@ import { TranslucentBlock } from "@/components/ui/translucent-block"
 import { Photo } from "@/components/vitrine/photo"
 import { words } from "@/content/locale"
 import { photos } from "@/content/photos"
-import { KeepWords } from "@/components/vitrine/keep-words"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * A page that exists before its text does, to the DA's slide 29, « Site en

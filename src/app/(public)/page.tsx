@@ -22,7 +22,7 @@ import { words } from "@/content/locale";
 import { photos } from "@/content/photos";
 import { SIGN_IN_PATH } from "@/lib/auth/routing";
 import { pageMetadata } from "./page-metadata";
-import { KeepWords } from "@/components/vitrine/keep-words";
+import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(accueil);
 const c = words(common);
