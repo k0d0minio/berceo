@@ -10,7 +10,7 @@ Ouvrez l'accueil de la preview. Les titres et la navigation sont en Comodo, en c
 
 ## Blockers
 
-- Licence : le fichier est « Comodo Regular Free » de Craft Supply Co., sans fichier de licence (« All rights reserved »). Jamie l'a donné le 2026-12-02 : « I have just added a comodo folder in the public folder. You may proceed now ». La licence web et la version complète restent sur JAM-308.
+- Licence : Jamie a acheté Comodo (2026-12-02, en chat : « I purchased it »). Les fichiers du dossier sont pourtant la version « Comodo Regular Free » (même empreinte que `~/Downloads/comodo.zip` du 2026-11-27) : seulement A à Z et a à z, sans accents, chiffres, trait d'union ni ponctuation. Quand les fichiers complets de l'achat arrivent, remplacez `src/fonts/comodo-free-regular.ttf` et retirez Fredoka de `src/app/fonts.ts`.
 
 ## Do not touch
 

@@ -6,8 +6,8 @@ import localFont from "next/font/local";
  *
  * `titre` is the DA's display slot: Comodo, in capitals only (globals.css),
  * for H1, H2, the navigation and short taglines (JAM-640). The file is the
- * free cut "Comodo Regular Free" by Craft Supply Co., given by Jamie on
- * 2026-12-02. It has one weight and only the letters A-Z and a-z: no
+ * "Comodo Regular Free" file by Craft Supply Co. (Jamie bought Comodo,
+ * 2026-12-02). It has one weight and only the letters A-Z and a-z: no
  * accents, digits or punctuation. The weight range stops a faux bold. No
  * metric fallback: a glyph that Comodo does not have comes from `titreRepli`.
  */
