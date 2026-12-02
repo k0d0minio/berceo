@@ -2,11 +2,18 @@
 
 ## Next action
 
-<What the next session, or the operator, does first.>
+L'opérateur teste la preview, puis coche Ready to merge. Release fusionne.
 
 ## How to test
 
-<1 to 3 short sentences that can be said aloud: where to go on the preview, what to do, what the operator must see.>
+Sur la preview, ouvrez « Charte des professionnelles » et la FAQ sur un téléphone. Le mot « PROFESSIONNELLES » reste entier sur une ligne. Aucun titre ne coupe un mot et aucun titre n'a de trait d'union en fin de ligne.
+
+## Choix à vérifier
+
+- La césure automatique des titres (police d'affichage) est désactivée.
+- Pour que le mot le plus long tienne sur l'écran, les tailles H1 et H2 diminuent sur un écran étroit. H1 : 40 px au plus sur téléphone (environ 25 px à 360 px de large, 28 px à 390 px). H1 : 60 px au plus sur tablette (environ 55 px à 768 px). H2 : 32 px au plus (environ 30 px à 360 px). Sur ordinateur, les tailles ne changent pas.
+- Mesuré avec Fredoka. Quand Comodo arrive (JAM-640, JAM-308), vérifiez de nouveau la règle « 11 em » dans `src/app/globals.css`.
+- `overflow-wrap: break-word` reste comme dernière protection, pour un mot plus large que l'écran.
 
 ## Blockers
 
