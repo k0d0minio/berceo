@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-462/berceo-a-local-demo-database-every-role-and-a-full-realistic-data-set
 - branch: contact/jam-462-berceo-a-local-demo-database-every-role-and
 - lane: spine
-- pr: pending
+- pr: #190
 - started: 2026-12-02
