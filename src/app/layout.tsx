@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 
 import { common } from "@/content/common";
 import { words } from "@/content/locale";
-import { texte, titre, titreRepli } from "./fonts";
+import { texte, titre } from "./fonts";
 import { siteUrl } from "./site";
 import { themeColorJour } from "./theme-color";
 import "./globals.css";
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
-      className={`${titre.variable} ${titreRepli.variable} ${texte.variable} h-full antialiased`}
+      className={`${titre.variable} ${texte.variable} h-full antialiased`}
     >
       <body className="min-h-full">
         {children}

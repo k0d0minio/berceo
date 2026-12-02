@@ -43,7 +43,7 @@ Where the build runs: `.icm/environments.md`.
 | [src/lib/abonnements/](src/lib/abonnements/) | The four family subscriptions through Stripe: the plans, the Checkout in subscription mode, the row the webhook keeps true, `hasActiveSubscription`. See **The subscriptions** below. |
 | [src/app/api/health/route.ts](src/app/api/health/route.ts) | `GET /api/health` → `200 {"status":"ok"}`. |
 | [src/app/globals.css](src/app/globals.css) | The design system's tokens (colours, type scale, radii, stripes, transparency). The only file that holds a colour. |
-| [src/app/fonts.ts](src/app/fonts.ts) | Every typeface, bound once: the display slot (Comodo, the free cut, with Fredoka for the glyphs it does not have, JAM-640) and Nunito. |
+| [src/app/fonts.ts](src/app/fonts.ts) | Every typeface, bound once: the display slot (Comodo, its accented letters drawn as the base letter, JAM-640) and Nunito. |
 | [src/app/theme-color.ts](src/app/theme-color.ts) | The browser-chrome colour — a `<meta>` cannot read a CSS variable. |
 | [src/app/layout.tsx](src/app/layout.tsx) | The light root layout; `metadataBase` is production. |
 | [src/components/ui/](src/components/ui/) | shadcn components retuned to the DA, plus `confirm-dialog`, `striped-section`, `translucent-block`, `input`, `card-field` (the sage zone white cards sit on) and `empty-state`. |
@@ -73,8 +73,8 @@ is set in two inks darkened from sage and taupe on their own hue.
   The one exception is form errors: `destructive` points at the same red, so a field that
   blocks a form shows a red border and a red message (onboarding-retour-1).
   The inks and the darkened red carry `@relecture` for Surya.
-- **Type**: `font-display` (Comodo, with a letter-spacing of 0.08em; Fredoka sets the accents, digits and
-  punctuation that the free Comodo cut does not have, JAM-640) for H1, H2
+- **Type**: `font-display` (Comodo, with a letter-spacing of 0.08em; an accented letter shows as its base
+  letter, and Nunito sets the digits and punctuation that Comodo does not have, JAM-640) for H1, H2
   and navigation; Nunito for everything else. The DA's hierarchy is `text-h1`, `text-h2`,
   `text-nav`, `text-h3`, `text-intro`, `text-corps`, `text-bouton`, `text-champ`,
   `text-legende`, each switching from its mobile to its desktop size at `md`.
