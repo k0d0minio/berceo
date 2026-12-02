@@ -158,14 +158,14 @@
 
   /* --- the type scale, mobile first (the DA's "Mobile" column) --- */
   /*
-   * A title breaks between words only (JAM-642). In the display capitals the
-   * longest title word, « PROFESSIONNELLES », is about 11 em wide. On a phone
-   * H1 and H2 get smaller when the screen is too narrow for that word: the
-   * width of the screen less the side padding of the title (5rem for H1,
-   * 2rem for H2), divided by 11.
+   * A title breaks between words only (JAM-642). In Comodo capitals the
+   * longest title word, « PROFESSIONNELLES », is about 11.25 em wide. On a
+   * phone H1 and H2 get smaller when the screen is too narrow for that word:
+   * the width of the screen less the side space of the title (6rem for H1,
+   * 3rem for H2), divided by 11.5.
    */
-  --taille-h1: min(2.5rem, calc((100vw - 5rem) / 11)); /* 40 px at most */
-  --taille-h2: min(2rem, calc((100vw - 2rem) / 11)); /* 32 px at most */
+  --taille-h1: min(2.5rem, calc((100vw - 6rem) / 11.5)); /* 40 px at most */
+  --taille-h2: min(2rem, calc((100vw - 3rem) / 11.5)); /* 32 px at most */
   --taille-nav: 1.125rem; /* 18 px */
   --taille-h3: 1.625rem; /* 26 px */
   --taille-intro: 1.25rem; /* 20 px */
@@ -202,7 +202,7 @@
 @media (min-width: 48rem) {
   :root {
     /* A tablet is too narrow for « PROFESSIONNELLES » at 60 px (JAM-642). */
-    --taille-h1: min(3.75rem, calc((100vw - 10rem) / 11)); /* 60 px at most */
+    --taille-h1: min(3.75rem, calc((100vw - 11rem) / 11.5)); /* 60 px at most */
     --taille-h2: 2.75rem; /* 44 px */
     --taille-nav: 1.125rem; /* 18 px */
     --taille-h3: 1.75rem; /* 28 px */
