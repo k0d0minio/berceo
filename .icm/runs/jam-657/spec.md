@@ -33,4 +33,5 @@ On the sage band and on the home's photograph, the menu button shows only the th
 
 ## Open questions
 
-- Hover: the old button turned butter yellow. The new button only grows a little, like the account icon. The lines stay white.
+- Hover: the button grows a little, like the account icon. The lines stay white. J chose "Grows slightly" in the question dialog (2026-12-03).
+- Icon size: the same as the account icon (28 px). J chose "Same as account icon" in the question dialog (2026-12-03).
