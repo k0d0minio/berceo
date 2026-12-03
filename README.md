@@ -741,6 +741,17 @@ subscription mode (abonnements-catalogue-stripe). The family pays no service fee
     gardes stay whole: the phone, cancelling, the absence, the conversation and the rating.
   - The professionals' side reads none of it.
 - **Invoices:** Stripe sends each invoice and receipt by e-mail. The platform lists none.
+- **The end e-mails (JAM-631):** `src/lib/abonnements/end-emails.ts`, called every hour by
+  `/api/cron/fin-formules` (`.github/workflows/fin-formules.yml`, `CRON_SECRET`). A family gets one
+  e-mail when a subscription that Stripe once charged ends (`terminee`), and one at 10:00 Brussels
+  time on the day after the night of her one-night plan. The rating invitation of that night goes
+  first. Each e-mail leads to « Votre abonnement ». Each end is claimed once
+  (`end_email_sent_at`). An end older than 3 days owes nothing, so the migration's first run
+  sends no backlog. No e-mail to a suspended or deleted account. A family subscribed again when her
+  turn comes gets nothing. The foot of each e-mail links to `/arret-des-mails/<token>`
+  (`users.end_emails_token`): a click on its button sets `end_emails_opt_out_at`, and no end e-mail
+  leaves after it. Opening the page changes nothing. Words in `src/content/emails.ts`
+  (`finFormule`) and `src/content/abonnements.ts` (`arretMails`).
 - **The founders' list (abonnements-back-office):** `/admin/abonnements` lists every
   subscription Stripe created, newest first, 50 per page: the family (linked to her account
   page), the plan, the state, the start, the renewal date (or the end once cancelled or ended),

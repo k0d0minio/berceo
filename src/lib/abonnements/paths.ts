@@ -21,3 +21,11 @@ export const ADMIN_SUBSCRIPTIONS_PATH = `${SPACES.admin}/abonnements`;
 
 /** « Codes promo »: the founders make and deactivate the promotion codes (JAM-304). */
 export const ADMIN_PROMO_CODES_PATH = `${SPACES.admin}/codes-promo`;
+
+/**
+ * « Ne plus recevoir ces mails » (JAM-631): the page of the link at the foot of
+ * each end e-mail, followed by the family's token. Public: the family may not be
+ * signed in. The page asks for a click, so a mail scanner that opens the link
+ * changes nothing.
+ */
+export const END_EMAILS_STOP_PATH = "/arret-des-mails";

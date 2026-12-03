@@ -37,6 +37,7 @@ import {
   stripeSubscriptionUrl,
   subscriptionState,
   testClocksEnabled,
+  passEndEmailAt,
 } from "./rules";
 
 /*
@@ -491,6 +492,16 @@ describe("the promotion codes (JAM-304)", () => {
   it("start a Brussels day in winter and in summer", () => {
     expect(brusselsDayStart("2027-01-15")).toEqual(new Date("2027-01-14T23:00:00Z"));
     expect(brusselsDayStart("2027-06-15")).toEqual(new Date("2027-06-14T22:00:00Z"));
+  });
+});
+
+describe("the one-night plan's end e-mail (JAM-631, the answer Q1)", () => {
+  it("is owed at 10:00 on the day after the night ended", () => {
+    expect(passEndEmailAt("2026-12-04 07:00")).toBe("2026-12-05 10:00");
+  });
+
+  it("crosses a month and a year", () => {
+    expect(passEndEmailAt("2026-12-31 08:30")).toBe("2027-01-01 10:00");
   });
 });
 

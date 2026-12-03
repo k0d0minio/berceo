@@ -418,3 +418,31 @@ export function stripePromotionCodeUrl(
   const test = key.startsWith("sk_test_") || key.startsWith("rk_test_");
   return `https://dashboard.stripe.com/${test ? "test/" : ""}promotion_codes/${encodeURIComponent(promotionCodeId)}`;
 }
+
+// ---------------------------------------------------------------------------
+// The end e-mails (JAM-631)
+// ---------------------------------------------------------------------------
+
+/**
+ * How long an end stays owed (JAM-631): a pass that missed its e-mail for
+ * longer, or an end from before the e-mails existed, owes none.
+ */
+export const END_EMAIL_WINDOW_DAYS = 3;
+
+/**
+ * The hour, Brussels time, of the one-night plan's end e-mail (JAM-631, the
+ * answer Q1): the morning of the day after the night ended, so the rating
+ * invitation of the morning the night ends goes first.
+ */
+export const NIGHT_PASS_END_EMAIL_HOUR = 10;
+
+/**
+ * When the one-night plan's end e-mail is owed, as a Brussels wall-clock
+ * "YYYY-MM-DD HH:MM", from the night's end in the same form: the day after
+ * that end, at `NIGHT_PASS_END_EMAIL_HOUR`. The twin of `passEndEmailAt` in
+ * `./end-emails.ts`'s SQL.
+ */
+export function passEndEmailAt(nightEnd: string): string {
+  const day = addDays(nightEnd.slice(0, 10), 1);
+  return `${day} ${String(NIGHT_PASS_END_EMAIL_HOUR).padStart(2, "0")}:00`;
+}
