@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { admin } from "@/content/admin"
 import { fill, words } from "@/content/locale"
 import { PROMO_KINDS, type PromoKind } from "@/lib/abonnements/rules"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * « Créer un code » (JAM-304): the code, the kind and value of the discount,
@@ -51,7 +52,7 @@ function PromoCodeForm() {
 
   return (
     <section className="flex flex-col gap-4 rounded-carte bg-blanc p-6 md:p-8">
-      <h2 className="font-display text-h3 text-taupe">{f.titre}</h2>
+      <h2 className="font-display text-h3 text-taupe"><KeepWords text={f.titre} /></h2>
       {message ? <FormMessage>{message}</FormMessage> : null}
       <form ref={formRef} onSubmit={submit} className="flex max-w-md flex-col gap-4" noValidate>
         <Field name="code" label={f.code} help={f.codeAide} error={fieldError("code")} autoComplete="off" required />

@@ -11,6 +11,7 @@ import type { DisplayStatus } from "@/lib/demandes/rules"
 import { agreedStartLine } from "@/lib/reservations/format"
 
 import { Fact, Mark, RateFact } from "./request-card"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * Regular nights in « Mes demandes » (demande-nuits-regulieres): one card for
@@ -75,7 +76,7 @@ function SeriesCard({
         <Mark className="border border-solid border-taupe bg-blanc">{t.serie.marque}</Mark>
       </div>
       <h2 className="font-display text-intro text-balance text-taupe">
-        {cardTitle(first.communeIns, first.locality)}
+        <KeepWords text={cardTitle(first.communeIns, first.locality)} />
       </h2>
       <ul className="flex flex-col gap-3">
         <Fact icon={LieuIcon}>{placeLine(first.postcode, first.locality)}</Fact>

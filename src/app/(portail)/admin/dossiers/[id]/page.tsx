@@ -27,6 +27,7 @@ import { loadFileById } from "@/lib/professionnelle/file";
 import { REQUIREMENTS, zoneChoice } from "@/lib/professionnelle/rules";
 import { declarationText } from "@/lib/professionnelle/wording";
 import { studentsAdmitted } from "@/lib/settings";
+import { KeepWords } from "@/components/ui/keep-words";
 
 const a = words(admin);
 const p = words(professionnelle);
@@ -104,10 +105,10 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
       </Link>
 
       {/* The decisions at the top too, so a founder need not scroll the whole file (JAM-648). */}
-      <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.decision}</h2>
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.decision} /></h2>
       {decision}
 
-      <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.identite}</h2>
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.identite} /></h2>
       <dl className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8 text-corps text-taupe">
         <Row label={a.dossier.champs.email}>{owner.email}</Row>
         <Row label={a.dossier.champs.telephone}>{owner.phone ?? unset}</Row>
@@ -124,7 +125,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         </Row>
       </dl>
 
-      <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.profil}</h2>
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.profil} /></h2>
       <dl className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8 text-corps text-taupe">
         <Row label={a.dossier.champs.profession}>
           {profile.profession ? p.professions[profile.profession] : unset}
@@ -167,7 +168,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
       {/* One functional icon of Surya's set on the files' heading (JAM-327). */}
       <h2 className="flex items-center gap-3 font-display text-h2 text-taupe">
         <DocumentIcon aria-hidden className="size-6 shrink-0 text-icone" />
-        {a.dossier.sections.justificatifs}
+        <span><KeepWords text={a.dossier.sections.justificatifs} /></span>
       </h2>
       {qualifications.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={a.dossier.aucunDocument} />
@@ -185,7 +186,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         </div>
       )}
 
-      <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.declarations}</h2>
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.declarations} /></h2>
       {file.declarations.length === 0 ? (
         <p className="text-corps text-taupe">{a.dossier.aucune}</p>
       ) : (
@@ -202,14 +203,14 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         </ul>
       )}
 
-      <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.historique}</h2>
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.historique} /></h2>
       {history.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={a.dossier.aucunHistorique} />
       ) : (
         <JournalTable entries={history} />
       )}
 
-      <h2 className="font-display text-h2 text-taupe">{a.dossier.sections.decision}</h2>
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.decision} /></h2>
       {decision}
     </AdminShell>
   );

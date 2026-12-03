@@ -35,6 +35,7 @@ import { familyBookingPath } from "@/lib/reservations/paths";
 import { canRepublishSeries } from "@/lib/reservations/republish-series-rules";
 
 import { acceptSeriesAction, cancelSeriesAction, republishSeriesAction } from "../actions";
+import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(demandes);
 const r = words(reservations);
@@ -133,7 +134,7 @@ export async function SeriesRequest({
 
       {open ? (
         <section className="flex max-w-4xl flex-col gap-4">
-          <h2 className="font-display text-h2 text-taupe">{r.famille.reponsesTitre}</h2>
+          <h2 className="font-display text-h2 text-taupe"><KeepWords text={r.famille.reponsesTitre} /></h2>
           {answers.length === 0 ? (
             <EmptyState icon={MobileIcon} text={r.famille.aucuneReponse} />
           ) : (

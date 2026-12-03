@@ -6,6 +6,7 @@ import { words } from "@/content/locale";
 import { requireAccess } from "@/lib/auth/guard";
 import { sleepConsultationEnabled } from "@/lib/consultation-sommeil/config";
 import { legalPath, type LegalPage } from "@/lib/legal/paths";
+import { KeepWords } from "@/components/ui/keep-words";
 
 /*
  * The two legal pages inside a family's or a professional's space (JAM-582):
@@ -39,7 +40,7 @@ export async function SpaceLegalPage({
         <p className="text-intro">{t[page].placeholder}</p>
         {calendly ? (
           <>
-            <h2 className="font-display text-h2 text-taupe">{t.confidentialite.consultationSommeil.title}</h2>
+            <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.confidentialite.consultationSommeil.title} /></h2>
             {t.confidentialite.consultationSommeil.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

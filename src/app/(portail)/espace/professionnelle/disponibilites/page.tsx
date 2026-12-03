@@ -11,6 +11,7 @@ import { AVAILABILITY_PATH } from "@/lib/disponibilites/paths";
 import { availabilityWindow, calendarMonths } from "@/lib/disponibilites/rules";
 
 import { saveNightsAction } from "./actions";
+import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(disponibilites);
 
@@ -55,7 +56,7 @@ export default async function DisponibilitesPage() {
       <AvailabilityCalendar months={calendarMonths(range)} marked={marked} action={saveNightsAction} />
       <p className="max-w-2xl text-corps text-taupe">{p.aide}</p>
 
-      <h2 className="font-display text-h2 text-taupe">{p.apercu}</h2>
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={p.apercu} /></h2>
       <div className="max-w-md">
         <ProchainesDisponibilites nights={preview} />
       </div>
