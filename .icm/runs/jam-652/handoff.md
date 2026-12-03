@@ -2,7 +2,7 @@
 
 ## Next action
 
-Jamie répond à Q1 sur le HUD ou dans la pull request, puis dit `new JAM-652`. Ensuite Jamie coche Spec approved et dit `build JAM-652`.
+Q1 a sa réponse (Jamie, 2026-12-03). Jamie coche Spec approved et dit `build JAM-652`.
 
 ## How to test
 
@@ -10,7 +10,7 @@ Sur la preview, connectez-vous comme famille et ouvrez « Mon profil ». Écrive
 
 ## Blockers
 
-- Q1 attend une réponse.
+- none
 
 ## Do not touch
 

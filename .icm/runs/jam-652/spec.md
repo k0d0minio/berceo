@@ -26,7 +26,7 @@ pas la recherche, pas le profil public, pas les e-mails. La suppression du compt
 le texte avec l'adresse.
 
 Quand la demande a une adresse de nuit différente du profil, la professionnelle ne voit
-pas les précisions du profil (Q1, défaut).
+pas les précisions du profil (Q1, Jamie, 2026-12-03).
 
 ## Acceptance criteria
 
@@ -46,4 +46,4 @@ pas les précisions du profil (Q1, défaut).
 
 ## Open questions
 
-- none.
+- none. Q1 : seulement si l'adresse de la nuit est celle du profil (Jamie, 2026-12-03, dans le chat).

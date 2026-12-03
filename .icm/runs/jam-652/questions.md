@@ -2,4 +2,5 @@
 - type: single
 - options: Seulement si l'adresse de la nuit est celle du profil | Toujours | Ajouter aussi un champ de précisions sur chaque demande
 - default: Seulement si l'adresse de la nuit est celle du profil
-- answer: _waiting_
+- answer: Seulement si l'adresse de la nuit est celle du profil
+- note: answered in the chat
