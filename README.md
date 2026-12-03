@@ -43,7 +43,7 @@ Where the build runs: `.icm/environments.md`.
 | [src/lib/abonnements/](src/lib/abonnements/) | The four family subscriptions through Stripe: the plans, the Checkout in subscription mode, the row the webhook keeps true, `hasActiveSubscription`. See **The subscriptions** below. |
 | [src/app/api/health/route.ts](src/app/api/health/route.ts) | `GET /api/health` → `200 {"status":"ok"}`. |
 | [src/app/globals.css](src/app/globals.css) | The design system's tokens (colours, type scale, radii, stripes, transparency). The only file that holds a colour. |
-| [src/app/fonts.ts](src/app/fonts.ts) | Every typeface, bound once: the display slot (Fredoka standing in for Comodo, JAM-327) and Nunito. |
+| [src/app/fonts.ts](src/app/fonts.ts) | Every typeface, bound once: the display slot (Comodo, its accented letters drawn as the base letter, JAM-640) and Nunito. |
 | [src/app/theme-color.ts](src/app/theme-color.ts) | The browser-chrome colour — a `<meta>` cannot read a CSS variable. |
 | [src/app/layout.tsx](src/app/layout.tsx) | The light root layout; `metadataBase` is production. |
 | [src/components/ui/](src/components/ui/) | shadcn components retuned to the DA, plus `confirm-dialog`, `striped-section`, `translucent-block`, `input`, `card-field` (the sage zone white cards sit on) and `empty-state`. |
@@ -73,8 +73,8 @@ is set in two inks darkened from sage and taupe on their own hue.
   The one exception is form errors: `destructive` points at the same red, so a field that
   blocks a form shows a red border and a red message (onboarding-retour-1).
   The inks and the darkened red carry `@relecture` for Surya.
-- **Type**: `font-display` (Comodo's slot, Fredoka at weight 500 with a letter-spacing of 0.08em until Surya delivers
-  Comodo, JAM-327) for H1, H2
+- **Type**: `font-display` (Comodo, with a letter-spacing of 0.08em; an accented letter shows as its base
+  letter, and Nunito sets the digits and punctuation that Comodo does not have, JAM-640) for H1, H2
   and navigation; Nunito for everything else. The DA's hierarchy is `text-h1`, `text-h2`,
   `text-nav`, `text-h3`, `text-intro`, `text-corps`, `text-bouton`, `text-champ`,
   `text-legende`, each switching from its mobile to its desktop size at `md`.
@@ -795,6 +795,17 @@ subscription mode (abonnements-catalogue-stripe). The family pays no service fee
     gardes stay whole: the phone, cancelling, the absence, the conversation and the rating.
   - The professionals' side reads none of it.
 - **Invoices:** Stripe sends each invoice and receipt by e-mail. The platform lists none.
+- **The end e-mails (JAM-631):** `src/lib/abonnements/end-emails.ts`, called every hour by
+  `/api/cron/fin-formules` (`.github/workflows/fin-formules.yml`, `CRON_SECRET`). A family gets one
+  e-mail when a subscription that Stripe once charged ends (`terminee`), and one at 10:00 Brussels
+  time on the day after the night of her one-night plan. The rating invitation of that night goes
+  first. Each e-mail leads to « Votre abonnement ». Each end is claimed once
+  (`end_email_sent_at`). An end older than 3 days owes nothing, so the migration's first run
+  sends no backlog. No e-mail to a suspended or deleted account. A family subscribed again when her
+  turn comes gets nothing. The foot of each e-mail links to `/arret-des-mails/<token>`
+  (`users.end_emails_token`): a click on its button sets `end_emails_opt_out_at`, and no end e-mail
+  leaves after it. Opening the page changes nothing. Words in `src/content/emails.ts`
+  (`finFormule`) and `src/content/abonnements.ts` (`arretMails`).
 - **The founders' list (abonnements-back-office):** `/admin/abonnements` lists every
   subscription Stripe created, newest first, 50 per page: the family (linked to her account
   page), the plan, the state, the start, the renewal date (or the end once cancelled or ended),
@@ -851,14 +862,18 @@ but the four subscriptions, 130 € and 3 % » for one price only: 14,75 €.
   that night ends, also when that booking is cancelled. A pass with no booking has no end date.
   `isSubscribed` reads the subscription and the pass, so every gate reads both. A pass is
   refused while a subscription runs or while another pass is open.
-- **The promotion codes:** every Checkout, the four subscriptions and the pass, takes a code
-  (`allow_promotion_codes`). The founders make and deactivate the codes on
+- **The promotion codes:** only the Checkout of the four subscriptions takes a code
+  (`allow_promotion_codes`). The pass and the professional's registration fee take none
+  (JAM-629, `promo-codes.test.ts`). The founders make and deactivate the codes on
   `/admin/codes-promo` (`src/lib/abonnements/promo-codes.ts`). Stripe keeps them: a coupon of
-  duration `once` (the first payment only, for the five plans) and its promotion code. Each
-  change writes a line in the journal. The code and its discount are read back from the
-  completed Checkout onto `subscriptions` and `night_passes`, and the founders' list of
+  duration `once` (the first payment only), limited by `applies_to` to the products of the
+  four subscription prices, and its promotion code. A code is not made when a subscription
+  price is not set or its product cannot be read. Codes made before JAM-629 have no product
+  limit, but no other Checkout shows the field. Each change writes a line in the journal.
+  The code and its discount are read back from the completed Checkout onto `subscriptions`
+  (and `night_passes`, for a pass paid before JAM-629), and the founders' list of
   subscriptions shows them. With a restricted key, `STRIPE_SECRET_KEY` needs write access to
-  Coupons and Promotion codes.
+  Coupons and Promotion codes and read access to Prices.
 
 ## The professional's registration fee
 
@@ -1198,6 +1213,12 @@ names her.
   is under it. The professional's door is the button of « Notre histoire » and the home's last
   band. An inner page opens with the banner of slide 10 (`page-header.tsx`). The two legal
   placeholders follow slide 29. `/design-system` shows one specimen for each slide.
+- **The social networks (JAM-643).** The footer has one white icon for each Berceo network
+  with an address, under the tagline: Instagram, then Facebook (Jamie, 2026-12-03). Each
+  icon is a link to the official account, in a new tab. The addresses are
+  `SOCIAL_ACCOUNTS` in `src/lib/reseaux/config.ts`. They are empty until Berceo gives them.
+  An empty address hides its icon, and with none the row does not exist. The icons are
+  Phosphor's, through `src/components/icons.tsx`.
 - **The deck's words.** A text quoted from the deck is Surya's: it carries a comment that
   names its slide and no `@relecture`. The deck's « diplômées » stays in these texts (Jamie,
   2026-11-19: D-7 is set aside for them). Its ellipsis and its two spelling errors do not.

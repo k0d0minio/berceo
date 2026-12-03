@@ -295,6 +295,13 @@
       "when": 1796114762452,
       "tag": "0041_registration-fee",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796293379565,
+      "tag": "0042_end-emails",
+      "breakpoints": true
     }
   ]
 }

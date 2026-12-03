@@ -34,7 +34,7 @@ const plans = {
     }),
   ],
   legende: a.inscription.legende,
-  lignes: [a.inscription.donne, a.inscription.suite],
+  lignes: [a.inscription.donne, a.inscription.suite, a.inscription.codePromo],
 };
 
 export const metadata: Metadata = {

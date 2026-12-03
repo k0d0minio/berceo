@@ -17,6 +17,9 @@ import { addDays, brusselsNow, hasNightEnded, isIsoDate } from "@/lib/demandes/r
 /** The four plans of the devis, in its order, which is also `src/content/abonnements.ts`'s. */
 export const PLANS = ["decouverte", "parenthese", "serenite", "premium"] as const satisfies readonly SubscriptionPlan[];
 
+/** The plan `/tarifs` marks « Le plus populaire »: the 3-month plan, at the founders' request (JAM-627). */
+export const POPULAR_PLAN = "parenthese" as const satisfies SubscriptionPlan;
+
 /**
  * What a family picks on the sign-up form (JAM-581): the one-night plan, then
  * the four subscriptions, in the order of `/tarifs`.
@@ -70,6 +73,17 @@ export const PRICE_ENV = {
   serenite: "STRIPE_PRICE_SERENITE",
   premium: "STRIPE_PRICE_PREMIUM",
 } as const satisfies Record<SubscriptionPlan, string>;
+
+/**
+ * The price ids of the four subscriptions, read from `env`, without repeats:
+ * the only prices a promotion code reduces (JAM-629, the answer Q1). Null when
+ * one is missing, so no code is ever made without its limit.
+ */
+export function subscriptionPriceIds(env: Readonly<Record<string, string | undefined>>): string[] | null {
+  const ids = PLANS.map((plan) => env[PRICE_ENV[plan]]?.trim() ?? "");
+  if (ids.some((id) => id === "")) return null;
+  return [...new Set(ids)];
+}
 
 /** The plan whose price id is `priceId`, read from `env`; null for a price that is none of the four. */
 export function planOfPrice(
@@ -325,8 +339,9 @@ export type PromoCodeInput = {
 /**
  * A code ready for Stripe: a percentage from 1 to 100 or an amount in cents
  * above 0, never both; the end as the instant the Brussels day after `endsOn`
- * starts; the most uses. Every code applies to the five plans, on the first
- * payment only: Stripe's duration `once`.
+ * starts; the most uses. Every code applies to the four subscriptions only,
+ * on the first payment: Stripe's duration `once`. Never to the one-night plan
+ * nor to the professional's registration fee (JAM-629).
  */
 export type PromoCodeDraft = {
   code: string;
@@ -405,4 +420,32 @@ export function stripePromotionCodeUrl(
   const key = env.STRIPE_SECRET_KEY ?? "";
   const test = key.startsWith("sk_test_") || key.startsWith("rk_test_");
   return `https://dashboard.stripe.com/${test ? "test/" : ""}promotion_codes/${encodeURIComponent(promotionCodeId)}`;
+}
+
+// ---------------------------------------------------------------------------
+// The end e-mails (JAM-631)
+// ---------------------------------------------------------------------------
+
+/**
+ * How long an end stays owed (JAM-631): a pass that missed its e-mail for
+ * longer, or an end from before the e-mails existed, owes none.
+ */
+export const END_EMAIL_WINDOW_DAYS = 3;
+
+/**
+ * The hour, Brussels time, of the one-night plan's end e-mail (JAM-631, the
+ * answer Q1): the morning of the day after the night ended, so the rating
+ * invitation of the morning the night ends goes first.
+ */
+export const NIGHT_PASS_END_EMAIL_HOUR = 10;
+
+/**
+ * When the one-night plan's end e-mail is owed, as a Brussels wall-clock
+ * "YYYY-MM-DD HH:MM", from the night's end in the same form: the day after
+ * that end, at `NIGHT_PASS_END_EMAIL_HOUR`. The twin of `passEndEmailAt` in
+ * `./end-emails.ts`'s SQL.
+ */
+export function passEndEmailAt(nightEnd: string): string {
+  const day = addDays(nightEnd.slice(0, 10), 1);
+  return `${day} ${String(NIGHT_PASS_END_EMAIL_HOUR).padStart(2, "0")}:00`;
 }

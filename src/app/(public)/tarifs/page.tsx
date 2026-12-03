@@ -10,7 +10,7 @@ import { common } from "@/content/common";
 import { words } from "@/content/locale";
 import { tarifs } from "@/content/tarifs";
 import { monthlyLine, planWords } from "@/lib/abonnements/format";
-import { PLANS } from "@/lib/abonnements/rules";
+import { PLANS, POPULAR_PLAN } from "@/lib/abonnements/rules";
 import { pageMetadata } from "../page-metadata";
 
 const t = words(tarifs);
@@ -26,11 +26,16 @@ export const metadata = pageMetadata(t.meta, c.pages.tarifs.href);
  * night rate from 130 €, paid to her directly (feedback round 1, D-1). No
  * service fee: the subscriptions are enough (JAM-623). Three cards to a row at
  * most: five in one row are too narrow for a price at the H2 size (JAM-461).
+ * The 3-month plan carries « Le plus populaire » (JAM-627).
  */
 export default function TarifsPage() {
   const cards = [
-    { ...a.uneNuit, parMois: null },
-    ...PLANS.map((plan) => ({ ...planWords(plan), parMois: monthlyLine(plan) })),
+    { ...a.uneNuit, parMois: null, populaire: false },
+    ...PLANS.map((plan) => ({
+      ...planWords(plan),
+      parMois: monthlyLine(plan),
+      populaire: plan === POPULAR_PLAN,
+    })),
   ];
   const blocks = [{ title: t.tarif.title, paragraphs: t.tarif.paragraphs }];
 
@@ -53,6 +58,11 @@ export default function TarifsPage() {
             <li key={plan.name}>
               <Card tone="sauge" className="h-full">
                 <CardHeader>
+                  {plan.populaire ? (
+                    <p className="w-fit rounded-full bg-beurre px-3 py-1 text-legende font-semibold text-taupe">
+                      {a.populaire}
+                    </p>
+                  ) : null}
                   <h3 className="text-h3 font-bold">
                     {plan.name}
                   </h3>

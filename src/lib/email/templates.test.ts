@@ -17,6 +17,7 @@ import {
   newAnswerEmail,
   newMessageEmail,
   notRetainedEmail,
+  planEndedEmail,
   priorityRequestEmail,
   profileRefusedEmail,
   proposalChangedEmail,
@@ -171,6 +172,26 @@ const all: [string, RenderedEmail][] = [
       date: "17/11/2026",
       invoiceUrl: "https://invoice.stripe.com/i/acct_1/test_1",
       url: `${SITE}/espace/famille/abonnement`,
+    }),
+  ],
+  [
+    "subscription ended",
+    planEndedEmail({
+      siteUrl: SITE,
+      prenom: "Julie",
+      formule: "Parenthèse",
+      url: `${SITE}/espace/famille/abonnement`,
+      optOutUrl: `${SITE}/arret-des-mails/t1`,
+    }),
+  ],
+  [
+    "one-night plan ended",
+    planEndedEmail({
+      siteUrl: SITE,
+      prenom: "Julie",
+      formule: null,
+      url: `${SITE}/espace/famille/abonnement`,
+      optOutUrl: `${SITE}/arret-des-mails/t1`,
     }),
   ],
 ];
@@ -761,5 +782,43 @@ describe("the e-mail of a proposed start changed in place (JAM-349)", () => {
       serie: true,
     });
     expect(email.text).not.toMatch(/\{[a-z]+\}/);
+  });
+});
+
+describe("the end of a plan (JAM-631)", () => {
+  const base = {
+    siteUrl: SITE,
+    prenom: "Julie",
+    url: `${SITE}/espace/famille/abonnement`,
+    optOutUrl: `${SITE}/arret-des-mails/4f0c3c8e-1d2b-4c1a-9e5f-0a1b2c3d4e5f`,
+  };
+
+  it("names the subscription's plan and leads to « Votre abonnement »", () => {
+    const email = planEndedEmail({ ...base, formule: "Parenthèse" });
+    expect(email.subject).toBe("Votre abonnement Berceo est terminé");
+    expect(email.text).toContain("Votre formule Parenthèse est terminée.");
+    expect(email.text).toContain(`Choisir une formule : ${SITE}/espace/famille/abonnement`);
+  });
+
+  it("says the one-night plan ended after its night", () => {
+    const email = planEndedEmail({ ...base, formule: null });
+    expect(email.subject).toBe("Votre formule Une nuit est terminée");
+    expect(email.text).toContain("votre formule Une nuit est terminée");
+  });
+
+  it("carries the link that stops these e-mails, in the text and the HTML", () => {
+    for (const formule of ["Parenthèse", null]) {
+      const email = planEndedEmail({ ...base, formule });
+      expect(email.text).toContain(base.optOutUrl);
+      expect(email.html).toContain(`href="${base.optOutUrl}"`);
+      expect(email.html).toContain("Ne plus recevoir ces mails");
+    }
+  });
+
+  it("names no price and no code (JAM-623)", () => {
+    for (const formule of ["Parenthèse", null]) {
+      const email = planEndedEmail({ ...base, formule });
+      expect(email.text).not.toMatch(/€|%|code/i);
+    }
   });
 });

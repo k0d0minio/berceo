@@ -5,15 +5,17 @@ import type Stripe from "stripe";
 import { journalInsert, type Person } from "@/lib/admin/journal";
 import { stripe } from "@/lib/paiements/stripe";
 
-import { stripePromotionCodeUrl, type PromoCodeDraft } from "./rules";
+import { stripePromotionCodeUrl, subscriptionPriceIds, type PromoCodeDraft } from "./rules";
 
 /**
  * The promotion codes (JAM-304, the answer Q3): the founders make and
  * deactivate them on « Codes promo », and Stripe keeps them. Berceo has no
  * table of codes: the list is read from Stripe each time. A code is a coupon
- * of duration `once`, so it lowers the first payment of any of the five
- * plans, and its promotion code, the text the family types on the Checkout.
- * Every Checkout of `./subscriptions.ts` accepts one. Each change writes one
+ * of duration `once`, limited to the products of the four subscriptions
+ * (JAM-629), so it lowers the first payment of a subscription only, and its
+ * promotion code, the text the family types on the Checkout. Only the
+ * subscription Checkout of `./subscriptions.ts` accepts one: the one-night
+ * plan and the professional's registration fee take none. Each change writes one
  * line in the founders' journal. The rules of the form are `parsePromoCode`.
  */
 
@@ -77,6 +79,18 @@ export async function listPromoCodes(): Promise<PromoCodeRow[] | null> {
   }
 }
 
+/**
+ * The Stripe products of the four subscriptions, read from their prices. It
+ * throws when a price is not set or cannot be read: a code is never made
+ * without its limit (JAM-629).
+ */
+async function subscriptionProducts(): Promise<string[]> {
+  const priceIds = subscriptionPriceIds(process.env);
+  if (!priceIds) throw new Error("a subscription price is not set. See .env.example.");
+  const prices = await Promise.all(priceIds.map((id) => stripe().prices.retrieve(id)));
+  return [...new Set(prices.map((price) => (typeof price.product === "string" ? price.product : price.product.id)))];
+}
+
 export type CreatePromoCodeResult = { ok: true; code: string } | { ok: false; error: "pris" | "generique" };
 
 /** Whether Stripe refused the code because an active one already has it. */
@@ -86,8 +100,9 @@ function isTaken(error: unknown): boolean {
 }
 
 /**
- * Makes the coupon, then its promotion code. A code that an active code
- * already uses is refused before anything is made. When the promotion code
+ * Makes the coupon, limited to the subscriptions' products, then its
+ * promotion code. A code that an active code already uses, or products that
+ * cannot be read, are refused before anything is made. When the promotion code
  * fails, the coupon is deleted again, so nothing is left half made.
  */
 export async function createPromoCode(draft: PromoCodeDraft, admin: Person, now: Date): Promise<CreatePromoCodeResult> {
@@ -99,12 +114,21 @@ export async function createPromoCode(draft: PromoCodeDraft, admin: Person, now:
     return { ok: false, error: "generique" };
   }
 
+  let products: string[];
+  try {
+    products = await subscriptionProducts();
+  } catch (error) {
+    logError("subscription products not read", {}, error);
+    return { ok: false, error: "generique" };
+  }
+
   const metadata = { source: "berceo", admin_user_id: admin.id };
   let coupon: Stripe.Coupon;
   try {
     coupon = await stripe().coupons.create({
       name: draft.code,
       duration: "once",
+      applies_to: { products },
       metadata,
       ...(draft.percentOff !== null
         ? { percent_off: draft.percentOff }

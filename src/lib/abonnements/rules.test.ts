@@ -33,9 +33,11 @@ import {
   signupColumns,
   isSignupChoice,
   statusFromStripe,
+  subscriptionPriceIds,
   stripeSubscriptionUrl,
   subscriptionState,
   testClocksEnabled,
+  passEndEmailAt,
 } from "./rules";
 
 /*
@@ -490,5 +492,38 @@ describe("the promotion codes (JAM-304)", () => {
   it("start a Brussels day in winter and in summer", () => {
     expect(brusselsDayStart("2027-01-15")).toEqual(new Date("2027-01-14T23:00:00Z"));
     expect(brusselsDayStart("2027-06-15")).toEqual(new Date("2027-06-14T22:00:00Z"));
+  });
+});
+
+describe("the one-night plan's end e-mail (JAM-631, the answer Q1)", () => {
+  it("is owed at 10:00 on the day after the night ended", () => {
+    expect(passEndEmailAt("2026-12-04 07:00")).toBe("2026-12-05 10:00");
+  });
+
+  it("crosses a month and a year", () => {
+    expect(passEndEmailAt("2026-12-31 08:30")).toBe("2027-01-01 10:00");
+  });
+});
+
+describe("subscriptionPriceIds (JAM-629)", () => {
+  const env = {
+    STRIPE_PRICE_DECOUVERTE: "price_a",
+    STRIPE_PRICE_PARENTHESE: "price_b",
+    STRIPE_PRICE_SERENITE: "price_c",
+    STRIPE_PRICE_PREMIUM: "price_d",
+    STRIPE_PRICE_UNE_NUIT: "price_nuit",
+  };
+
+  it("gives the four subscriptions' prices, never the one-night plan's", () => {
+    expect(subscriptionPriceIds(env)).toEqual(["price_a", "price_b", "price_c", "price_d"]);
+  });
+
+  it("gives each price once", () => {
+    expect(subscriptionPriceIds({ ...env, STRIPE_PRICE_PREMIUM: "price_c" })).toEqual(["price_a", "price_b", "price_c"]);
+  });
+
+  it("is null when one price is missing or blank", () => {
+    expect(subscriptionPriceIds({ ...env, STRIPE_PRICE_SERENITE: undefined })).toBeNull();
+    expect(subscriptionPriceIds({ ...env, STRIPE_PRICE_PREMIUM: " " })).toBeNull();
   });
 });

@@ -67,9 +67,10 @@ import {
  * (`startNightPass`); the payment is read from Stripe and copied onto the row
  * (`confirmNightPassCheckout`) by the webhook and by the return page. A paid
  * pass opens what a subscription opens until the night of her first booking
- * after it ends (`nightPassOpen`), so `isSubscribed` reads both. Every
- * Checkout accepts a promotion code; the code and its discount are read back
- * from the completed Checkout.
+ * after it ends (`nightPassOpen`), so `isSubscribed` reads both. Only the
+ * subscription Checkout accepts a promotion code (JAM-629): the one-night
+ * plan's takes none. The code and its discount are read back from the
+ * completed Checkout.
  */
 
 function logError(what: string, context: Record<string, unknown>, error?: unknown): void {
@@ -808,8 +809,8 @@ export type NightPassStartResult =
  * « Choisir » the one-night plan (JAM-304): refused while a subscription runs
  * or a pass is open. An earlier open Checkout of a pass is closed first; one
  * Stripe refuses to expire was paid, and is confirmed instead. Then a
- * Checkout in payment mode is opened for the plan's one-off price, with the
- * promotion code field, and recorded `en_attente`.
+ * Checkout in payment mode is opened for the plan's one-off price, with no
+ * promotion code field (JAM-629), and recorded `en_attente`.
  */
 export async function startNightPass(input: {
   user: Pick<User, "id" | "email" | "firstName" | "lastName" | "stripeCustomerId">;
@@ -859,7 +860,6 @@ export async function startNightPass(input: {
         mode: "payment",
         locale: "fr",
         customer: customerId,
-        allow_promotion_codes: true,
         payment_method_types: ["card", "bancontact"],
         line_items: [{ price: priceId, quantity: 1 }],
         client_reference_id: id,

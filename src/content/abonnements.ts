@@ -43,6 +43,12 @@ export const abonnements = catalogue({
      */
     parMois: "soit {prix} par mois",
 
+    /**
+     * @relecture Surya — la mention sur la formule de 3 mois, sur `/tarifs`, aux mots des
+     * fondatrices (JAM-627). The plan is `POPULAR_PLAN` in `src/lib/abonnements/rules.ts`.
+     */
+    populaire: "Le plus populaire",
+
     /** @relecture Surya — la formule une nuit (retour des fondatrices, tour 2) : le nom est à confirmer. */
     uneNuit: { name: "Une nuit", duree: "1 réservation", prix: "14,75 €" },
 
@@ -69,8 +75,9 @@ export const abonnements = catalogue({
         /** @relecture Surya — la formule couvre une réservation. */
         reservee: "Votre formule Une nuit couvre votre réservation. Elle prend fin après la garde.",
       },
-      /** @relecture Surya — le code promo, sur la page de Stripe. */
-      codePromo: "Vous avez un code promo ? Vous le saisissez sur la page de paiement de Stripe.",
+      /** @relecture Surya — le code promo, sur la page de Stripe ; les abonnements seulement (JAM-629). */
+      codePromo:
+        "Vous avez un code promo ? Vous le saisissez sur la page de paiement de Stripe, pour un abonnement. Il ne s'applique pas à la formule Une nuit.",
       /** @relecture Surya — la formule en cours. */
       formule: "Votre formule : {plan}",
       /** @relecture Surya — la date du prochain renouvellement. */
@@ -142,6 +149,9 @@ export const abonnements = catalogue({
       /** @relecture Surya — quand le paiement arrive ; la formule Une nuit est aussi au choix (JAM-581). */
       suite:
         "Vous réglez votre formule sur la page sécurisée de Stripe, après la confirmation de votre adresse e-mail. Un abonnement se renouvelle automatiquement à la fin de chaque période. La formule Une nuit est un paiement unique.",
+      /** @relecture Surya — le code promo, sur la page de Stripe ; les abonnements seulement (JAM-629). */
+      codePromo:
+        "Vous avez un code promo ? Vous le saisissez sur la page de paiement de Stripe, pour un abonnement. Il ne s'applique pas à la formule Une nuit.",
     },
 
     /** Le bloc de l'accueil de l'espace famille. */
@@ -174,6 +184,21 @@ export const abonnements = catalogue({
       texte: "Cette action est réservée aux familles abonnées.",
       /** @relecture Surya — le lien vers les formules. */
       lien: "Choisir mon abonnement",
+    },
+
+    /** « Ne plus recevoir ces mails », le lien au pied des e-mails de fin de formule (JAM-631). */
+    arretMails: {
+      /** @relecture Surya — titre de la page. */
+      title: "Les e-mails de fin de formule",
+      /** @relecture Surya — la question, avant le clic. */
+      texte:
+        "Berceo vous envoie un e-mail quand votre abonnement ou votre formule Une nuit se termine. Vous pouvez arrêter ces e-mails. Les e-mails de vos réservations, de vos avis et de votre compte continuent.",
+      /** @relecture Surya — bouton. */
+      confirmer: "Ne plus recevoir ces mails",
+      /** @relecture Surya — après le clic. */
+      fait: "C'est noté. Vous ne recevrez plus d'e-mail à la fin de vos formules.",
+      /** @relecture Surya — un lien qui ne correspond à aucun compte. */
+      inconnu: "Ce lien n'est pas valide. Vous pouvez nous écrire depuis la page Contact.",
     },
   },
 });

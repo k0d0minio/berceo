@@ -42,6 +42,8 @@ type LayoutInput = {
   /** The one action; a founder's own message (D-138) carries none. */
   cta?: { label: string; href: string };
   note?: string;
+  /** A link under the signature to stop this kind of e-mail (JAM-631). */
+  optOut?: { lead: string; label: string; href: string };
 };
 
 /** The capsule button and, under it, the link spelled out. */
@@ -52,7 +54,7 @@ function button(cta: { label: string; href: string }): string {
 <p style="margin:0 0 24px;font-size:14px;line-height:1.5;color:${TAUPE};">${escapeHtml(t.layout.lienTexte)}<br><a href="${escapeHtml(cta.href)}" style="color:${SAUGE};word-break:break-all;">${escapeHtml(cta.href)}</a></p>`;
 }
 
-function layout({ siteUrl, prenom, paragraphs, emphasis, cta, note }: LayoutInput) {
+function layout({ siteUrl, prenom, paragraphs, emphasis, cta, note, optOut }: LayoutInput) {
   const logo = `${siteUrl}/emails/logotype-sauge.png`;
   const para = (text: string) =>
     `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:${TAUPE};">${escapeHtml(text)}</p>`;
@@ -77,6 +79,7 @@ ${para(t.layout.signature)}
 </td></tr>
 </table>
 <p style="max-width:560px;margin:16px auto 0;font-size:14px;line-height:1.5;color:${TAUPE};">${escapeHtml(t.layout.pied)}</p>
+${optOut ? `<p style="max-width:560px;margin:8px auto 0;font-size:14px;line-height:1.5;color:${TAUPE};">${escapeHtml(optOut.lead)} <a href="${escapeHtml(optOut.href)}" style="color:${SAUGE};">${escapeHtml(optOut.label)}</a></p>` : ""}
 </td></tr>
 </table>
 </body>
@@ -92,6 +95,7 @@ ${para(t.layout.signature)}
     t.layout.signature,
     "",
     t.layout.pied,
+    ...(optOut ? ["", `${optOut.lead} ${optOut.href}`] : []),
   ].join("\n");
 
   return { html, text };
@@ -457,6 +461,36 @@ export function gracePeriodEmail(input: {
       paragraphs: [fill(r.corps, { formule: input.formule }), fill(r.delai, { date: input.date })],
       cta: input.invoiceUrl ? { label: r.regler, href: input.invoiceUrl } : { label: r.voir, href: input.url },
       note: input.invoiceUrl ? r.carte : undefined,
+    }),
+  };
+}
+
+/**
+ * The end of a family's subscription or of her one-night plan (JAM-631): one
+ * e-mail, once, that invites her to take a new plan on « Votre abonnement »,
+ * with the link that stops these e-mails. No price, no code (JAM-623).
+ */
+export function planEndedEmail(input: {
+  siteUrl: string;
+  prenom: string;
+  /** « Parenthèse » for a subscription; null for the one-night plan. */
+  formule: string | null;
+  url: string;
+  optOutUrl: string;
+}): RenderedEmail {
+  const r = t.finFormule;
+  const subscription = input.formule !== null;
+  return {
+    subject: subscription ? r.objetAbonnement : r.objetNuit,
+    ...layout({
+      siteUrl: input.siteUrl,
+      prenom: input.prenom,
+      paragraphs: [
+        input.formule !== null ? fill(r.corpsAbonnement, { formule: input.formule }) : r.corpsNuit,
+        r.reprendre,
+      ],
+      cta: { label: r.cta, href: input.url },
+      optOut: { lead: r.arret, label: r.arretLien, href: input.optOutUrl },
     }),
   };
 }

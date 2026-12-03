@@ -1,10 +1,17 @@
 import Link from "next/link"
 
 import { BerceoWordmark } from "@/components/berceo-logo"
+import { FacebookIcon, InstagramIcon } from "@/components/icons"
 import { common } from "@/content/common"
 import { words } from "@/content/locale"
 import { sleepConsultationEnabled } from "@/lib/consultation-sommeil/config"
 import { contactEnabled } from "@/lib/contact/config"
+import { socialLinks, type SocialNetwork } from "@/lib/reseaux/config"
+
+const socialIcons: Record<SocialNetwork, typeof InstagramIcon> = {
+  instagram: InstagramIcon,
+  facebook: FacebookIcon,
+}
 
 /*
  * The public footer: on the sage ink, the brand's identity colour deep enough
@@ -13,7 +20,9 @@ import { contactEnabled } from "@/lib/contact/config"
  * the header (JAM-327, question 5). « Tarifs » is in both since JAM-581. « Contact » is a link to
  * the form, where the environment has a contact address: no address is ever
  * published. « Consultation sommeil » is a link where the environment has
- * the address of the founders' calendar (JAM-305).
+ * the address of the founders' calendar (JAM-305). Under the tagline, one
+ * white icon for each Berceo network with an address (JAM-643): a link to the
+ * official account, in a new tab. With no address, the row does not exist.
  */
 function PublicFooter() {
   const t = words(common)
@@ -29,6 +38,7 @@ function PublicFooter() {
     t.pages.conditionsGenerales,
     t.pages.confidentialite,
   ]
+  const social = socialLinks()
 
   return (
     <footer className="bg-sauge text-blanc [--ring:var(--blanc)]">
@@ -36,6 +46,26 @@ function PublicFooter() {
         <div className="flex max-w-sm flex-col gap-4">
           <BerceoWordmark aria-hidden className="w-40 self-start" />
           <p className="text-corps">{t.footer.tagline}</p>
+          {social.length > 0 && (
+            <ul aria-label={t.footer.socialLabel} className="flex gap-3">
+              {social.map((link) => {
+                const Icon = socialIcons[link.network]
+                return (
+                  <li key={link.network}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={t.footer.social[link.network]}
+                      className="flex size-11 items-center justify-center rounded-full hover:opacity-80"
+                    >
+                      <Icon aria-hidden className="size-7" />
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
         </div>
         <nav aria-label={t.footer.navLabel}>
           <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2">
