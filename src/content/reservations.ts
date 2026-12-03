@@ -343,6 +343,8 @@ export const reservations = catalogue({
       adresse: "Adresse",
       /** @relecture Surya — boîte. */
       boite: "boîte {boite}",
+      /** @relecture Surya — les précisions d'accès de la famille, sous l'adresse (JAM-652). */
+      precisions: "Pour trouver le domicile",
       /** @relecture Surya — téléphone absent. */
       nonRenseigne: "Non renseigné",
       /** @relecture Surya — retour à la liste. */
