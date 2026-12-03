@@ -1,5 +1,5 @@
 # Status jam-631
 
-- phase: define
+- phase: build
 - blocked: no
 - updated: 2026-12-02
