@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-658/modifier-le-dormez-enfin-en-reposez-vous
 - branch: contact/jam-658-modifier-le-dormez-enfin-en-reposez-vous
 - lane: spine
-- pr: pending
+- pr: #193
 - started: 2026-12-03
