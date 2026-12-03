@@ -1148,6 +1148,12 @@ names her.
   is under it. The professional's door is the button of « Notre histoire » and the home's last
   band. An inner page opens with the banner of slide 10 (`page-header.tsx`). The two legal
   placeholders follow slide 29. `/design-system` shows one specimen for each slide.
+- **The social networks (JAM-643).** The footer has one white icon for each Berceo network
+  with an address, under the tagline: Instagram, then Facebook (Jamie, 2026-12-03). Each
+  icon is a link to the official account, in a new tab. The addresses are
+  `SOCIAL_ACCOUNTS` in `src/lib/reseaux/config.ts`. They are empty until Berceo gives them.
+  An empty address hides its icon, and with none the row does not exist. The icons are
+  Phosphor's, through `src/components/icons.tsx`.
 - **The deck's words.** A text quoted from the deck is Surya's: it carries a comment that
   names its slide and no `@relecture`. The deck's « diplômées » stays in these texts (Jamie,
   2026-11-19: D-7 is set aside for them). Its ellipsis and its two spelling errors do not.

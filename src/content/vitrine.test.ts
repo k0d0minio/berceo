@@ -76,7 +76,8 @@ const banned: [string, RegExp, string[]][] = [
   ["insurance (D-8)", word("assurances?|assuré(?:e|es|s)?"), []],
   ["service fee (JAM-623)", word("frais de service"), []],
   ["coverage (D-8)", word("couvert(?:e|es|s)?"), []],
-  ["Facebook group (D-23)", word("facebook"), []],
+  /* The footer's link to Berceo's Facebook page is not a group (JAM-643, Q1: Jamie, 2026-12-03). */
+  ["Facebook group (D-23)", word("facebook"), ["common.footer.social.facebook"]],
 ];
 
 describe("the vitrine's catalogue", () => {

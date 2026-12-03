@@ -96,6 +96,12 @@ export const common = catalogue({
       /** @relecture Surya — accroche sous le logo, reprise du message principal du guide. */
       tagline:
         "Des professionnelles de santé veillent sur votre bébé pour que vous puissiez enfin dormir.",
+      /** @relecture Surya — noms d'accessibilité des icônes des réseaux sociaux (JAM-643). */
+      socialLabel: "Berceo sur les réseaux sociaux",
+      social: {
+        instagram: "Berceo sur Instagram (nouvel onglet)",
+        facebook: "Berceo sur Facebook (nouvel onglet)",
+      },
     },
 
     /**
