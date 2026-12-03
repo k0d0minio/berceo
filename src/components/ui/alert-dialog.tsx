@@ -4,6 +4,7 @@ import * as React from "react"
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { keepWordsIn } from "@/components/ui/keep-words"
 
 /*
  * shadcn's alert dialog, on the DA: a 32 px white panel, no shadow, the page
@@ -63,6 +64,7 @@ function AlertDialogContent({
 
 function AlertDialogTitle({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
   return (
@@ -70,7 +72,9 @@ function AlertDialogTitle({
       data-slot="alert-dialog-title"
       className={cn("font-sans text-h3 font-bold text-balance", className)}
       {...props}
-    />
+    >
+      {keepWordsIn(children)}
+    </AlertDialogPrimitive.Title>
   )
 }
 

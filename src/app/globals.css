@@ -157,8 +157,15 @@
   --ring: var(--sauge);
 
   /* --- the type scale, mobile first (the DA's "Mobile" column) --- */
-  --taille-h1: 2.5rem; /* 40 px */
-  --taille-h2: 2rem; /* 32 px */
+  /*
+   * A title breaks between words only (JAM-642). In Comodo capitals the
+   * longest title word, « PROFESSIONNELLES », is about 11.25 em wide. On a
+   * phone H1 and H2 get smaller when the screen is too narrow for that word:
+   * the width of the screen less the side space of the title (6rem for H1,
+   * 3rem for H2), divided by 11.5.
+   */
+  --taille-h1: min(2.5rem, calc((100vw - 6rem) / 11.5)); /* 40 px at most */
+  --taille-h2: min(2rem, calc((100vw - 3rem) / 11.5)); /* 32 px at most */
   --taille-nav: 1.125rem; /* 18 px */
   --taille-h3: 1.625rem; /* 26 px */
   --taille-intro: 1.25rem; /* 20 px */
@@ -194,7 +201,8 @@
 /* The DA's "Desktop" column. */
 @media (min-width: 48rem) {
   :root {
-    --taille-h1: 3.75rem; /* 60 px */
+    /* A tablet is too narrow for « PROFESSIONNELLES » at 60 px (JAM-642). */
+    --taille-h1: min(3.75rem, calc((100vw - 11rem) / 11.5)); /* 60 px at most */
     --taille-h2: 2.75rem; /* 44 px */
     --taille-nav: 1.125rem; /* 18 px */
     --taille-h3: 1.75rem; /* 28 px */
@@ -246,14 +254,15 @@
    * The display face (Comodo, Fredoka until JAM-308) is set in capitals
    * only: H1, H2, the navigation and short taglines (DA, Typographie), at
    * weight 500 and with the wide letter-spacing of the deck's titles.
-   * Capitals are wider: a long word such as « PROFESSIONNELLES » breaks with
-   * a French hyphen on a phone rather than overflow the screen.
+   * A title breaks between words only, with no hyphen (JAM-642): the type
+   * scale keeps the longest word inside a phone screen. `overflow-wrap` stays
+   * as the last guard against a word wider than the screen.
    */
   .font-display {
     text-transform: uppercase;
     font-weight: 500;
     letter-spacing: 0.08em;
-    hyphens: auto;
+    hyphens: manual;
     overflow-wrap: break-word;
   }
   /* One focus treatment for the whole system: an outline, never a shadow. */

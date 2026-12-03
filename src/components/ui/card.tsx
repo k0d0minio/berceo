@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { keepWordsIn } from "@/components/ui/keep-words"
 
 /*
  * The DA's card (Cartes et blocs de contenu): 32 px corners, generous
@@ -52,7 +53,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+function CardTitle({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
@@ -61,7 +62,9 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
         className
       )}
       {...props}
-    />
+    >
+      {keepWordsIn(children)}
+    </div>
   )
 }
 
