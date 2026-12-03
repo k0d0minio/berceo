@@ -2,15 +2,16 @@
 
 ## Next action
 
-<What the next session, or the operator, does first.>
+L'opérateur répond à Q1 et Q2 sur le HUD, coche Spec approved sur la pull request #200, puis dit `build JAM-660`.
 
 ## How to test
 
-<1 to 3 short sentences that can be said aloud: where to go on the preview, what to do, what the operator must see.>
+Connectez-vous sur la preview en famille, en professionnelle et en admin, sur un téléphone de 360 px et sur une tablette. Ouvrez chaque page. Aucun titre ne coupe un mot, ne déborde, ni ne commence une ligne par « ? » ou « : », et les grands titres sont en Comodo capitales.
 
 ## Blockers
 
-- none
+- Q1 et Q2 attendent une réponse.
+- Les comptes de test `test+berceo-parent` et `test+berceo-professionnel` n'existent peut-être pas encore sur UAT (`.icm/setup/checktest-accounts.md`). Sans eux, la vérification connectée des espaces famille et professionnelle revient à l'opérateur.
 
 ## Do not touch
 
