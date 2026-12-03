@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { Dialog as DialogPrimitive } from "radix-ui"
-import { MenuIcon, XIcon } from "@/components/icons"
+import { MenuIcon, MenuLinesIcon, XIcon } from "@/components/icons"
 
 import { BerceoLogomark } from "@/components/berceo-logo"
 import { Button } from "@/components/ui/button"
@@ -71,7 +71,7 @@ function MobileMenu({
             aria-label={ariaLabel}
             className="relative inline-flex size-12 shrink-0 items-center justify-center rounded-capsule text-blanc transition-transform duration-200 ease-out hover:[transform:scale(1.03)] motion-reduce:hover:[transform:none]"
           >
-            <MenuIcon aria-hidden className="size-7" />
+            <MenuLinesIcon aria-hidden className="size-7" />
             {count}
           </button>
         ) : (

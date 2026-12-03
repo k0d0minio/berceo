@@ -2,7 +2,7 @@
 
 - ticket: JAM-657
 - requests: JAM-657
-- touches: src/components/shell/mobile-menu.tsx
+- touches: src/components/shell/mobile-menu.tsx, src/components/icons.tsx
 - complexity: trivial
 
 ## Problem
