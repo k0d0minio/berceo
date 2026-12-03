@@ -16,7 +16,7 @@ Connectez-vous en famille, puis en admin, sur un téléphone de 360 px et sur un
 
 ## Ce qui change
 
-- 44 titres écrits à la main passent par `KeepWords` : espaces famille, professionnelle et admin, la page `/design-system/portail`, les cartes de demande, le bloc « Mon compte », le bloc des frais d'inscription.
+- 40 titres écrits à la main passent par `KeepWords` : espaces famille, professionnelle et admin, la page `/design-system/portail`, les cartes de demande, le bloc « Mon compte », le bloc des frais d'inscription.
 - Un titre avec une icône (admin : dossiers, utilisateurs) garde le texte dans un `<span>`, pour que l'icône et le texte restent deux éléments du flex.
 - Les titres de section à la taille H3 restent en Nunito (Q2).
 
