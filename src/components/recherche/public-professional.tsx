@@ -8,6 +8,7 @@ import type { Profession } from "@/db/schema"
 import type { Note } from "@/lib/avis/ratings"
 import { professionLabel } from "@/lib/reservations/format"
 import { cn } from "@/lib/utils"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * A professional's public teaser page (D-14): exactly her first name, her
@@ -56,7 +57,7 @@ function ProfessionalTeaser({
     <article className="flex flex-col gap-6 rounded-carte bg-blanc px-6 py-8 [--ring:var(--sauge)] md:px-10">
       <div className="flex min-w-0 flex-col gap-1">
         <Heading className={cn("font-display break-words text-taupe uppercase", level === 1 ? "text-h1" : "text-h2")}>
-          {firstName}
+          <KeepWords text={firstName} />
         </Heading>
         <p className="text-intro text-taupe">{professionLabel(profession)}</p>
         <p className="text-legende font-semibold text-taupe">{t.carte.verifie}</p>
@@ -124,7 +125,7 @@ function PublicProfessional({
       />
 
       <section className="flex flex-col items-start gap-4 rounded-carte bg-blanc px-6 py-8 [--ring:var(--sauge)] md:px-10">
-        <h2 className="font-display text-h2 text-taupe">{t.fiche.ctaTitre}</h2>
+        <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.fiche.ctaTitre} /></h2>
         <p className="text-corps text-taupe">{t.fiche.ctaTexte}</p>
         <Button asChild variant="sauge" className="h-auto max-w-full py-3 whitespace-normal">
           <Link href={signUpHref}>{t.fiche.ctaBouton}</Link>

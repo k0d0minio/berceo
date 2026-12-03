@@ -35,6 +35,7 @@ import { publicProfile } from "@/lib/reservations/profiles";
 
 import { acceptAnswerAction } from "../../demandes/actions";
 import { markAction } from "../actions";
+import { KeepWords } from "@/components/ui/keep-words";
 
 const r = words(reservations);
 
@@ -123,7 +124,7 @@ export default async function ProfilProfessionnellePage({
         <div className="flex flex-wrap items-center gap-6">
           <ProfessionalPhoto photoId={profile.photoId} prenom={profile.firstName} className="size-28" />
           <div className="flex flex-col gap-1">
-            <h2 className="font-display text-h2 text-taupe uppercase">{profile.firstName}</h2>
+            <h2 className="font-display text-h2 text-taupe uppercase"><KeepWords text={profile.firstName} /></h2>
             <p className="text-corps text-taupe">{professionLabel(profile.profession)}</p>
             <p className="text-legende font-semibold text-taupe">{r.profil.verifie}</p>
           </div>

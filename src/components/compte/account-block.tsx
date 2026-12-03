@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input"
 import { comptes } from "@/content/comptes"
 import { fill, words } from "@/content/locale"
 import { confirmsLastName } from "@/lib/admin/rules"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * « Mon compte » (JAM-651), at the bottom of the profile page in both spaces:
@@ -38,7 +39,7 @@ function AccountBlock({ side, lastName }: { side: "famille" | "professionnelle";
   return (
     <section aria-labelledby="mon-compte" className="flex max-w-2xl flex-col gap-4 rounded-carte bg-blanc px-6 py-6">
       <h2 id="mon-compte" className="font-display text-h2 text-taupe">
-        {t.titre}
+        <KeepWords text={t.titre} />
       </h2>
       <p className="text-corps text-taupe">{t.intro}</p>
       {message ? <FormMessage>{message}</FormMessage> : null}

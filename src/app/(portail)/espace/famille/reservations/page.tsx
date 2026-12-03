@@ -23,6 +23,7 @@ import { gardeState } from "@/lib/gardes/rules";
 import { familyBookings, type FamilyBooking } from "@/lib/reservations/bookings";
 import { agreedStartLine, professionLabel, rateLine } from "@/lib/reservations/format";
 import { FAMILY_BOOKINGS_PATH, familyBookingPath, priorityPath } from "@/lib/reservations/paths";
+import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(reservations);
 
@@ -65,7 +66,7 @@ function List({
   if (items.length === 0) return null;
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-display text-h2 text-taupe">{title}</h2>
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={title} /></h2>
       <CardField className="max-w-4xl">
         <ul className="grid gap-6 md:grid-cols-2">
           {items.map(({ id, request, professional, garde, nightRateEur }) => (
@@ -73,7 +74,7 @@ function List({
               <article className="flex h-full flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-taupe md:px-10">
                 <GardeStateMark state={gardeState({ ...request, status: garde.status }, now)} />
                 <h3 className="font-display text-intro text-balance text-taupe">
-                  {cardTitle(request.communeIns, request.locality)}
+                  <KeepWords text={cardTitle(request.communeIns, request.locality)} />
                 </h3>
                 <div className="flex items-center gap-4">
                   <ProfessionalPhoto photoId={professional.photoId} prenom={professional.firstName} className="size-14" />

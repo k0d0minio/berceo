@@ -13,6 +13,7 @@ import { ADMIN_FILES_PATH } from "@/lib/admin/paths";
 import { loadQueue } from "@/lib/admin/review";
 import { requireAccess } from "@/lib/auth/guard";
 import { cancellationDelaySetting, studentsSetting } from "@/lib/settings";
+import { KeepWords } from "@/components/ui/keep-words";
 
 const a = words(admin);
 
@@ -67,10 +68,10 @@ export default async function DossiersPage() {
       {/* One functional icon of Surya's set on the queue's heading (JAM-327). */}
       <h2 className="flex items-center gap-3 font-display text-h2 text-taupe">
         <DocumentIcon aria-hidden className="size-6 shrink-0 text-icone" />
-        {a.file.titre}
+        <span><KeepWords text={a.file.titre} /></span>
       </h2>
       <QueueTable rows={queue} studentsAdmitted={setting.value} />
-      <h2 className="font-display text-h2 text-taupe">{a.reglages.titre}</h2>
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.reglages.titre} /></h2>
       <StudentsSwitch value={setting.value} changed={changed} />
       <CancellationDelay value={delay.value} changed={delayChanged} />
     </AdminShell>

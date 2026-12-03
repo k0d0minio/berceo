@@ -78,7 +78,7 @@ export const accueil = catalogue({
           text: "Les professionnelles disponibles dans votre zone vous répondent. Vous consultez leur profil et vous choisissez.",
         },
         {
-          title: "Dormez enfin",
+          title: "Reposez-vous",
           text: "Votre professionnelle veille sur votre bébé pendant onze heures. Votre bébé est entre de bonnes mains.",
         },
       ],

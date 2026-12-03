@@ -17,6 +17,7 @@ import { declarationText } from "@/lib/professionnelle/wording";
 import { studentsAdmitted } from "@/lib/settings";
 
 import { ONBOARDING } from "../inscription/step";
+import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(professionnelle);
 
@@ -68,7 +69,7 @@ export default async function DossierPage() {
       {profile.status === "complement_demande" ? <ResendForm reason={profile.reviewReason} /> : null}
       <ReopenDialog />
 
-      <h2 className="font-display text-h2 text-taupe">{t.etapes.titres.profil}</h2>
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.etapes.titres.profil} /></h2>
       <ProfileForm
         mode="dossier"
         professions={professions}
@@ -79,7 +80,7 @@ export default async function DossierPage() {
 
       {profile.profession ? (
         <>
-          <h2 className="font-display text-h2 text-taupe">{t.etapes.titres.justificatifs}</h2>
+          <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.etapes.titres.justificatifs} /></h2>
           <DocumentsForm
             mode="dossier"
             locked={locked}
@@ -90,7 +91,7 @@ export default async function DossierPage() {
         </>
       ) : null}
 
-      <h2 className="font-display text-h2 text-taupe">{t.declarations.acceptees}</h2>
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.declarations.acceptees} /></h2>
       {/* White cards on the pearl page (JAM-327). */}
       <ul className="flex max-w-2xl flex-col gap-3">
         {latest.map((d, i) => (

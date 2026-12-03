@@ -12,6 +12,7 @@ import { ACTIVE_FILTER, isActiveFilter } from "@/lib/abonnements/rules";
 import { readNightPasses, readSubscriptions } from "@/lib/abonnements/subscriptions";
 import { journalPage } from "@/lib/admin/rules";
 import { requireAccess } from "@/lib/auth/guard";
+import { KeepWords } from "@/components/ui/keep-words";
 
 const a = words(admin);
 
@@ -68,7 +69,7 @@ export default async function AbonnementsPage({
         <SubscriptionsTable rows={rows} />
       )}
       <Pager page={page} pages={pages} href={(n) => href(n)} />
-      <h2 className="font-display text-h3 text-taupe">{t.nuits.titre}</h2>
+      <h2 className="font-display text-h3 text-taupe"><KeepWords text={t.nuits.titre} /></h2>
       {nights.rows.length === 0 ? (
         <EmptyState icon={LuneIcon} text={t.nuits.vide} />
       ) : (
