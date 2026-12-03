@@ -175,5 +175,20 @@ export const abonnements = catalogue({
       /** @relecture Surya — le lien vers les formules. */
       lien: "Choisir mon abonnement",
     },
+
+    /** « Ne plus recevoir ces mails », le lien au pied des e-mails de fin de formule (JAM-631). */
+    arretMails: {
+      /** @relecture Surya — titre de la page. */
+      title: "Les e-mails de fin de formule",
+      /** @relecture Surya — la question, avant le clic. */
+      texte:
+        "Berceo vous envoie un e-mail quand votre abonnement ou votre formule Une nuit se termine. Vous pouvez arrêter ces e-mails. Les e-mails de vos réservations, de vos avis et de votre compte continuent.",
+      /** @relecture Surya — bouton. */
+      confirmer: "Ne plus recevoir ces mails",
+      /** @relecture Surya — après le clic. */
+      fait: "C'est noté. Vous ne recevrez plus d'e-mail à la fin de vos formules.",
+      /** @relecture Surya — un lien qui ne correspond à aucun compte. */
+      inconnu: "Ce lien n'est pas valide. Vous pouvez nous écrire depuis la page Contact.",
+    },
   },
 });

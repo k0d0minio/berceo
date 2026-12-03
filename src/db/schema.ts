@@ -139,6 +139,13 @@ export const users = pgTable("users", {
    * her to finish it. `signup_plan` is then null: a family picks one or the other.
    */
   signupNightPass: boolean("signup_night_pass").notNull().default(false),
+  /**
+   * The family's « Ne plus recevoir ces mails » (JAM-631): set once, and no
+   * e-mail at the end of a subscription or a one-night plan leaves after it.
+   * The token is the address of that page: random, never shown elsewhere.
+   */
+  endEmailsOptOutAt: timestamp("end_emails_opt_out_at", { withTimezone: true }),
+  endEmailsToken: uuid("end_emails_token").notNull().unique().defaultRandom(),
 
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
@@ -1128,6 +1135,8 @@ export const subscriptions = pgTable(
      */
     promotionCode: text("promotion_code"),
     amountDiscount: integer("amount_discount"),
+    /** When the e-mail of the subscription's end left (JAM-631): claimed before the send, so it leaves once. */
+    endEmailSentAt: timestamp("end_email_sent_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -1175,6 +1184,8 @@ export const nightPasses = pgTable(
     amountDiscount: integer("amount_discount"),
     paidAt: timestamp("paid_at", { withTimezone: true }),
     endedAt: timestamp("ended_at", { withTimezone: true }),
+    /** When the e-mail of the pass's end left (JAM-631): claimed before the send, so it leaves once. */
+    endEmailSentAt: timestamp("end_email_sent_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },

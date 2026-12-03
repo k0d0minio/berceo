@@ -160,6 +160,29 @@ export const emails = catalogue({
       carte: "Vous pouvez aussi changer de moyen de paiement depuis la page « Votre abonnement » de votre espace.",
     },
 
+    /** La fin d'un abonnement ou de la formule Une nuit (JAM-631) : un e-mail, une fois, pour inviter à reprendre une formule. */
+    finFormule: {
+      /** @relecture Surya — objet, l'abonnement est terminé. */
+      objetAbonnement: "Votre abonnement Berceo est terminé",
+      /** @relecture Surya — l'abonnement est terminé. */
+      corpsAbonnement:
+        "Votre formule {formule} est terminée. Vos gardes passées et vos conversations restent disponibles dans votre espace.",
+      /** @relecture Surya — objet, la formule Une nuit est terminée. */
+      objetNuit: "Votre formule Une nuit est terminée",
+      /** @relecture Surya — la nuit de la formule Une nuit est passée. */
+      corpsNuit:
+        "Votre nuit avec Berceo est passée et votre formule Une nuit est terminée. Nous espérons qu'elle vous a permis de vous reposer.",
+      /** @relecture Surya — l'invitation à reprendre une formule. */
+      reprendre:
+        "Quand vous en aurez besoin, choisissez une nouvelle formule pour publier vos demandes et accéder aux profils complets des professionnelles.",
+      /** @relecture Surya — bouton. */
+      cta: "Choisir une formule",
+      /** @relecture Surya — pied, le lien pour ne plus recevoir ces e-mails. */
+      arret: "Vous ne souhaitez plus recevoir les e-mails de fin de formule :",
+      /** @relecture Surya — le lien du pied. */
+      arretLien: "Ne plus recevoir ces mails",
+    },
+
     /** Confirmation de réservation (professionnelle), le guide ; « Bonne nuit ! » perd son point d'exclamation (D-78). */
     reservationProfessionnelle: {
       objet: "Garde confirmée : {date} chez {prenomFamille}",
