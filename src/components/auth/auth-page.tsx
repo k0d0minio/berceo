@@ -1,4 +1,5 @@
 import * as React from "react"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * The frame of every account page (JAM-327): one column on sage, under the
@@ -22,7 +23,7 @@ function AuthPage({
       <div className="mx-auto flex max-w-2xl flex-col gap-8">
         <header className="flex flex-col gap-4">
           {eyebrow ? <p className="text-legende font-semibold">{eyebrow}</p> : null}
-          <h1 className="font-display text-h1">{title}</h1>
+          <h1 className="font-display text-h1"><KeepWords text={title} /></h1>
           {intro?.map((line) => (
             <p key={line} className="text-intro">
               {line}

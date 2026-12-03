@@ -2,6 +2,7 @@ import * as React from "react"
 
 import type { IconComponent } from "@/components/berceo-icons"
 import { cn } from "@/lib/utils"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * An empty list or a page with nothing to show yet (JAM-327): a taupe block
@@ -33,7 +34,7 @@ function EmptyState({
     >
       <Icon aria-hidden className="size-16 shrink-0 text-beurre max-sm:hidden" />
       <div className="flex min-w-0 flex-col items-start gap-3">
-        {title ? <h2 className="text-h3 font-bold text-balance">{title}</h2> : null}
+        {title ? <h2 className="text-h3 font-bold text-balance"><KeepWords text={title} /></h2> : null}
         <p className="text-corps">{text}</p>
         {children}
       </div>
