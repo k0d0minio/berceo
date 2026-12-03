@@ -26,6 +26,7 @@ import { requireAccess } from "@/lib/auth/guard";
 import { adminFeeOf } from "@/lib/frais-inscription/fees";
 import { formatDate } from "@/lib/demandes/format";
 import { zoneChoice } from "@/lib/professionnelle/rules";
+import { KeepWords } from "@/components/ui/keep-words";
 
 const a = words(admin);
 const p = words(professionnelle);
@@ -57,7 +58,7 @@ function Section({ title, icon: Icon, children }: { title: string; icon?: IconCo
     <section className="flex flex-col gap-4">
       <h2 className="flex items-center gap-3 font-display text-h2 text-taupe">
         {Icon ? <Icon aria-hidden className="size-6 shrink-0 text-icone" /> : null}
-        {title}
+        <span><KeepWords text={title} /></span>
       </h2>
       {children}
     </section>

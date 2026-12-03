@@ -12,6 +12,7 @@ import type { RequestCard as Request } from "@/lib/demandes/requests"
 import type { DisplayStatus } from "@/lib/demandes/rules"
 import { agreedStartLine, extraHourLine, rateLine } from "@/lib/reservations/format"
 import { cn } from "@/lib/utils"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * The DA's request card (Cartes et blocs de contenu, slide 25; JAM-327): a
@@ -104,7 +105,7 @@ function RequestCard({
         </div>
       ) : null}
       <h2 className="font-display text-intro text-balance text-taupe">
-        {cardTitle(request.communeIns, request.locality)}
+        <KeepWords text={cardTitle(request.communeIns, request.locality)} />
       </h2>
       <ul className="flex flex-col gap-3">
         <Fact icon={LieuIcon}>{placeLine(request.postcode, request.locality)}</Fact>

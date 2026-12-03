@@ -18,6 +18,7 @@ import { hasNightStarted } from "@/lib/demandes/rules";
 import { gardeState } from "@/lib/gardes/rules";
 import { professionalBookings, type ProfessionalBooking } from "@/lib/reservations/bookings";
 import { PROFESSIONAL_BOOKINGS_PATH, professionalBookingPath } from "@/lib/reservations/paths";
+import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(reservations);
 
@@ -42,7 +43,7 @@ function List({
   if (items.length === 0) return null;
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-display text-h2 text-taupe">{title}</h2>
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={title} /></h2>
       {/* The garde cards sit on the sage zone (slide 25, JAM-327). */}
       <CardField className="max-w-4xl">
         <ul className="grid gap-6 md:grid-cols-2">

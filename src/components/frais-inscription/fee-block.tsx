@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * « Frais d'inscription » (JAM-630): the block of a validated professional's
@@ -19,7 +20,7 @@ function FeeBlock({
       className="flex max-w-2xl flex-col gap-4 rounded-carte bg-blanc px-6 py-6 md:px-8"
     >
       <h2 id="frais-inscription" className="font-display text-h3 text-taupe">
-        {words.titre}
+        <KeepWords text={words.titre} />
       </h2>
       {words.texte.map((paragraph, i) => (
         <p key={i} className="text-corps text-taupe">
