@@ -10,7 +10,8 @@ import { Button } from "@/components/ui/button"
 
 /*
  * The navigation below the md breakpoint, shared by the public header and the
- * portal shell: a capsule menu button opens a white panel over a pearl veil.
+ * portal shell: a menu button (three white lines on the sage band, a capsule
+ * on white) opens a white panel over a pearl veil.
  * Radix keeps focus inside the panel, Escape closes it, focus returns to the
  * button. Following a link closes the panel. A link's count shows beside it
  * and, added up, on the menu button.
@@ -45,26 +46,40 @@ function MobileMenu({
   const [open, setOpen] = React.useState(false)
   const badges = links.flatMap((link) => (link.badge && link.badge.count > 0 ? [link.badge] : []))
   const total = badges.reduce((sum, badge) => sum + badge.count, 0)
+  const ariaLabel = [labels.open, ...badges.map((badge) => badge.label)].join(", ")
+  const count =
+    total > 0 ? (
+      <span
+        aria-hidden
+        className="absolute -top-1 -right-1 inline-flex min-w-5 items-center justify-center rounded-capsule bg-beurre px-1.5 font-sans text-legende font-semibold text-taupe"
+      >
+        {total}
+      </span>
+    ) : null
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
       <DialogPrimitive.Trigger asChild>
-        <Button
-          size="icon"
-          variant={variant}
-          aria-label={[labels.open, ...badges.map((badge) => badge.label)].join(", ")}
-          className="relative"
-        >
-          <MenuIcon aria-hidden />
-          {total > 0 ? (
-            <span
-              aria-hidden
-              className="absolute -top-1 -right-1 inline-flex min-w-5 items-center justify-center rounded-capsule bg-beurre px-1.5 font-sans text-legende font-semibold text-taupe"
-            >
-              {total}
-            </span>
-          ) : null}
-        </Button>
+        {variant === "sauge" ? (
+          /*
+           * On the sage band and the home's photograph: the three white lines
+           * alone, no border and no fill, like the account icon beside them
+           * (JAM-657, the client's request; J, 2026-12-03).
+           */
+          <button
+            type="button"
+            aria-label={ariaLabel}
+            className="relative inline-flex size-12 shrink-0 items-center justify-center rounded-capsule text-blanc transition-transform duration-200 ease-out hover:[transform:scale(1.03)] motion-reduce:hover:[transform:none]"
+          >
+            <MenuIcon aria-hidden className="size-7" />
+            {count}
+          </button>
+        ) : (
+          <Button size="icon" variant={variant} aria-label={ariaLabel} className="relative">
+            <MenuIcon aria-hidden />
+            {count}
+          </Button>
+        )}
       </DialogPrimitive.Trigger>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 voile-perle" />
