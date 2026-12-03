@@ -4,13 +4,15 @@ import { db, professionalDocuments, professionalProfiles } from "@/db";
 import { currentUser } from "@/lib/auth/current-user";
 import { serveFile } from "@/lib/documents/serve";
 import { readObject } from "@/lib/documents/storage";
+import { isDemoKey, localDemoFile } from "@/lib/demo/serve";
 
 /*
  * A professional's document or photo, streamed from the private bucket to its
  * owner or an admin, her photo also to a family once she is validated; 404 to
  * anyone else. The rule and its tests are in
  * src/lib/documents/serve.ts; this file wires the session, the database and
- * the bucket.
+ * the bucket. A `demo/` key of the local demo database (JAM-462) is made in
+ * `src/lib/demo/` on a local server, never read from a bucket.
  */
 
 export const dynamic = "force-dynamic";
@@ -39,6 +41,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
         .limit(1);
       return row ?? null;
     },
-    read: readObject,
+    read: (key) => (isDemoKey(key) ? localDemoFile(key) : readObject(key)),
   });
 }

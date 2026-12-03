@@ -187,6 +187,60 @@ string; the app itself reads through Neon's HTTP driver.
 `src/db/migrations-journal.test.ts` refuses a journal whose stamps are out of order — the one
 way Drizzle's migrator skips a file silently.
 
+## The local demo database
+
+A local dev server can run on its own database, filled with a full French demo, for a
+checktest run or a film of the signed-in pages (JAM-462). The database is the Neon branch
+`local` of the project `uat-berceo`, a copy of UAT that the seed empties and fills again.
+UAT, the preview database and production are never written.
+
+```bash
+NEON_API_KEY=… BERCEO_DEMO_PASSWORD=… npm run demo:db   # make or reset the branch, migrate, fill
+BERCEO_DEMO_PASSWORD=… npm run demo:seed               # fill it again, with no new branch
+npm run demo:seed -- --check                           # only the guard
+npm run dev                                            # http://localhost:3000, on the branch
+```
+
+The two values come from BAXTER's keyring for one command (`.icm/setup/local-demo-database.md`).
+Neither is stored or printed.
+
+- **`demo:db`** (`scripts/demo/db.ts`): deletes the branch `local` when it exists and makes it
+  again from UAT's default branch, reads its Neon Auth address (or turns Neon Auth on), writes
+  the demo marker `berceo_demo.marker` on it, writes `DATABASE_URL`, `DATABASE_URL_UNPOOLED`
+  and `NEON_AUTH_BASE_URL` of the branch into `.env.local` (the first change copies the file to
+  `.env.local.before-demo`), applies the migrations and runs the seed. It never deletes or marks
+  a branch that is not `local`, or one that is default, primary or protected, and it refuses
+  the production project.
+- **`demo:seed`** (`scripts/demo/seed.ts`): reads `.env.local` only. The guard
+  (`src/lib/demo/guard.ts`, tests beside it) refuses a Vercel build, a production build, the
+  UAT, preview and production addresses, and every database without the marker of the branch
+  `local` on its own endpoint. It then empties each table of the app but `app_settings`,
+  deletes each Neon Auth identity copied from UAT but the `test+berceo-*` accounts, makes the
+  three sign-in accounts and writes the data set. A new run resets the demo.
+- **The accounts** (`src/lib/demo/accounts.ts`): the three sign-in accounts are the checktest
+  accounts `test+berceo-admin@jamienisbet.com` (Camille, founder),
+  `test+berceo-parent@jamienisbet.com` (Laura, Sérénité) and
+  `test+berceo-professionnel@jamienisbet.com` (Amélie, sage-femme). An identity that the copy
+  of UAT did not bring is signed up on the branch's Neon Auth with `BERCEO_DEMO_PASSWORD`, and
+  its address is marked as confirmed. A sign-in goes through `/connexion` with the password and,
+  for a professional or a founder, the code of the test+ mailbox, as on UAT. There is no other
+  way in. Every other person is invented, at `test+berceo-demo-<key>@jamienisbet.com`, with no
+  identity: she cannot sign in, and a mail to her reaches the test+ mailbox only.
+- **The data set** (`scripts/demo/data.ts`, pure, its tests in `src/lib/demo/data.test.ts`): two founders; families on
+  each of the four plans, one on Une nuit, one unpaid in its grace period and one with no plan;
+  seven validated professionals in Brussels, Namur and Liège with photo, rates, availability and
+  a paid or exempt registration fee, one file waiting and one with a complement asked; single
+  and regular requests, adapted schedules, answers, conversations, gardes past, tonight and to
+  come, cancellations by each side and by Berceo, a contested absence, ratings, favourites, and
+  the service fees and credits of before JAM-623 on gardes of more than 30 days ago. The dates
+  move with the day of the seed. The Stripe ids are made-up `*_demo_*` strings.
+- **The files**: a photo or a document of the demo has a `demo/` key. `/api/fichiers/[id]` makes
+  it in `src/lib/demo/` (a drawn portrait in the charter's tokens, a one-page PDF) on a local
+  server only, never on Vercel, and reads no bucket for it.
+- **Isolation**: `src/lib/demo/isolation.test.ts` holds the demo code to no Stripe, no Resend
+  and no e-mail code, and its `fetch` calls to the Neon API and the branch's Neon Auth.
+- **Back to UAT**: copy `.env.local.before-demo` back to `.env.local`.
+
 ## Accounts and e-mail
 
 Accounts run on **Neon Auth** (Managed Better Auth, `@neondatabase/auth`), e-mail on **Resend**.
