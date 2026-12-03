@@ -2,7 +2,7 @@
 
 ## Next action
 
-The operator answers Q1 and Q2 in the pull request (or on the HUD card), then says `new JAM-649`. The session copies the answers into the spec. Then the operator ticks Spec approved and says `build JAM-649`.
+Q1 and Q2 are answered (Jamie, 2026-12-03: full address yes; documents on the account page). The operator ticks Spec approved and says `build JAM-649`.
 
 ## How to test
 
@@ -10,7 +10,7 @@ On the preview, sign in as an admin. Open « Utilisateurs » and open a professi
 
 ## Blockers
 
-- Q1 and Q2 wait for answers.
+- Spec approved is not ticked.
 
 ## Do not touch
 

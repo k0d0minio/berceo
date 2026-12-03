@@ -14,7 +14,7 @@ A founder opens a user from « Utilisateurs ». The account page shows the ident
 The account page of a user shows all of the user's information in one place.
 
 - A professional: her whole profile (profession, complementary training, communes, radius, night rate, extra-hour rate, presentation text, INAMI number when her profession needs it), her photo and each document she sent, each read on the page as on the verification file. A clear link « Voir le dossier de vérification » goes to the file, where the decisions stay.
-- A family: her commune, her full address (Q1), and her short context line.
+- A family: her commune, her full address (Q1, Jamie, 2026-12-03), and her short context line.
 - An empty field shows « Non renseigné ». No document shows the empty state.
 - A deleted account shows no profile, no photo and no document.
 
@@ -37,4 +37,6 @@ The account page of a user shows all of the user's information in one place.
 
 ## Open questions
 
+- Q1 (Jamie, 2026-12-03): yes, the founders see a family's full address on her account page.
+- Q2 (Jamie, 2026-12-03): a professional's photo and documents show on the account page itself, read only.
 - The AC-1 line of the request is the raw text of the request button. It is kept as it is. The criteria below it make it exact.
