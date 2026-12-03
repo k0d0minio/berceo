@@ -252,8 +252,8 @@ Accounts run on **Neon Auth** (Managed Better Auth, `@neondatabase/auth`), e-mai
   saved. Words in `src/content/famille.ts`.
 - **The address is private (D-15).** Commune, address and context live in `family_profiles`,
   one row per parent, off `users` so the address never travels with `currentUser()`. Only
-  `src/lib/famille/` reads that table (`ownFamilyProfile` for her own page, `familyCommune`
-  for everything else); `src/lib/famille/address-guard.test.ts` fails if another file under
+  `src/lib/famille/` reads that table (`ownFamilyProfile` for her own page, `adminFamilyProfile`
+  for the founders' account page (JAM-649), `familyCommune` for everything else); `src/lib/famille/address-guard.test.ts` fails if another file under
   `src/` names it. A later reader, such as the reveal after a confirmed booking, is added there.
 - **The commune list:** `src/lib/communes/` — every Belgian postal locality (2,720) with its
   commune (565) and the commune's REFNIS (INS) code, searched by postcode prefix or name,
@@ -1076,8 +1076,9 @@ crédit ». No end of a garde writes a credit.
   (`awaitingRefundCount`, D-164).
 - **Accounts:** `/admin/utilisateurs` searches first name, last name, full name and e-mail
   (case and accents folded) and the phone by its digits in any notation; a deleted account is
-  never found. `/admin/utilisateurs/[id]` shows the account (a family's commune, never her
-  address), its activity with links to the lists filtered on it, its gardes still standing, the
+  never found. `/admin/utilisateurs/[id]` shows the account (a family's commune, address and
+  context line; a professional's whole profile, photo and documents, read only, with a link to
+  her verification file, where the decisions stay: JAM-649; none of it for a deleted account), its activity with links to the lists filtered on it, its gardes still standing, the
   actions and its journal. `src/lib/admin/accounts.ts` holds the reads and the acts.
 - **Suspending (D-134):** one batch: the account marked suspended, her waiting answers
   `retiree`, her open requests `annulee` and the answers on them `non_retenue` (each professional

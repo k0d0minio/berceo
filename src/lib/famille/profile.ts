@@ -18,6 +18,8 @@ import type { ProfileValues } from "./validation";
  *
  * - `ownFamilyProfile` — everything, for the family's own pages: her profile,
  *   and the prefill of a new request (demande-adresse-de-la-nuit).
+ * - `adminFamilyProfile` — the address and the context line, for the
+ *   founders' account page only (JAM-649).
  * - `familyCommune` — the commune only, for everything else (the space's home
  *   today; a request's commune and the search later).
  * - `bookingAddress` — the address of a confirmed booking, for the
@@ -93,6 +95,29 @@ export const bookingAddressColumns = {
 };
 
 /** The request's columns `bookingAddress` selects: the night's address and its place. */
+export type AdminFamilyProfile = {
+  street: string | null;
+  houseNumber: string | null;
+  box: string | null;
+  postcode: string;
+  locality: string;
+  context: string | null;
+};
+
+/**
+ * A family's address and context line, for the founders' account page only
+ * (JAM-649, Q1: Jamie, 2026-12-03). The caller holds the admin gate. Null
+ * before the first save.
+ */
+export async function adminFamilyProfile(userId: string): Promise<AdminFamilyProfile | null> {
+  const [row] = await db
+    .select({ ...bookingAddressColumns, context: familyProfiles.context })
+    .from(familyProfiles)
+    .where(eq(familyProfiles.userId, userId))
+    .limit(1);
+  return row ?? null;
+}
+
 export const nightAddressColumns = {
   street: careRequests.nightStreet,
   houseNumber: careRequests.nightHouseNumber,
