@@ -11,7 +11,7 @@ JAM-641 asks to limit the light grey backgrounds. The run of JAM-641 removed the
 
 ## Proposed change
 
-The signed-in spaces get a white page background (Q1, default). The white cards keep their white fill and get a thin pearl border, so that they stay visible on white (Q2, default). The sage and taupe cards do not change. The portal specimen on `/design-system/portail` shows the new look. No new colour: the change uses the tokens of `globals.css` only.
+The signed-in spaces get a white page background (Q1: J, 2026-12-03, « Fond blanc »). The white cards keep their white fill and get a thin pearl border, so that they stay visible on white (Q2: J, 2026-12-03, « Un bord fin gris perle, la carte reste blanche »). The sage and taupe cards do not change. The portal specimen on `/design-system/portail` shows the new look. No new colour: the change uses the tokens of `globals.css` only.
 
 ## Acceptance criteria
 

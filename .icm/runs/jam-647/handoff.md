@@ -2,7 +2,7 @@
 
 ## Next action
 
-The operator answers Q1 and Q2 on the HUD card or in the pull request. Then the operator says `new JAM-647` again. The session copies the answers to the spec and refreshes the body. Then the operator ticks Spec approved and says `build JAM-647`.
+J answered Q1 and Q2 in the chat on 2026-12-03: white page background, white cards with a thin pearl border. The spec has the answers. The operator ticks Spec approved, then says `build JAM-647`.
 
 ## How to test
 
@@ -10,7 +10,7 @@ Sign in as a family, a professional and a founder on the preview. Open each home
 
 ## Blockers
 
-- Q1 and Q2 wait for the operator's answers.
+- none
 
 ## Do not touch
 
