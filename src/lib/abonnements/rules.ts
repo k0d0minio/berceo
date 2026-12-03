@@ -17,6 +17,9 @@ import { addDays, brusselsNow, hasNightEnded, isIsoDate } from "@/lib/demandes/r
 /** The four plans of the devis, in its order, which is also `src/content/abonnements.ts`'s. */
 export const PLANS = ["decouverte", "parenthese", "serenite", "premium"] as const satisfies readonly SubscriptionPlan[];
 
+/** The plan `/tarifs` marks « Le plus populaire »: the 3-month plan, at the founders' request (JAM-627). */
+export const POPULAR_PLAN = "parenthese" as const satisfies SubscriptionPlan;
+
 /**
  * What a family picks on the sign-up form (JAM-581): the one-night plan, then
  * the four subscriptions, in the order of `/tarifs`.

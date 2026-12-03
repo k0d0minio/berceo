@@ -43,6 +43,12 @@ export const abonnements = catalogue({
      */
     parMois: "soit {prix} par mois",
 
+    /**
+     * @relecture Surya — la mention sur la formule de 3 mois, sur `/tarifs`, aux mots des
+     * fondatrices (JAM-627). The plan is `POPULAR_PLAN` in `src/lib/abonnements/rules.ts`.
+     */
+    populaire: "Le plus populaire",
+
     /** @relecture Surya — la formule une nuit (retour des fondatrices, tour 2) : le nom est à confirmer. */
     uneNuit: { name: "Une nuit", duree: "1 réservation", prix: "14,75 €" },
 

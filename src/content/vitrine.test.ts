@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { PLAN_MONTHS, POPULAR_PLAN } from "@/lib/abonnements/rules";
+
 import { abonnements } from "./abonnements";
 import { accueil } from "./accueil";
 import { charte } from "./charte";
@@ -149,6 +151,11 @@ describe("the subscriptions on « Tarifs »", () => {
       { name: "Sérénité", duree: "6 mois", prix: "94,90 €" },
       { name: "Premium", duree: "12 mois", prix: "159,90 €" },
     ]);
+  });
+
+  it("marks the 3-month plan « Le plus populaire » (JAM-627)", () => {
+    expect(surfaces.abonnements.populaire).toBe("Le plus populaire");
+    expect(PLAN_MONTHS[POPULAR_PLAN]).toBe(3);
   });
 
   it("names the one-night plan at 14,75 € (feedback round 2, JAM-304)", () => {
