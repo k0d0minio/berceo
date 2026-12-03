@@ -223,7 +223,7 @@ Neither is stored or printed.
   for a professional or a founder, the code of the test+ mailbox, as on UAT. There is no other
   way in. Every other person is invented, at `test+berceo-demo-<key>@jamienisbet.com`, with no
   identity: she cannot sign in, and a mail to her reaches the test+ mailbox only.
-- **The data set** (`src/lib/demo/data.ts`, pure, tests beside it): two founders; families on
+- **The data set** (`scripts/demo/data.ts`, pure, its tests in `src/lib/demo/data.test.ts`): two founders; families on
   each of the four plans, one on Une nuit, one unpaid in its grace period and one with no plan;
   seven validated professionals in Brussels, Namur and Liège with photo, rates, availability and
   a paid or exempt registration fee, one file waiting and one with a complement asked; single

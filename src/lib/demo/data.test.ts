@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { isDemoAddress, signInAddress } from "./accounts";
-import { brusselsToday, buildDemoData } from "./data";
+import { brusselsToday, buildDemoData } from "../../../scripts/demo/data";
 
 const TODAY = "2026-12-03";
 const identities = { admin: "auth-admin", parent: "auth-parent", professionnel: "auth-professionnel" };
@@ -51,7 +51,7 @@ describe("the demo data set (JAM-462)", () => {
     expect(active).toEqual(["decouverte", "parenthese", "premium", "serenite"]);
     expect(rows.subscriptions.some((row) => row.status === "impayee")).toBe(true);
     expect(rows.nightPasses.filter((row) => row.status === "payee")).toHaveLength(1);
-    expect(rows.familyProfiles.length).toBeGreaterThan(rows.subscriptions.length + rows.nightPasses.length);
+    expect(rows.families.length).toBeGreaterThan(rows.subscriptions.length + rows.nightPasses.length);
   });
 
   it("has at least six validated professionals in at least four communes, each with a photo, a rate and a settled fee", () => {

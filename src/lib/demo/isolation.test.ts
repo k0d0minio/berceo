@@ -24,7 +24,7 @@ const files = [...sources("scripts/demo"), ...sources("src/lib/demo")];
 describe("the local demo calls no live service (JAM-462)", () => {
   it("reads the files", () => {
     expect(files.map((f) => f.file)).toEqual(
-      expect.arrayContaining(["scripts/demo/db.ts", "scripts/demo/seed.ts", "src/lib/demo/data.ts"]),
+      expect.arrayContaining(["scripts/demo/db.ts", "scripts/demo/seed.ts", "scripts/demo/data.ts"]),
     );
   });
 

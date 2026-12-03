@@ -17,7 +17,7 @@
  *   (Q1, Jamie, 2026-12-03). An identity that the copy of UAT did not bring is
  *   signed up on the branch's own Neon Auth with `BERCEO_DEMO_PASSWORD`, and
  *   its address is marked as confirmed. A kept identity keeps its password.
- * - It writes the data set of `src/lib/demo/data.ts`.
+ * - It writes the data set of `scripts/demo/data.ts`.
  *
  * It calls no Stripe and no Resend. Its only calls go to the branch: its
  * database and its Neon Auth. No value of `.env.local` is printed.
@@ -26,7 +26,7 @@ import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 
 import type { UserRole } from "../../src/db/schema";
 import { KEPT_IDENTITY_PATTERN, signInAddress } from "../../src/lib/demo/accounts";
-import { brusselsToday, buildDemoData, type DemoIdentities } from "../../src/lib/demo/data";
+import { brusselsToday, buildDemoData, type DemoIdentities } from "./data";
 import {
   DEMO_MARKER_SCHEMA,
   DEMO_MARKER_TABLE,
@@ -134,7 +134,7 @@ async function main(): Promise<void> {
   const inserts = [
     db.insert(t.users).values(rows.users),
     db.insert(t.userConsents).values(rows.userConsents),
-    db.insert(t.familyProfiles).values(rows.familyProfiles),
+    db.insert(t.familyProfiles).values(rows.families),
     db.insert(t.professionalProfiles).values(rows.professionalProfiles),
     db.insert(t.professionalCommunes).values(rows.professionalCommunes),
     db.insert(t.professionalReach).values(rows.professionalReach),

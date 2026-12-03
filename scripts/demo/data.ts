@@ -31,14 +31,14 @@ import type {
   userConsents,
   UserRole,
   users,
-} from "@/db/schema";
-import { consentRows } from "@/lib/auth/consent";
-import { findLocality } from "@/lib/communes";
-import { communesWithin } from "@/lib/communes/distance";
-import { DECLARATIONS, DECLARATIONS_VERSION } from "@/lib/professionnelle/rules";
+} from "../../src/db/schema";
+import { consentRows } from "../../src/lib/auth/consent";
+import { findLocality } from "../../src/lib/communes";
+import { communesWithin } from "../../src/lib/communes/distance";
+import { DECLARATIONS, DECLARATIONS_VERSION } from "../../src/lib/professionnelle/rules";
 
-import { inventedAddress, inventedAuthId, signInAddress } from "./accounts";
-import { demoDocumentKey, demoPhotoKey } from "./files";
+import { inventedAddress, inventedAuthId, signInAddress } from "../../src/lib/demo/accounts";
+import { demoDocumentKey, demoPhotoKey } from "../../src/lib/demo/files";
 
 /**
  * The data set of the local demo (JAM-462), built in memory. Pure: no database,
@@ -71,7 +71,7 @@ export type DemoAccount = {
 export type DemoRows = {
   users: (typeof users.$inferInsert)[];
   userConsents: (typeof userConsents.$inferInsert)[];
-  familyProfiles: (typeof familyProfiles.$inferInsert)[];
+  families: (typeof familyProfiles.$inferInsert)[];
   professionalProfiles: (typeof professionalProfiles.$inferInsert)[];
   professionalCommunes: (typeof professionalCommunes.$inferInsert)[];
   professionalReach: (typeof professionalReach.$inferInsert)[];
@@ -130,7 +130,7 @@ export function buildDemoData(today: string, identities: DemoIdentities): DemoDa
   const rows: DemoRows = {
     users: [],
     userConsents: [],
-    familyProfiles: [],
+    families: [],
     professionalProfiles: [],
     professionalCommunes: [],
     professionalReach: [],
@@ -222,7 +222,7 @@ export function buildDemoData(today: string, identities: DemoIdentities): DemoDa
         welcomeSentAt: at(-90, "10:05"),
       },
     });
-    rows.familyProfiles.push({
+    rows.families.push({
       userId: account.id,
       communeIns: found.ins,
       postcode: input.postcode,
