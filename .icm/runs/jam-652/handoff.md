@@ -2,15 +2,15 @@
 
 ## Next action
 
-<What the next session, or the operator, does first.>
+Jamie répond à Q1 sur le HUD ou dans la pull request, puis dit `new JAM-652`. Ensuite Jamie coche Spec approved et dit `build JAM-652`.
 
 ## How to test
 
-<1 to 3 short sentences that can be said aloud: where to go on the preview, what to do, what the operator must see.>
+Sur la preview, connectez-vous comme famille et ouvrez « Mon profil ». Écrivez une précision sous l'adresse, enregistrez et rechargez. Puis, comme professionnelle réservée, ouvrez la garde : la précision est sous l'adresse.
 
 ## Blockers
 
-- none
+- Q1 attend une réponse.
 
 ## Do not touch
 
