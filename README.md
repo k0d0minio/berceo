@@ -86,6 +86,9 @@ is set in two inks darkened from sage and taupe on their own hue.
   1.03 scale in 200 ms (none under reduced motion).
 - **Surfaces**: `motif-raye` (text only in the white block over it — use `StripedSection`) and
   `voile-perle` (pearl at 75 % — use `TranslucentBlock`, never over the stripes).
+- **The signed-in spaces** sit on white (`espace-blanc` on the portal shell, JAM-647). A
+  white block there (`rounded-carte bg-blanc`) takes a thin pearl border. A block that sets
+  its own border keeps it.
 - **What the DA rules out** stays out: gendered pink and blue, naïve illustrations, shadows,
   gadget animations.
 
