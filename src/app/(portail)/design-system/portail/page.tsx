@@ -58,7 +58,7 @@ export default function PortalShellPage() {
       <section className="mt-12 flex flex-col gap-4">
         <h2 className="font-display text-h2 text-taupe">{t.avis.title}</h2>
         <p className="max-w-2xl text-corps">{t.avis.text}</p>
-        <div className="flex max-w-2xl flex-col gap-6 rounded-carte bg-perle px-6 py-6 md:px-8">
+        <div className="flex max-w-2xl flex-col gap-6">
           <NoteDisplay note={{ note: 4.6, gardes: 12 }} />
           <NoteDisplay note={{ note: null, gardes: 0 }} />
           <StarInput name="exemple" label={words(avis).criteres.famille.ponctualite} />
@@ -67,7 +67,7 @@ export default function PortalShellPage() {
       <section className="mt-12 flex flex-col gap-4">
         <h2 className="font-display text-h2 text-taupe">{t.recherche.title}</h2>
         <p className="max-w-2xl text-corps">{t.recherche.text}</p>
-        <div className="grid max-w-4xl gap-6 rounded-carte bg-perle px-6 py-6 md:grid-cols-2 md:px-8">
+        <div className="grid max-w-4xl gap-6 md:grid-cols-2">
           <ProfessionalCard
             href="/design-system/portail"
             firstName={t.recherche.prenom}

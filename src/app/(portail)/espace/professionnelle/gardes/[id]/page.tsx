@@ -70,7 +70,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 /*
  * One of her gardes: the night, the children, the booked rate, and, only here
  * and only on her own booking, the family's names, full address and phone
- * (D-15, D-72). The address is read live from the family's profile through
+ * (D-15, D-72), and the family's access notes under the address (JAM-652). The address is read live from the family's profile through
  * src/lib/famille/, only while the garde is confirmed and its night not
  * ended (D-110). Another professional's booking, like an unknown one, is not
  * found.
@@ -158,6 +158,11 @@ export default async function GardePage({
               g.adresseMasquee
             )}
           </Row>
+          {address?.accessNotes ? (
+            <Row label={t.gardes.precisions}>
+              <span className="whitespace-pre-line">{address.accessNotes}</span>
+            </Row>
+          ) : null}
           <Row label={t.recapitulatif.libelles.telephone}>
             {family.phone ? (
               <a href={`tel:${family.phone}`} className="underline underline-offset-4">
