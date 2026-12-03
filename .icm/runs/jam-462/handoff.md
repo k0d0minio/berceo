@@ -22,9 +22,18 @@ lists the families, professionals and gardes of the demo.
   Stripe ids (`src/lib/demo/data.test.ts`). The demo code imports no Stripe, Resend or e-mail
   code, and fetches only the Neon API and the branch's Neon Auth
   (`src/lib/demo/isolation.test.ts`).
-- Not verified (verify: agent): a checktest sign-in on the local server as each role. It needs
-  the branch `local`, and `npm run demo:db` needs the operator's Neon key and the test password.
-  No session made the branch.
+- Verified by the agent on 2026-12-03: Jamie ran `npm run demo:db`. It made the branch
+  `local`, migrated it, signed up the parent and professional accounts on the branch's Neon
+  Auth, and filled it (users 17, care requests 20, bookings 13, messages 50). On the local dev
+  server the parent signed in on `/connexion` and saw « Bonjour Laura », her Sérénité plan, her
+  requests with their answers, the regular nights and her past gardes. The photos of « Mes
+  professionnelles » answer 200 as SVG from their demo keys.
+- Not verified: the sign-in of the founder and of the professional. Their second factor sends a
+  code through Resend, and `RESEND_API_KEY` is not in the keyring of the development
+  environment (a shared variable of the team in Vercel). With the key in `.env.local`, the code
+  goes to the test+ mailbox.
+- The run of 2026-12-03 gave the two new accounts the literal password `<the checktest password>`.
+  To change it: delete the branch (`npm run demo:db` again) with the real password.
 - For the operator: `npm run demo:db` makes and resets the branch, the seed fills it, runs again
   without duplicates, prints the accounts, and the docs say how.
 
