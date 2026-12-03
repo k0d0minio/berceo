@@ -2,16 +2,16 @@
 
 ## Next action
 
-<What the next session, or the operator, does first.>
+The operator ticks Spec approved on https://github.com/k0d0minio/berceo/pull/198. Then the operator says `build JAM-659`.
 
 ## How to test
 
-<1 to 3 short sentences that can be said aloud: where to go on the preview, what to do, what the operator must see.>
+Open the home page of the preview. Go to the block « Comment ça marche ». The third step says « Votre professionnelle veille sur votre bébé pendant onze heures. Votre bébé est entre de bonnes mains. »
 
 ## Blockers
 
-- none
+- Spec approved is not ticked.
 
 ## Do not touch
 
-- none
+- The home wording of JAM-658. It is in its own run.
