@@ -6,7 +6,7 @@ The operator reads the spec and ticks Spec approved in pull request #193. Then t
 
 ## How to test
 
-Open the home page of the preview. Go to the block « Comment ça marche ». The third step is « Reposez-vous ». Do the same check on `/comment-ca-marche`.
+Open the home page of the preview. Go to the block « Comment ça marche ». The third step is « Reposez-vous », and its text has no « Vous vous reposez ». `/comment-ca-marche` keeps « Dormez enfin ».
 
 ## Blockers
 
