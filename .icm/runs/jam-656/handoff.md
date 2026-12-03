@@ -2,7 +2,15 @@
 
 ## Next action
 
-L'opérateur coche **Spec approved** sur la pull request #195, puis dit `build JAM-656`.
+L'opérateur teste la preview, coche **Ready to merge** sur la pull request #195, puis dit `release JAM-656`.
+
+## Criteria
+
+- JAM-656#AC-1 : atteint (agent, preview `12d84ea`).
+- `/comment-ca-marche` : « Je suis parent » blanc, « Je suis professionnel/le » sauge. Atteint (agent).
+- `/comment-ca-marche/professionnelles` : « Je suis professionnel/le » blanc, « Je suis parent » sauge. Atteint (agent).
+- Le bouton blanc porte `aria-current="page"`, le bouton sauge mène à l'autre page. Atteint (agent).
+- Le job `ci` est vert. Atteint (CI, `12d84ea`).
 
 ## How to test
 
