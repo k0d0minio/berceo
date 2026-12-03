@@ -38,6 +38,8 @@ export const metadata = pageMetadata(t.meta, "/");
  * (round 2, JAM-301). Then the block of slide 15, the translucent card of
  * slide 20 on a photograph, and the sections the deck does not show, built
  * from its components: the three steps, why Berceo, the professionals' band.
+ * The striped blocks and the taupe card share the site's column, so their
+ * edges line up (JAM-639).
  */
 export default function AccueilPage() {
   return (
@@ -58,10 +60,7 @@ export default function AccueilPage() {
       </section>
 
       {/* Slide 19: the first block. Its title is the page's H1 at the deck's size, a little above the body text, so it keeps to two lines. */}
-      <StripedSection
-        blockClassName="max-w-4xl"
-        ornament={<CoeursIcon />}
-      >
+      <StripedSection ornament={<CoeursIcon />}>
         <h1 className="font-display text-h3 text-balance">
           <KeepWords text={t.premier.title} />
         </h1>
@@ -156,11 +155,11 @@ export default function AccueilPage() {
       </VitrineSection>
 
       <StripedSection>
-        {/* Below md this heading sets at 26 px: at 32 px its shortest two-line split needs 380 px, and a phone's block gives 318 (blocs-accueil D-20). */}
+        {/* Below md this heading sets at 26 px: at 32 px its shortest two-line split needs 380 px, and a 390 px phone's block gives 310 (blocs-accueil D-20, JAM-639). */}
         <h2 className="font-display text-h2 text-balance max-md:text-[1.625rem]">
           <KeepWords text={t.professionnelles.title} />
         </h2>
-        <p>{t.professionnelles.text}</p>
+        <p className="max-w-2xl">{t.professionnelles.text}</p>
         <Button asChild variant="taupe">
           <Link href={c.pages.inscriptionProfessionnelle.href}>
             {c.cta.rejoindreReseau}
