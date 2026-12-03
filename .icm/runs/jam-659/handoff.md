@@ -2,7 +2,12 @@
 
 ## Next action
 
-The operator ticks Spec approved on https://github.com/k0d0minio/berceo/pull/198. Then the operator says `build JAM-659`.
+The operator tests the home page of the preview, ticks Ready to merge on https://github.com/k0d0minio/berceo/pull/198, then says `release JAM-659`.
+
+Criteria met:
+- JAM-659#AC-1: met. The third step shows the new words (agent, dev server at a0b6dbf, phone and desktop).
+- The third step shows the full new sentence: met (agent).
+- The content tests pass: met (CI green at a0b6dbf).
 
 ## How to test
 
@@ -10,7 +15,7 @@ Open the home page of the preview. Go to the block « Comment ça marche ». The
 
 ## Blockers
 
-- Spec approved is not ticked.
+- Ready to merge is not ticked.
 
 ## Do not touch
 
