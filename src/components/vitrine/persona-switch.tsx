@@ -7,8 +7,9 @@ type Side = { label: string; href: string }
 
 /*
  * The two sides of a page told twice, one per persona (feedback round 1,
- * « Comment ça marche »): two capsule links, the reader's side filled and
- * marked as the current page, the other outlined. They wrap onto two lines
+ * « Comment ça marche »): two capsule links, the reader's side white and
+ * marked as the current page, the other sage (JAM-656: the client found the
+ * sage current side hard to read on the sage band). They wrap onto two lines
  * on a 320 px screen rather than shrink below the DA's button.
  */
 function PersonaSwitch({
@@ -31,7 +32,7 @@ function PersonaSwitch({
             <li key={side.href}>
               <Button
                 asChild
-                variant={active ? "sauge" : "blanc"}
+                variant={active ? "blanc" : "sauge"}
                 className={cn("px-6", active && "pointer-events-none")}
               >
                 <Link

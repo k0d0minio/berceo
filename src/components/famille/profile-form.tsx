@@ -12,12 +12,13 @@ import { comptes } from "@/content/comptes"
 import { famille } from "@/content/famille"
 import { fill, words } from "@/content/locale"
 import { parseLocalityValue, type Locality } from "@/lib/communes"
-import { CONTEXT_MAX } from "@/lib/famille/limits"
+import { ACCESS_NOTES_MAX, CONTEXT_MAX } from "@/lib/famille/limits"
 import { characterCount, type ProfileError } from "@/lib/famille/validation"
 
 /*
  * The family's profile form: her details (the e-mail shown, not editable), her
- * commune and optional address, and an optional line about the family. The
+ * commune and optional address with optional access notes after it (JAM-652),
+ * and an optional line about the family. The
  * same form serves the first completion and every edit. Validation is the
  * server's; a refused form keeps what was typed, marks each blocking field in
  * red, counts them above the button and moves to the first one. The form is
@@ -33,6 +34,7 @@ export type ProfileDefaults = {
   rue: string
   numero: string
   boite: string
+  acces: string
   contexte: string
 }
 
@@ -60,6 +62,7 @@ function ProfileForm({
   const e = state.errors ?? {}
   // A refused form shows what was typed; otherwise what is stored.
   const v = state.values
+  const [acces, setAcces] = React.useState(v?.acces ?? defaults.acces)
   const [contexte, setContexte] = React.useState(v?.contexte ?? defaults.contexte)
   const locality = v ? parseLocalityValue(v.commune) : defaults.locality
   const blocking = Object.values(e).filter(Boolean).length
@@ -156,6 +159,34 @@ function ProfileForm({
             defaultValue={v?.boite ?? defaults.boite}
             error={errorText(e.boite)}
           />
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="champ-acces" className="text-corps font-semibold text-taupe">
+            {t.champs.acces}
+          </label>
+          <textarea
+            id="champ-acces"
+            name="acces"
+            rows={2}
+            value={acces}
+            onChange={(event) => setAcces(event.target.value)}
+            aria-invalid={e.acces ? true : undefined}
+            aria-describedby={["champ-acces-aide", e.acces ? "champ-acces-erreur" : ""]
+              .filter(Boolean)
+              .join(" ")}
+            className="w-full min-w-0 rounded-carte border border-solid border-input bg-blanc px-6 py-4 font-sans text-champ text-taupe transition-[border-color] duration-200 ease-out focus-visible:border-sauge focus-visible:outline-none aria-invalid:border-destructive"
+          />
+          <p id="champ-acces-aide" className="px-6 text-legende text-taupe">
+            {t.aides.acces}{" "}
+            <span aria-live="polite">
+              {fill(t.aides.compteur, { n: String(characterCount(acces.trim())) })}
+            </span>
+          </p>
+          {e.acces ? (
+            <FieldError id="champ-acces-erreur">{errorText(e.acces)}</FieldError>
+          ) : characterCount(acces.trim()) > ACCESS_NOTES_MAX ? (
+            <FieldError>{t.erreurs.accesLong}</FieldError>
+          ) : null}
         </div>
       </section>
 

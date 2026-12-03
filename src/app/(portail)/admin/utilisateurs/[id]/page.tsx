@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { AccountActions } from "@/components/admin/account-actions";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { BerceoCancelButton } from "@/components/admin/berceo-cancel-button";
+import { DocumentView } from "@/components/admin/document-view";
 import { JournalTable } from "@/components/admin/journal-table";
 import { ProfileStatusBadge } from "@/components/admin/profile-status-badge";
 import { listHref } from "@/components/admin/list-controls";
@@ -23,9 +24,11 @@ import { fullName } from "@/lib/admin/journal";
 import { ADMIN_BOOKINGS_PATH, ADMIN_REQUESTS_PATH, adminFilePath, adminUserPath } from "@/lib/admin/paths";
 import { deleteRefusal, UUID } from "@/lib/admin/rules";
 import { requireAccess } from "@/lib/auth/guard";
+import { adminFamilyProfile } from "@/lib/famille/profile";
 import { adminFeeOf } from "@/lib/frais-inscription/fees";
 import { formatDate } from "@/lib/demandes/format";
-import { zoneChoice } from "@/lib/professionnelle/rules";
+import { loadFileById } from "@/lib/professionnelle/file";
+import { REQUIREMENTS, zoneChoice } from "@/lib/professionnelle/rules";
 import { KeepWords } from "@/components/ui/keep-words";
 
 const a = words(admin);
@@ -67,13 +70,15 @@ function Section({ title, icon: Icon, children }: { title: string; icon?: IconCo
 
 /*
  * « Voir le profil » (the guide, « Le backoffice »; back-office-admin): who the
- * account is and since when, a family's commune but never her address (D-15),
+ * account is and since when, a family's commune and address,
  * a family's subscription line (abonnements-back-office), a professional's
  * file, communes, rate and note, what she did on Berceo with
  * links to the lists filtered on her, her gardes still standing (each with
  * the record line of an adapted schedule, JAM-350) with
  * « Annuler la garde » for Berceo on each (annulations-back-office), the actions,
- * and every journal entry about her. An admin account shows no action. A 404
+ * and every journal entry about her. Since JAM-649 it also shows a family's
+ * address and context line, and a professional's whole profile, photo and
+ * documents, read only: the decisions stay on her verification file. An admin account shows no action. A 404
  * to anyone but an admin (D-33), and for an id that names no account.
  */
 export default async function AccountPage({ params }: { params: Promise<{ id: string }> }) {
@@ -84,6 +89,14 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
   if (!view) notFound();
   const subscription = view.user.role === "parent" ? await familySubscriptionLine(id, new Date()) : null;
   const fee = view.professional ? await adminFeeOf(id) : null;
+  // All of the user's information on one page (JAM-649): a family's address and
+  // context line (Q1), a professional's whole profile, photo and documents (Q2).
+  // A deleted account shows none of it.
+  const live = view.user.deletedAt === null;
+  const family = live && view.user.role === "parent" ? await adminFamilyProfile(id) : null;
+  const file = live && view.professional ? await loadFileById(view.professional.profileId) : null;
+  const photo = file?.documents.find((d) => d.kind === "photo") ?? null;
+  const qualifications = file?.documents.filter((d) => d.kind !== "photo") ?? [];
 
   const t = a.compte;
   const u = a.utilisateurs;
@@ -108,6 +121,24 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
           <Row label={t.champs.etat}>{state}</Row>
           {account.role === "parent" ? (
             <Row label={t.champs.commune}>{view.commune ?? t.nonRenseigne}</Row>
+          ) : null}
+          {family ? (
+            <>
+              <Row label={t.champs.adresse}>
+                {family.street || family.houseNumber ? (
+                  <>
+                    {[family.street, family.houseNumber].filter(Boolean).join(" ")}
+                    {family.box ? `, ${fill(t.boite, { boite: family.box })}` : ""}
+                    {`, ${family.postcode} ${family.locality}`}
+                  </>
+                ) : (
+                  t.nonRenseigne
+                )}
+              </Row>
+              <Row label={t.champs.contexte}>
+                <span className="whitespace-pre-line">{family.context ?? t.nonRenseigne}</span>
+              </Row>
+            </>
           ) : null}
           {account.role === "parent" ? (
             <>
@@ -158,6 +189,62 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
           ) : null}
         </dl>
       </Section>
+
+      {file ? (
+        <>
+          <Section title={a.dossier.sections.profil}>
+            <dl className={`${card} flex flex-col gap-3 text-corps text-taupe`}>
+              <Row label={a.dossier.champs.formations}>
+                <span className="whitespace-pre-line">{file.profile.formationsComplementaires ?? t.nonRenseigne}</span>
+              </Row>
+              <Row label={a.dossier.champs.tarifHeure}>
+                {file.profile.extraHourRateEur === null
+                  ? t.nonRenseigne
+                  : fill(a.dossier.tarifHeure, { montant: String(file.profile.extraHourRateEur) })}
+              </Row>
+              <Row label={a.dossier.champs.bio}>
+                <span className="whitespace-pre-line">{file.profile.bio ?? t.nonRenseigne}</span>
+              </Row>
+              {file.profile.profession && REQUIREMENTS[file.profile.profession].inami ? (
+                <Row label={a.dossier.champs.inami}>{file.profile.inamiNumber ?? a.dossier.inamiNonRenseigne}</Row>
+              ) : null}
+              {photo ? null : <Row label={a.dossier.champs.photo}>{t.nonRenseigne}</Row>}
+            </dl>
+            {photo ? (
+              <div className="max-w-sm">
+                <DocumentView
+                  id={photo.id}
+                  fileName={photo.fileName}
+                  contentType={photo.contentType}
+                  label={a.file.documents.photo}
+                />
+              </div>
+            ) : null}
+          </Section>
+
+          <Section title={a.dossier.sections.justificatifs} icon={DocumentIcon}>
+            {qualifications.length === 0 ? (
+              <EmptyState icon={DocumentIcon} text={a.dossier.aucunDocument} />
+            ) : (
+              <div className="grid gap-6 lg:grid-cols-2">
+                {qualifications.map((doc) => (
+                  <DocumentView
+                    key={doc.id}
+                    id={doc.id}
+                    fileName={doc.fileName}
+                    contentType={doc.contentType}
+                    label={a.file.documents[doc.kind]}
+                  />
+                ))}
+              </div>
+            )}
+            {/* The decisions stay on the verification file (JAM-649, out of scope). */}
+            <Link href={adminFilePath(file.profile.id)} className={`${link} self-start`}>
+              {t.liens.dossier}
+            </Link>
+          </Section>
+        </>
+      ) : null}
 
       <Section title={t.sections.activite}>
         <ul className={`${card} flex flex-col gap-2 text-corps text-taupe`}>

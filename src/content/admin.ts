@@ -662,7 +662,12 @@ export const admin = catalogue({
         /** @relecture Surya — la ligne d'abonnement d'une famille (abonnements-back-office). */
         abonnement: "Abonnement",
         etatAbonnement: "État de l'abonnement",
+        /** @relecture Surya — l'adresse et la ligne de contexte d'une famille (JAM-649). */
+        adresse: "Adresse",
+        contexte: "Contexte",
       },
+      /** @relecture Surya — la boîte de l'adresse (JAM-649). */
+      boite: "boîte {boite}",
       /** @relecture Surya — une famille qui n'a jamais eu d'abonnement. */
       sansAbonnement: "Aucun abonnement",
       /** @relecture Surya — l'état avec sa date. */
