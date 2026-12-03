@@ -2,11 +2,11 @@
 
 ## Next action
 
-<What the next session, or the operator, does first.>
+The operator reads the spec and ticks Spec approved in pull request #193. Then the operator says `build JAM-658`.
 
 ## How to test
 
-<1 to 3 short sentences that can be said aloud: where to go on the preview, what to do, what the operator must see.>
+Open the home page of the preview. Go to the block « Comment ça marche ». The third step is « Reposez-vous ». Do the same check on `/comment-ca-marche`.
 
 ## Blockers
 
@@ -14,4 +14,4 @@
 
 ## Do not touch
 
-- none
+- The other texts of the home page. JAM-659 changes them in its own run.
