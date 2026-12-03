@@ -19,6 +19,8 @@ Chaque icône a un nom accessible en français (par exemple « Berceo sur Instag
 icônes sont blanches sur le sauge, sans couleur de marque, comme le reste du pied de page.
 Les adresses sont dans un seul fichier de configuration. Une adresse vide cache son icône.
 Si toutes les adresses sont vides, la rangée n'existe pas. Aucune adresse n'est inventée.
+Les deux adresses restent vides dans ce ticket (Q2, Jamie, 2026-12-03) : aucune icône
+n'apparaît avant qu'un petit ticket ne les remplisse.
 
 ## Acceptance criteria
 
@@ -32,9 +34,10 @@ Si toutes les adresses sont vides, la rangée n'existe pas. Aucune adresse n'est
 ## Out of scope
 
 - The real addresses of the accounts: Berceo gives them (Q2). A later small ticket fills them.
+- LinkedIn, TikTok and other networks (Q1).
 - Social icons in the header, the portal or the e-mails.
 - Share buttons on a page, embedded feeds, and Open Graph changes.
 
 ## Open questions
 
-- Q1 and Q2 in the pull request. Until the operator answers, the defaults apply.
+- none. Q1: Instagram and Facebook. Q2: the addresses stay empty. Both answered by Jamie in the chat on 2026-12-03.

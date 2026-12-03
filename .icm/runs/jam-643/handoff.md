@@ -2,15 +2,15 @@
 
 ## Next action
 
-Answer Q1 and Q2 on the HUD or in the pull request. Then tick Spec approved and say `build JAM-643`.
+Tick Spec approved, then say `build JAM-643`. Q1 and Q2 are answered (Jamie, 2026-12-03).
 
 ## How to test
 
-Open the home page of the preview. Scroll to the footer. Each network with an address shows a white icon. A click opens the Berceo account in a new tab.
+Open the home page of the preview. Scroll to the footer. With the addresses empty, the footer shows no icon. With an address set, Instagram or Facebook shows a white icon. A click opens the Berceo account in a new tab.
 
 ## Blockers
 
-- Q1 and Q2 wait for answers. Berceo must give the addresses of its official accounts. With no address, the build ships empty addresses and no icon shows.
+- none. The addresses stay empty (Q2): no icon shows on the preview until a later ticket fills them.
 
 ## Do not touch
 
