@@ -20,6 +20,7 @@ import { unreadLabel } from "@/lib/messagerie/format"
 import { SEARCH_PATH } from "@/lib/recherche/slugs"
 import { FAMILY_MESSAGES_PATH, PROFESSIONAL_MESSAGES_PATH } from "@/lib/messagerie/paths"
 import { FAMILY_BOOKINGS_PATH, FAMILY_PROFESSIONALS_PATH, PROFESSIONAL_BOOKINGS_PATH } from "@/lib/reservations/paths"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * A signed-in space: the portal shell with the role's home and the role's own
@@ -82,7 +83,7 @@ async function SpaceShell({
     >
       <div className="flex flex-col gap-6">
         {title ? <p className="text-intro text-taupe">{greeting}</p> : null}
-        <h1 className="font-display text-h1 text-taupe">{title ?? greeting}</h1>
+        <h1 className="font-display text-h1 text-taupe"><KeepWords text={title ?? greeting} /></h1>
         {children}
       </div>
     </PortalShell>
