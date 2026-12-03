@@ -34,6 +34,8 @@ export const famille = catalogue({
         numero: "Numéro",
         /** @relecture Surya — libellé. */
         boite: "Boîte",
+        /** @relecture Surya — libellé du champ facultatif après l'adresse (JAM-652). */
+        acces: "Précisions pour trouver votre domicile",
         /** @relecture Surya — libellé du champ facultatif sur la famille. */
         contexte: "Quelques mots sur votre famille",
       },
@@ -47,6 +49,9 @@ export const famille = catalogue({
         /** @relecture Surya — l'adresse n'est partagée qu'après la réservation (D-15). */
         adresse:
           "Votre adresse n'est communiquée à la professionnelle qu'une fois la réservation confirmée. Vous pouvez la compléter maintenant ou au moment de réserver.",
+        /** @relecture Surya — exemples de précisions d'accès (JAM-652). */
+        acces:
+          "Facultatif. Par exemple une place de garage, le stationnement dans la rue, l'entrée, la sonnette ou l'étage. La professionnelle les lit avec votre adresse, une fois la réservation confirmée.",
         /** @relecture Surya — aucune donnée de santé (D-20). */
         contexte:
           "Facultatif. N'indiquez aucune information de santé ni le prénom de vos enfants.",
@@ -79,6 +84,8 @@ export const famille = catalogue({
         boiteSeule: "Indiquez aussi la rue et le numéro.",
         /** @relecture Surya — texte au-delà de 300 caractères. */
         contexteLong: "Ce texte ne peut pas dépasser 300 caractères.",
+        /** @relecture Surya — précisions d'accès au-delà de 300 caractères (JAM-652). */
+        accesLong: "Ces précisions ne peuvent pas dépasser 300 caractères.",
         /** @relecture Surya — rue, numéro ou boîte trop longs. */
         long: "Ce texte est trop long.",
       },

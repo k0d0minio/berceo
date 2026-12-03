@@ -1,0 +1,2 @@
+ALTER TABLE "family_profiles" ADD COLUMN "access_notes" text;--> statement-breakpoint
+ALTER TABLE "family_profiles" ADD CONSTRAINT "family_profiles_access_notes_length" CHECK (char_length("family_profiles"."access_notes") <= 300);

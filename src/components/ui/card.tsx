@@ -6,7 +6,8 @@ import { keepWordsIn } from "@/components/ui/keep-words"
 /*
  * The DA's card (Cartes et blocs de contenu): 32 px corners, generous
  * spacing, flat colour, no shadow and no outline. `tone` is the card's own
- * surface: white on sage or pearl, and sage or taupe where a card carries
+ * surface: white on sage or pearl (in the signed-in spaces, white on white
+ * with a pearl border: `espace-blanc` in globals.css, JAM-647), and sage or taupe where a card carries
  * white text (testimonials, portal zones), as the DA shows (JAM-300). On a
  * coloured card the focus ring turns white so it stays visible.
  */

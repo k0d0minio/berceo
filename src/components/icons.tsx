@@ -43,6 +43,17 @@ export const FileTextIcon = filled(FileText)
 export const HeartIcon = filled(Heart)
 export const InstagramIcon = filled(InstagramLogo)
 export const MenuIcon = filled(List)
+
+/*
+ * The three lines alone, for the menu button on the sage band and the home's
+ * photograph. The fill weight of List draws the lines cut out of a rounded
+ * square, and the client asked for the lines with no outline (JAM-657). The
+ * bold weight draws three thick lines with round ends: the one exception to
+ * the fill weight.
+ */
+export function MenuLinesIcon(props: Omit<IconProps, "weight">) {
+  return <List size={24} {...props} weight="bold" />
+}
 export const ShieldCheckIcon = filled(ShieldCheck)
 export const UserIcon = filled(User)
 export const XIcon = filled(X)

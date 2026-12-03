@@ -79,7 +79,7 @@ export const accueil = catalogue({
         },
         {
           title: "Reposez-vous",
-          text: "Votre professionnelle veille sur votre bébé pendant onze heures.",
+          text: "Votre professionnelle veille sur votre bébé pendant onze heures. Votre bébé est entre de bonnes mains.",
         },
       ],
       /** @relecture Surya — liens internes vers les pages principales. */

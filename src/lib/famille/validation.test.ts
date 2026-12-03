@@ -11,6 +11,7 @@ const valid: ProfileInput = {
   rue: "",
   numero: "",
   boite: "",
+  acces: "",
   contexte: "",
 };
 
@@ -31,6 +32,7 @@ describe("the family profile form", () => {
       commune: "Ixelles",
     });
     expect(result.values.street).toBeNull();
+    expect(result.values.accessNotes).toBeNull();
     expect(result.values.context).toBeNull();
     expect(result.values.phone).toBe("+32470123456");
   });
@@ -59,6 +61,16 @@ describe("the family profile form", () => {
   it("accepts a context line of 300 characters and refuses 301", () => {
     expect(validateProfile({ ...valid, contexte: "é".repeat(300) }).ok).toBe(true);
     expect(errorsOf({ contexte: "é".repeat(301) }).contexte).toBe("contexteLong");
+  });
+
+  // Spec (JAM-652): optional access notes after the address, at most 300 characters.
+  it("accepts access notes of 300 characters, refuses 301, and trims them", () => {
+    expect(validateProfile({ ...valid, acces: "é".repeat(300) }).ok).toBe(true);
+    expect(errorsOf({ acces: "é".repeat(301) }).acces).toBe("accesLong");
+    const result = validateProfile({ ...valid, acces: "  Place de garage devant la maison.  " });
+    expect(result.ok && result.values.accessNotes).toBe("Place de garage devant la maison.");
+    const empty = validateProfile({ ...valid, acces: "   " });
+    expect(empty.ok && empty.values.accessNotes).toBeNull();
   });
 
   it("keeps prénom, nom and téléphone to the sign-up rules", () => {

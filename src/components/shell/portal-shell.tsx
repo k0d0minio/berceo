@@ -37,7 +37,7 @@ function PortalShell({
   const t = words(portal)
 
   return (
-    <div className="flex min-h-dvh flex-col bg-perle">
+    <div className="espace-blanc flex min-h-dvh flex-col bg-blanc">
       <header className="bg-sauge text-blanc [--ring:var(--blanc)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3 md:px-8">
           <Link

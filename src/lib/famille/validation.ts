@@ -1,14 +1,15 @@
 import { normalizePhone } from "@/lib/auth/validation";
 import { parseLocalityValue, type Locality } from "@/lib/communes";
 
-import { BOX_MAX, CONTEXT_MAX, NUMBER_MAX, STREET_MAX } from "./limits";
+import { ACCESS_NOTES_MAX, BOX_MAX, CONTEXT_MAX, NUMBER_MAX, STREET_MAX } from "./limits";
 
 /**
  * The profile form's rules, as pure functions so the tests hold them to the
  * spec: prénom, nom and téléphone as at sign-up; a commune that is an entry of
  * the official list; an optional address where the rue and the numéro come
- * together and the boîte only with them; an optional context line of at most
- * 300 characters. The e-mail is not part of the form: it cannot be changed.
+ * together and the boîte only with them; optional access notes after the
+ * address of at most 300 characters (JAM-652); an optional context line of at
+ * most 300 characters. The e-mail is not part of the form: it cannot be changed.
  *
  * Errors are catalogue keys, never sentences: `requis` and `telephone` from
  * `comptes.erreurs`, the rest from `famille.profil.erreurs`.
@@ -22,6 +23,7 @@ export type ProfileField =
   | "rue"
   | "numero"
   | "boite"
+  | "acces"
   | "contexte";
 
 export type ProfileError =
@@ -30,6 +32,7 @@ export type ProfileError =
   | "commune"
   | "adresseIncomplete"
   | "boiteSeule"
+  | "accesLong"
   | "contexteLong"
   | "long";
 
@@ -46,6 +49,7 @@ export type ProfileValues = {
   street: string | null;
   houseNumber: string | null;
   box: string | null;
+  accessNotes: string | null;
   context: string | null;
 };
 
@@ -67,6 +71,7 @@ export function readProfileForm(form: FormData): ProfileInput {
     rue: read("rue"),
     numero: read("numero"),
     boite: read("boite"),
+    acces: read("acces"),
     contexte: read("contexte"),
   };
 }
@@ -139,6 +144,9 @@ export function validateProfile(input: ProfileInput): ValidatedProfile {
   const { address, errors: addressErrors } = checkAddress(input, false);
   Object.assign(errors, addressErrors);
 
+  const accessNotes = input.acces.trim();
+  if (characterCount(accessNotes) > ACCESS_NOTES_MAX) errors.acces = "accesLong";
+
   const context = input.contexte.trim();
   if (characterCount(context) > CONTEXT_MAX) errors.contexte = "contexteLong";
 
@@ -156,6 +164,7 @@ export function validateProfile(input: ProfileInput): ValidatedProfile {
       street: address?.street ?? null,
       houseNumber: address?.houseNumber ?? null,
       box: address?.box ?? null,
+      accessNotes: orNull(accessNotes),
       context: orNull(context),
     },
   };
