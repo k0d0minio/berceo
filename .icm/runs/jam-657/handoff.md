@@ -2,11 +2,11 @@
 
 ## Next action
 
-<What the next session, or the operator, does first.>
+The operator checks the spec and ticks Spec approved in the pull request. Then the operator says `build JAM-657`.
 
 ## How to test
 
-<1 to 3 short sentences that can be said aloud: where to go on the preview, what to do, what the operator must see.>
+Open the preview on a phone width (375 px), on the home and on `/tarifs`. The menu button shows three white lines, with no border and no background. Tap it: the menu opens.
 
 ## Blockers
 
@@ -14,4 +14,4 @@
 
 ## Do not touch
 
-- none
+- The other parts of the header: JAM-656 changes them in another session.
