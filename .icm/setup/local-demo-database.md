@@ -15,8 +15,10 @@ this repo holds them, and the commands do not print them.
 ## Steps
 
 1. Store the two values in BAXTER's keyring, if they are not there.
-2. In the repo folder, with `.env.local` of the local server (its `NEON_AUTH_COOKIE_SECRET`,
-   its `RESEND_API_KEY` for the codes), run:
+2. In the repo folder, write `.env.local` of the development environment
+   (`baxter_env.py write-local berceo --path <folder>`). Add `RESEND_API_KEY`: the key of the
+   Resend account where `mail.jamienisbet.com` is verified (`resend_api_key`, account
+   `kodominio`, of BAXTER's keyring). Without it no code e-mail leaves. Then run:
    `NEON_API_KEY="…" BERCEO_DEMO_PASSWORD="…" npm run demo:db`.
    It prints the sign-in accounts and the invented people.
 3. If it stops on "the branch has no Neon Auth address": in the Neon console, open the branch
