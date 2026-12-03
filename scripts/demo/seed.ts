@@ -22,8 +22,7 @@
  * It calls no Stripe and no Resend. Its only calls go to the branch: its
  * database and its Neon Auth. No value of `.env.local` is printed.
  */
-import { neon } from "@neondatabase/serverless";
-import { sql } from "drizzle-orm";
+import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 
 import type { UserRole } from "../../src/db/schema";
 import { KEPT_IDENTITY_PATTERN, signInAddress } from "../../src/lib/demo/accounts";
@@ -36,6 +35,9 @@ import {
   type Marker,
 } from "../../src/lib/demo/guard";
 import { fail, loadLocalEnv } from "./env";
+
+/** The query function of the branch: rows as objects. */
+type Query = NeonQueryFunction<false, false>;
 
 /** The tables of the app that the seed keeps: the founders' settings. */
 const KEPT_TABLES = new Set(["app_settings", "__drizzle_migrations"]);
@@ -68,13 +70,13 @@ async function guard(): Promise<string> {
   return url!;
 }
 
-async function identityOf(query: ReturnType<typeof neon>, email: string): Promise<string | null> {
+async function identityOf(query: Query, email: string): Promise<string | null> {
   const rows = await query(`select id::text as id from neon_auth."user" where lower(email) = $1 limit 1`, [email]);
   return rows[0] ? String(rows[0].id) : null;
 }
 
 /** The Neon Auth id of a sign-in account: kept from the copy of UAT, or signed up on the branch. */
-async function signInIdentity(query: ReturnType<typeof neon>, role: UserRole): Promise<string> {
+async function signInIdentity(query: Query, role: UserRole): Promise<string> {
   const email = signInAddress(role);
   let id = await identityOf(query, email);
   if (!id) {
