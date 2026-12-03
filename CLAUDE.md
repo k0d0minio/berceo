@@ -42,7 +42,7 @@ The router has the commands, the stages and the lanes. A ticket is a Linear key 
 | Sitemap, robots, the production URL | [`src/app/sitemap.ts`](src/app/sitemap.ts), [`src/app/robots.ts`](src/app/robots.ts), [`src/app/site.ts`](src/app/site.ts) |
 | Photographs, the OG card | [`public/photos/`](public/photos/) (WebP, alt texts in `src/content/photos.ts`), [`public/og.png`](public/og.png) |
 | Colour, type scale, radii, stripes | [`src/app/globals.css`](src/app/globals.css) — the DA's tokens, the only file holding a colour |
-| Fonts | [`src/app/fonts.ts`](src/app/fonts.ts) — the one file that names a typeface (Fredoka stands in for Comodo, JAM-327) |
+| Fonts | [`src/app/fonts.ts`](src/app/fonts.ts) — the one file that names a typeface (Comodo in `src/fonts/`: accents drawn as the base letter, Nunito for digits and punctuation, JAM-640) |
 | Root metadata, the light root layout | [`src/app/layout.tsx`](src/app/layout.tsx) — `metadataBase` is production |
 | See every token and component | `/design-system` ([`src/app/(public)/design-system/`](src/app/(public)/design-system/)) and `/design-system/portail` — noindex |
 | Header, footer, portal shell | [`src/components/shell/`](src/components/shell/) — the public header of the deck's slide 19 (`public-header.tsx`, on the home's photograph or on the sage band, `header-frame.tsx`): Accueil, Histoire, Nos gardes de nuit, Contact, one account icon (JAM-327) |
@@ -51,6 +51,7 @@ The router has the commands, the stages and the lanes. A ticket is a Linear key 
 | The founders' list of communes: the count of validated professionals for each commune, the share link of its public page | [`src/lib/admin/communes.ts`](src/lib/admin/communes.ts) (rules, `ADMIN_COMMUNES_PATH`), `servingCounts` in `src/lib/recherche/professionals.ts` (the only read), [`src/components/admin/`](src/components/admin/) (`communes-table.tsx`, `commune-share.tsx`, `copy-link-button.tsx`, `commune-qr.tsx`); the QR code of a share link is `commune-qr.ts` (rules) and `commune-qr-render.ts` (the only import of the package `qrcode`) in `src/lib/admin/`, and the route `src/app/(portail)/admin/communes/[slug]/qr/`; page in `src/app/(portail)/admin/communes/`; words in `src/content/admin.ts` (`communes`); README → The answer and the booking |
 | The contact page | [`src/lib/contact/`](src/lib/contact/) (`config.ts`: the address is the environment variable `CONTACT_EMAIL`, never in git; `rules.ts`, `send.ts`, `rate-limit.ts`: 5 messages for each hour and each visitor, JAM-341), [`src/components/contact/`](src/components/contact/), `src/app/(public)/contact/`, words in `src/content/contact.ts`; the setup act in `.icm/setup/contact-email.md`; README → The vitrine |
 | « Nos partenaires »: the partners' advertisements and the brands' form | `src/app/(public)/nos-partenaires/`, `sendPartnership` and `partnerErrors` in [`src/lib/contact/`](src/lib/contact/) (the contact form's path, address and limit), `ContactForm` with `brand`; words in `src/content/partenaires.ts` (JAM-628); README → The vitrine |
+| The footer's social icons and the addresses of Berceo's accounts | [`src/lib/reseaux/config.ts`](src/lib/reseaux/config.ts) (`SOCIAL_ACCOUNTS`: empty until Berceo gives them, an empty address hides its icon), `public-footer.tsx`, words in `src/content/common.ts` (`footer.social`, JAM-643); README → The vitrine |
 | Surya's 18 icons, the deck's screens | [`src/components/berceo-icons.tsx`](src/components/berceo-icons.tsx) — inlined, `currentColor`; each screen of the deck has a specimen on `/design-system` with its slide number (JAM-327) |
 | The health endpoint | [`src/app/api/health/route.ts`](src/app/api/health/route.ts) |
 | The logo marks | [`src/components/berceo-logo.tsx`](src/components/berceo-logo.tsx) — inlined, `currentColor` |
@@ -116,7 +117,7 @@ The router has the commands, the stages and the lanes. A ticket is a Linear key 
   palette: white, sage, taupe, pearl, butter yellow, the stripes; text in the charter's sage and
   taupe, below AA by the client's decision until after launch (JAM-300, which replaces
   finition-accueil D-1 and skips `src/app/contrast.test.ts`; `.icm/intake/README.md`). Comodo
-  in capitals for H1, H2 and the navigation (Fredoka until delivered, JAM-308 and JAM-327), Nunito for the
+  in capitals for H1, H2 and the navigation (accents drawn as the base letter, JAM-640), Nunito for the
   rest; capsule buttons, 32 px cards, filled rounded icons, no numbered badges. No shadow, no
   gendered pink or blue, no naïve illustration but Surya's own yellow icons, sparingly, and never on white or pearl
   (JAM-327), no gadget animation; the DA's red #ED5957 and

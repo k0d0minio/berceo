@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * The reassurance arguments as white cards (the DA puts white cards on sage
@@ -31,7 +32,7 @@ function ReasonGrid({
           <Card className="w-full gap-3 md:row-span-2 md:grid md:grid-rows-subgrid">
             <CardHeader className="md:self-end">
               <h3 className="font-sans text-h3 font-bold text-balance">
-                {item.title}
+                <KeepWords text={item.title} />
               </h3>
             </CardHeader>
             <CardContent>

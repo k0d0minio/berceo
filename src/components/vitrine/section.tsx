@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * One band of a vitrine page: full width, on one of the DA's surfaces, with
@@ -33,7 +34,7 @@ function VitrineSection({
       >
         {title ? (
           <h2 className={cn("font-display text-h2", tones[tone].heading)}>
-            {title}
+            <KeepWords text={title} />
           </h2>
         ) : null}
         {children}

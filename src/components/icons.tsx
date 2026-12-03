@@ -6,8 +6,10 @@ import {
   CaretUp,
   Check,
   CurrencyEur,
+  FacebookLogo,
   FileText,
   Heart,
+  InstagramLogo,
   List,
   ShieldCheck,
   User,
@@ -36,8 +38,10 @@ export const CaretRightIcon = filled(CaretRight)
 export const CaretUpIcon = filled(CaretUp)
 export const CheckIcon = filled(Check)
 export const EuroIcon = filled(CurrencyEur)
+export const FacebookIcon = filled(FacebookLogo)
 export const FileTextIcon = filled(FileText)
 export const HeartIcon = filled(Heart)
+export const InstagramIcon = filled(InstagramLogo)
 export const MenuIcon = filled(List)
 export const ShieldCheckIcon = filled(ShieldCheck)
 export const UserIcon = filled(User)
