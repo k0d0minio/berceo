@@ -78,8 +78,8 @@ export const accueil = catalogue({
           text: "Les professionnelles disponibles dans votre zone vous répondent. Vous consultez leur profil et vous choisissez.",
         },
         {
-          title: "Dormez enfin",
-          text: "Votre professionnelle veille sur votre bébé pendant onze heures. Vous vous reposez.",
+          title: "Reposez-vous",
+          text: "Votre professionnelle veille sur votre bébé pendant onze heures.",
         },
       ],
       /** @relecture Surya — liens internes vers les pages principales. */
