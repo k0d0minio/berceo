@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-660/espaces-connectes-verifier-les-titres-comodo-coupures-de-mots-avec-les
 - branch: contact/jam-660-espaces-connectes-verifier-les-titres-comodo
 - lane: spine
-- pr: pending
+- pr: #200
 - started: 2026-12-03
