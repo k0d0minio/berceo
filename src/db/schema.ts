@@ -68,7 +68,7 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
-import { CONTEXT_MAX } from "../lib/famille/limits";
+import { ACCESS_NOTES_MAX, CONTEXT_MAX } from "../lib/famille/limits";
 
 // ---------------------------------------------------------------------------
 // People
@@ -181,6 +181,11 @@ export const familyProfiles = pgTable(
     street: text("street"),
     houseNumber: text("house_number"),
     box: text("box"),
+    /**
+     * Optional access notes after the address: parking, entrance, bell
+     * (JAM-652). Shown with the address to the booked professional only.
+     */
+    accessNotes: text("access_notes"),
     /** A short optional line about the family; never health data. */
     context: text("context"),
 
@@ -192,6 +197,10 @@ export const familyProfiles = pgTable(
     check(
       "family_profiles_context_length",
       sql`char_length(${table.context}) <= ${sql.raw(String(CONTEXT_MAX))}`,
+    ),
+    check(
+      "family_profiles_access_notes_length",
+      sql`char_length(${table.accessNotes}) <= ${sql.raw(String(ACCESS_NOTES_MAX))}`,
     ),
   ],
 );
