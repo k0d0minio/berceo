@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-649/dans-mon-compte-administratrice-lorsque-je-clique-sur-un-utilisateur
 - branch: contact/jam-649-dans-mon-compte-administratrice-lorsque-je
 - lane: spine
-- pr: pending
+- pr: #196
 - started: 2026-12-03
