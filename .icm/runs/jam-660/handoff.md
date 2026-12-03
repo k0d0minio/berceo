@@ -10,7 +10,9 @@ Connectez-vous sur le serveur local (base de démonstration) ou sur la preview e
 
 ## Blockers
 
-- La base de démonstration locale de JAM-462 doit exister pour la vérification connectée du Build.
+- La base de démonstration locale existe : la branche Neon `local` de `uat-berceo`. Ses outils sont sur la PR #190 (JAM-462), pas encore sur `main`.
+- Le Build demande à Jamie le mot de passe des comptes `test+berceo-parent` et `test+berceo-professionnel` (aujourd'hui un mot de provisoire). Le compte admin a le mot de passe de la checktest. Les codes de connexion arrivent dans la boîte test+ (`baxter_tool run google_workspace search_messages`).
+- Dans un worktree, démarrer avec `npx next dev --webpack` sur un autre port que 3000 (le port de la session JAM-462).
 
 ## Do not touch
 
