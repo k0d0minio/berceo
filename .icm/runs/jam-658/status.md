@@ -1,5 +1,5 @@
 # Status jam-658
 
-- phase: define
+- phase: release
 - blocked: no
 - updated: 2026-12-03
