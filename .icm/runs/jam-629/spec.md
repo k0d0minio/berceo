@@ -11,25 +11,28 @@ Les fondatrices veulent distribuer des codes promo au lancement, par exemple 15 
 
 ## Proposed change
 
-- Chaque coupon créé sur « Codes promo » est limité, chez Stripe, aux produits des formules famille (réponse Q1 : les cinq formules par défaut). Un code ne peut donc réduire aucun autre produit Stripe, même si un Checkout futur accepte un code.
-- Le Checkout des frais d'inscription des professionnelles n'accepte aucun code promo. Un test le garde.
-- La page « Codes promo » dit clairement que les codes valent pour les formules famille seulement, jamais pour les frais d'inscription des professionnelles. `@relecture` sur ce texte.
+Réponses de Jamie dans le chat, 2026-12-03 : Q1 seulement les quatre abonnements, Q2 une ligne sous les formules.
+
+- Chaque coupon créé sur « Codes promo » est limité, chez Stripe, aux produits des quatre abonnements famille (réponse Q1). Un code ne peut donc réduire ni la formule une nuit ni les frais d'inscription des professionnelles, même si un Checkout futur accepte un code.
+- Le Checkout de la formule une nuit (14,75 €) n'accepte plus de code promo (réponse Q1).
+- Le Checkout des frais d'inscription des professionnelles n'accepte aucun code promo. Un test garde les deux Checkouts sans code.
+- La page « Codes promo » dit que les codes valent pour les quatre abonnements famille seulement, jamais pour la formule une nuit ni pour les frais d'inscription des professionnelles. `@relecture` sur ce texte.
 - La page `/inscription-famille` montre une ligne sous les formules : le code promo se saisit sur la page de paiement de Stripe (réponse Q2). Elle reprend la phrase de la page « Abonnement ». `@relecture`.
 - Le code de 15 % pendant une période limitée existe déjà : la fondatrice choisit « pourcentage », 15, et une date de fin. Chaque formule est un seul paiement pour sa durée, donc 15 % sur ce paiement réduit toute la formule. Le renouvellement est au prix plein.
 
 ## Acceptance criteria
 
 - [ ] JAM-629#AC-1: WHEN a person opens /inscription-famille THE Inscription famille : garde de nuit pour votre bébé SHALL Pourrais-tu rajouter un système de code promo sur les abonnements famille uniquement ? L'idée est que lorsque nous feron (verify: operator)
-- [ ] Sur UAT, une fondatrice crée sur « Codes promo » un code de 15 % avec une date de fin. Dans Stripe (mode test), son coupon s'applique seulement aux produits des formules famille. (verify: operator)
-- [ ] Sur UAT, une famille choisit une formule, saisit ce code sur le Checkout Stripe, et voit la remise de 15 %. Le code et la remise sont dans la liste des abonnements des fondatrices. (verify: operator)
-- [ ] Le Checkout des frais d'inscription d'une professionnelle ne montre aucun champ de code promo. Un test du dépôt le garde. (verify: CI)
+- [ ] Sur UAT, une fondatrice crée sur « Codes promo » un code de 15 % avec une date de fin. Dans Stripe (mode test), son coupon s'applique seulement aux produits des quatre abonnements famille. (verify: operator)
+- [ ] Sur UAT, une famille choisit un abonnement, saisit ce code sur le Checkout Stripe, et voit la remise de 15 %. Le code et la remise sont dans la liste des abonnements des fondatrices. (verify: operator)
+- [ ] Le Checkout de la formule une nuit et le Checkout des frais d'inscription d'une professionnelle ne montrent aucun champ de code promo. Un test du dépôt le garde. (verify: CI)
 - [ ] La page `/inscription-famille` montre la ligne sur le code promo sous les formules. (verify: agent)
 - [ ] Un coupon que Stripe refuse de limiter (produit illisible) n'est pas créé, et la fondatrice voit le message d'erreur générique. (verify: CI)
 - [ ] Le run `ci` du pull request est vert. (verify: CI)
 
 ## Out of scope
 
-- Les codes créés avant cette mise à jour : ils restent sans limite de produit. Le Checkout des frais n'a pas de champ de code, donc ils ne réduisent pas les frais. Les fondatrices peuvent les désactiver et les recréer.
+- Les codes créés avant cette mise à jour : ils restent sans limite de produit. Les Checkouts de la formule une nuit et des frais n'ont plus de champ de code, donc ils ne les réduisent pas. Les fondatrices peuvent les désactiver et les recréer.
 - Un code saisi sur Berceo avant Stripe : le code reste saisi sur la page de paiement de Stripe.
 - Une remise sur plusieurs paiements ou sur le renouvellement.
 - Les codes créés directement dans le tableau de bord Stripe : Berceo ne les contrôle pas.
