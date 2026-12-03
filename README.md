@@ -808,14 +808,18 @@ but the four subscriptions, 130 € and 3 % » for one price only: 14,75 €.
   that night ends, also when that booking is cancelled. A pass with no booking has no end date.
   `isSubscribed` reads the subscription and the pass, so every gate reads both. A pass is
   refused while a subscription runs or while another pass is open.
-- **The promotion codes:** every Checkout, the four subscriptions and the pass, takes a code
-  (`allow_promotion_codes`). The founders make and deactivate the codes on
+- **The promotion codes:** only the Checkout of the four subscriptions takes a code
+  (`allow_promotion_codes`). The pass and the professional's registration fee take none
+  (JAM-629, `promo-codes.test.ts`). The founders make and deactivate the codes on
   `/admin/codes-promo` (`src/lib/abonnements/promo-codes.ts`). Stripe keeps them: a coupon of
-  duration `once` (the first payment only, for the five plans) and its promotion code. Each
-  change writes a line in the journal. The code and its discount are read back from the
-  completed Checkout onto `subscriptions` and `night_passes`, and the founders' list of
+  duration `once` (the first payment only), limited by `applies_to` to the products of the
+  four subscription prices, and its promotion code. A code is not made when a subscription
+  price is not set or its product cannot be read. Codes made before JAM-629 have no product
+  limit, but no other Checkout shows the field. Each change writes a line in the journal.
+  The code and its discount are read back from the completed Checkout onto `subscriptions`
+  (and `night_passes`, for a pass paid before JAM-629), and the founders' list of
   subscriptions shows them. With a restricted key, `STRIPE_SECRET_KEY` needs write access to
-  Coupons and Promotion codes.
+  Coupons and Promotion codes and read access to Prices.
 
 ## The professional's registration fee
 

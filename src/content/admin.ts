@@ -493,9 +493,9 @@ export const admin = catalogue({
     codesPromo: {
       /** @relecture Surya — titre de la page. */
       titre: "Codes promo",
-      /** @relecture Surya — l'introduction. */
+      /** @relecture Surya — l'introduction ; les abonnements seulement (JAM-629). */
       intro:
-        "Un code promo réduit le premier paiement de chaque formule, abonnement ou Une nuit. La famille le saisit sur la page de paiement de Stripe.",
+        "Un code promo réduit le premier paiement d'un abonnement famille. Il ne s'applique ni à la formule Une nuit ni aux frais d'inscription des professionnelles. La famille le saisit sur la page de paiement de Stripe.",
       /** @relecture Surya — le formulaire. */
       formulaire: {
         titre: "Créer un code",

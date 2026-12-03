@@ -69,8 +69,9 @@ export const abonnements = catalogue({
         /** @relecture Surya — la formule couvre une réservation. */
         reservee: "Votre formule Une nuit couvre votre réservation. Elle prend fin après la garde.",
       },
-      /** @relecture Surya — le code promo, sur la page de Stripe. */
-      codePromo: "Vous avez un code promo ? Vous le saisissez sur la page de paiement de Stripe.",
+      /** @relecture Surya — le code promo, sur la page de Stripe ; les abonnements seulement (JAM-629). */
+      codePromo:
+        "Vous avez un code promo ? Vous le saisissez sur la page de paiement de Stripe, pour un abonnement. Il ne s'applique pas à la formule Une nuit.",
       /** @relecture Surya — la formule en cours. */
       formule: "Votre formule : {plan}",
       /** @relecture Surya — la date du prochain renouvellement. */
@@ -142,6 +143,9 @@ export const abonnements = catalogue({
       /** @relecture Surya — quand le paiement arrive ; la formule Une nuit est aussi au choix (JAM-581). */
       suite:
         "Vous réglez votre formule sur la page sécurisée de Stripe, après la confirmation de votre adresse e-mail. Un abonnement se renouvelle automatiquement à la fin de chaque période. La formule Une nuit est un paiement unique.",
+      /** @relecture Surya — le code promo, sur la page de Stripe ; les abonnements seulement (JAM-629). */
+      codePromo:
+        "Vous avez un code promo ? Vous le saisissez sur la page de paiement de Stripe, pour un abonnement. Il ne s'applique pas à la formule Une nuit.",
     },
 
     /** Le bloc de l'accueil de l'espace famille. */

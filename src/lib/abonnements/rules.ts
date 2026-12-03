@@ -71,6 +71,17 @@ export const PRICE_ENV = {
   premium: "STRIPE_PRICE_PREMIUM",
 } as const satisfies Record<SubscriptionPlan, string>;
 
+/**
+ * The price ids of the four subscriptions, read from `env`, without repeats:
+ * the only prices a promotion code reduces (JAM-629, the answer Q1). Null when
+ * one is missing, so no code is ever made without its limit.
+ */
+export function subscriptionPriceIds(env: Readonly<Record<string, string | undefined>>): string[] | null {
+  const ids = PLANS.map((plan) => env[PRICE_ENV[plan]]?.trim() ?? "");
+  if (ids.some((id) => id === "")) return null;
+  return [...new Set(ids)];
+}
+
 /** The plan whose price id is `priceId`, read from `env`; null for a price that is none of the four. */
 export function planOfPrice(
   priceId: string | null | undefined,
@@ -325,8 +336,9 @@ export type PromoCodeInput = {
 /**
  * A code ready for Stripe: a percentage from 1 to 100 or an amount in cents
  * above 0, never both; the end as the instant the Brussels day after `endsOn`
- * starts; the most uses. Every code applies to the five plans, on the first
- * payment only: Stripe's duration `once`.
+ * starts; the most uses. Every code applies to the four subscriptions only,
+ * on the first payment: Stripe's duration `once`. Never to the one-night plan
+ * nor to the professional's registration fee (JAM-629).
  */
 export type PromoCodeDraft = {
   code: string;
