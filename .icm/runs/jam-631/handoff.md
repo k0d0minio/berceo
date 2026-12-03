@@ -2,7 +2,7 @@
 
 ## Next action
 
-Jamie répond à Q1, Q2 et Q3 sur le HUD, puis dit `new JAM-631`. La session met les réponses dans `spec.md`. Ensuite Jamie coche **Spec approved** et dit `build JAM-631`.
+Jamie coche **Spec approved**, puis dit `build JAM-631`. Les réponses Q1 à Q3 (Jamie, 2026-12-03, dans le chat) sont dans `spec.md`.
 
 ## How to test
 
@@ -10,7 +10,6 @@ Sur UAT, avec une famille de test : arrêter l'abonnement dans le portail Stripe
 
 ## Blockers
 
-- Les questions Q1 à Q3 attendent une réponse.
 - Un vrai mail ne part qu'avec un domaine d'envoi vérifié pour Berceo (`EMAIL_FROM`, commentaire de J du 2026-12-01).
 
 ## Do not touch
