@@ -32,8 +32,8 @@ lists the families, professionals and gardes of the demo.
   code through Resend, and `RESEND_API_KEY` is not in the keyring of the development
   environment (a shared variable of the team in Vercel). With the key in `.env.local`, the code
   goes to the test+ mailbox.
-- The run of 2026-12-03 gave the two new accounts the literal password `<the checktest password>`.
-  To change it: delete the branch (`npm run demo:db` again) with the real password.
+- The run of 2026-12-03 gave the two new accounts a placeholder password, not the checktest
+  password. Run `npm run demo:db` again with the real password: it makes the branch again.
 - For the operator: `npm run demo:db` makes and resets the branch, the seed fills it, runs again
   without duplicates, prints the accounts, and the docs say how.
 
