@@ -2,18 +2,35 @@
 
 ## Next action
 
-After the GitHub Actions hold: record Q1 and Q2 with `questions.sh JAM-462 --answer`, push, run `new-run.sh JAM-462 --refresh-body`. Then the operator ticks Spec
-approved, then says `build JAM-462`.
+The operator runs `npm run demo:db` once, as `.icm/setup/local-demo-database.md` says, and
+signs in on http://localhost:3000. Then the operator ticks Ready to merge and says
+`release JAM-462`.
 
 ## How to test
 
-Run `npm run demo:db` with the Neon key and the demo passwords from BAXTER's keyring, then
-`npm run dev`. Sign in on http://localhost:3000 as `test+berceo-famille@jamienisbet.com` with
-the code from the test+ mailbox. The family's home shows its subscription, requests and gardes.
+With `NEON_API_KEY` and `BERCEO_DEMO_PASSWORD` from BAXTER's keyring, run `npm run demo:db`, then
+`npm run dev`. Sign in on http://localhost:3000/connexion as `test+berceo-parent@jamienisbet.com`:
+Laura's home shows her Sérénité plan, her requests with two answers, and her gardes. Then sign
+in as `test+berceo-admin@jamienisbet.com` with the code from the test+ mailbox: « Vue d'ensemble »
+lists the families, professionals and gardes of the demo.
+
+## Criteria
+
+- Met by CI (run `ci` green at 6eb4fdd): the seed refuses Vercel, production, the UAT, preview
+  and production addresses, and each database without the marker of the branch `local`
+  (`src/lib/demo/guard.test.ts`). The data set has only `test+berceo-*` addresses and made-up
+  Stripe ids (`src/lib/demo/data.test.ts`). The demo code imports no Stripe, Resend or e-mail
+  code, and fetches only the Neon API and the branch's Neon Auth
+  (`src/lib/demo/isolation.test.ts`).
+- Not verified (verify: agent): a checktest sign-in on the local server as each role. It needs
+  the branch `local`, and `npm run demo:db` needs the operator's Neon key and the test password.
+  No session made the branch.
+- For the operator: `npm run demo:db` makes and resets the branch, the seed fills it, runs again
+  without duplicates, prints the accounts, and the docs say how.
 
 ## Blockers
 
-- The GitHub Actions outage hold (2026-12-03): no push until J resumes.
+- none
 
 ## Do not touch
 
