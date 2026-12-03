@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 import { admin } from "@/content/admin"
 import { fill, words } from "@/content/locale"
+import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * "Accueillir les étudiantes sages-femmes" (D-7): off by default, flipped only
@@ -30,7 +31,7 @@ function StudentsSwitch({
 
   return (
     <section className="flex flex-col gap-4 rounded-carte bg-blanc p-6 md:p-8">
-      <h2 className="text-h3 font-bold text-taupe">{t.titre}</h2>
+      <h2 className="text-h3 font-bold text-taupe"><KeepWords text={t.titre} /></h2>
       <p className="max-w-2xl text-corps text-taupe">{t.description}</p>
       <p className="text-corps font-semibold text-taupe">{value ? t.active : t.desactive}</p>
       <p className="text-legende text-taupe">
