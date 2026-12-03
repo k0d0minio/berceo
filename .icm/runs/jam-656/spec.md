@@ -29,4 +29,4 @@ Le bouton du côté ouvert est blanc (variante `blanc` : fond blanc, bord sauge,
 
 ## Open questions
 
-- none
+- none. Le bouton de l'autre côté est sauge : Jamie a choisi « Sage (Recommended) », 2026-12-03.
