@@ -2,7 +2,7 @@
 
 ## Next action
 
-The operator answers Q1 and Q2 on the HUD card (or in the pull request), then ticks Spec
+After the GitHub Actions hold: record Q1 and Q2 with `questions.sh JAM-462 --answer`, push, run `new-run.sh JAM-462 --refresh-body`. Then the operator ticks Spec
 approved, then says `build JAM-462`.
 
 ## How to test
@@ -13,7 +13,7 @@ the code from the test+ mailbox. The family's home shows its subscription, reque
 
 ## Blockers
 
-- Q1 and Q2 wait for an answer.
+- The GitHub Actions outage hold (2026-12-03): no push until J resumes.
 
 ## Do not touch
 

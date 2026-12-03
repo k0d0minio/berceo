@@ -1,5 +1,5 @@
 # Status jam-462
 
 - phase: define
-- blocked: yes — waits for answers
-- updated: 2026-12-02
+- blocked: no
+- updated: 2026-12-03

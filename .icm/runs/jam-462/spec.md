@@ -51,5 +51,8 @@ pas de route de contournement. La connexion passe par la boîte `test+` que BAXT
 
 ## Open questions
 
+- Q1 (J, 2026-12-03) : le seed crée lui-même les comptes de connexion famille, professionnelle et fondatrice sur la branche `local`.
+- Q2 (J, 2026-12-03) : le seed efface les données copiées de UAT sur la branche `local` et garde seulement la démonstration.
+
 - Les mots de passe des comptes de connexion restent dans les données de BAXTER, jamais dans ce repo (`.icm/setup/checktest-accounts.md`). Le seed les lit dans l'environnement pour une seule commande.
 - La clé de l'API Neon vient du trousseau de BAXTER pour une seule commande. Aucun fichier ne la contient.
