@@ -235,6 +235,18 @@
   background-color: color-mix(in oklab, var(--perle) 75%, transparent);
 }
 
+/*
+ * The signed-in spaces sit on white (JAM-647, J 2026-12-03, after JAM-641).
+ * A white panel there (a card, a form, a table) keeps its white fill and
+ * takes a thin pearl border, so it stays visible on the white page. A panel
+ * that sets its own border keeps it.
+ */
+@layer components {
+  .espace-blanc :where(.rounded-carte.bg-blanc:not([class*="border"])) {
+    border: 1px solid var(--perle);
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
