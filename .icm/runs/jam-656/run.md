@@ -5,5 +5,5 @@
 - link: https://linear.app/jamienisbet/issue/JAM-656/dans-nos-gardes-de-nuit-mettre-en-blanc-qui-je-suis-si-je-clique-sur
 - branch: contact/jam-656-dans-nos-gardes-de-nuit-mettre-en-blanc-qui
 - lane: spine
-- pr: pending
+- pr: #195
 - started: 2026-12-03
