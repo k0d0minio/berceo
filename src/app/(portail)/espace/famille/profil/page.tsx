@@ -57,6 +57,7 @@ export default async function ProfilFamillePage({
           rue: profile?.street ?? "",
           numero: profile?.houseNumber ?? "",
           boite: profile?.box ?? "",
+          acces: profile?.accessNotes ?? "",
           contexte: profile?.context ?? "",
         }}
       />

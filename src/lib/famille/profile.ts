@@ -9,6 +9,7 @@ import { nightEnd } from "@/lib/demandes/night-end";
 import { TIME_ZONE } from "@/lib/demandes/rules";
 import { hasAddress } from "@/lib/reservations/rules";
 
+import { accessNotesFor } from "./access-notes";
 import type { ProfileValues } from "./validation";
 
 /**
@@ -23,7 +24,8 @@ import type { ProfileValues } from "./validation";
  * - `bookingAddress` — the address of a confirmed booking, for the
  *   professional booked and nobody else (D-15, D-77): the request's own
  *   address, or the profile's, read live, for a request published before it
- *   had one. A booking never holds a copy.
+ *   had one. A booking never holds a copy. With it, the profile's access
+ *   notes (JAM-652), only when the night is at the profile's address.
  *
  * A request's own address is `request-address.ts`'s.
  */
@@ -33,6 +35,7 @@ export type OwnFamilyProfile = {
   street: string | null;
   houseNumber: string | null;
   box: string | null;
+  accessNotes: string | null;
   context: string | null;
 };
 
@@ -61,6 +64,7 @@ export async function ownFamilyProfile(userId: string): Promise<OwnFamilyProfile
     street: row.street,
     houseNumber: row.houseNumber,
     box: row.box,
+    accessNotes: row.accessNotes,
     context: row.context,
   };
 }
@@ -81,6 +85,8 @@ export type BookingAddress = {
   box: string | null;
   postcode: string;
   locality: string;
+  /** The profile's access notes, null when the night is at another address (JAM-652). */
+  accessNotes: string | null;
 };
 
 /** The profile's columns `bookingAddress` selects: the address and its place, never the context line. */
@@ -91,6 +97,9 @@ export const bookingAddressColumns = {
   postcode: familyProfiles.postcode,
   locality: familyProfiles.locality,
 };
+
+/** The profile's access notes (JAM-652): they leave only with the booking's address. */
+export const bookingAccessNotesColumn = familyProfiles.accessNotes;
 
 /** The request's columns `bookingAddress` selects: the night's address and its place. */
 export const nightAddressColumns = {
@@ -115,7 +124,11 @@ export async function bookingAddress(
   professionalUserId: string,
 ): Promise<BookingAddress | null> {
   const [row] = await db
-    .select({ night: nightAddressColumns, profile: bookingAddressColumns })
+    .select({
+      night: nightAddressColumns,
+      profile: bookingAddressColumns,
+      accessNotes: bookingAccessNotesColumn,
+    })
     .from(bookings)
     .innerJoin(professionalProfiles, eq(professionalProfiles.id, bookings.profileId))
     .innerJoin(careRequests, eq(careRequests.id, bookings.requestId))
@@ -130,7 +143,10 @@ export async function bookingAddress(
     )
     .limit(1);
   if (!row) return null;
-  return hasAddress(row.night) ? row.night : row.profile;
+  const profile = row.profile ? { ...row.profile, accessNotes: row.accessNotes } : null;
+  const shown = hasAddress(row.night) ? row.night : row.profile;
+  if (!shown) return null;
+  return { ...shown, accessNotes: accessNotesFor(shown, profile) };
 }
 
 /**
@@ -147,6 +163,7 @@ export async function saveFamilyProfile(userId: string, values: ProfileValues): 
     street: values.street,
     houseNumber: values.houseNumber,
     box: values.box,
+    accessNotes: values.accessNotes,
     context: values.context,
     updatedAt: now,
   };
@@ -170,7 +187,7 @@ export async function saveFamilyProfile(userId: string, values: ProfileValues): 
 
 /**
  * A deletion's part here (back-office-admin, D-137): her profile, commune,
- * address and context line go, in the deletion's own batch and only if that
+ * address, access notes and context line go, in the deletion's own batch and only if that
  * batch deleted her at `at`. Her requests keep their own commune.
  */
 export function deletionForgetsFamilyProfile(userId: string, at: Date) {
