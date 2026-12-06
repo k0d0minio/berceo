@@ -475,12 +475,29 @@ export async function syncLiveSubscription(userId: string, now: Date): Promise<v
 /**
  * The family's subscription stops renewing (JAM-651): Stripe ends it at the end
  * of the period paid, and the row is synced. Her own pause and her own
- * deletion call it first. True when nothing will renew any more: no live row,
- * a row Stripe has no subscription for yet, or Stripe's yes. False when Stripe
- * refuses, so the act that called it stops before it changes anything.
+ * deletion call it first. An open subscription Checkout is closed
+ * (`closeCheckout`), or, if it was already paid, turned into a subscription
+ * that ends at the end of its period. True when nothing will renew any more:
+ * no live row, a closed Checkout, or Stripe's yes. False when Stripe refuses
+ * or cannot be reached, so the act that called it stops before it changes
+ * anything.
  */
 export async function endAtPeriodEnd(userId: string, now: Date): Promise<boolean> {
-  const live = await liveSubscription(userId);
+  let live = await liveSubscription(userId);
+  if (live && !live.stripeSubscriptionId && live.status === "en_attente") {
+    const open = live;
+    try {
+      if ((await closeCheckout(open, now)) === "fermee") return true;
+      live = await liveSubscription(userId);
+    } catch (error) {
+      logError("checkout not closed", { subscriptionRowId: open.id }, error);
+      return false;
+    }
+    if (!live?.stripeSubscriptionId) {
+      logError("paid checkout without a subscription", { userId });
+      return false;
+    }
+  }
   if (!live?.stripeSubscriptionId) return true;
   try {
     await stripe().subscriptions.update(live.stripeSubscriptionId, { cancel_at_period_end: true });

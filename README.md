@@ -1200,7 +1200,8 @@ names her.
   out a suspended account. A garde to come or under way refuses it, before anything changes, and
   again in the update's SQL (`refuseUpcoming`). A family's subscription stops renewing first
   (`endAtPeriodEnd` in `src/lib/abonnements/subscriptions.ts`: Stripe's `cancel_at_period_end`);
-  a refusal from Stripe stops the act. Her sessions end, and the sign-in page says the account is
+  an open subscription Checkout is closed (`closeCheckout`), or turned into a subscription that
+  ends at the end of its period if it was already paid. A refusal from Stripe stops the act. Her sessions end, and the sign-in page says the account is
   suspended.
 - **The way back:** her sign-in keeps the session for one page, `/connexion/pause`, which offers
   « Réactiver mon compte » (`reactivateAccount` with `ownPause`: it lifts only her own pause) and
