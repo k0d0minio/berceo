@@ -425,7 +425,7 @@ Accounts run on **Neon Auth** (Managed Better Auth, `@neondatabase/auth`), e-mai
   digest a day: `POST /api/cron/demandes-digest`, bearer `CRON_SECRET`, sends from 18:00 in
   Brussels only, once a day at most, and puts each request in one digest at most. **Scheduling (D-62):**
   `.github/workflows/demandes-digest.yml` calls the route on UAT and production at 16:00 and
-  17:00 UTC (and on demand), with the repository secret `CRON_SECRET`; Vercel Cron is not
+  17:00 UTC (and on demand), each with its own environment's secret; Vercel Cron is not
   used because it never runs on the `uat` environment. UAT has its own `CRON_SECRET` value
   on Vercel, held in GitHub as `CRON_SECRET_UAT` (D-68); production's is the repository secret
   `CRON_SECRET`. Each is at least 16 characters long, or every cron route refuses the call (`src/lib/cron.ts`, D-153).
