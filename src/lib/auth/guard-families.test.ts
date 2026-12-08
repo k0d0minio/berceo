@@ -18,8 +18,8 @@ const m = vi.hoisted(() => {
     Redirected,
     currentUser: vi.fn(),
     familiesOpen: vi.fn(async () => true),
-    mustRenewDeclarations: vi.fn(async (_userId: string) => false),
-    feeOwedNow: vi.fn(async (_userId: string) => false),
+    mustRenewDeclarations: vi.fn<(userId: string) => Promise<boolean>>(async () => false),
+    feeOwedNow: vi.fn<(userId: string) => Promise<boolean>>(async () => false),
   };
 });
 
