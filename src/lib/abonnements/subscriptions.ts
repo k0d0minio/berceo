@@ -484,15 +484,13 @@ export async function syncLiveSubscription(userId: string, now: Date): Promise<v
 export async function endAtPeriodEnd(userId: string, now: Date): Promise<boolean> {
   let live = await liveSubscription(userId);
   if (live && !live.stripeSubscriptionId && live.status === "en_attente") {
-    const open = live;
     try {
-      if ((await closeCheckout(open, now)) === "fermee") return true;
-      live = await liveSubscription(userId);
+      if ((await closeCheckout(live, now)) === "fermee") return true;
     } catch (error) {
-      logError("checkout not closed", { subscriptionRowId: open.id }, error);
+      logError("subscription not set to end", { subscriptionRowId: live.id }, error);
       return false;
     }
-    if (!live?.stripeSubscriptionId) return false;
+    live = await liveSubscription(userId);
   }
   if (!live?.stripeSubscriptionId) return true;
   try {

@@ -1201,8 +1201,8 @@ names her.
   again in the update's SQL (`refuseUpcoming`). A family's subscription stops renewing first
   (`endAtPeriodEnd` in `src/lib/abonnements/subscriptions.ts`: Stripe's `cancel_at_period_end`);
   a refusal from Stripe stops the act. Her open subscription Checkout is closed (expired at Stripe)
-  before the act; one paid in the meantime stops renewing like any other (JAM-655). Her sessions end, and the sign-in page says the account is
-  suspended.
+  before the act; one paid in the meantime stops renewing like any other (JAM-655). Her sessions
+  end, and the sign-in page says the account is suspended.
 - **The way back:** her sign-in keeps the session for one page, `/connexion/pause`, which offers
   « Réactiver mon compte » (`reactivateAccount` with `ownPause`: it lifts only her own pause) and
   sign-out. The guard and the sign-in page send her own pause there. A founder's suspension still
