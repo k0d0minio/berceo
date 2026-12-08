@@ -82,6 +82,16 @@ export const comptes = catalogue({
         title: "Créez votre compte famille",
         accroche:
           "Accédez aux profils des professionnelles de santé disponibles pour des gardes de nuit à domicile.",
+        /** The page while families are closed (`families-open` off, JAM-709). */
+        fermee: {
+          /** @relecture Alix — titre de la page quand les inscriptions des familles sont fermées. */
+          title: "Les inscriptions des familles ouvrent bientôt",
+          /** @relecture Alix — texte de la page quand les inscriptions des familles sont fermées. */
+          texte:
+            "Berceo accueille d'abord les professionnelles de santé. Les familles pourront créer leur compte très prochainement.",
+          /** @relecture Alix — lien vers l'inscription professionnelle. */
+          lien: "Vous êtes une professionnelle ? Créez votre compte",
+        },
       },
       professionnelle: {
         /**
@@ -97,6 +107,9 @@ export const comptes = catalogue({
         /** @relecture Surya — accroche de l'inscription professionnelle. */
         accroche:
           "Rejoignez les professionnelles de santé qui veillent sur les nuits des jeunes familles. Vous compléterez votre profil juste après.",
+        /** @relecture Alix — note pendant que les familles sont fermées (`families-open` off, JAM-709). */
+        famillesBientot:
+          "Les familles rejoindront Berceo très bientôt. Créez dès maintenant votre compte et complétez votre profil.",
       },
       /** @relecture Surya — case de consentement, découpée autour des deux liens. */
       consentement: {
@@ -246,6 +259,8 @@ export const comptes = catalogue({
       enPause: "Votre compte est suspendu. Connectez-vous pour le réactiver.",
       /** @relecture Surya — compte supprimé par sa titulaire, à la page de connexion (JAM-651). */
       supprime: "Votre compte est supprimé. Merci d'avoir fait confiance à Berceo.",
+      /** @relecture Alix — connexion d'une famille pendant que les familles sont fermées (`families-open` off, JAM-709). */
+      famillesFermees: "Les espaces famille ouvrent bientôt. Vous pourrez vous connecter dès leur ouverture.",
       /** @relecture Surya — erreur technique générique. */
       generique: "Une erreur est survenue. Réessayez dans quelques instants.",
     },

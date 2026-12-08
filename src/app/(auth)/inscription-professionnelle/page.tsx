@@ -5,6 +5,7 @@ import { AuthPage } from "@/components/auth/auth-page";
 import { SignUpForm } from "@/components/auth/sign-up-form";
 import { comptes } from "@/content/comptes";
 import { words } from "@/content/locale";
+import { familiesOpen } from "@/flags";
 import { redirectIfSignedIn } from "@/lib/auth/guard";
 
 const t = words(comptes);
@@ -22,12 +23,14 @@ export const dynamic = "force-dynamic";
  */
 export default async function InscriptionProfessionnellePage() {
   await redirectIfSignedIn();
+  // While families are closed (`families-open` off, JAM-709), a note says they join soon.
+  const note = (await familiesOpen()) ? [] : [t.inscription.professionnelle.famillesBientot];
 
   return (
     <AuthPage
       eyebrow={t.inscription.professionnelle.etape}
       title={t.inscription.professionnelle.title}
-      intro={[t.inscription.professionnelle.message, t.inscription.professionnelle.accroche]}
+      intro={[t.inscription.professionnelle.message, t.inscription.professionnelle.accroche, ...note]}
     >
       <SignUpForm action={signUp.bind(null, "professionnel", null)} />
     </AuthPage>

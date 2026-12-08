@@ -46,9 +46,11 @@ const m = vi.hoisted(() => {
     checkSignInCode: vi.fn(),
     trustDevice: vi.fn(async (_userId: string) => ({ token: "jeton-brut", expiresAt: new Date() })),
     sendSignInCode: vi.fn(async (_user: unknown): Promise<"sent" | "too-soon" | "failed"> => "sent"),
+    familiesOpen: vi.fn(async () => true),
   };
 });
 
+vi.mock("@/flags", () => ({ familiesOpen: m.familiesOpen }));
 vi.mock("next/navigation", () => ({
   redirect: (to: string) => {
     throw new m.Redirected(to);
@@ -128,6 +130,7 @@ beforeEach(() => {
   m.isDeviceTrusted.mockResolvedValue(false);
   m.sendSignInCode.mockResolvedValue("sent");
   m.trustDevice.mockResolvedValue({ token: "jeton-brut", expiresAt: new Date() });
+  m.familiesOpen.mockResolvedValue(true);
 });
 
 describe("a sign-up whose users row fails to write (D-159)", () => {
@@ -502,5 +505,62 @@ describe("a suspended account at sign-in (D-134, JAM-651)", () => {
       state: { message: "suspendu", email: EMAIL },
     });
     expect(m.signOut).toHaveBeenCalledTimes(1);
+  });
+});
+
+/*
+ * Spec (JAM-709): while `families-open` is off, a family neither signs up nor
+ * signs in; a professional does both as before, and her path reads no flag.
+ */
+describe("families closed or open (JAM-709)", () => {
+  it("refuses a family's sign-up while closed: « famillesFermees », no identity, no users row", async () => {
+    m.familiesOpen.mockResolvedValue(false);
+    expect(await signUpParent()).toEqual({ state: { message: "famillesFermees" } });
+    expect(m.signUpEmail).not.toHaveBeenCalled();
+    expect(m.batch).not.toHaveBeenCalled();
+  });
+
+  it("signs a family up as before while open", async () => {
+    m.signUpEmail.mockResolvedValue(created("auth-1"));
+    expect(await signUpParent()).toEqual({ redirect: "/verification-email" });
+    expect(m.familiesOpen).toHaveBeenCalledTimes(1);
+    expect(m.signUpEmail).toHaveBeenCalledTimes(1);
+    expect(m.batch).toHaveBeenCalledTimes(1);
+  });
+
+  it("signs a professional up while closed, with no flag read", async () => {
+    m.familiesOpen.mockResolvedValue(false);
+    m.signUpEmail.mockResolvedValue(created("auth-1"));
+    const form = signUpForm();
+    form.delete("formule");
+    expect(await outcome(signUp("professionnel", null, {}, form))).toEqual({ redirect: "/verification-email" });
+    expect(m.batch).toHaveBeenCalledTimes(1);
+    expect(m.familiesOpen).not.toHaveBeenCalled();
+  });
+
+  it("ends a family's new session while closed and answers « famillesFermees »", async () => {
+    m.familiesOpen.mockResolvedValue(false);
+    m.signInEmail.mockResolvedValue({ data: { user: { id: "auth-1" } }, error: null });
+    m.userByAuthId.mockResolvedValue(row("parent"));
+    expect(await outcome(signIn(null, {}, signInForm()))).toEqual({
+      state: { message: "famillesFermees", email: EMAIL },
+    });
+    expect(m.signOut).toHaveBeenCalledTimes(1);
+  });
+
+  it("signs a family in as before while open", async () => {
+    m.signInEmail.mockResolvedValue({ data: { user: { id: "auth-1" } }, error: null });
+    m.userByAuthId.mockResolvedValue(row("parent"));
+    expect(await outcome(signIn(null, {}, signInForm()))).toEqual({ redirect: "/espace/famille" });
+    expect(m.signOut).not.toHaveBeenCalled();
+  });
+
+  it("signs a professional in while closed, with no flag read", async () => {
+    m.familiesOpen.mockResolvedValue(false);
+    m.signInEmail.mockResolvedValue({ data: { user: { id: "auth-1" } }, error: null });
+    m.userByAuthId.mockResolvedValue(row("professionnel"));
+    expect(await outcome(signIn(null, {}, signInForm()))).toEqual({ redirect: "/connexion/code" });
+    expect(m.signOut).not.toHaveBeenCalled();
+    expect(m.familiesOpen).not.toHaveBeenCalled();
   });
 });

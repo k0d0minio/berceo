@@ -46,6 +46,8 @@ export default async function ConnexionPage({ searchParams }: PageProps<"/connex
       ? t.erreurs.enPause
       : first(params.erreur) === "supprime"
       ? t.erreurs.supprime
+      : first(params.erreur) === "familles"
+      ? t.erreurs.famillesFermees
       : who.status === "no-row" || first(params.erreur) === "compte"
       ? t.erreurs.inscriptionIncomplete
       : first(params.lien) === "invalide"
