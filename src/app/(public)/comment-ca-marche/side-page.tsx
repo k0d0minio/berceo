@@ -75,7 +75,7 @@ export function SidePage({ side }: { side: Side }) {
       <VitrineSection title={t.garanties.title} tone="sauge">
         <ReasonGrid items={t.garanties.items} />
         {side === "familles" ? (
-          <Button asChild variant="blanc" className="self-start">
+          <Button asChild variant="sauge" className="self-start">
             <Link href={c.pages.charte.href}>{t.garanties.charte}</Link>
           </Button>
         ) : null}
