@@ -56,6 +56,12 @@ export const commentCaMarche = catalogue({
           text: "Votre professionnelle arrive chez vous pour une nuit de onze heures. Votre bébé est entre de bonnes mains, vous vous reposez.",
         },
       ],
+      appel: {
+        /** @relecture Surya — titre du bloc de fin. */
+        title: "Dormez enfin, votre bébé est entre de bonnes mains",
+        /** @relecture Surya — texte du bloc de fin. */
+        text: "Des professionnelles de santé veillent sur votre bébé pour que vous puissiez enfin dormir.",
+      },
     },
 
     professionnelles: {
@@ -90,6 +96,12 @@ export const commentCaMarche = catalogue({
           text: "Vous recevez les demandes des familles de vos communes et vous répondez à celles qui vous conviennent.",
         },
       ],
+      appel: {
+        /** @relecture Surya — titre du bloc de fin. */
+        title: "Rejoignez le réseau Berceo",
+        /** @relecture Surya — texte du bloc de fin. */
+        text: "Recevez les demandes de garde de nuit des familles de vos communes et choisissez les nuits qui vous conviennent.",
+      },
     },
 
     garanties: {

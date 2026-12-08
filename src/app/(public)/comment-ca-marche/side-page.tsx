@@ -8,6 +8,8 @@ import {
   MaisonIcon,
 } from "@/components/berceo-icons";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { KeepWords } from "@/components/ui/keep-words";
 import { PageHeader } from "@/components/vitrine/page-header";
 import { PersonaSwitch } from "@/components/vitrine/persona-switch";
 import { ReasonGrid } from "@/components/vitrine/reason-grid";
@@ -27,11 +29,11 @@ const c = words(common);
 export const sides = {
   familles: {
     href: c.pages.commentCaMarche.href,
-    cta: { label: c.cta.trouverProfessionnelle, href: c.pages.inscriptionFamille.href, variant: "sauge" },
+    cta: { label: c.cta.trouverProfessionnelle, href: c.pages.inscriptionFamille.href },
   },
   professionnelles: {
     href: c.pages.commentCaMarcheProfessionnelles.href,
-    cta: { label: c.cta.rejoindreReseau, href: c.pages.inscriptionProfessionnelle.href, variant: "blanc" },
+    cta: { label: c.cta.rejoindreReseau, href: c.pages.inscriptionProfessionnelle.href },
   },
 } as const;
 
@@ -81,10 +83,16 @@ export function SidePage({ side }: { side: Side }) {
         ) : null}
       </VitrineSection>
 
-      <VitrineSection>
-        <Button asChild variant={sides[side].cta.variant} className="self-start">
-          <Link href={sides[side].cta.href}>{sides[side].cta.label}</Link>
-        </Button>
+      <VitrineSection className="pt-6 md:pt-8">
+        <Card tone="taupe" className="items-start gap-5 px-6 md:px-16 md:py-12">
+          <h2 className="font-display text-h2 text-balance max-md:text-[1.625rem]">
+            <KeepWords text={page.appel.title} />
+          </h2>
+          <p className="max-w-4xl">{page.appel.text}</p>
+          <Button asChild variant="taupe">
+            <Link href={sides[side].cta.href}>{sides[side].cta.label}</Link>
+          </Button>
+        </Card>
       </VitrineSection>
     </>
   );
