@@ -3,6 +3,7 @@ import "server-only";
 import { notFound, redirect } from "next/navigation";
 
 import type { User } from "@/db";
+import { familiesOpen } from "@/flags";
 import { feeOwedNow } from "@/lib/frais-inscription/fees";
 import { FEE_PATH } from "@/lib/frais-inscription/paths";
 import { isFeeGated } from "@/lib/frais-inscription/rules";
@@ -10,7 +11,7 @@ import { mustRenewDeclarations } from "@/lib/professionnelle/declarations";
 import { NEW_DECLARATIONS_PATH } from "@/lib/professionnelle/paths";
 
 import { currentUser } from "./current-user";
-import { accessFor, landingFor, pathnameOf, signInWithReturn, withReturn } from "./routing";
+import { accessFor, FAMILIES_CLOSED_PATH, landingFor, pathnameOf, signInWithReturn, withReturn } from "./routing";
 import { CODE_PATH } from "./second-factor";
 import { isOwnPause, PAUSE_PATH, SUSPENDED_PATH } from "./suspension";
 
@@ -53,6 +54,8 @@ export async function requireAccess(path: string): Promise<User> {
   const access = accessFor(who.user.role, pathname);
   if (access.kind === "not-found") notFound();
   if (access.kind === "redirect") redirect(access.to);
+  // While families are closed (`families-open` off, JAM-709), a family's session ends and the sign-in page says why.
+  if (who.user.role === "parent" && !(await familiesOpen())) redirect(FAMILIES_CLOSED_PATH);
   if (
     who.user.role === "professionnel" &&
     pathname !== NEW_DECLARATIONS_PATH &&

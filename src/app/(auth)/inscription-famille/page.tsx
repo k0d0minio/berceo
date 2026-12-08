@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { signUp } from "@/app/(auth)/actions";
 import { AuthPage } from "@/components/auth/auth-page";
 import { SignUpForm } from "@/components/auth/sign-up-form";
 import { abonnements } from "@/content/abonnements";
+import { common } from "@/content/common";
 import { comptes } from "@/content/comptes";
 import { fill, words } from "@/content/locale";
+import { familiesOpen } from "@/flags";
 import { monthlyLine, planWords } from "@/lib/abonnements/format";
 import { NIGHT_PASS_CHOICE, PLANS } from "@/lib/abonnements/rules";
 import { redirectIfSignedIn } from "@/lib/auth/guard";
@@ -13,6 +16,7 @@ import { safeReturnPath, SIGN_IN_PATH, withReturn } from "@/lib/auth/routing";
 
 const t = words(comptes);
 const a = words(abonnements);
+const pages = words(common).pages;
 
 /**
  * The one-night plan, then the four plans of the devis, in the order of
@@ -60,6 +64,20 @@ function first(value: string | string[] | undefined): string | undefined {
 export default async function InscriptionFamillePage({ searchParams }: PageProps<"/inscription-famille">) {
   const retour = safeReturnPath(first((await searchParams).retour));
   await redirectIfSignedIn(retour);
+
+  // While families are closed (`families-open` off, JAM-709), no form: a short note and the way to the professional sign-up.
+  if (!(await familiesOpen())) {
+    return (
+      <AuthPage title={t.inscription.famille.fermee.title}>
+        <div className="flex flex-col gap-4">
+          <p className="text-corps text-taupe">{t.inscription.famille.fermee.texte}</p>
+          <Link href={pages.inscriptionProfessionnelle.href} className="text-corps text-taupe underline">
+            {t.inscription.famille.fermee.lien}
+          </Link>
+        </div>
+      </AuthPage>
+    );
+  }
 
   return (
     <AuthPage

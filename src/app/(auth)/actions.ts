@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 
 import { siteUrl } from "@/app/site";
 import { db, userConsents, users } from "@/db";
+import { familiesOpen } from "@/flags";
 import { signupColumns } from "@/lib/abonnements/rules";
 import { consentRows } from "@/lib/auth/consent";
 import { currentUser } from "@/lib/auth/current-user";
@@ -53,6 +54,7 @@ export type FormMessage =
   | "inscriptionIncomplete"
   | "inscriptionEnCours"
   | "suspendu"
+  | "famillesFermees"
   | "generique"
   | "renvoye"
   | "confirmation"
@@ -98,6 +100,8 @@ export async function signUp(
     });
     return { message: "generique" };
   }
+  // While families are closed (`families-open` off, JAM-709), a family's sign-up makes nothing.
+  if (role === "parent" && !(await familiesOpen())) return { message: "famillesFermees" };
 
   const input = readSignUpForm(form);
   const values = {
@@ -252,6 +256,11 @@ export async function signIn(
     // the same address replaces the identity (D-171).
     await getAuth().signOut();
     return { message: "inscriptionIncomplete", email };
+  }
+  // While families are closed (`families-open` off, JAM-709), a family signs in to nothing: her new session ends.
+  if (row.role === "parent" && !(await familiesOpen())) {
+    await getAuth().signOut();
+    return { message: "famillesFermees", email };
   }
   // Her own pause keeps the session for one page: the one that offers to lift it (JAM-651).
   if (isOwnPause(row)) redirect(PAUSE_PATH);

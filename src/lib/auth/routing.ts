@@ -18,6 +18,8 @@ export const SPACES = {
 
 export const SIGN_IN_PATH = "/connexion";
 export const FAMILY_SIGN_UP_PATH = "/inscription-famille";
+/** Where a family's open session lands while families are closed (JAM-709): the route that ends it. */
+export const FAMILIES_CLOSED_PATH = "/connexion/familles";
 
 export type Access =
   | { kind: "allow" }
