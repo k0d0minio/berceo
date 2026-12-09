@@ -2,14 +2,17 @@ import Link from "next/link";
 
 import { BonnetIcon, PiedsIcon } from "@/components/berceo-icons";
 import { Button } from "@/components/ui/button";
+import { Photo } from "@/components/vitrine/photo";
 import { common } from "@/content/common";
 import { words } from "@/content/locale";
+import { fondatricesSize, photos } from "@/content/photos";
 import { quiSommesNous } from "@/content/qui-sommes-nous";
 import { pageMetadata } from "../page-metadata";
 import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(quiSommesNous);
 const c = words(common);
+const p = words(photos);
 
 export const metadata = pageMetadata(t.meta, c.pages.quiSommesNous.href);
 
@@ -53,6 +56,17 @@ function Section({ section }: { section: (typeof t.sections)[number] }) {
 export default function QuiSommesNousPage() {
   const [first, ...rest] = t.sections;
   return (
+    <>
+    <section className="relative isolate min-h-[28rem] w-full overflow-hidden md:min-h-[36rem]">
+      <Photo
+        photo={p.fondatrices}
+        width={fondatricesSize.width}
+        height={fondatricesSize.height}
+        preload
+        sizes="100vw"
+        className="absolute inset-0 -z-10 h-full rounded-none object-[50%_35%]"
+      />
+    </section>
     <article className="motif-raye w-full py-16 md:py-24">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 md:px-8">
         <div className={BLOCK}>
@@ -83,5 +97,6 @@ export default function QuiSommesNousPage() {
         ))}
       </div>
     </article>
+    </>
   );
 }
