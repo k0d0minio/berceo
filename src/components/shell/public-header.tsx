@@ -20,6 +20,7 @@ import { contactEnabled } from "@/lib/contact/config"
  * contact address (src/lib/contact/config.ts). Below lg the links move into
  * the menu panel; the account icon stays. Five links overflow a 768 px screen
  * by 15 px, so the row starts at lg since JAM-581.
+ * « Nos partenaires » sits before « Contact », behind the same gate (JAM-677).
  */
 function PublicHeader({ fullLogo }: { fullLogo?: boolean } = {}) {
   const t = words(common)
@@ -28,7 +29,7 @@ function PublicHeader({ fullLogo }: { fullLogo?: boolean } = {}) {
     t.nav.histoire,
     t.nav.gardesDeNuit,
     t.pages.tarifs,
-    ...(contactEnabled() ? [t.nav.contact] : []),
+    ...(contactEnabled() ? [t.pages.partenaires, t.nav.contact] : []),
   ]
 
   return (
