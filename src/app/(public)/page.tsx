@@ -44,7 +44,7 @@ export const metadata = pageMetadata(t.meta, "/");
 export default function AccueilPage() {
   return (
     <>
-      {/* Slide 19: the photograph, the logotype and the first block on it. The crop keeps the fist and the mouth in frame. The controls have no fill: the photograph is their background. */}
+      {/* Slide 19: the photograph, the logotype and the first block on it. The crop keeps the fist and the mouth in frame. */}
       <section className="relative isolate flex w-full flex-col items-center overflow-hidden px-4 pt-24 pb-10 text-center text-blanc [--ring:var(--blanc)] md:min-h-[40rem] md:justify-center md:pb-16">
         <Photo
           photo={p.bebeEndormi}
@@ -55,18 +55,14 @@ export default function AccueilPage() {
         <BerceoWordmark
           role="img"
           aria-label={t.hero.logo}
-          className="w-40 text-blanc md:w-64"
+          className="w-56 text-blanc md:w-80"
         />
         <div className="mt-6 flex max-w-2xl flex-col items-center gap-4 text-shadow-md md:mt-8 md:gap-5">
-          <h1 className="font-display text-h3 text-balance md:text-h2">
+          <h1 className="font-display text-h3 text-balance">
             <KeepWords text={t.premier.title} />
           </h1>
           <p className="text-pretty">{t.hero.text}</p>
-          <Button
-            asChild
-            variant="taupe"
-            className="bg-transparent text-shadow-none"
-          >
+          <Button asChild variant="taupe">
             <Link href={c.pages.inscriptionFamille.href}>
               {t.premier.bouton}
             </Link>
@@ -126,9 +122,7 @@ export default function AccueilPage() {
           </h2>
           <p className="max-w-4xl">{t.moonies.text}</p>
           <Button asChild variant="taupe">
-            <Link href={c.pages.commentCaMarche.href}>
-              {t.moonies.bouton}
-            </Link>
+            <Link href={c.pages.commentCaMarche.href}>{t.moonies.bouton}</Link>
           </Button>
         </Card>
       </VitrineSection>
