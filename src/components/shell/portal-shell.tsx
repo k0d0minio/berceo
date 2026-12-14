@@ -1,8 +1,10 @@
 import * as React from "react"
 import Link from "next/link"
 
-import { BerceoLogomark } from "@/components/berceo-logo"
+import { BerceoLogomark, BerceoWordmark } from "@/components/berceo-logo"
 import { Badge, MobileMenu, type MenuLink } from "@/components/shell/mobile-menu"
+import { FooterSocial } from "@/components/shell/public-footer"
+import { common } from "@/content/common"
 import { portal } from "@/content/portal"
 import { words } from "@/content/locale"
 
@@ -18,13 +20,16 @@ import { words } from "@/content/locale"
  * (JAM-650). `actions` is the header's right-hand slot
  * (sign-out, later the account). `legal` is the footer's links at the bottom
  * of the screen: the general conditions and the privacy policy (round 2,
- * JAM-301).
+ * JAM-301). `footer` replaces that line with a compact sage band like the
+ * public footer's: the white wordmark, the networks' icons and its links
+ * (JAM-811, the family's and the professional's spaces).
  */
 function PortalShell({
   nav,
   home,
   actions,
   legal,
+  footer,
   children,
 }: {
   nav: readonly MenuLink[]
@@ -32,6 +37,7 @@ function PortalShell({
   home: string
   actions?: React.ReactNode
   legal?: readonly { label: string; href: string }[]
+  footer?: readonly { label: string; href: string }[]
   children: React.ReactNode
 }) {
   const t = words(portal)
@@ -87,7 +93,27 @@ function PortalShell({
       {actions ? (
         <div className="border-t border-blanc px-4 py-6 xl:hidden">{actions}</div>
       ) : null}
-      {legal && legal.length > 0 ? (
+      {footer && footer.length > 0 ? (
+        <footer className="bg-sauge text-blanc [--ring:var(--blanc)]">
+          <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-8">
+            <div className="flex flex-col gap-3">
+              <BerceoWordmark aria-hidden className="w-32 self-start" />
+              <FooterSocial />
+            </div>
+            <nav aria-label={words(common).footer.navLabel}>
+              <ul className="flex flex-wrap gap-x-8 gap-y-2">
+                {footer.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-corps underline-offset-4 hover:underline">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </footer>
+      ) : legal && legal.length > 0 ? (
         <footer className="border-t border-blanc">
           <nav aria-label={t.footer.navLabel} className="mx-auto max-w-6xl px-4 py-6 md:px-8">
             <ul className="flex flex-wrap gap-x-8 gap-y-2">
