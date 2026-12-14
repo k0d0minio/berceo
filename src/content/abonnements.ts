@@ -78,6 +78,14 @@ export const abonnements = catalogue({
       /** @relecture Surya — le code promo, sur la page de Stripe ; les abonnements seulement (JAM-629). */
       codePromo:
         "Vous avez un code promo ? Vous le saisissez sur la page de paiement de Stripe, pour un abonnement. Il ne s'applique pas à la formule Une nuit.",
+      /** @relecture Surya — l'aide en bas de la page : « la FAQ » mène à /faq, « contactez-nous » à /contact. */
+      aide: {
+        avant: "Une question sur les abonnements ? Consultez ",
+        faq: "la FAQ",
+        entre: " ou ",
+        contact: "contactez-nous",
+        apres: ".",
+      },
       /** @relecture Surya — la formule en cours. */
       formule: "Votre formule : {plan}",
       /** @relecture Surya — la date du prochain renouvellement. */
