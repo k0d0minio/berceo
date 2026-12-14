@@ -55,14 +55,14 @@ export default function TarifsPage() {
         </div>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((plan) => (
-            <li key={plan.name}>
+            <li key={plan.name} className="relative">
+              {plan.populaire ? (
+                <p className="absolute -top-3 left-8 w-fit rounded-full bg-beurre px-3 py-1 text-legende font-semibold text-taupe">
+                  {a.populaire}
+                </p>
+              ) : null}
               <Card tone="sauge" className="h-full">
                 <CardHeader>
-                  {plan.populaire ? (
-                    <p className="w-fit rounded-full bg-beurre px-3 py-1 text-legende font-semibold text-taupe">
-                      {a.populaire}
-                    </p>
-                  ) : null}
                   <h3 className="text-h3 font-bold">
                     {plan.name}
                   </h3>
