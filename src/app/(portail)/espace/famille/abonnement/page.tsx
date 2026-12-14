@@ -16,7 +16,6 @@ import { SPACES, withQuery } from "@/lib/auth/routing";
 import { isSessionId } from "@/lib/paiements/rules";
 
 import { openPortalAction, startNightPassAction, startSubscriptionAction } from "./actions";
-import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(abonnements);
 
@@ -126,7 +125,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
         <>
           {pass ? (
             <section className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-              <h2 className="font-display text-h3 text-taupe"><KeepWords text={fill(t.espace.formule, { plan: uneNuit.name })} /></h2>
+              <h2 className="text-h3 font-bold text-taupe">{fill(t.espace.formule, { plan: uneNuit.name })}</h2>
               <p className="text-corps text-taupe">{pass.booked ? t.espace.uneNuit.reservee : t.espace.uneNuit.active}</p>
             </section>
           ) : null}
@@ -135,7 +134,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
             {pass ? null : (
               <li>
                 <article className="flex h-full flex-col gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-                  <h2 className="font-display text-h3 text-taupe"><KeepWords text={uneNuit.name} /></h2>
+                  <h2 className="text-h3 font-bold text-taupe">{uneNuit.name}</h2>
                   <p className="text-corps text-taupe">{t.espace.uneNuit.texte}</p>
                   <p className="text-corps font-semibold text-taupe">{uneNuit.prix}</p>
                   <form action={startNightPassAction} className="mt-auto">
