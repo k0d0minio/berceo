@@ -1,27 +1,27 @@
-import Link from "next/link";
+import Link from "next/link"
 
-import { BerceoWordmark } from "@/components/berceo-logo";
-import { FacebookIcon, InstagramIcon } from "@/components/icons";
-import { common } from "@/content/common";
-import { words } from "@/content/locale";
-import { sleepConsultationEnabled } from "@/lib/consultation-sommeil/config";
-import { contactEnabled } from "@/lib/contact/config";
-import { socialLinks, type SocialNetwork } from "@/lib/reseaux/config";
+import { BerceoWordmark } from "@/components/berceo-logo"
+import { FacebookIcon, InstagramIcon } from "@/components/icons"
+import { common } from "@/content/common"
+import { words } from "@/content/locale"
+import { sleepConsultationEnabled } from "@/lib/consultation-sommeil/config"
+import { contactEnabled } from "@/lib/contact/config"
+import { socialLinks, type SocialNetwork } from "@/lib/reseaux/config"
 
 const socialIcons: Record<SocialNetwork, typeof InstagramIcon> = {
   instagram: InstagramIcon,
   facebook: FacebookIcon,
-};
+}
 
 /** One white icon for each Berceo network with an address; nothing without one. Shared with the spaces' footer (JAM-811). */
 function FooterSocial() {
-  const t = words(common);
-  const social = socialLinks();
+  const t = words(common)
+  const social = socialLinks()
   return (
     social.length > 0 && (
       <ul aria-label={t.footer.socialLabel} className="flex gap-3">
         {social.map((link) => {
-          const Icon = socialIcons[link.network];
+          const Icon = socialIcons[link.network]
           return (
             <li key={link.network}>
               <a
@@ -34,11 +34,11 @@ function FooterSocial() {
                 <Icon aria-hidden className="size-7" />
               </a>
             </li>
-          );
+          )
         })}
       </ul>
     )
-  );
+  )
 }
 
 /*
@@ -53,7 +53,7 @@ function FooterSocial() {
  * official account, in a new tab. With no address, the row does not exist.
  */
 function PublicFooter() {
-  const t = words(common);
+  const t = words(common)
   const links = [
     t.pages.commentCaMarche,
     t.pages.tarifs,
@@ -65,7 +65,7 @@ function PublicFooter() {
     t.pages.inscriptionProfessionnelle,
     t.pages.conditionsGenerales,
     t.pages.confidentialite,
-  ];
+  ]
   return (
     <footer className="bg-sauge text-blanc [--ring:var(--blanc)]">
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-12 md:flex-row md:items-start md:justify-between md:px-8 md:py-16">
@@ -90,7 +90,7 @@ function PublicFooter() {
         </nav>
       </div>
     </footer>
-  );
+  )
 }
 
-export { FooterSocial, PublicFooter };
+export { FooterSocial, PublicFooter }
