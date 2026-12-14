@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils"
  * The block fills the site's content column: max-w-6xl with the gutters of
  * every other band (px-4, md:px-8). So its edges line up with the taupe card
  * of a VitrineSection, the header and the footer at each width (JAM-639).
+ * Inside a column that has its own gutters, `innerClassName` drops them.
  *
  * `ornament` is one of Surya's illustrative icons, butter yellow, at the
  * block's bottom right as on the deck's slides 19 and 26 (JAM-327). It is
@@ -26,11 +27,13 @@ import { cn } from "@/lib/utils"
 function StripedSection({
   className,
   blockClassName,
+  innerClassName,
   ornament,
   children,
   ...props
 }: React.ComponentProps<"section"> & {
   blockClassName?: string
+  innerClassName?: string
   ornament?: React.ReactNode
 }) {
   return (
@@ -42,7 +45,7 @@ function StripedSection({
       )}
       {...props}
     >
-      <div className="mx-auto max-w-6xl px-4 md:px-8">
+      <div className={cn("mx-auto max-w-6xl px-4 md:px-8", innerClassName)}>
         <div
           data-slot="striped-section-block"
           className={cn(

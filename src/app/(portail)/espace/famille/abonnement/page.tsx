@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormMessage } from "@/components/auth/field";
 import { SpaceShell } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
+import { StripedSection } from "@/components/ui/striped-section";
 import { abonnements } from "@/content/abonnements";
 import { comptes } from "@/content/comptes";
 import { fill, words } from "@/content/locale";
@@ -161,7 +162,9 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
               );
             })}
           </ul>
-          <p className="max-w-2xl text-corps text-taupe">{t.espace.codePromo}</p>
+          <StripedSection className="max-w-4xl" innerClassName="max-w-none px-0 md:px-0">
+            <p className="max-w-2xl text-corps">{t.espace.codePromo}</p>
+          </StripedSection>
           <p className="max-w-2xl text-corps text-taupe">{t.espace.paiement}</p>
           <p className="max-w-2xl text-corps text-taupe">{t.espace.factures}</p>
         </>
