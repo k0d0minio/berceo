@@ -1,20 +1,18 @@
 /*
  * Berceo's social networks in the public footer (JAM-643). Jamie's answers,
- * 2026-12-03: Instagram and Facebook only (Q1), and the addresses stay empty
- * until Berceo gives them (Q2). Never invent an address: a blank is the
- * correct state until Berceo publishes its accounts. An empty address hides
- * its icon. With every address empty, the footer has no row of icons.
+ * 2026-12-03: Instagram and Facebook only (Q1), and never invent an address
+ * (Q2). An empty address hides its icon.
  *
- * Waiting on content: put the address of each official account here, as a
- * full `https://` URL.
+ * JAM-710: the addresses Alix sent. The Facebook address is the share link
+ * Alix sent; replace it with the page address when she sends it.
  */
 
 export type SocialNetwork = "instagram" | "facebook"
 
 /** The address of each official account, in the footer's order. */
 export const SOCIAL_ACCOUNTS: Readonly<Record<SocialNetwork, string>> = {
-  instagram: "",
-  facebook: "",
+  instagram: "https://www.instagram.com/berceo.be",
+  facebook: "https://www.facebook.com/share/1YU3zGArKq/",
 }
 
 export type SocialLink = { network: SocialNetwork; href: string }

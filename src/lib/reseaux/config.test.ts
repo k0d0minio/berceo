@@ -20,9 +20,11 @@ describe("the social links", () => {
     expect(Object.keys(SOCIAL_ACCOUNTS)).toEqual(["instagram", "facebook"])
   })
 
-  it("hold no invented address until Berceo gives them (Q2)", () => {
-    expect(Object.values(SOCIAL_ACCOUNTS)).toEqual(["", ""])
-    expect(socialLinks()).toEqual([])
+  it("lead to Berceo's Instagram and Facebook (JAM-710)", () => {
+    expect(socialLinks()).toEqual([
+      { network: "instagram", href: "https://www.instagram.com/berceo.be" },
+      { network: "facebook", href: "https://www.facebook.com/share/1YU3zGArKq/" },
+    ])
   })
 
   it("show a network only where its address is set", () => {
