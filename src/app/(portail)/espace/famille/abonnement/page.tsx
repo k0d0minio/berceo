@@ -6,14 +6,13 @@ import { SpaceShell } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { StripedSection } from "@/components/ui/striped-section";
 import { abonnements } from "@/content/abonnements";
-import { comptes } from "@/content/comptes";
 import { fill, words } from "@/content/locale";
 import { monthlyLine, planWords, renewalDate } from "@/lib/abonnements/format";
 import { SUBSCRIPTION_PATH, SUBSCRIPTION_RETURN_PATH } from "@/lib/abonnements/paths";
 import { PLANS, subscriptionState } from "@/lib/abonnements/rules";
 import { familyNightPass, liveSubscription, unpaidInvoiceUrl } from "@/lib/abonnements/subscriptions";
 import { requireAccess } from "@/lib/auth/guard";
-import { SPACES, withQuery } from "@/lib/auth/routing";
+import { withQuery } from "@/lib/auth/routing";
 import { isSessionId } from "@/lib/paiements/rules";
 
 import { openPortalAction, startNightPassAction, startSubscriptionAction } from "./actions";
@@ -170,9 +169,17 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
         </>
       )}
 
-      <Link href={SPACES.parent} className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4">
-        {words(comptes).espaces.navAccueil}
-      </Link>
+      <p className="max-w-2xl text-corps text-taupe">
+        {t.espace.aide.avant}
+        <Link href="/faq" className="underline underline-offset-4">
+          {t.espace.aide.faq}
+        </Link>
+        {t.espace.aide.entre}
+        <Link href="/contact" className="underline underline-offset-4">
+          {t.espace.aide.contact}
+        </Link>
+        {t.espace.aide.apres}
+      </p>
     </SpaceShell>
   );
 }
