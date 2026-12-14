@@ -23,29 +23,40 @@ export const accueil = catalogue({
     },
 
     /**
-     * The hero is the photograph and the white logotype alone (the DA's
-     * slide 19; JAM-327). `logo` names the logotype for a screen reader.
+     * The hero is the photograph and the white logotype (the DA's slide 19;
+     * JAM-327), with the page's H1, its sentence, its button (`premier`), the
+     * two ways in and the trust proof on the photograph (JAM-822, choice 1:
+     * the text over the photo). `logo` names the logotype for a screen reader.
      */
     hero: {
       /** @relecture Surya — nom du logotype, lu par les lecteurs d'écran. */
       logo: "Berceo",
+      /**
+       * The founders' sentence (feedback round 1), word for word, as in
+       * comment-ca-marche.ts `familles.intro` (JAM-822, choice 3).
+       * @relecture Surya — écriture inclusive du guide.
+       */
+      text: "La première plateforme belge à mettre en relation des familles avec des professionnel/les de santé diplômées (et en fin de formation), pour des nuits de repos à domicile, avec autant de compétence que de douceur.",
+      /** @relecture Surya — les deux entrées du hero (JAM-822). */
+      entrees: {
+        parent: "Je suis parent",
+        professionnelle: "Je suis professionnelle",
+      },
+      /** @relecture Surya — preuve de confiance du hero, sans « Gardes assurées » jusqu'à JAM-711 (D-8). */
+      preuve: "Diplômes vérifiés",
     },
 
     /**
-     * The first block, on the stripes: the deck's slide 19, word for word
-     * (JAM-327, Jamie's decision 2 and his answer to question 6: the deck's
-     * « diplômées » stays, D-7 is set aside for the deck's texts). Its title
-     * is the page's H1.
+     * The first block of the deck's slide 19, word for word (JAM-327,
+     * Jamie's decision 2 and his answer to question 6: the deck's « diplômées »
+     * stays, D-7 is set aside for the deck's texts). Its title and button are
+     * the hero's H1 and button; its text is the deck's, shown on
+     * /design-system only (JAM-822).
      */
     premier: {
       title: "Dormez. Votre bébé est entre de bonnes mains.",
       text: "Publiez votre demande de garde de nuit. Les professionnelles de santé diplômées disponibles dans votre zone vous répondent. Vous choisissez celle qui veillera sur votre bébé.",
       bouton: "Je cherche une garde de nuit",
-      /** @relecture Surya — lien vers la connexion, sous le premier bloc (retour 2, JAM-301 ; JAM-327, question 7). */
-      connexion: {
-        question: "Famille ou professionnelle, vous avez déjà un compte ?",
-        lien: "Se connecter",
-      },
     },
 
     /**
