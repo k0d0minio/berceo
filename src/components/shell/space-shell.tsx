@@ -14,7 +14,9 @@ import { homeFor } from "@/lib/auth/routing"
 import { FAMILY_REQUESTS_PATH, PROFESSIONAL_REQUESTS_PATH } from "@/lib/demandes/paths"
 import { AVAILABILITY_PATH } from "@/lib/disponibilites/paths"
 import { PROFILE_PATH } from "@/lib/famille/paths"
+import { spaceFooterLinks } from "@/lib/legal/footer-links"
 import { legalPath } from "@/lib/legal/paths"
+import { contactEnabled } from "@/lib/contact/config"
 import { unreadCount } from "@/lib/messagerie/conversations"
 import { unreadLabel } from "@/lib/messagerie/format"
 import { SEARCH_PATH } from "@/lib/recherche/slugs"
@@ -30,7 +32,9 @@ import { KeepWords } from "@/components/ui/keep-words"
  * navigation entries. « Messages » carries the number of conversations
  * holding an unread message, read on each page load (D-91). The footer links
  * to the general conditions and the privacy policy (round 2, JAM-301), read
- * inside the space so the signed-in shell stays (JAM-582).
+ * inside the space so the signed-in shell stays (JAM-582). A family and a
+ * professional get the sage footer band with the FAQ and Contact too (JAM-811);
+ * the founders' back office keeps the two-link line.
  */
 async function SpaceShell({
   user,
@@ -76,6 +80,11 @@ async function SpaceShell({
       ]}
       home={home}
       actions={<SignOutDialog onSignOut={signOut} variant="sauge" />}
+      footer={
+        user.role === "parent" || user.role === "professionnel"
+          ? spaceFooterLinks(user.role, contactEnabled())
+          : undefined
+      }
       legal={[
         { label: pages.conditionsGenerales.label, href: legalPath(user.role, "conditionsGenerales") },
         { label: pages.confidentialite.label, href: legalPath(user.role, "confidentialite") },
