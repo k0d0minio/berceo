@@ -3,7 +3,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { siteUrl } from "@/app/site";
 import { db, userConsents, users } from "@/db";
 import { familiesOpen } from "@/flags";
 import { signupColumns } from "@/lib/abonnements/rules";
@@ -354,12 +353,8 @@ export async function requestPasswordReset(
   const email = normalizeEmail(String(form.get("email") ?? ""));
   if (!isValidEmail(email)) return { invalid: true, email };
 
-  // The e-mail's link is built by the webhook from the site's address, never
-  // from this value; it is only what Neon Auth is given (D-149).
-  const { error } = await getAuth().requestPasswordReset({
-    email,
-    redirectTo: `${siteUrl}/nouveau-mot-de-passe`,
-  });
+  // No redirectTo: the webhook builds the e-mail's link from the site's address (D-149).
+  const { error } = await getAuth().requestPasswordReset({ email });
   // Logged, never shown: the answer is the guide's neutral line either way.
   if (error) console.error("[comptes] reset request failed", { code: error.code, status: error.status });
   return { sent: true };
