@@ -47,6 +47,7 @@ const m = vi.hoisted(() => {
     trustDevice: vi.fn(async (_userId: string) => ({ token: "jeton-brut", expiresAt: new Date() })),
     sendSignInCode: vi.fn(async (_user: unknown): Promise<"sent" | "too-soon" | "failed"> => "sent"),
     familiesOpen: vi.fn(async () => true),
+    requestPasswordReset: vi.fn(),
   };
 });
 
@@ -65,7 +66,7 @@ vi.mock("@/lib/auth/second-factor-store", () => ({
 }));
 vi.mock("@/lib/auth/second-factor-send", () => ({ sendSignInCode: m.sendSignInCode }));
 vi.mock("@/lib/auth/server", () => ({
-  getAuth: () => ({ signUp: { email: m.signUpEmail }, signIn: { email: m.signInEmail }, signOut: m.signOut }),
+  getAuth: () => ({ signUp: { email: m.signUpEmail }, signIn: { email: m.signInEmail }, signOut: m.signOut, requestPasswordReset: m.requestPasswordReset }),
 }));
 vi.mock("@/lib/auth/users", async () => ({
   // The pure predicate is the real one: the 23505 tests read it through the action.
@@ -87,7 +88,7 @@ vi.mock("@/db", async () => {
   };
 });
 
-const { signIn, signInCode, signUp } = await import("./actions");
+const { requestPasswordReset, signIn, signInCode, signUp } = await import("./actions");
 
 const EMAIL = "julie.dupont@exemple.be";
 
@@ -562,5 +563,36 @@ describe("families closed or open (JAM-709)", () => {
     expect(await outcome(signIn(null, {}, signInForm()))).toEqual({ redirect: "/connexion/code" });
     expect(m.signOut).not.toHaveBeenCalled();
     expect(m.familiesOpen).not.toHaveBeenCalled();
+  });
+});
+
+describe("a password reset request", () => {
+  const resetForm = (email: string) => {
+    const form = new FormData();
+    form.set("email", email);
+    return form;
+  };
+
+  it("sends the address alone to Neon Auth, with no redirectTo, and answers sent", async () => {
+    m.requestPasswordReset.mockResolvedValue({ data: {}, error: null });
+    expect(await requestPasswordReset({}, resetForm("Julie.Dupont@Exemple.be"))).toEqual({ sent: true });
+    expect(m.requestPasswordReset).toHaveBeenCalledWith({ email: EMAIL });
+  });
+
+  it("answers sent when Neon Auth refuses, logging the code and status", async () => {
+    m.requestPasswordReset.mockResolvedValue({ data: null, error: { code: "feature_not_supported", status: 403 } });
+    expect(await requestPasswordReset({}, resetForm(EMAIL))).toEqual({ sent: true });
+    expect(errors).toHaveBeenCalledWith("[comptes] reset request failed", {
+      code: "feature_not_supported",
+      status: 403,
+    });
+  });
+
+  it("answers invalid for a bad address and does not call Neon Auth", async () => {
+    expect(await requestPasswordReset({}, resetForm("pas-une-adresse"))).toEqual({
+      invalid: true,
+      email: "pas-une-adresse",
+    });
+    expect(m.requestPasswordReset).not.toHaveBeenCalled();
   });
 });
