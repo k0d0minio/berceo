@@ -9,6 +9,7 @@ import { signupColumns } from "@/lib/abonnements/rules";
 import { consentRows } from "@/lib/auth/consent";
 import { currentUser } from "@/lib/auth/current-user";
 import { RETURN_COOKIE, RETURN_COOKIE_OPTIONS, returnToStore } from "@/lib/auth/retour";
+import { VERIFICATION_COOKIE, VERIFICATION_COOKIE_OPTIONS, VERIFICATION_PATH } from "@/lib/auth/verification-adresse";
 import { authOutcome } from "@/lib/auth/errors";
 import { landingFor, SIGN_IN_PATH, withReturn } from "@/lib/auth/routing";
 import {
@@ -131,7 +132,8 @@ export async function signUp(
   }
   if (known) {
     await atLeast(startedAt, KNOWN_ADDRESS_FLOOR_MS);
-    redirect("/verification-email");
+    await rememberAddress(email);
+    redirect(VERIFICATION_PATH);
   }
 
   const createIdentity = () =>
@@ -156,7 +158,10 @@ export async function signUp(
       console.error("[comptes] orphan identity not replaced", { replaceError });
       return { message: "generique", values };
     }
-    if (orphan === "aucune") redirect("/verification-email");
+    if (orphan === "aucune") {
+      await rememberAddress(email);
+      redirect(VERIFICATION_PATH);
+    }
     // Too young to tell from a sign-up still writing its row (D-172).
     if (orphan === "recente") return { message: "inscriptionEnCours", values };
     ({ data, error } = await createIdentity());
@@ -198,15 +203,24 @@ export async function signUp(
     }
     // A second sign-up wrote the address's row in between: the same answer as
     // an address that was known from the start (JAM-342, D-34).
-    if (isEmailTaken(writeError)) redirect("/verification-email");
+    if (isEmailTaken(writeError)) {
+      await rememberAddress(email);
+      redirect(VERIFICATION_PATH);
+    }
     return { message: "generique", values };
   }
 
   // The way back through the e-mail confirmation (D-129): checked again here, a family's only.
   const back = returnToStore(role, retour);
   if (back) (await cookies()).set(RETURN_COOKIE, back, RETURN_COOKIE_OPTIONS);
+  await rememberAddress(email);
 
-  redirect("/verification-email");
+  redirect(VERIFICATION_PATH);
+}
+
+/** The normalised address, for the page that follows; the same at every exit. */
+async function rememberAddress(email: string): Promise<void> {
+  (await cookies()).set(VERIFICATION_COOKIE, email, VERIFICATION_COOKIE_OPTIONS);
 }
 
 type OrphanOutcome = "remplacee" | "recente" | "aucune";
@@ -342,6 +356,16 @@ export async function resendVerification(form: FormData): Promise<void> {
     if (error) console.error("[comptes] resend verification failed", { code: error.code });
   }
   redirect(`${SIGN_IN_PATH}?renvoye=1`);
+}
+
+/** The resend from /verification-email: the address comes from the cookie, never the URL. */
+export async function resendVerificationFromPage(): Promise<void> {
+  const email = (await cookies()).get(VERIFICATION_COOKIE)?.value ?? "";
+  if (isValidEmail(email)) {
+    const { error } = await getAuth().sendVerificationEmail({ email });
+    if (error) console.error("[comptes] resend verification failed", { code: error.code });
+  }
+  redirect(`${VERIFICATION_PATH}?renvoye=1`);
 }
 
 export type ResetRequestState = { sent?: boolean; invalid?: boolean; email?: string };

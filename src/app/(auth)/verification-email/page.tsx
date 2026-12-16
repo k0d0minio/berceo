@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { cookies } from "next/headers";
 
+import { resendVerificationFromPage } from "@/app/(auth)/actions";
 import { AuthPage } from "@/components/auth/auth-page";
+import { Button } from "@/components/ui/button";
 import { comptes } from "@/content/comptes";
 import { words } from "@/content/locale";
+import { SIGN_IN_PATH } from "@/lib/auth/routing";
+import { VERIFICATION_COOKIE } from "@/lib/auth/verification-adresse";
 
 const t = words(comptes);
 
@@ -13,12 +19,37 @@ export const metadata: Metadata = {
 
 /*
  * After a sign-up, new or not (D-34: an existing address lands here too, so
- * the form never reveals it). The e-mail's link goes to ./confirmer.
+ * the form never reveals it). The address comes from a short cookie the
+ * sign-up sets, never from the URL. The e-mail's link goes to ./confirmer.
  */
-export default function VerificationEmailPage() {
+export default async function VerificationEmailPage({ searchParams }: PageProps<"/verification-email">) {
+  const params = await searchParams;
+  const email = (await cookies()).get(VERIFICATION_COOKIE)?.value;
+  const resent = (Array.isArray(params.renvoye) ? params.renvoye[0] : params.renvoye) === "1";
+
   return (
     <AuthPage title={t.verification.title} intro={[t.verification.texte]}>
-      <p className="text-corps text-taupe">{t.verification.aide}</p>
+      <div className="flex flex-col gap-6">
+        {email ? (
+          <p className="text-corps text-taupe">
+            {t.verification.adresse} <strong>{email}</strong>
+          </p>
+        ) : null}
+        <p className="text-corps text-taupe">{t.verification.aide}</p>
+        {email ? (
+          <form action={resendVerificationFromPage}>
+            <Button type="submit">{t.connexion.renvoyer}</Button>
+          </form>
+        ) : null}
+        {resent ? (
+          <p role="status" className="text-corps text-taupe">
+            {t.connexion.renvoye}
+          </p>
+        ) : null}
+        <Link href={SIGN_IN_PATH} className="text-corps text-taupe underline">
+          {t.verification.connexion}
+        </Link>
+      </div>
     </AuthPage>
   );
 }

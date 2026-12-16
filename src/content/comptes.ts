@@ -221,6 +221,10 @@ export const comptes = catalogue({
       texte:
         "Votre compte est créé. Vérifiez votre boîte e-mail pour activer votre accès.",
       /** @relecture Surya — aide si l'e-mail n'arrive pas. */
+      /** @relecture Surya — l'adresse à laquelle le lien est parti; l'adresse suit. */
+      adresse: "Nous avons envoyé un lien à",
+      /** @relecture Surya — lien vers la connexion. */
+      connexion: "Aller à la connexion",
       aide: "Vous ne le trouvez pas ? Pensez à regarder dans vos courriers indésirables.",
     },
 
