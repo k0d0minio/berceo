@@ -419,6 +419,23 @@ export async function bookingOfRequest(
   return row ?? null;
 }
 
+/** The statement behind `professionalBookingOfRequest`: only her own booking, no column of the family (D-15). */
+export function professionalBookingOfRequestQuery(userId: string, requestId: string) {
+  return db
+    .select({ id: bookings.id })
+    .from(bookings)
+    .innerJoin(professionalProfiles, eq(professionalProfiles.id, bookings.profileId))
+    .where(and(eq(bookings.requestId, requestId), eq(professionalProfiles.userId, userId)))
+    .limit(1);
+}
+
+/** Her own booking made from a request, if any: the request page sends her to that garde. */
+export async function professionalBookingOfRequest(userId: string, requestId: string): Promise<{ id: string } | null> {
+  if (!UUID.test(requestId)) return null;
+  const [row] = await professionalBookingOfRequestQuery(userId, requestId);
+  return row ?? null;
+}
+
 /**
  * A garde's stored status and, once cancelled, who it is recorded against,
  * how and when (cycle-de-garde-et-annulation, D-105, D-106). Both sides read
