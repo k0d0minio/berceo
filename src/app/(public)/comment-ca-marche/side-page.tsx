@@ -29,11 +29,19 @@ const c = words(common);
 export const sides = {
   familles: {
     href: c.pages.commentCaMarche.href,
-    cta: { label: c.cta.trouverProfessionnelle, href: c.pages.inscriptionFamille.href },
+    cta: {
+      label: c.cta.creerCompteFamille,
+      href: c.pages.inscriptionFamille.href,
+      suite: c.cta.creerCompteFamilleSuite as string | undefined,
+    },
   },
   professionnelles: {
     href: c.pages.commentCaMarcheProfessionnelles.href,
-    cta: { label: c.cta.rejoindreReseau, href: c.pages.inscriptionProfessionnelle.href },
+    cta: {
+      label: c.cta.rejoindreReseau,
+      href: c.pages.inscriptionProfessionnelle.href,
+      suite: undefined as string | undefined,
+    },
   },
 } as const;
 
@@ -92,6 +100,7 @@ export function SidePage({ side }: { side: Side }) {
           <Button asChild variant="taupe">
             <Link href={sides[side].cta.href}>{sides[side].cta.label}</Link>
           </Button>
+          {sides[side].cta.suite && <p className="-mt-3 text-legende">{sides[side].cta.suite}</p>}
         </Card>
       </VitrineSection>
     </>

@@ -96,11 +96,14 @@ export default function TarifsPage() {
           ))}
         </div>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-          <Button asChild variant="blanc" className="self-start">
-            <Link href={c.pages.inscriptionFamille.href}>
-              {c.cta.trouverProfessionnelle}
-            </Link>
-          </Button>
+          <div className="flex flex-col items-start gap-2">
+            <Button asChild variant="blanc">
+              <Link href={c.pages.inscriptionFamille.href}>
+                {c.cta.creerCompteFamille}
+              </Link>
+            </Button>
+            <p className="text-legende">{c.cta.creerCompteFamilleSuite}</p>
+          </div>
           <Link
             href={c.pages.faq.href}
             className="font-semibold text-taupe underline underline-offset-4"

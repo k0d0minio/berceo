@@ -75,6 +75,8 @@ export const recherche = catalogue({
       verifie: "Profil vérifié par Berceo",
       /** The deck's capsule at the foot of the profile card (slide 25; JAM-327). */
       voirComplet: "Voir le profil complet",
+      /** The visitor's card button: the profile opens, the full one needs a plan. */
+      voirSon: "Voir son profil",
       /** @relecture Surya — nom accessible d'une carte, qui mène au profil. */
       voirProfil: "Voir le profil de {prenom}",
       /** @relecture Surya — la zone sur une carte. */

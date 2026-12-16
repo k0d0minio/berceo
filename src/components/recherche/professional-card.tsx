@@ -182,7 +182,7 @@ function TeaserCard(props: CardProps) {
       <Identity firstName={props.firstName} profession={props.profession} />
       <Zone zone={props.zone} reach={props.reach} />
       <Rating note={props.note} />
-      <span className={CAPSULE}>{t.voirComplet}</span>
+      <span className={CAPSULE}>{t.voirSon}</span>
     </CardFrame>
   )
 }
