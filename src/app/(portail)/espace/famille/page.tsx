@@ -4,6 +4,7 @@ import Link from "next/link";
 import { OwnNote } from "@/components/avis/stars";
 import { SpaceShell } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
+import { avis } from "@/content/avis";
 import { abonnements } from "@/content/abonnements";
 import { comptes } from "@/content/comptes";
 import { consultationSommeil } from "@/content/consultation-sommeil";
@@ -19,12 +20,18 @@ import { familyNightPass, hasCompletedCheckout, liveSubscription } from "@/lib/a
 import { requireAccess } from "@/lib/auth/guard";
 import { SPACES } from "@/lib/auth/routing";
 import { scheduleWelcomeIfDue } from "@/lib/auth/welcome";
-import { noteOfUser } from "@/lib/avis/ratings";
+import { familyRatingPath } from "@/lib/avis/paths";
+import { noteOfUser, ratingsGiven } from "@/lib/avis/ratings";
+import { canRate } from "@/lib/avis/rules";
 import { sleepConsultationEnabled } from "@/lib/consultation-sommeil/config";
-import { FAMILY_REQUESTS_PATH, NEW_REQUEST_PATH, NEW_URGENT_REQUEST_PATH } from "@/lib/demandes/paths";
+import { formatDate } from "@/lib/demandes/format";
+import { familyRequests } from "@/lib/demandes/requests";
+import { FAMILY_REQUESTS_PATH, familyRequestPath, NEW_REQUEST_PATH, NEW_URGENT_REQUEST_PATH } from "@/lib/demandes/paths";
 import { FAMILY_CHARTER_PATH, FAMILY_SLEEP_CONSULTATION_PATH, PROFILE_PATH } from "@/lib/famille/paths";
 import { familyCommune } from "@/lib/famille/profile";
 import { SEARCH_PATH } from "@/lib/recherche/slugs";
+import { familyAnswers, pendingCounts } from "@/lib/reservations/answers";
+import { familyBookings } from "@/lib/reservations/bookings";
 import { FAMILY_PROFESSIONALS_PATH } from "@/lib/reservations/paths";
 import { siteOrigin } from "@/lib/site-origin";
 
@@ -62,12 +69,35 @@ export default async function EspaceFamillePage() {
   const user = await requireAccess(SPACES.parent);
   scheduleWelcomeIfDue(user, await siteOrigin());
   const now = new Date();
-  const [commune, note, live, completed] = await Promise.all([
+  const [commune, note, live, completed, waiting, requests, bookings] = await Promise.all([
     familyCommune(user.id),
     noteOfUser(user.id),
     liveSubscription(user.id),
     hasCompletedCheckout(user.id),
+    pendingCounts(user.id),
+    familyRequests(user.id, now),
+    familyBookings(user.id),
   ]);
+  // One block per request with a waiting response, naming the professional who answered last.
+  const responses = (
+    await Promise.all(
+      requests
+        .filter((request) => waiting.has(request.id))
+        .map(async (request) => {
+          const answers = await familyAnswers(user.id, request.id);
+          const last = answers.reduce<(typeof answers)[number] | null>(
+            (latest, answer) => (!latest || answer.answeredAt > latest.answeredAt ? answer : latest),
+            null,
+          );
+          return last ? { request, firstName: last.firstName } : null;
+        }),
+    )
+  ).filter((response) => response !== null);
+  // One block per garde she may still rate (14 days, D-117), as « Mes réservations » decides.
+  const given = await ratingsGiven("famille", bookings.map((b) => b.id));
+  const toRate = bookings.filter((b) =>
+    canRate({ ...b.request, status: b.garde.status }, given.has(b.id), now),
+  );
   const running = live && (live.status === "active" || live.status === "impayee") ? live : null;
   const state = running ? subscriptionState(running, now) : null;
   const toFinish = planToFinish(signupChoiceOf(user), completed);
@@ -78,6 +108,41 @@ export default async function EspaceFamillePage() {
 
   return (
     <SpaceShell user={user}>
+      {responses.map(({ request, firstName }) => (
+        <section
+          key={request.id}
+          className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8"
+        >
+          <p className="text-corps text-taupe">
+            {fill(f.reponse, { prenom: firstName, date: formatDate(request.nightDate) })}
+          </p>
+          <Link
+            href={familyRequestPath(request.id)}
+            className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+          >
+            {f.voirReponse}
+          </Link>
+        </section>
+      ))}
+      {toRate.map((booking) => (
+        <section
+          key={booking.id}
+          className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8"
+        >
+          <p className="text-corps text-taupe">
+            {fill(words(avis).demande, {
+              date: formatDate(booking.request.nightDate),
+              prenom: booking.professional.firstName,
+            })}
+          </p>
+          <Link
+            href={familyRatingPath(booking.id)}
+            className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+          >
+            {words(avis).lien}
+          </Link>
+        </section>
+      ))}
       {commune ? null : (
         <section className="flex max-w-2xl flex-col items-start gap-4 rounded-carte bg-blanc px-6 py-6 md:px-8">
           <h2 className="text-h3 font-bold text-taupe">{f.completer.titre}</h2>

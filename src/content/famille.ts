@@ -92,6 +92,10 @@ export const famille = catalogue({
     },
 
     accueil: {
+      /** @relecture Surya — bloc en haut de l'espace : une professionnelle a répondu. */
+      reponse: "{prenom} a répondu à votre demande du {date}.",
+      /** @relecture Surya — lien du bloc vers la demande. */
+      voirReponse: "Voir la réponse",
       completer: {
         /** @relecture Surya — encart sur l'espace famille tant que la commune manque. */
         titre: "Complétez votre profil",
