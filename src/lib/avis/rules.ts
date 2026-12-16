@@ -21,8 +21,6 @@ export const CRITERIA = {
   professionnelle: ["accueil", "communication", "clarteConsignes", "respectCadre"],
 } as const satisfies Record<RatingSide, readonly [string, string, string, string]>;
 
-export type Criterion = (typeof CRITERIA)[RatingSide][number];
-
 /** Whole stars, 1 to 5. */
 export const MIN_SCORE = 1;
 export const MAX_SCORE = 5;

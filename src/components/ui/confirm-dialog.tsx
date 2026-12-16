@@ -102,4 +102,4 @@ function ConfirmDialog({
   )
 }
 
-export { ConfirmDialog, type Tone as ConfirmTone }
+export { ConfirmDialog }
