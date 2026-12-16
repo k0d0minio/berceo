@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState, useEffect, useRef, useState } from "react"
+import { useActionState, useEffect, useMemo, useRef, useState } from "react"
 
 import type { RequestState } from "@/app/(portail)/espace/famille/demandes/actions"
 import { Field, FormMessage, useFocusFirstBlocking } from "@/components/auth/field"
@@ -188,7 +188,7 @@ function RequestForm({
   priority?: { profileId: string; note: string }
 }) {
   const [state, submit, pending] = useActionState(action, {})
-  const e = state.errors ?? {}
+  const e = useMemo(() => state.errors ?? {}, [state.errors])
   const v = state.values ?? defaults
   const bounds = { min: formatDate(dates.min), max: formatDate(dates.max) }
   const seriesBounds = seriesDates
@@ -223,6 +223,7 @@ function RequestForm({
   if (state !== seen) {
     setSeen(state)
     if (state.values) {
+      setRound(round + 1)
       setStart(state.values.heure ?? "")
       setExtra(state.values.heuresSupplementaires || "0")
       setNights(splitNights(state.values.nuits))
@@ -237,9 +238,6 @@ function RequestForm({
       setChildren(state.values.enfants && state.values.enfants.length > 0 ? state.values.enfants : [NEW_CHILD])
     }
   }
-  useEffect(() => {
-    if (state.values) setRound((current) => current + 1)
-  }, [state])
 
   // The view and the focus go to the first field in error, else to the message at the top.
   const form = useRef<HTMLFormElement>(null)
