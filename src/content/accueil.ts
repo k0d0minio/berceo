@@ -101,30 +101,20 @@ export const accueil = catalogue({
     },
 
     pourquoi: {
-      title: "Pourquoi Berceo ?",
-      /**
-       * @relecture Surya — arguments de la hiérarchie de réassurance du guide, sans l'assurance (D-8), avec l'adresse (D-15) et les avis (D-18).
-       */
+      /** @relecture Surya — « Nos engagements » remplace « Pourquoi Berceo ? », en trois cartes (JAM-824). */
+      title: "Nos engagements",
       reasons: [
         {
-          title: "Des profils vérifiés un par un",
-          text: "L'équipe Berceo vérifie chaque dossier à la main. Un profil n'est visible qu'après cette vérification.",
+          title: "Des diplômes contrôlés",
+          text: "Notre équipe vérifie le diplôme ou le certificat d'études de chaque professionnelle avant la publication de son profil.",
         },
         {
           title: "Des professionnelles de santé",
           text: "Formées à reconnaître ce qui ne va pas, à soutenir un allaitement et à réagir en situation d'urgence.",
         },
         {
-          title: "Vous savez qui vient",
-          text: "Photo, prénom, profession, zone et note : chaque profil est transparent.",
-        },
-        {
-          title: "Votre adresse reste privée",
-          text: "Votre commune suffit pour publier une demande. Votre adresse n'est partagée qu'une fois la réservation confirmée.",
-        },
-        {
-          title: "Des avis dans les deux sens",
-          text: "Après chaque garde, la famille et la professionnelle se notent mutuellement avec des étoiles.",
+          title: "Des avis après chaque garde",
+          text: "Famille et professionnelle laissent chacune une note.",
         },
       ],
     },
