@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { MenuIcon, MenuLinesIcon, XIcon } from "@/components/icons"
 
@@ -30,13 +31,59 @@ function Badge({ count, label }: { count: number; label: string }) {
   )
 }
 
+/** Whether a link is the open page: the path equals it or lies under it; a home link only when equal. */
+function isCurrent(pathname: string, href: string, exact: boolean) {
+  return pathname === href || (!exact && pathname.startsWith(`${href}/`))
+}
+
+/** The desktop bar's links, marking the open page (a client piece: the shells stay on the server). */
+function NavLinks({
+  links,
+  home,
+  variant,
+}: {
+  links: readonly MenuLink[]
+  /** The space's own home: matched exactly, like `/`. */
+  home?: string
+  /** The sage band's pills, or the public header's underlined links. */
+  variant: "portal" | "public"
+}) {
+  const pathname = usePathname()
+  return (
+    <>
+      {links.map((link) => {
+        const current = isCurrent(pathname, link.href, link.href === "/" || link.href === home)
+        return (
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              aria-current={current ? "page" : undefined}
+              className={
+                variant === "portal"
+                  ? `flex items-center gap-2 rounded-capsule px-3 py-2 font-display text-nav whitespace-nowrap transition-colors duration-200 ease-out hover:bg-beurre hover:text-taupe${current ? " bg-beurre text-taupe" : ""}`
+                  : `rounded-md font-display text-nav whitespace-nowrap underline-offset-8 hover:underline${current ? " underline" : ""}`
+              }
+            >
+              {link.label}
+              {link.badge && link.badge.count > 0 ? <Badge {...link.badge} /> : null}
+            </Link>
+          </li>
+        )
+      })}
+    </>
+  )
+}
+
 function MobileMenu({
   links,
+  home,
   labels,
   actions = [],
   variant = "blanc",
 }: {
   links: readonly MenuLink[]
+  /** The space's own home: matched exactly, like `/`. */
+  home?: string
   labels: { open: string; close: string; title: string; nav: string }
   /** Capsule buttons under the links (the account entries). */
   actions?: readonly MenuLink[]
@@ -44,6 +91,7 @@ function MobileMenu({
   variant?: "blanc" | "sauge"
 }) {
   const [open, setOpen] = React.useState(false)
+  const pathname = usePathname()
   const badges = links.flatMap((link) => (link.badge && link.badge.count > 0 ? [link.badge] : []))
   const total = badges.reduce((sum, badge) => sum + badge.count, 0)
   const ariaLabel = [labels.open, ...badges.map((badge) => badge.label)].join(", ")
@@ -103,18 +151,22 @@ function MobileMenu({
           </div>
           <nav aria-label={labels.nav}>
             <ul className="flex flex-col gap-1">
-              {links.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center gap-2 rounded-capsule px-4 py-3 font-display text-nav text-taupe transition-colors duration-200 ease-out hover:bg-beurre"
-                  >
-                    {link.label}
-                    {link.badge && link.badge.count > 0 ? <Badge {...link.badge} /> : null}
-                  </Link>
-                </li>
-              ))}
+              {links.map((link) => {
+                const current = isCurrent(pathname, link.href, link.href === "/" || link.href === home)
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={current ? "page" : undefined}
+                      className={`flex items-center gap-2 rounded-capsule px-4 py-3 font-display text-nav text-taupe transition-colors duration-200 ease-out hover:bg-beurre${current ? " bg-beurre" : ""}`}
+                    >
+                      {link.label}
+                      {link.badge && link.badge.count > 0 ? <Badge {...link.badge} /> : null}
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
           </nav>
           {actions.length > 0 ? (
@@ -134,4 +186,4 @@ function MobileMenu({
   )
 }
 
-export { Badge, MobileMenu, type MenuLink }
+export { Badge, MobileMenu, NavLinks, type MenuLink }

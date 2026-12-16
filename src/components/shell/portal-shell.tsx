@@ -2,7 +2,7 @@ import * as React from "react"
 import Link from "next/link"
 
 import { BerceoLogomark, BerceoWordmark } from "@/components/berceo-logo"
-import { Badge, MobileMenu, type MenuLink } from "@/components/shell/mobile-menu"
+import { MobileMenu, NavLinks, type MenuLink } from "@/components/shell/mobile-menu"
 import { FooterSocial } from "@/components/shell/public-footer"
 import { common } from "@/content/common"
 import { portal } from "@/content/portal"
@@ -56,17 +56,7 @@ function PortalShell({
 
           <nav aria-label={t.header.navLabel} className="hidden min-w-0 flex-1 xl:block">
             <ul className="flex flex-wrap items-center justify-end gap-1">
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="flex items-center gap-2 rounded-capsule px-3 py-2 font-display text-nav whitespace-nowrap transition-colors duration-200 ease-out hover:bg-beurre hover:text-taupe"
-                  >
-                    {item.label}
-                    {item.badge && item.badge.count > 0 ? <Badge {...item.badge} /> : null}
-                  </Link>
-                </li>
-              ))}
+              <NavLinks links={nav} home={home} variant="portal" />
             </ul>
           </nav>
 
@@ -76,6 +66,7 @@ function PortalShell({
               <MobileMenu
                 variant="sauge"
                 links={nav}
+                home={home}
                 labels={{
                   open: t.header.openMenu,
                   close: t.header.closeMenu,

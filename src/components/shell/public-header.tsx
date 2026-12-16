@@ -3,7 +3,7 @@ import Link from "next/link"
 import { UserIcon } from "@/components/icons"
 import { HeaderFrame } from "@/components/shell/header-frame"
 import { HeaderLogo } from "@/components/shell/header-logo"
-import { MobileMenu } from "@/components/shell/mobile-menu"
+import { MobileMenu, NavLinks } from "@/components/shell/mobile-menu"
 import { common } from "@/content/common"
 import { words } from "@/content/locale"
 import { SIGN_IN_PATH } from "@/lib/auth/routing"
@@ -40,16 +40,7 @@ function PublicHeader({ fullLogo }: { fullLogo?: boolean } = {}) {
 
         <nav aria-label={t.header.navLabel} className="hidden lg:block">
           <ul className="flex items-center gap-10">
-            {links.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="rounded-md font-display text-nav whitespace-nowrap underline-offset-8 hover:underline"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            <NavLinks links={links} variant="public" />
           </ul>
         </nav>
 
