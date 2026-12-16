@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { FormMessage } from "@/components/auth/field";
 import { RequestCard } from "@/components/demandes/request-card";
@@ -15,6 +15,8 @@ import { withQuery } from "@/lib/auth/routing";
 import { PROFESSIONAL_REQUESTS_PATH, professionalRequestPath } from "@/lib/demandes/paths";
 import { professionalRequest, professionalRequests } from "@/lib/demandes/requests";
 import { conversationsOfRequests } from "@/lib/messagerie/conversations";
+import { professionalBookingOfRequest } from "@/lib/reservations/bookings";
+import { professionalBookingPath } from "@/lib/reservations/paths";
 import { savedRatesOfAnswers } from "@/lib/reservations/answers";
 import { seriesShownRates, shownRates, type Rates } from "@/lib/reservations/rules";
 
@@ -52,7 +54,11 @@ export default async function DemandeProfessionnellePage({
   const query = await searchParams;
   const user = await requireAccess(withQuery(professionalRequestPath(id), query));
   const view = await professionalRequest(user.id, id);
-  if (!view) notFound();
+  if (!view) {
+    const booking = await professionalBookingOfRequest(user.id, id);
+    if (booking) redirect(professionalBookingPath(booking.id));
+    notFound();
+  }
 
   const { request } = view;
   const now = new Date();
