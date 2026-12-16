@@ -45,7 +45,7 @@ describe("the guide's lines, verbatim", () => {
     });
     expect(t.formulaire.aides.heuresSupplementaires).toBe("La garde de nuit standard est de 11 heures.");
     expect(t.formulaire.aides.commune).toBe(
-      "L'adresse exacte sera communiquée uniquement après confirmation de la réservation.",
+      "Votre adresse reste privée. Elle n'est partagée qu'une fois la réservation confirmée.",
     );
   });
 
