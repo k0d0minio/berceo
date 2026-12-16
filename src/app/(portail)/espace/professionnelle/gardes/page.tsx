@@ -4,6 +4,7 @@ import Link from "next/link";
 import { RequestCard } from "@/components/demandes/request-card";
 import { GardeStateMark } from "@/components/gardes/garde-state";
 import { OursonIcon } from "@/components/berceo-icons";
+import { FileStatus } from "@/components/professionnelle/file-status";
 import { SpaceShell } from "@/components/shell/space-shell";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -18,6 +19,7 @@ import { hasNightStarted } from "@/lib/demandes/rules";
 import { gardeState } from "@/lib/gardes/rules";
 import { professionalBookings, type ProfessionalBooking } from "@/lib/reservations/bookings";
 import { PROFESSIONAL_BOOKINGS_PATH, professionalBookingPath } from "@/lib/reservations/paths";
+import { pendingFile } from "@/lib/professionnelle/pending";
 import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(reservations);
@@ -92,6 +94,14 @@ function List({
  */
 export default async function GardesPage() {
   const user = await requireAccess(PROFESSIONAL_BOOKINGS_PATH);
+  const pending = await pendingFile(user.id);
+  if (pending) {
+    return (
+      <SpaceShell user={user} title={t.gardes.titre}>
+        <FileStatus file={pending} />
+      </SpaceShell>
+    );
+  }
   const now = new Date();
   const all = await professionalBookings(user.id);
   const started = (b: ProfessionalBooking) => hasNightStarted(b.request.nightDate, b.request.startTime, now);

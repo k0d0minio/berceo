@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { AvailabilityCalendar } from "@/components/disponibilites/availability-calendar";
 import { ProchainesDisponibilites } from "@/components/disponibilites/prochaines-disponibilites";
+import { FileStatus } from "@/components/professionnelle/file-status";
 import { SpaceShell } from "@/components/shell/space-shell";
 import { disponibilites } from "@/content/disponibilites";
 import { words } from "@/content/locale";
@@ -9,6 +10,8 @@ import { requireAccess } from "@/lib/auth/guard";
 import { markedNights, nextAvailableNights, ownProfile } from "@/lib/disponibilites/nights";
 import { AVAILABILITY_PATH } from "@/lib/disponibilites/paths";
 import { availabilityWindow, calendarMonths } from "@/lib/disponibilites/rules";
+
+import { pendingFile } from "@/lib/professionnelle/pending";
 
 import { saveNightsAction } from "./actions";
 import { KeepWords } from "@/components/ui/keep-words";
@@ -36,9 +39,10 @@ export default async function DisponibilitesPage() {
   const p = t.professionnelle;
 
   if (!profile || profile.status !== "valide") {
+    const pending = await pendingFile(user.id);
     return (
       <SpaceShell user={user} title={p.titre}>
-        <p className="max-w-2xl text-intro text-taupe">{p.nonValide}</p>
+        {pending ? <FileStatus file={pending} /> : null}
       </SpaceShell>
     );
   }

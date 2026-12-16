@@ -25,9 +25,6 @@ export const disponibilites = catalogue({
         indisponible: "Indisponible",
       },
       aide: "Vos disponibilités ne sont pas contractuelles. Vous pouvez les modifier à tout moment et rester libre de refuser une demande même si vous avez indiqué être disponible.",
-      /** @relecture Surya — la page avant la validation du profil (D-21). */
-      nonValide:
-        "Votre calendrier sera accessible dès que votre profil aura été validé par l'équipe Berceo.",
       /** @relecture Surya — légende du calendrier. */
       legende: "Touchez les nuits à modifier, puis choisissez Disponible ou Indisponible.",
       /** @relecture Surya — nom accessible du calendrier. */
