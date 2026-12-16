@@ -1,11 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 
 import { getAuth } from "@/lib/auth/server";
 import { requireAccess } from "@/lib/auth/guard";
 import { SPACES } from "@/lib/auth/routing";
-import { PROFILE_PATH } from "@/lib/famille/paths";
+import { PROFILE_PATH, safeProfileReturn } from "@/lib/famille/paths";
 import { saveFamilyProfile } from "@/lib/famille/profile";
 import {
   readProfileForm,
@@ -65,5 +66,7 @@ export async function saveProfile(_previous: ProfileState, form: FormData): Prom
   }
 
   revalidatePath(SPACES.parent, "layout");
+  const back = safeProfileReturn(form.get("retour"));
+  if (back) redirect(back);
   return { saved: true };
 }

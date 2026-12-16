@@ -18,7 +18,7 @@ import { requireAccess } from "@/lib/auth/guard";
 import { withQuery } from "@/lib/auth/routing";
 import { NEW_REQUEST_PATH, NEW_URGENT_REQUEST_PATH } from "@/lib/demandes/paths";
 import { priorityCandidates } from "@/lib/demandes/requests";
-import { PROFILE_PATH } from "@/lib/famille/paths";
+import { profileReturningTo } from "@/lib/famille/paths";
 import { familyCommune } from "@/lib/famille/profile";
 import { priorityPath, professionalProfilePath } from "@/lib/reservations/paths";
 import { publicProfile } from "@/lib/reservations/profiles";
@@ -65,7 +65,7 @@ export default async function PrioritePage({
       </SpaceShell>
     );
   }
-  if (!(await familyCommune(user.id))) redirect(`${PROFILE_PATH}?completer=1`);
+  if (!(await familyCommune(user.id))) redirect(profileReturningTo({ pour: profile.id }));
 
   const candidates = await priorityCandidates(user.id, profile.id);
   const pour = `pour=${profile.id}`;

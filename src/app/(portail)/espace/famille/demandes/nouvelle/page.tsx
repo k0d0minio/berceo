@@ -14,7 +14,7 @@ import { withQuery } from "@/lib/auth/routing";
 import { localityValue } from "@/lib/communes";
 import { NEW_REQUEST_PATH } from "@/lib/demandes/paths";
 import { dateWindow, seriesWindow } from "@/lib/demandes/rules";
-import { PROFILE_PATH } from "@/lib/famille/paths";
+import { profileReturningTo } from "@/lib/famille/paths";
 import { ownFamilyProfile } from "@/lib/famille/profile";
 import { publicProfile } from "@/lib/reservations/profiles";
 
@@ -61,7 +61,7 @@ export default async function NouvelleDemandePage({
   }
 
   const profile = await ownFamilyProfile(user.id);
-  if (!profile) redirect(`${PROFILE_PATH}?completer=1`);
+  if (!profile) redirect(profileReturningTo(query));
 
   const priority = query.pour ? await publicProfile(query.pour) : null;
   const now = new Date();
