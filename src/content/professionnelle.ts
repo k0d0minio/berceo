@@ -209,6 +209,10 @@ export const professionnelle = catalogue({
         "Votre dossier est bien reçu. Nous le vérifierons dans les 24 heures ouvrables. Vous recevrez un e-mail dès que votre profil sera activé.",
       /** @relecture Surya — lien de l'espace vers le dossier. */
       modifierDossier: "Modifier mon dossier",
+      /** @relecture Surya — bloc en haut de l'espace : sa prochaine garde. */
+      prochaineGarde: "Prochaine garde : {date} à {commune}.",
+      /** @relecture Surya — lien du bloc vers la garde. */
+      voirGarde: "Voir la garde",
       /** Le message du guide à la validation du profil. */
       valide:
         "Votre profil Berceo a été validé. Vous pouvez désormais accéder aux demandes de garde dans votre zone. Bienvenue dans le réseau.",

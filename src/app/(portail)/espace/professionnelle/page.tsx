@@ -7,6 +7,7 @@ import { FormMessage } from "@/components/auth/field";
 import { FeeBlock } from "@/components/frais-inscription/fee-block";
 import { SpaceShell } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
+import { avis } from "@/content/avis";
 import { comptes } from "@/content/comptes";
 import { demandes } from "@/content/demandes";
 import { fill, words } from "@/content/locale";
@@ -15,13 +16,19 @@ import { reservations } from "@/content/reservations";
 import { isHeldStudent } from "@/lib/admin/rules";
 import { requireAccess } from "@/lib/auth/guard";
 import { SPACES, withQuery } from "@/lib/auth/routing";
-import { noteOfUser } from "@/lib/avis/ratings";
+import { professionalRatingPath } from "@/lib/avis/paths";
+import { noteOfUser, ratingsGiven } from "@/lib/avis/ratings";
+import { canRate } from "@/lib/avis/rules";
+import { formatDate } from "@/lib/demandes/format";
+import { hasNightStarted } from "@/lib/demandes/rules";
+import { communeName } from "@/lib/communes";
 import { PROFESSIONAL_REQUESTS_PATH } from "@/lib/demandes/paths";
 import { AVAILABILITY_PATH } from "@/lib/disponibilites/paths";
 import { feeOwedNow } from "@/lib/frais-inscription/fees";
 import { FEE_RETURN_PATH } from "@/lib/frais-inscription/paths";
 import { isSessionId } from "@/lib/paiements/rules";
-import { PROFESSIONAL_BOOKINGS_PATH } from "@/lib/reservations/paths";
+import { professionalBooking, professionalBookings } from "@/lib/reservations/bookings";
+import { PROFESSIONAL_BOOKINGS_PATH, professionalBookingPath } from "@/lib/reservations/paths";
 import { loadFile } from "@/lib/professionnelle/file";
 import { firstIncompleteStep } from "@/lib/professionnelle/rules";
 import { studentsAdmitted } from "@/lib/settings";
@@ -93,6 +100,16 @@ export default async function EspaceProfessionnellePage({
             : t.espaces.professionnelle.enAttente;
   const showReason = (status === "refuse" || status === "complement_demande") && reviewReason;
   const note = status === "valide" ? await noteOfUser(user.id) : null;
+  const now = new Date();
+  const all = status === "valide" ? await professionalBookings(user.id) : [];
+  // The earliest confirmed garde still to come (bookings are read by night).
+  const next =
+    all.find((b) => b.garde.status === "confirmee" && !hasNightStarted(b.request.nightDate, b.request.startTime, now)) ??
+    null;
+  // One block per garde she may still rate (14 days, D-117), as « Mes gardes » decides.
+  const given = await ratingsGiven("professionnelle", all.map((b) => b.id));
+  const toRate = all.filter((b) => canRate({ ...b.request, status: b.garde.status }, given.has(b.id), now));
+  const families = await Promise.all(toRate.map((b) => professionalBooking(user.id, b.id)));
 
   return (
     <SpaceShell user={user}>
@@ -114,6 +131,41 @@ export default async function EspaceProfessionnellePage({
           ) : null}
         </FormMessage>
       ) : null}
+      {next ? (
+        <section className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
+          <p className="text-corps text-taupe">
+            {fill(p.messages.prochaineGarde, {
+              date: formatDate(next.request.nightDate),
+              commune: communeName(next.request.communeIns) ?? next.request.locality,
+            })}
+          </p>
+          <Link
+            href={professionalBookingPath(next.id)}
+            className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+          >
+            {p.messages.voirGarde}
+          </Link>
+        </section>
+      ) : null}
+      {toRate.map((booking, i) => (
+        <section
+          key={booking.id}
+          className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8"
+        >
+          <p className="text-corps text-taupe">
+            {fill(words(avis).demande, {
+              date: formatDate(booking.request.nightDate),
+              prenom: families[i]?.family.firstName ?? "",
+            })}
+          </p>
+          <Link
+            href={professionalRatingPath(booking.id)}
+            className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+          >
+            {words(avis).lien}
+          </Link>
+        </section>
+      ))}
       <p className="max-w-2xl text-intro text-taupe">{line}</p>
       {showReason ? (
         <p className="max-w-2xl text-corps text-taupe">{fill(p.messages.motif, { motif: showReason })}</p>

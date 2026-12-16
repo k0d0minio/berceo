@@ -19,6 +19,9 @@ export const avis = catalogue({
     /** Guide — le bouton de l'e-mail « Demande d'avis post-garde ». */
     lien: "Laisser un avis",
 
+    /** @relecture Surya — bloc en haut de l'espace, des deux côtés : un avis est dû. */
+    demande: "Comment s'est passée la nuit du {date} avec {prenom} ?",
+
     /**
      * @relecture Surya — les critères (D-115), dans l'ordre des quatre notes.
      * La famille note la professionnelle ; la professionnelle note la famille.
