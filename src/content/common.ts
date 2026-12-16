@@ -12,6 +12,9 @@ export const common = catalogue({
   fr: {
     name: "Berceo",
 
+    /** @relecture Surya — le nom accessible de l'indicateur de chargement entre deux pages. */
+    chargement: "Chargement",
+
     /** The vitrine's pages, from the guide's URL map. Built by the vitrine stub. */
     pages: {
       commentCaMarche: { label: "Les étapes", href: "/comment-ca-marche" },

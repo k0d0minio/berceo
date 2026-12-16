@@ -15,6 +15,7 @@ import { requireAccess } from "@/lib/auth/guard";
 import { withQuery } from "@/lib/auth/routing";
 import { isSessionId } from "@/lib/paiements/rules";
 
+import { SubmitButton } from "./submit-button";
 import { openPortalAction, startNightPassAction, startSubscriptionAction } from "./actions";
 
 const t = words(abonnements);
@@ -112,7 +113,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
             <p className="text-corps font-semibold text-taupe">{t.espace.statut[state]}</p>
             <p className="text-corps text-taupe">{t.espace.gererAide}</p>
             <form action={openPortalAction}>
-              <Button type="submit">{t.espace.gerer}</Button>
+              <SubmitButton>{t.espace.gerer}</SubmitButton>
             </form>
             <p className="text-corps text-taupe">{t.espace.factures}</p>
           </section>
@@ -138,7 +139,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
                   <p className="text-corps text-taupe">{t.espace.uneNuit.texte}</p>
                   <p className="text-corps font-semibold text-taupe">{uneNuit.prix}</p>
                   <form action={startNightPassAction} className="mt-auto">
-                    <Button type="submit">{fill(t.espace.choisir, { plan: uneNuit.name })}</Button>
+                    <SubmitButton>{fill(t.espace.choisir, { plan: uneNuit.name })}</SubmitButton>
                   </form>
                 </article>
               </li>
@@ -154,7 +155,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
                     <p className="text-corps font-semibold text-taupe">{prix}</p>
                     {parMois ? <p className="text-corps text-taupe">{parMois}</p> : null}
                     <form action={startSubscriptionAction.bind(null, plan)} className="mt-auto">
-                      <Button type="submit">{fill(t.espace.choisir, { plan: name })}</Button>
+                      <SubmitButton>{fill(t.espace.choisir, { plan: name })}</SubmitButton>
                     </form>
                   </article>
                 </li>
