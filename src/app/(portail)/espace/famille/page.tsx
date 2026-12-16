@@ -140,7 +140,7 @@ export default async function EspaceFamillePage() {
               {fill(a.accueil.finaliserTexte, { plan: planWords(toFinish).name })}
             </p>
             <form action={startSubscriptionAction.bind(null, toFinish)}>
-              <Button type="submit">{a.accueil.finaliser}</Button>
+              <Button type="submit" variant="taupe">{a.accueil.finaliser}</Button>
             </form>
             <Link
               href={SUBSCRIPTION_PATH}
@@ -152,7 +152,7 @@ export default async function EspaceFamillePage() {
         ) : (
           <>
             <p className="text-corps text-taupe">{a.accueil.choisir}</p>
-            <Button asChild>
+            <Button asChild variant="taupe">
               <Link href={SUBSCRIPTION_PATH}>{a.accueil.voir}</Link>
             </Button>
           </>
