@@ -1,3 +1,4 @@
+import { VERIFICATION_COOKIE, VERIFICATION_COOKIE_OPTIONS } from "@/lib/auth/verification-adresse";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /*
@@ -195,6 +196,7 @@ describe("a sign-up retry on an address Neon Auth already has (D-160, D-34)", ()
     expect(m.deleteOrphanIdentity).not.toHaveBeenCalled();
     expect(m.signUpEmail).toHaveBeenCalledTimes(1);
     expect(m.batch).not.toHaveBeenCalled();
+    expect(m.cookieSet).toHaveBeenCalledExactlyOnceWith(VERIFICATION_COOKIE, EMAIL, VERIFICATION_COOKIE_OPTIONS);
   });
 
   it("leaves an identity with no row inside its grace alone and asks to retry in a few minutes (D-172)", async () => {
@@ -245,7 +247,7 @@ describe("a sign-up with an address users already has (JAM-342, D-34)", () => {
     expect(m.orphanByEmail).not.toHaveBeenCalled();
     expect(m.deleteOrphanIdentity).not.toHaveBeenCalled();
     expect(m.batch).not.toHaveBeenCalled();
-    expect(m.cookieSet).not.toHaveBeenCalled();
+    expect(m.cookieSet).toHaveBeenCalledExactlyOnceWith(VERIFICATION_COOKIE, EMAIL, VERIFICATION_COOKIE_OPTIONS);
   });
 
   it("does not answer sooner than the floor of 800 ms", async () => {
@@ -269,6 +271,7 @@ describe("a sign-up with an address users already has (JAM-342, D-34)", () => {
     expect(m.userExistsByEmail).toHaveBeenCalledExactlyOnceWith(EMAIL);
     expect(m.userExistsByEmail.mock.invocationCallOrder[0]).toBeLessThan(m.signUpEmail.mock.invocationCallOrder[0]);
     expect(m.batch).toHaveBeenCalledTimes(1);
+    expect(m.cookieSet).toHaveBeenCalledWith(VERIFICATION_COOKIE, EMAIL, VERIFICATION_COOKIE_OPTIONS);
   });
 
   it("answers « generique » and makes no identity when users cannot be read", async () => {
@@ -295,7 +298,7 @@ describe("a sign-up whose users row breaks the address's unique constraint (JAM-
     expect(await signUpParent()).toEqual({ redirect: "/verification-email" });
     expect(m.deleteOrphanIdentity).toHaveBeenCalledExactlyOnceWith("auth-1");
     expect(m.signUpEmail).toHaveBeenCalledTimes(1);
-    expect(m.cookieSet).not.toHaveBeenCalled();
+    expect(m.cookieSet).toHaveBeenCalledExactlyOnceWith(VERIFICATION_COOKIE, EMAIL, VERIFICATION_COOKIE_OPTIONS);
   });
 
   it("gives the same answer when that delete fails, and logs it", async () => {
