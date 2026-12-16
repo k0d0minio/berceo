@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { NoteDisplay } from "@/components/avis/stars";
@@ -12,6 +13,7 @@ import {
   MobileIcon,
   OursonIcon,
 } from "@/components/berceo-icons";
+import { BlockingCount, Field, FieldError, FormMessage } from "@/components/auth/field";
 import { BerceoLogomark, BerceoWordmark } from "@/components/berceo-logo";
 import { RequestCard } from "@/components/demandes/request-card";
 import {
@@ -22,6 +24,7 @@ import {
   ShieldCheckIcon,
   UserIcon,
 } from "@/components/icons";
+import { GardeStateMark } from "@/components/gardes/garde-state";
 import { TeaserCard } from "@/components/recherche/professional-card";
 import { SignOutDialog } from "@/components/shell/sign-out-dialog";
 import { Button } from "@/components/ui/button";
@@ -34,8 +37,18 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { CardField } from "@/components/ui/card-field";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
+import { Progress } from "@/components/ui/progress";
 import { StripedSection } from "@/components/ui/striped-section";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { TranslucentBlock } from "@/components/ui/translucent-block";
 import { PageHeader } from "@/components/vitrine/page-header";
 import { Photo } from "@/components/vitrine/photo";
@@ -45,8 +58,10 @@ import { accueil } from "@/content/accueil";
 import { common } from "@/content/common";
 import { designSystem } from "@/content/design-system";
 import { fill, words } from "@/content/locale";
+import { isIndexable } from "@/app/site";
 import { photos } from "@/content/photos";
 import { quiSommesNous } from "@/content/qui-sommes-nous";
+import type { GardeState } from "@/lib/gardes/rules";
 import { cn } from "@/lib/utils";
 
 const t = words(designSystem);
@@ -55,6 +70,8 @@ const home = words(accueil);
 const story = words(quiSommesNous);
 const p = words(photos);
 const e = t.ecrans;
+const k = t.composants;
+const gardeStates: GardeState[] = ["a_venir", "en_cours", "terminee", "annulee"];
 
 /* The deck's sample request of slide 25: one night in Bruxelles, a baby of three months. */
 const sampleRequest = {
@@ -165,6 +182,7 @@ function PageHeaderSpecimen() {
 }
 
 export default function DesignSystemPage() {
+  if (isIndexable) notFound();
   return (
     <>
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pt-12 md:px-8 md:pt-20">
@@ -302,6 +320,87 @@ export default function DesignSystemPage() {
         <p className="text-corps">{t.dialog.hint}</p>
         <div>
           <SignOutDialog />
+        </div>
+      </Section>
+
+      <Section title={k.title}>
+        <div className="flex flex-col gap-3">
+          <p className="text-legende">{k.rayons.title}</p>
+          <div className="flex flex-wrap items-center gap-6">
+            {(
+              [
+                [k.rayons.carte, "rounded-carte"],
+                [k.rayons.capsule, "rounded-capsule"],
+                [k.rayons.md, "rounded-md"],
+              ] as const
+            ).map(([label, radius]) => (
+              <p key={radius} className={cn("border border-solid border-taupe bg-blanc px-6 py-4 text-legende", radius)}>
+                {label}
+              </p>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <p className="text-legende">{k.boutons.title}</p>
+          <div className="flex flex-wrap items-center gap-6">
+            <Button variant="rouge">{k.boutons.rouge}</Button>
+            <Button size="icon" aria-label={k.boutons.icone}>
+              <MenuIcon aria-hidden className="size-6" />
+            </Button>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <p className="text-legende">{k.champs.title}</p>
+          <div className="grid max-w-md gap-6">
+            <Field name="exemple-aide" label={k.champs.label} help={k.champs.aide} />
+            <Field name="exemple-erreur" label={k.champs.labelErreur} error={k.champs.erreur} />
+            <FieldError>{k.champs.erreur}</FieldError>
+            <BlockingCount count={1} />
+            <FormMessage>{k.champs.message}</FormMessage>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <p className="text-legende">{k.vide.title}</p>
+          <EmptyState icon={OursonIcon} title={k.vide.titre} text={k.vide.texte}>
+            <Button variant="taupe">{k.vide.bouton}</Button>
+          </EmptyState>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <p className="text-legende">{k.tableau.title}</p>
+          <div className="rounded-carte border border-solid border-perle bg-blanc p-4">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  {k.tableau.colonnes.map((col) => (
+                    <TableHead key={col}>{col}</TableHead>
+                  ))}
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {k.tableau.lignes.map((row) => (
+                  <TableRow key={row[0]}>
+                    {row.map((cell) => (
+                      <TableCell key={cell}>{cell}</TableCell>
+                    ))}
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <p className="text-legende">{k.progression.title}</p>
+          <Progress value={60} aria-label={k.progression.label} className="max-w-md" />
+          <div className="flex flex-wrap gap-3">
+            {gardeStates.map((state) => (
+              <GardeStateMark key={state} state={state} />
+            ))}
+          </div>
         </div>
       </Section>
 

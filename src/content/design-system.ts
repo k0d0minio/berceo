@@ -172,6 +172,71 @@ export const designSystem = catalogue({
       },
     },
 
+    /** Components DESIGN.md names, shown for the next builder. */
+    composants: {
+      /** @relecture Surya — page interne, non indexée. */
+      title: "Rayons, formulaires et états",
+      rayons: {
+        /** @relecture Surya — explication interne. */
+        title: "Les rayons",
+        /** @relecture Surya — explication interne. */
+        carte: "rounded-carte : cartes et blocs",
+        /** @relecture Surya — explication interne. */
+        capsule: "rounded-capsule : boutons et champs",
+        /** @relecture Surya — explication interne. */
+        md: "rounded-md : petits éléments",
+      },
+      boutons: {
+        /** @relecture Surya — explication interne. */
+        title: "Le bouton rouge et le bouton icône",
+        /** @relecture Surya — texte d'exemple. */
+        rouge: "Refuser",
+        /** @relecture Surya — nom accessible du bouton icône. */
+        icone: "Ouvrir le menu",
+      },
+      champs: {
+        /** @relecture Surya — explication interne. */
+        title: "Les champs",
+        /** @relecture Surya — libellé d'exemple. */
+        label: "Votre commune",
+        /** @relecture Surya — aide d'exemple. */
+        aide: "Votre commune ou votre code postal.",
+        /** @relecture Surya — libellé d'exemple. */
+        labelErreur: "Votre code postal",
+        /** @relecture Surya — erreur d'exemple. */
+        erreur: "Ce code postal n'existe pas.",
+        /** @relecture Surya — message de formulaire d'exemple. */
+        message: "Votre demande n'a pas pu être envoyée.",
+      },
+      vide: {
+        /** @relecture Surya — explication interne. */
+        title: "Un état vide",
+        /** @relecture Surya — texte d'exemple. */
+        titre: "Aucune demande pour le moment",
+        /** @relecture Surya — texte d'exemple. */
+        texte: "Vos demandes apparaîtront ici.",
+        /** @relecture Surya — texte d'exemple. */
+        bouton: "Publier une demande",
+      },
+      tableau: {
+        /** @relecture Surya — explication interne. */
+        title: "Un tableau, dans sa carte blanche",
+        /** @relecture Surya — en-têtes d'exemple. */
+        colonnes: ["Nom", "Commune", "Gardes"],
+        /** @relecture Surya — valeurs inventées pour l'exemple. */
+        lignes: [
+          ["Emma", "Bruxelles", "12"],
+          ["Léa", "Ixelles", "7"],
+        ],
+      },
+      progression: {
+        /** @relecture Surya — explication interne. */
+        title: "Une progression et l'état d'une garde",
+        /** @relecture Surya — nom accessible de la barre d'exemple. */
+        label: "Progression de l'exemple",
+      },
+    },
+
     portail: {
       meta: {
         /** @relecture Surya — page interne, non indexée. */
