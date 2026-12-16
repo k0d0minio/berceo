@@ -101,7 +101,7 @@ export const demandes = catalogue({
         /** @relecture Surya — plusieurs réponses possibles (retour 2, JAM-303). */
         alimentation: "Vous pouvez cocher plusieurs réponses.",
         commune:
-          "L'adresse exacte sera communiquée uniquement après confirmation de la réservation.",
+          "Votre adresse reste privée. Elle n'est partagée qu'une fois la réservation confirmée.",
         /** @relecture Surya — la fenêtre d'une demande normale (D-60). */
         date: "Une date entre le {min} et le {max}. Pour ce soir ou demain soir, publiez une demande urgente.",
         /** @relecture Surya — la fenêtre d'une demande urgente (D-60). */
