@@ -62,11 +62,14 @@ export default function AccueilPage() {
             <KeepWords text={t.premier.title} />
           </h1>
           <p className="text-pretty">{t.hero.text}</p>
-          <Button asChild variant="taupe">
-            <Link href={c.pages.inscriptionFamille.href}>
-              {t.premier.bouton}
-            </Link>
-          </Button>
+          <div className="flex flex-col items-center gap-2">
+            <Button asChild variant="taupe">
+              <Link href={c.pages.inscriptionFamille.href}>
+                {t.premier.bouton}
+              </Link>
+            </Button>
+            <p className="text-legende">{c.cta.creerCompteFamilleSuite}</p>
+          </div>
           <ul className="flex flex-wrap justify-center gap-x-8 gap-y-2">
             <li>
               <Link
@@ -164,6 +167,7 @@ export default function AccueilPage() {
               {c.cta.creerCompteFamille}
             </Link>
           </Button>
+          <p className="text-legende">{c.cta.creerCompteFamilleSuite}</p>
         </Card>
       </VitrineSection>
 

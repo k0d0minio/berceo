@@ -70,9 +70,12 @@ export default function QuiSommesNousPage() {
                 {t.boutons.rejoindre}
               </Link>
             </Button>
-            <Button asChild variant="taupe" className="h-auto max-w-full py-3 whitespace-normal">
-              <Link href={c.pages.inscriptionFamille.href}>{t.boutons.trouver}</Link>
-            </Button>
+            <div className="flex max-w-full flex-col items-start gap-2">
+              <Button asChild variant="taupe" className="h-auto max-w-full py-3 whitespace-normal">
+                <Link href={c.pages.inscriptionFamille.href}>{t.boutons.trouver}</Link>
+              </Button>
+              <p className="text-legende">{c.cta.creerCompteFamilleSuite}</p>
+            </div>
             <PiedsIcon aria-hidden className="size-16 text-beurre max-md:hidden" />
           </div>
         </div>

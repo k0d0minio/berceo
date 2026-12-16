@@ -117,6 +117,8 @@ export const common = catalogue({
       trouverProfessionnelle: "Trouver une professionnelle",
       /** The family sign-up buttons: the next step is her account, then the plan (JAM-876). */
       creerCompteFamille: "Créer mon compte famille",
+      /** The small line beside each family sign-up button, what that step holds (JAM-876). */
+      creerCompteFamilleSuite: "Inscription et choix de la formule",
       /** The professional's door, the guide's recommended wording (vitrine). */
       rejoindreReseau: "Rejoindre le réseau",
     },
