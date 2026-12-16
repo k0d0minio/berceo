@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState, useEffect, useMemo, useRef, useState } from "react"
+import { startTransition, useActionState, useEffect, useMemo, useRef, useState } from "react"
 
 import type { RequestState } from "@/app/(portail)/espace/famille/demandes/actions"
 import { Field, FormMessage, useFocusFirstBlocking } from "@/components/auth/field"
@@ -291,6 +291,13 @@ function RequestForm({
     <form
       ref={form}
       action={submit}
+      // Posted by hand: an action given to the form makes React reset it after, and a reset
+      // puts every controlled select back on its first option, past the values kept here.
+      onSubmit={(event) => {
+        event.preventDefault()
+        const data = new FormData(event.currentTarget)
+        startTransition(() => submit(data))
+      }}
       noValidate
       className="flex max-w-2xl flex-col gap-8 rounded-carte bg-blanc px-6 py-8 md:px-10"
     >
