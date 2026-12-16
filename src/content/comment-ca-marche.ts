@@ -38,7 +38,7 @@ export const commentCaMarche = catalogue({
        * @relecture Surya — écriture inclusive du guide.
        */
       intro:
-        "La première plateforme belge à mettre en relation des familles avec des professionnel/les de santé diplômées (et en fin de formation), pour des nuits de repos à domicile, avec autant de compétence que de douceur.",
+        "La première plateforme belge à mettre en relation des familles avec des professionnel/les de santé diplômées, pour des nuits de repos à domicile, avec autant de compétence que de douceur.",
       /** @relecture Surya — titre de section. */
       stepsTitle: "Pour les familles",
       /** @relecture Surya — descriptions des étapes. */
