@@ -523,7 +523,7 @@ function RequestForm({
         aria-describedby={["champ-enfants-aide", e.enfants ? "champ-enfants-erreur" : ""]
           .filter(Boolean)
           .join(" ")}
-            >
+      >
         <legend className={cn(legend, "mb-3")}>{t.formulaire.champs.enfants}</legend>
         <p id="champ-enfants-aide" className={helpText}>
           {t.formulaire.aides.enfants} {t.formulaire.aides.age}
@@ -571,7 +571,7 @@ function RequestForm({
                       aria-label={fill(t.formulaire.enfants.retirerEnfant, { n })}
                       onClick={() => setChildren((current) => current.filter((_, i) => i !== index))}
                       className="col-span-2 min-h-11 w-fit rounded-md px-2 text-corps font-semibold text-taupe underline underline-offset-4 sm:col-span-1"
-                  >
+                    >
                       {t.formulaire.enfants.retirer}
                     </button>
                   ) : null}
@@ -586,7 +586,7 @@ function RequestForm({
             variant="blanc"
             className="self-start"
             onClick={() => setChildren((current) => [...current, NEW_CHILD])}
-                  >
+          >
             {t.formulaire.enfants.ajouter}
           </Button>
         ) : null}
@@ -602,7 +602,7 @@ function RequestForm({
         aria-describedby={["champ-alimentation-aide", e.alimentation ? "champ-alimentation-erreur" : ""]
           .filter(Boolean)
           .join(" ")}
-                  >
+      >
         <legend className={cn(legend, "mb-3")}>{t.formulaire.champs.alimentation}</legend>
         <p id="champ-alimentation-aide" className={helpText}>
           {t.formulaire.aides.alimentation}
@@ -669,7 +669,7 @@ function RequestForm({
         <div
           key={`adresse-${v?.rue ?? ""}-${v?.numero ?? ""}-${v?.boite ?? ""}`}
           className="grid gap-6 md:grid-cols-[1fr_8rem_8rem]"
-                  >
+        >
           <Field
             name="rue"
             label={f.champs.rue}

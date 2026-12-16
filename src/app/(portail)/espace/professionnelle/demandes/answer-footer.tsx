@@ -260,7 +260,7 @@ export function SeriesAnswerFooter({
         <form
           action={answerSeriesAction.bind(null, seriesId, request.id, from)}
           className="flex w-full flex-col items-start gap-4"
-              >
+        >
           <ProposalFields nights={nights ?? [request]} />
           <Button type="submit" variant="sauge">
             {r.disponibleSerie}
