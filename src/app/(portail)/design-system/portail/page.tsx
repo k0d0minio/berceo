@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
+import { isIndexable } from "@/app/site";
 import { StarInput } from "@/components/avis/rating-form";
 import { NoteDisplay } from "@/components/avis/stars";
 import { ProchainesDisponibilites } from "@/components/disponibilites/prochaines-disponibilites";
@@ -38,6 +40,7 @@ export const metadata: Metadata = {
 };
 
 export default function PortalShellPage() {
+  if (isIndexable) notFound();
   return (
     <PortalShell
       nav={t.nav}
