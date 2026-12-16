@@ -8,7 +8,7 @@ import { familyMayNow } from "@/lib/abonnements/subscriptions";
 import { requireAccess } from "@/lib/auth/guard";
 import { siteOrigin } from "@/lib/site-origin";
 import { SPACES } from "@/lib/auth/routing";
-import { PROFILE_PATH } from "@/lib/famille/paths";
+import { profileReturningTo } from "@/lib/famille/paths";
 import { notifyUrgentRequest } from "@/lib/demandes/notify";
 import { FAMILY_REQUESTS_PATH, NEW_REQUEST_PATH, familyRequestPath } from "@/lib/demandes/paths";
 import {
@@ -116,7 +116,9 @@ export async function publishRequestAction(
   }
 
   if (!result.ok) {
-    if (result.reason === "commune") redirect(`${PROFILE_PATH}?completer=1`);
+    if (result.reason === "commune") {
+      redirect(profileReturningTo({ urgente: urgent ? "1" : undefined, pour: priority?.id }));
+    }
     return { errors: { date: "doublon" }, values: input };
   }
 
@@ -158,7 +160,7 @@ async function publishSeriesOf(
   }
 
   if (!result.ok) {
-    if (result.reason === "commune") redirect(`${PROFILE_PATH}?completer=1`);
+    if (result.reason === "commune") redirect(profileReturningTo({ pour: priorityId ?? undefined }));
     return { errors: { nuits: "doublon" }, conflits: result.nights, values: input };
   }
 

@@ -8,7 +8,7 @@ import { famille } from "@/content/famille";
 import { words } from "@/content/locale";
 import { requireAccess } from "@/lib/auth/guard";
 import { withQuery } from "@/lib/auth/routing";
-import { PROFILE_PATH } from "@/lib/famille/paths";
+import { PROFILE_PATH, safeProfileReturn } from "@/lib/famille/paths";
 import { ownFamilyProfile } from "@/lib/famille/profile";
 
 import { saveProfile } from "./actions";
@@ -31,7 +31,7 @@ export const dynamic = "force-dynamic";
 export default async function ProfilFamillePage({
   searchParams,
 }: {
-  searchParams: Promise<{ completer?: string }>;
+  searchParams: Promise<{ completer?: string; retour?: string }>;
 }) {
   const query = await searchParams;
   const user = await requireAccess(withQuery(PROFILE_PATH, query));
@@ -48,6 +48,7 @@ export default async function ProfilFamillePage({
       <p className="max-w-2xl text-intro text-taupe">{t.intro}</p>
       <ProfileForm
         action={saveProfile}
+        retour={safeProfileReturn(query.retour)}
         defaults={{
           prenom: user.firstName,
           nom: user.lastName,

@@ -54,9 +54,11 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 function ProfileForm({
   action,
   defaults,
+  retour,
 }: {
   action: (state: ProfileState, form: FormData) => Promise<ProfileState>
   defaults: ProfileDefaults
+  retour?: string | null
 }) {
   const [state, submit, pending] = useActionState(action, {})
   const e = state.errors ?? {}
@@ -71,6 +73,7 @@ function ProfileForm({
 
   return (
     <form ref={form} action={submit} noValidate className="flex max-w-2xl flex-col gap-10 rounded-carte bg-blanc px-6 py-8 md:px-10">
+      {retour ? <input type="hidden" name="retour" value={retour} /> : null}
       {state.message ? <FormMessage>{c.erreurs[state.message]}</FormMessage> : null}
       {state.saved ? <FormMessage>{t.enregistre}</FormMessage> : null}
 
