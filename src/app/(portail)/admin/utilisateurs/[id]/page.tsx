@@ -6,6 +6,8 @@ import type { ReactNode } from "react";
 import { AccountActions } from "@/components/admin/account-actions";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { BerceoCancelButton } from "@/components/admin/berceo-cancel-button";
+import { DetailRow } from "@/components/admin/detail-row";
+import { DocumentsList } from "@/components/admin/documents-list";
 import { DocumentView } from "@/components/admin/document-view";
 import { JournalTable } from "@/components/admin/journal-table";
 import { ProfileStatusBadge } from "@/components/admin/profile-status-badge";
@@ -45,15 +47,6 @@ const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "long", timeZone: "Eu
 const link = "text-corps font-semibold text-taupe underline underline-offset-4";
 /* A white card of 32 px on the pearl page (JAM-327). */
 const card = "rounded-carte bg-blanc p-6 md:p-8";
-
-function Row({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-      <dt className="shrink-0 font-semibold sm:w-56">{label}</dt>
-      <dd className="min-w-0 break-words">{children}</dd>
-    </div>
-  );
-}
 
 /* A section of the account page. `icon` is one functional icon of Surya's set, where it fits (JAM-327). */
 function Section({ title, icon: Icon, children }: { title: string; icon?: IconComponent; children: ReactNode }) {
@@ -114,17 +107,17 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
     <AdminShell user={user} title={name} current="utilisateurs">
       <Section title={t.sections.identite}>
         <dl className={`${card} flex flex-col gap-3 text-corps text-taupe`}>
-          <Row label={t.champs.role}>{u.roles[account.role]}</Row>
-          <Row label={t.champs.email}>{account.deletedAt ? t.nonRenseigne : account.email}</Row>
-          <Row label={t.champs.telephone}>{account.phone ?? t.nonRenseigne}</Row>
-          <Row label={t.champs.inscription}>{date.format(account.createdAt)}</Row>
-          <Row label={t.champs.etat}>{state}</Row>
+          <DetailRow label={t.champs.role}>{u.roles[account.role]}</DetailRow>
+          <DetailRow label={t.champs.email}>{account.deletedAt ? t.nonRenseigne : account.email}</DetailRow>
+          <DetailRow label={t.champs.telephone}>{account.phone ?? t.nonRenseigne}</DetailRow>
+          <DetailRow label={t.champs.inscription}>{date.format(account.createdAt)}</DetailRow>
+          <DetailRow label={t.champs.etat}>{state}</DetailRow>
           {account.role === "parent" ? (
-            <Row label={t.champs.commune}>{view.commune ?? t.nonRenseigne}</Row>
+            <DetailRow label={t.champs.commune}>{view.commune ?? t.nonRenseigne}</DetailRow>
           ) : null}
           {family ? (
             <>
-              <Row label={t.champs.adresse}>
+              <DetailRow label={t.champs.adresse}>
                 {family.street || family.houseNumber ? (
                   <>
                     {[family.street, family.houseNumber].filter(Boolean).join(" ")}
@@ -134,57 +127,57 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
                 ) : (
                   t.nonRenseigne
                 )}
-              </Row>
-              <Row label={t.champs.contexte}>
+              </DetailRow>
+              <DetailRow label={t.champs.contexte}>
                 <span className="whitespace-pre-line">{family.context ?? t.nonRenseigne}</span>
-              </Row>
+              </DetailRow>
             </>
           ) : null}
           {account.role === "parent" ? (
             <>
-              <Row label={t.champs.abonnement}>
+              <DetailRow label={t.champs.abonnement}>
                 {subscription ? planWords(subscription.plan).name : t.sansAbonnement}
-              </Row>
+              </DetailRow>
               {subscription ? (
-                <Row label={t.champs.etatAbonnement}>{a.abonnements.etats[subscription.state]}</Row>
+                <DetailRow label={t.champs.etatAbonnement}>{a.abonnements.etats[subscription.state]}</DetailRow>
               ) : null}
             </>
           ) : null}
           {view.professional ? (
             <>
-              <Row label={t.champs.dossier}>
+              <DetailRow label={t.champs.dossier}>
                 <Link href={adminFilePath(view.professional.profileId)} className={link}>
                   <ProfileStatusBadge status={view.professional.status} />
                 </Link>
-              </Row>
-              <Row label={a.fraisInscription.champ}>{fee ? <FeeState state={fee} /> : null}</Row>
-              <Row label={t.champs.profession}>
+              </DetailRow>
+              <DetailRow label={a.fraisInscription.champ}>{fee ? <FeeState state={fee} /> : null}</DetailRow>
+              <DetailRow label={t.champs.profession}>
                 {view.professional.profession ? p.professions[view.professional.profession] : t.nonRenseigne}
-              </Row>
-              <Row label={t.champs.communes}>
+              </DetailRow>
+              <DetailRow label={t.champs.communes}>
                 {view.professional.communes.length > 0 ? view.professional.communes.join(", ") : t.aucune}
-              </Row>
-              <Row label={t.champs.rayon}>
+              </DetailRow>
+              <DetailRow label={t.champs.rayon}>
                 {p.rayons[
                   zoneChoice({
                     radiusKm: view.professional.zoneRadiusKm,
                     wholeBelgium: view.professional.zoneWholeBelgium,
                   })
                 ]}
-              </Row>
-              <Row label={t.champs.tarif}>
+              </DetailRow>
+              <DetailRow label={t.champs.tarif}>
                 {view.professional.nightRateEur === null
                   ? t.nonRenseigne
                   : fill(a.dossier.tarif, { montant: String(view.professional.nightRateEur) })}
-              </Row>
-              <Row label={t.champs.note}>
+              </DetailRow>
+              <DetailRow label={t.champs.note}>
                 {view.professional.note.note === null
                   ? t.sansNote
                   : fill(t.note, {
                       note: view.professional.note.note.toLocaleString("fr-BE", { maximumFractionDigits: 1 }),
                       n: String(view.professional.note.gardes),
                     })}
-              </Row>
+              </DetailRow>
             </>
           ) : null}
         </dl>
@@ -194,21 +187,21 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
         <>
           <Section title={a.dossier.sections.profil}>
             <dl className={`${card} flex flex-col gap-3 text-corps text-taupe`}>
-              <Row label={a.dossier.champs.formations}>
+              <DetailRow label={a.dossier.champs.formations}>
                 <span className="whitespace-pre-line">{file.profile.formationsComplementaires ?? t.nonRenseigne}</span>
-              </Row>
-              <Row label={a.dossier.champs.tarifHeure}>
+              </DetailRow>
+              <DetailRow label={a.dossier.champs.tarifHeure}>
                 {file.profile.extraHourRateEur === null
                   ? t.nonRenseigne
                   : fill(a.dossier.tarifHeure, { montant: String(file.profile.extraHourRateEur) })}
-              </Row>
-              <Row label={a.dossier.champs.bio}>
+              </DetailRow>
+              <DetailRow label={a.dossier.champs.bio}>
                 <span className="whitespace-pre-line">{file.profile.bio ?? t.nonRenseigne}</span>
-              </Row>
+              </DetailRow>
               {file.profile.profession && REQUIREMENTS[file.profile.profession].inami ? (
-                <Row label={a.dossier.champs.inami}>{file.profile.inamiNumber ?? a.dossier.inamiNonRenseigne}</Row>
+                <DetailRow label={a.dossier.champs.inami}>{file.profile.inamiNumber ?? a.dossier.inamiNonRenseigne}</DetailRow>
               ) : null}
-              {photo ? null : <Row label={a.dossier.champs.photo}>{t.nonRenseigne}</Row>}
+              {photo ? null : <DetailRow label={a.dossier.champs.photo}>{t.nonRenseigne}</DetailRow>}
             </dl>
             {photo ? (
               <div className="max-w-sm">
@@ -223,21 +216,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
           </Section>
 
           <Section title={a.dossier.sections.justificatifs} icon={DocumentIcon}>
-            {qualifications.length === 0 ? (
-              <EmptyState icon={DocumentIcon} text={a.dossier.aucunDocument} />
-            ) : (
-              <div className="grid gap-6 lg:grid-cols-2">
-                {qualifications.map((doc) => (
-                  <DocumentView
-                    key={doc.id}
-                    id={doc.id}
-                    fileName={doc.fileName}
-                    contentType={doc.contentType}
-                    label={a.file.documents[doc.kind]}
-                  />
-                ))}
-              </div>
-            )}
+            <DocumentsList qualifications={qualifications} />
             {/* The decisions stay on the verification file (JAM-649, out of scope). */}
             <Link href={adminFilePath(file.profile.id)} className={`${link} self-start`}>
               {t.liens.dossier}
