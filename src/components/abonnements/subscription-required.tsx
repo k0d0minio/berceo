@@ -4,6 +4,9 @@ import { abonnements } from "@/content/abonnements"
 import { words } from "@/content/locale"
 import { SUBSCRIPTION_PATH } from "@/lib/abonnements/paths"
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { startNightPassAction, startSubscriptionAction } from "@/app/(portail)/espace/famille/abonnement/actions"
+import { NIGHT_PASS_CHOICE, type SignupChoice } from "@/lib/abonnements/rules"
 
 /*
  * The one line that takes the place of an action a family without a
@@ -13,7 +16,36 @@ import { cn } from "@/lib/utils"
 
 const t = words(abonnements).requis
 
-function SubscriptionRequired({ className }: { className?: string }) {
+/*
+ * The two « Publier » pages (JAM-871) are themselves the action: they say what
+ * a paid plan opens and offer one button. `toFinish` is the plan she chose and
+ * did not pay (`planToFinish`), else the button leads to the plans.
+ */
+type PublishPlan = { toFinish: SignupChoice | null }
+
+function SubscriptionRequired({ className, publier }: { className?: string; publier?: PublishPlan }) {
+  if (publier) {
+    const { toFinish } = publier
+    const a = words(abonnements).accueil
+    return (
+      <div className={cn("flex max-w-2xl flex-col items-start gap-4", className)}>
+        <p className="text-corps text-taupe">{t.ouvre}</p>
+        {toFinish === NIGHT_PASS_CHOICE ? (
+          <form action={startNightPassAction}>
+            <Button type="submit">{a.finaliserNuit}</Button>
+          </form>
+        ) : toFinish ? (
+          <form action={startSubscriptionAction.bind(null, toFinish)}>
+            <Button type="submit">{a.finaliser}</Button>
+          </form>
+        ) : (
+          <Button asChild>
+            <Link href={SUBSCRIPTION_PATH}>{a.voir}</Link>
+          </Button>
+        )}
+      </div>
+    )
+  }
   return (
     <p className={cn("max-w-2xl text-corps text-taupe", className)}>
       {t.texte}{" "}

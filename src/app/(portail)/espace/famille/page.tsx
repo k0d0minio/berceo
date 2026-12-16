@@ -73,6 +73,8 @@ export default async function EspaceFamillePage() {
   const toFinish = planToFinish(signupChoiceOf(user), completed);
   // An open one-night pass (JAM-304) takes the place of the call to choose a plan.
   const pass = running ? null : await familyNightPass(user.id, now);
+  // Without a running plan or an open pass, « Publier » asks for a paid plan (JAM-871).
+  const needsPlan = !running && !pass;
 
   return (
     <SpaceShell user={user}>
@@ -80,7 +82,7 @@ export default async function EspaceFamillePage() {
         <section className="flex max-w-2xl flex-col items-start gap-4 rounded-carte bg-blanc px-6 py-6 md:px-8">
           <h2 className="text-h3 font-bold text-taupe">{f.completer.titre}</h2>
           <p className="text-corps text-taupe">{f.completer.texte}</p>
-          <Button asChild>
+          <Button asChild variant="raye">
             <Link href={PROFILE_PATH}>{f.completer.lien}</Link>
           </Button>
         </section>
@@ -158,12 +160,18 @@ export default async function EspaceFamillePage() {
       </section>
       <p className="max-w-2xl text-intro text-taupe">{d.famille.accueil}</p>
       <div className="flex flex-wrap gap-3">
-        <Button asChild>
-          <Link href={NEW_REQUEST_PATH}>{d.boutons.publier}</Link>
-        </Button>
-        <Button asChild variant="raye">
-          <Link href={NEW_URGENT_REQUEST_PATH}>{d.boutons.publierUrgente}</Link>
-        </Button>
+        <div className="flex flex-col items-start gap-1">
+          <Button asChild variant={needsPlan ? "raye" : undefined}>
+            <Link href={NEW_REQUEST_PATH}>{d.boutons.publier}</Link>
+          </Button>
+          {needsPlan ? <span className="text-corps text-taupe">{a.requis.mention}</span> : null}
+        </div>
+        <div className="flex flex-col items-start gap-1">
+          <Button asChild variant="raye">
+            <Link href={NEW_URGENT_REQUEST_PATH}>{d.boutons.publierUrgente}</Link>
+          </Button>
+          {needsPlan ? <span className="text-corps text-taupe">{a.requis.mention}</span> : null}
+        </div>
       </div>
       <Link
         href={SEARCH_PATH}
