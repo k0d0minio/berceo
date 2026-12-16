@@ -11,15 +11,43 @@ import { cn } from "@/lib/utils"
  * rows part on a pearl line, and no vertical rule.
  */
 function Table({ className, ...props }: React.ComponentProps<"table">) {
+  const scroller = React.useRef<HTMLDivElement>(null)
+  const [more, setMore] = React.useState(false)
+
+  React.useEffect(() => {
+    const el = scroller.current
+    if (!el) return
+    const update = () =>
+      setMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 1)
+    update()
+    el.addEventListener("scroll", update, { passive: true })
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    if (el.firstElementChild) observer.observe(el.firstElementChild)
+    return () => {
+      el.removeEventListener("scroll", update)
+      observer.disconnect()
+    }
+  }, [])
+
   return (
-    <div
-      data-slot="table-container"
-      className="relative w-full overflow-x-auto"
-    >
-      <table
-        data-slot="table"
-        className={cn("w-full caption-bottom text-sm", className)}
-        {...props}
+    <div className="relative w-full">
+      <div
+        ref={scroller}
+        data-slot="table-container"
+        className="relative w-full overflow-x-auto"
+      >
+        <table
+          data-slot="table"
+          className={cn("w-full caption-bottom text-sm", className)}
+          {...props}
+        />
+      </div>
+      <div
+        aria-hidden="true"
+        data-slot="table-scroll-sign"
+        data-visible={more}
+        className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-taupe/25 to-transparent opacity-0 transition-opacity data-[visible=true]:opacity-100"
       />
     </div>
   )

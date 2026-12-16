@@ -16,7 +16,20 @@ function CommunesTable({ rows }: { rows: CommuneRow[] }) {
   const t = words(admin).communes
 
   return (
-    <div className="rounded-carte bg-blanc p-4 md:p-6">
+    <>
+      <ul className="flex flex-col gap-3 sm:hidden">
+        {rows.map((row) => (
+          <li key={row.ins} className="flex flex-col gap-2 rounded-carte bg-blanc p-4 text-corps text-taupe">
+            <p className="font-semibold">{row.name}</p>
+            <p>{row.postcodes.join(", ")}</p>
+            <p>{row.professionals}</p>
+            <CommuneShare commune={row.name} url={row.shareUrl}>
+              <CommuneQr commune={row.name} slug={row.slug} />
+            </CommuneShare>
+          </li>
+        ))}
+      </ul>
+    <div className="hidden rounded-carte bg-blanc p-4 sm:block md:p-6">
       <Table className="text-corps text-taupe">
         <TableHeader>
           <TableRow>
@@ -42,6 +55,7 @@ function CommunesTable({ rows }: { rows: CommuneRow[] }) {
         </TableBody>
       </Table>
     </div>
+    </>
   )
 }
 

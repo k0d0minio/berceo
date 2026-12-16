@@ -40,13 +40,13 @@ function RatingsTable({ rows }: { rows: AdminRating[] }) {
             return (
               <TableRow key={row.id}>
                 <TableCell>{moment.format(row.createdAt)}</TableCell>
-                <TableCell>
+                <TableCell className="whitespace-normal">
                   {fill(t.nuit, { date: formatDate(row.nightDate), commune: cardTitle(row.communeIns, row.locality) })}
                 </TableCell>
-                <TableCell>
+                <TableCell className="whitespace-normal">
                   {fill(t.personne, { nom: `${row.rater.firstName} ${row.rater.lastName}`, role: t.roles[row.raterSide] })}
                 </TableCell>
-                <TableCell>
+                <TableCell className="whitespace-normal">
                   {fill(t.personne, { nom: `${row.rated.firstName} ${row.rated.lastName}`, role: t.roles[otherSide(row.raterSide)] })}
                 </TableCell>
                 <TableCell>
