@@ -182,6 +182,7 @@ function NightPicker({
         aria-labelledby={labelId}
         aria-describedby={describedBy}
         aria-invalid={invalid ? true : undefined}
+        tabIndex={-1}
         className="flex flex-col gap-px sm:gap-1"
       >
         <div aria-hidden="true" className="grid grid-cols-7 gap-px pb-1 text-center text-corps text-taupe sm:gap-1">

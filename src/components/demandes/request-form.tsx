@@ -1,9 +1,9 @@
 "use client"
 
-import { useActionState, useState } from "react"
+import { startTransition, useActionState, useEffect, useMemo, useRef, useState } from "react"
 
 import type { RequestState } from "@/app/(portail)/espace/famille/demandes/actions"
-import { Field, FormMessage } from "@/components/auth/field"
+import { Field, FormMessage, useFocusFirstBlocking } from "@/components/auth/field"
 import { NightPicker } from "@/components/demandes/night-picker"
 import { CommuneCombobox } from "@/components/famille/commune-combobox"
 import { Button } from "@/components/ui/button"
@@ -188,7 +188,7 @@ function RequestForm({
   priority?: { profileId: string; note: string }
 }) {
   const [state, submit, pending] = useActionState(action, {})
-  const e = state.errors ?? {}
+  const e = useMemo(() => state.errors ?? {}, [state.errors])
   const v = state.values ?? defaults
   const bounds = { min: formatDate(dates.min), max: formatDate(dates.max) }
   const seriesBounds = seriesDates
@@ -215,6 +215,37 @@ function RequestForm({
   const [children, setChildren] = useState<ChildInput[]>(() =>
     v?.enfants && v.enfants.length > 0 ? v.enfants : [NEW_CHILD]
   )
+
+  // A refusal brings the server's values back: the state held here follows them, and the
+  // selects, which the browser resets after a submit, are mounted again once it has.
+  const [seen, setSeen] = useState(state)
+  const [round, setRound] = useState(0)
+  if (state !== seen) {
+    setSeen(state)
+    if (state.values) {
+      setRound(round + 1)
+      setStart(state.values.heure ?? "")
+      setExtra(state.values.heuresSupplementaires || "0")
+      setNights(splitNights(state.values.nuits))
+      setHours(
+        Object.fromEntries(
+          (state.values.horaires ?? []).map((night) => [
+            night.date,
+            { heure: night.heure, extra: night.heuresSupplementaires || "0" },
+          ])
+        )
+      )
+      setChildren(state.values.enfants && state.values.enfants.length > 0 ? state.values.enfants : [NEW_CHILD])
+    }
+  }
+
+  // The view and the focus go to the first field in error, else to the message at the top.
+  const form = useRef<HTMLFormElement>(null)
+  useFocusFirstBlocking(form, state, Object.keys(e).length)
+  const message = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (state.message && Object.keys(e).length === 0) message.current?.scrollIntoView({ block: "center" })
+  }, [state, e])
 
   function setNightHours(date: string, change: Partial<NightHours>) {
     setHours((current) => ({ ...current, [date]: { ...(current[date] ?? NO_HOURS), ...change } }))
@@ -258,14 +289,24 @@ function RequestForm({
   return (
     // A white card on the pearl page (JAM-327): its pages put it straight on the page.
     <form
+      ref={form}
       action={submit}
+      // Posted by hand: an action given to the form makes React reset it after, and a reset
+      // puts every controlled select back on its first option, past the values kept here.
+      onSubmit={(event) => {
+        event.preventDefault()
+        const data = new FormData(event.currentTarget)
+        startTransition(() => submit(data))
+      }}
       noValidate
       className="flex max-w-2xl flex-col gap-8 rounded-carte bg-blanc px-6 py-8 md:px-10"
     >
       {state.message ? (
-        <FormMessage>
-          {state.message === "generique" ? c.erreurs.generique : t.erreurs.nonModifiable}
-        </FormMessage>
+        <div ref={message}>
+          <FormMessage>
+            {state.message === "generique" ? c.erreurs.generique : t.erreurs.nonModifiable}
+          </FormMessage>
+        </div>
       ) : null}
       {mode === "urgente" ? <input type="hidden" name="urgente" value="1" /> : null}
       {id ? <input type="hidden" name="id" value={id} /> : null}
@@ -382,6 +423,7 @@ function RequestForm({
                         {t.formulaire.champs.heure}
                       </label>
                       <select
+                        key={round}
                         id={`champ-${nightStartField(date)}`}
                         name={nightStartField(date)}
                         value={night.heure}
@@ -398,6 +440,7 @@ function RequestForm({
                         {t.formulaire.champs.heuresSupplementaires}
                       </label>
                       <select
+                        key={round}
                         id={`champ-${nightExtraField(date)}`}
                         name={nightExtraField(date)}
                         value={night.extra}
@@ -426,6 +469,7 @@ function RequestForm({
               {t.formulaire.champs.heure}
             </label>
             <select
+              key={round}
               id="champ-heure"
               name="heure"
               value={start}
@@ -449,6 +493,7 @@ function RequestForm({
               {t.formulaire.champs.heuresSupplementaires}
             </label>
             <select
+              key={round}
               id="champ-heures-supplementaires"
               name="heuresSupplementaires"
               value={extra}
@@ -511,6 +556,7 @@ function RequestForm({
                     required
                   />
                   <select
+                    key={round}
                     name="ageUnite"
                     aria-label={`${name}, ${t.formulaire.champs.ageUnite}`}
                     aria-invalid={invalid ? true : undefined}
