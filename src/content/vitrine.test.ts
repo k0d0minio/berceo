@@ -113,7 +113,7 @@ describe("the vitrine's catalogue", () => {
     expect(
       amounts.filter(
         ([, amount]) =>
-          !["24,90", "59,90", "94,90", "159,90", "14,75", "130"].includes(amount),
+          !["24,90", "59,90", "94,90", "159,90", "14,75", "130", "14,90"].includes(amount),
       ),
     ).toEqual([]);
   });

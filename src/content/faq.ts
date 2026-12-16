@@ -119,6 +119,11 @@ export const faq = catalogue({
               "Oui. Berceo ne vous emploie pas : la plateforme vous met en relation avec des familles. Vous fixez votre tarif, vous choisissez vos zones et les gardes que vous acceptez.",
           },
           {
+            question: "Y a-t-il des frais pour les professionnelles ?",
+            answer:
+              "Oui, des frais d'inscription uniques de 14,90 € sont demandés après la validation de votre profil. Ils vous ouvrent l'accès aux demandes de garde.",
+          },
+          {
             question: "Comment suis-je rémunérée ?",
             answer:
               "La famille vous rémunère directement, après la garde. Berceo ne prélève rien sur votre tarif de nuit.",

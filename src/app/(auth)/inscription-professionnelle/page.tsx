@@ -30,7 +30,7 @@ export default async function InscriptionProfessionnellePage() {
     <AuthPage
       eyebrow={t.inscription.professionnelle.etape}
       title={t.inscription.professionnelle.title}
-      intro={[t.inscription.professionnelle.message, t.inscription.professionnelle.accroche, ...note]}
+      intro={[t.inscription.professionnelle.message, t.inscription.professionnelle.accroche, t.inscription.professionnelle.frais, ...note]}
     >
       <SignUpForm action={signUp.bind(null, "professionnel", null)} />
     </AuthPage>

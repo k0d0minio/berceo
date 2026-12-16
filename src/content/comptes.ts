@@ -107,6 +107,9 @@ export const comptes = catalogue({
         /** @relecture Surya — accroche de l'inscription professionnelle. */
         accroche:
           "Rejoignez les professionnelles de santé qui veillent sur les nuits des jeunes familles. Vous compléterez votre profil juste après.",
+        /** @relecture Surya — les frais d'inscription, dits avant la création du compte. */
+        frais:
+          "Après la validation de votre profil, des frais d'inscription uniques de 14,90 € vous ouvrent les demandes.",
         /** @relecture Alix — note pendant que les familles sont fermées (`families-open` off, JAM-709). */
         famillesBientot:
           "Les familles rejoindront Berceo très bientôt. Créez dès maintenant votre compte et complétez votre profil.",
