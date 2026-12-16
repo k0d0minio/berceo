@@ -72,30 +72,30 @@ export const accueil = catalogue({
 
     /** The translucent card on a photograph: the deck's slide 20, word for word. */
     dormir: {
-      title: "Dormir pour prendre soin de son bébé",
-      text: "Les premières nuits avec un nourrisson sont intenses. Berceo est là pour veiller sur votre bébé pendant que vous vous reposez, grâce à des professionnelles de santé diplômées.",
+      title: "Des nuits douces pour toute la famille.",
+      text: "Les premières nuits avec un nourrisson sont intenses. Berceo est là pour vous permettre de souffler.",
     },
 
     etapes: {
-      title: "Comment ça marche",
+      title: "Votre garde de nuit en trois étapes",
       /** @relecture Surya — descriptions des étapes rédigées d'après le guide. */
       steps: [
         {
           title: "Publiez votre demande",
-          text: "Indiquez la date, l'heure de début et votre commune. Votre adresse reste privée.",
+          text: "Indiquez la date, l'heure de début et votre commune.",
         },
         {
           title: "Choisissez votre professionnelle",
-          text: "Les professionnelles disponibles dans votre zone vous répondent. Vous consultez leur profil et vous choisissez.",
+          text: "Elles vous répondent depuis votre zone. Vous lisez leurs profils à votre rythme.",
         },
         {
-          title: "Reposez-vous",
+          title: "Reposez-vous enfin",
           text: "Votre professionnelle veille sur votre bébé pendant onze heures. Votre bébé est entre de bonnes mains.",
         },
       ],
       /** @relecture Surya — liens internes vers les pages principales. */
       liens: {
-        commentCaMarche: "Découvrir comment fonctionne Berceo",
+        commentCaMarche: "Voir toutes les étapes",
         tarifs: "Consulter les tarifs",
       },
     },
@@ -131,9 +131,9 @@ export const accueil = catalogue({
 
     professionnelles: {
       /** @relecture Surya — bloc d'appel aux professionnelles, rédigé d'après les messages prioritaires du guide. */
-      title: "Vous êtes professionnelle de santé ?",
+      title: "Professionnelles de santé, votre expertise a sa place chez Berceo",
       /** @relecture Surya — idem. */
-      text: "Sage-femme, infirmière en néonatologie ou puéricultrice, proposez des gardes de nuit à domicile, à votre rythme. Vous choisissez vos disponibilités, vos zones et les gardes que vous acceptez. Berceo ne vous emploie pas : la plateforme vous met en relation avec des familles.",
+      text: "Sage-femme, infirmière en néonatologie ou puéricultrice, proposez des gardes de nuit à domicile. Vous choisissez vos disponibilités, vos zones et vos gardes. Vous restez indépendante : Berceo vous met en relation avec des familles.",
     },
   },
 });
