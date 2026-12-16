@@ -161,7 +161,7 @@ export default function AccueilPage() {
         <Card tone="taupe" className="items-start gap-5 px-6 md:px-16 md:py-12">
           <Button asChild variant="taupe">
             <Link href={c.pages.inscriptionFamille.href}>
-              {c.cta.trouverProfessionnelle}
+              {c.cta.creerCompteFamille}
             </Link>
           </Button>
         </Card>

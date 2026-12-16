@@ -56,7 +56,7 @@ export const accueil = catalogue({
     premier: {
       title: "Dormez. Votre bébé est entre de bonnes mains.",
       text: "Publiez votre demande de garde de nuit. Les professionnelles de santé diplômées disponibles dans votre zone vous répondent. Vous choisissez celle qui veillera sur votre bébé.",
-      bouton: "Je cherche une garde de nuit",
+      bouton: "Créer mon compte famille",
     },
 
     /**
@@ -67,7 +67,7 @@ export const accueil = catalogue({
     moonies: {
       title: "Les moonies",
       text: "Les moonies sont les professionnelles qui assurent les gardes de nuit au sein de Berceo. Sages-femmes, infirmières en néonatologie et puéricultrices, elles sont toutes diplômées et vérifiées lors de leur inscription avant d'être validées. Elles mettent leurs compétences et leur expérience au service des familles pour prendre soin de leur bébé durant la nuit, dans un cadre rassurant et bienveillant.",
-      bouton: "Découvrir leur profil",
+      bouton: "Découvrir comment ça marche",
     },
 
     /** The translucent card on a photograph: the deck's slide 20, word for word. */

@@ -29,7 +29,7 @@ const c = words(common);
 export const sides = {
   familles: {
     href: c.pages.commentCaMarche.href,
-    cta: { label: c.cta.trouverProfessionnelle, href: c.pages.inscriptionFamille.href },
+    cta: { label: c.cta.creerCompteFamille, href: c.pages.inscriptionFamille.href },
   },
   professionnelles: {
     href: c.pages.commentCaMarcheProfessionnelles.href,

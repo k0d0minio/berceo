@@ -98,7 +98,7 @@ export default function TarifsPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
           <Button asChild variant="blanc" className="self-start">
             <Link href={c.pages.inscriptionFamille.href}>
-              {c.cta.trouverProfessionnelle}
+              {c.cta.creerCompteFamille}
             </Link>
           </Button>
           <Link

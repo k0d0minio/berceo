@@ -29,7 +29,7 @@ export const quiSommesNous = catalogue({
      */
     boutons: {
       rejoindre: "Rejoindre le réseau de professionnelles",
-      trouver: "Trouver une moonie",
+      trouver: "Créer mon compte famille",
     },
     sections: [
       {
