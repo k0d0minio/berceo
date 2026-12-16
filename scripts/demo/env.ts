@@ -8,7 +8,7 @@
  */
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 
-import { config, parse } from "dotenv";
+import { config } from "dotenv";
 
 export const LOCAL_ENV_FILE = ".env.local";
 export const BACKUP_ENV_FILE = ".env.local.before-demo";
@@ -49,11 +49,6 @@ export function loadLocalEnv(): boolean {
   for (const key of DEMO_KEYS) delete process.env[key];
   config({ path: LOCAL_ENV_FILE, override: true, quiet: true });
   return true;
-}
-
-/** The values of `.env.local`, without loading them. */
-export function readLocalEnv(): Record<string, string> {
-  return existsSync(LOCAL_ENV_FILE) ? parse(readFileSync(LOCAL_ENV_FILE)) : {};
 }
 
 export function fail(message: string): never {

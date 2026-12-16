@@ -181,8 +181,6 @@ export function reminderNight(now: Date): string {
   return addDays(brusselsNow(now).date, 1);
 }
 
-export type Cancellation = { by: CancellationAuthor; kind: CancellationKind };
-
 /** What a garde page reads to decide whether the viewer may contest an absence. */
 export type ContestFacts = {
   status: BookingStatus;

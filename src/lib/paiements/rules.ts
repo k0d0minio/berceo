@@ -1,4 +1,4 @@
-import type { PaymentStatus, RefundReason } from "@/db/schema";
+import type { PaymentStatus } from "@/db/schema";
 
 /**
  * The service fee's rules that need neither the database nor Stripe. The
@@ -80,14 +80,6 @@ export function refundSync(
   }
   return payment.status === "payee" && !refund.fromApp ? { kind: "dashboard" } : { kind: "rien" };
 }
-
-/** Why a fee was refunded, in the order the admin page names them. */
-export const REFUND_REASONS = [
-  "annulation_professionnelle",
-  "reservation_impossible",
-  "berceo",
-  "stripe",
-] as const satisfies readonly RefundReason[];
 
 /** The admin list's page size, like the journal's. */
 export const PAYMENTS_PAGE_SIZE = 50;

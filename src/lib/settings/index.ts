@@ -120,15 +120,6 @@ function delayOf(value: unknown): number {
   return isCancellationDelay(value) ? value : CANCELLATION_DELAY_HOURS;
 }
 
-export async function cancellationDelayHours(): Promise<number> {
-  const [row] = await db
-    .select({ value: appSettings.value })
-    .from(appSettings)
-    .where(eq(appSettings.key, CANCELLATION_DELAY))
-    .limit(1);
-  return delayOf(row?.value);
-}
-
 /**
  * Records the delay, who changed it and when, and its journal entry with the
  * new value in hours, in the same transaction. The caller has checked the role
