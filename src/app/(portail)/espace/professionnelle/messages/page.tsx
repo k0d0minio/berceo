@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 
 import { ConversationList } from "@/components/messagerie/conversation-list";
+import { FileStatus } from "@/components/professionnelle/file-status";
 import { SpaceShell } from "@/components/shell/space-shell";
 import { words } from "@/content/locale";
 import { messagerie } from "@/content/messagerie";
 import { requireAccess } from "@/lib/auth/guard";
 import { PROFESSIONAL_MESSAGES_PATH } from "@/lib/messagerie/paths";
+import { pendingFile } from "@/lib/professionnelle/pending";
 
 const t = words(messagerie);
 
@@ -19,9 +21,10 @@ export const dynamic = "force-dynamic";
 /* « Messages » (D-91): her conversations, the latest message first. */
 export default async function MessagesProfessionnellePage() {
   const user = await requireAccess(PROFESSIONAL_MESSAGES_PATH);
+  const pending = await pendingFile(user.id);
   return (
     <SpaceShell user={user} title={t.liste.titre}>
-      <ConversationList userId={user.id} side="professionnelle" />
+      {pending ? <FileStatus file={pending} /> : <ConversationList userId={user.id} side="professionnelle" />}
     </SpaceShell>
   );
 }

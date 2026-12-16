@@ -431,8 +431,6 @@ export const demandes = catalogue({
         "Les demandes ouvertes dans les communes où vous intervenez. Celles qui vous sont envoyées en priorité, puis les demandes urgentes, apparaissent en premier.",
       /** @relecture Surya — aucune demande dans sa zone. */
       vide: "Aucune demande ouverte dans votre zone pour le moment.",
-      /** @relecture Surya — profil pas encore validé. */
-      nonValide: "Les demandes de votre zone seront visibles dès que votre profil sera validé.",
       lien: "Voir les demandes disponibles",
       /** @relecture Surya — retour de la page d'une demande à la liste. */
       retour: "Retour aux demandes",

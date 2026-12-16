@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { FormMessage } from "@/components/auth/field";
 import { RequestCard } from "@/components/demandes/request-card";
 import { LuneIcon } from "@/components/berceo-icons";
+import { FileStatus } from "@/components/professionnelle/file-status";
 import { SpaceShell } from "@/components/shell/space-shell";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -15,6 +16,7 @@ import { PROFESSIONAL_REQUESTS_PATH, professionalRequestPath } from "@/lib/deman
 import { professionalRequests } from "@/lib/demandes/requests";
 import { groupForProfessional } from "@/lib/demandes/series";
 import { conversationsOfRequests } from "@/lib/messagerie/conversations";
+import { pendingFile } from "@/lib/professionnelle/pending";
 import { savedRatesOfAnswers } from "@/lib/reservations/answers";
 import { seriesShownRates, shownRates, type Rates } from "@/lib/reservations/rules";
 
@@ -51,6 +53,7 @@ export default async function DemandesProfessionnellePage({
   const query = await searchParams;
   const user = await requireAccess(withQuery(PROFESSIONAL_REQUESTS_PATH, query));
   const view = await professionalRequests(user.id);
+  const pending = view.validated ? null : await pendingFile(user.id);
   const now = new Date();
   const notice = answerNotice(query);
   const requestIds = view.validated ? view.requests.map((request) => request.id) : [];
@@ -67,7 +70,7 @@ export default async function DemandesProfessionnellePage({
     <SpaceShell user={user} title={t.professionnelle.titre}>
       {notice ? <FormMessage>{notice}</FormMessage> : null}
       {!view.validated ? (
-        <p className="max-w-2xl text-intro text-taupe">{t.professionnelle.nonValide}</p>
+        pending ? <FileStatus file={pending} /> : null
       ) : (
         <>
           <p className="max-w-2xl text-intro text-taupe">{t.professionnelle.intro}</p>
