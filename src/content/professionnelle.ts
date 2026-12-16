@@ -136,7 +136,7 @@ export const professionnelle = catalogue({
 
     declarations: {
       /** @relecture Surya — introduction de l'étape 4. */
-      intro: "Pour envoyer votre dossier, confirmez chacune des déclarations suivantes, puis lisez et acceptez la Charte des professionnelles Berceo.",
+      intro: "Pour envoyer votre dossier, confirmez chacune des déclarations suivantes, puis lisez et acceptez la Charte des professionnelles Berceo. Après la validation de votre profil, des frais d'inscription uniques de 14,90 € vous ouvrent les demandes.",
       /**
        * Les déclarations, version `feedback-2026-10-23`. Les quatre premières
        * viennent du cahier des charges, accordées au féminin selon le guide

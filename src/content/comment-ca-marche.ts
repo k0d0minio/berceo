@@ -89,7 +89,7 @@ export const commentCaMarche = catalogue({
         },
         {
           title: "Faites vérifier votre dossier",
-          text: "Déposez vos justificatifs et validez vos déclarations sur l'honneur. L'équipe Berceo vérifie votre dossier dans les 24 heures ouvrables.",
+          text: "Déposez vos justificatifs et validez vos déclarations sur l'honneur. L'équipe Berceo vérifie votre dossier dans les 24 heures ouvrables. Une fois votre profil validé, vous réglez une seule fois des frais d'inscription de 14,90 €, qui vous ouvrent les demandes.",
         },
         {
           title: "Choisissez vos gardes",
