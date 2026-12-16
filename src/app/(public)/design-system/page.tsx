@@ -13,7 +13,7 @@ import {
   MobileIcon,
   OursonIcon,
 } from "@/components/berceo-icons";
-import { BlockingCount, Field, FieldError, FormMessage } from "@/components/auth/field";
+import { BlockingCount, Field, FormMessage } from "@/components/auth/field";
 import { BerceoLogomark, BerceoWordmark } from "@/components/berceo-logo";
 import { RequestCard } from "@/components/demandes/request-card";
 import {
@@ -344,7 +344,6 @@ export default function DesignSystemPage() {
         <div className="flex flex-col gap-3">
           <p className="text-legende">{k.boutons.title}</p>
           <div className="flex flex-wrap items-center gap-6">
-            <Button variant="rouge">{k.boutons.rouge}</Button>
             <Button size="icon" aria-label={k.boutons.icone}>
               <MenuIcon aria-hidden className="size-6" />
             </Button>
@@ -356,7 +355,6 @@ export default function DesignSystemPage() {
           <div className="grid max-w-md gap-6">
             <Field name="exemple-aide" label={k.champs.label} help={k.champs.aide} />
             <Field name="exemple-erreur" label={k.champs.labelErreur} error={k.champs.erreur} />
-            <FieldError>{k.champs.erreur}</FieldError>
             <BlockingCount count={1} />
             <FormMessage>{k.champs.message}</FormMessage>
           </div>

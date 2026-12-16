@@ -184,13 +184,11 @@ export const designSystem = catalogue({
         /** @relecture Surya — explication interne. */
         capsule: "rounded-capsule : boutons et champs",
         /** @relecture Surya — explication interne. */
-        md: "rounded-md : petits éléments",
+        md: "rounded-md : contour de focus d'un lien texte",
       },
       boutons: {
         /** @relecture Surya — explication interne. */
         title: "Le bouton rouge et le bouton icône",
-        /** @relecture Surya — texte d'exemple. */
-        rouge: "Refuser",
         /** @relecture Surya — nom accessible du bouton icône. */
         icone: "Ouvrir le menu",
       },
