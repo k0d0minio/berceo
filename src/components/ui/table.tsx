@@ -39,7 +39,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
       >
         <table
           data-slot="table"
-          className={cn("w-full caption-bottom text-sm", className)}
+          className={cn("w-full caption-bottom text-legende/5", className)}
           {...props}
         />
       </div>
@@ -78,7 +78,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
     <tfoot
       data-slot="table-footer"
       className={cn(
-        "border-t border-perle bg-perle/50 font-medium [&>tr]:last:border-b-0",
+        "border-t border-perle bg-perle/50 [&>tr]:last:border-b-0",
         className
       )}
       {...props}
