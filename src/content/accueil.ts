@@ -36,7 +36,7 @@ export const accueil = catalogue({
        * comment-ca-marche.ts `familles.intro` (JAM-822, choice 3).
        * @relecture Surya — écriture inclusive du guide.
        */
-      text: "La première plateforme belge à mettre en relation des familles avec des professionnel/les de santé diplômées (et en fin de formation), pour des nuits de repos à domicile, avec autant de compétence que de douceur.",
+      text: "La première plateforme belge à mettre en relation des familles avec des professionnel/les de santé diplômées, pour des nuits de repos à domicile, avec autant de compétence que de douceur.",
       /** @relecture Surya — les deux entrées du hero (JAM-822). */
       entrees: {
         parent: "Je suis parent",

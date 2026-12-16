@@ -25,7 +25,7 @@ export const charte = catalogue({
       title: "Notre engagement",
       paragraphs: [
         "Berceo est une plateforme qui met en relation des familles avec des personnes formées et expérimentées dans l'accompagnement des nouveau-nés et des jeunes enfants, afin de leur offrir un relais de confiance pendant la nuit.",
-        "Nos professionnelles peuvent être sages-femmes, infirmières, professionnelles de la petite enfance ou étudiantes en fin de formation.",
+        "Nos professionnelles sont sages-femmes, infirmières en néonatologie ou puéricultrices.",
         "Leur formation et leur expérience constituent un véritable gage de confiance pour les familles. Elles connaissent les besoins du nouveau-né, les rythmes des premiers mois et les réalités de la vie avec un bébé.",
         "Cependant, une garde Berceo reste une garde et un relais de nuit. Elle ne constitue pas une prestation médicale ou paramédicale.",
         "En rejoignant Berceo, chaque professionnelle s'engage à respecter les principes suivants.",
