@@ -2,10 +2,11 @@ import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
 
 import { AdminShell } from "@/components/admin/admin-shell";
 import { DecisionPanel } from "@/components/admin/decision-panel";
+import { DetailRow } from "@/components/admin/detail-row";
+import { DocumentsList } from "@/components/admin/documents-list";
 import { DocumentView } from "@/components/admin/document-view";
 import { JournalTable } from "@/components/admin/journal-table";
 import { ProfileStatusBadge } from "@/components/admin/profile-status-badge";
@@ -46,15 +47,6 @@ const dateTime = new Intl.DateTimeFormat("fr-BE", {
   timeStyle: "short",
   timeZone: "Europe/Brussels",
 });
-
-function Row({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-      <dt className="shrink-0 font-semibold sm:w-56">{label}</dt>
-      <dd className="min-w-0 break-words">{children}</dd>
-    </div>
-  );
-}
 
 /*
  * One professional's file, for the founders' review (the guide, "L'outil de
@@ -110,48 +102,48 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
 
       <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.identite} /></h2>
       <dl className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8 text-corps text-taupe">
-        <Row label={a.dossier.champs.email}>{owner.email}</Row>
-        <Row label={a.dossier.champs.telephone}>{owner.phone ?? unset}</Row>
-        <Row label={a.dossier.champs.compteCree}>{dateTime.format(owner.createdAt)}</Row>
-        <Row label={a.dossier.champs.dossierEnvoye}>
+        <DetailRow label={a.dossier.champs.email}>{owner.email}</DetailRow>
+        <DetailRow label={a.dossier.champs.telephone}>{owner.phone ?? unset}</DetailRow>
+        <DetailRow label={a.dossier.champs.compteCree}>{dateTime.format(owner.createdAt)}</DetailRow>
+        <DetailRow label={a.dossier.champs.dossierEnvoye}>
           {profile.submittedAt ? dateTime.format(profile.submittedAt) : unset}
-        </Row>
-        <Row label={a.dossier.champs.statut}>
+        </DetailRow>
+        <DetailRow label={a.dossier.champs.statut}>
           <ProfileStatusBadge status={profile.status} />
-        </Row>
-        {profile.reviewReason ? <Row label={a.dossier.champs.motif}>{profile.reviewReason}</Row> : null}
-        <Row label={a.fraisInscription.champ}>
+        </DetailRow>
+        {profile.reviewReason ? <DetailRow label={a.dossier.champs.motif}>{profile.reviewReason}</DetailRow> : null}
+        <DetailRow label={a.fraisInscription.champ}>
           <FeeState state={fee} />
-        </Row>
+        </DetailRow>
       </dl>
 
       <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.profil} /></h2>
       <dl className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8 text-corps text-taupe">
-        <Row label={a.dossier.champs.profession}>
+        <DetailRow label={a.dossier.champs.profession}>
           {profile.profession ? p.professions[profile.profession] : unset}
-        </Row>
-        <Row label={a.dossier.champs.formations}>
+        </DetailRow>
+        <DetailRow label={a.dossier.champs.formations}>
           <span className="break-words whitespace-pre-line">{profile.formationsComplementaires ?? none}</span>
-        </Row>
-        <Row label={a.dossier.champs.zone}>
+        </DetailRow>
+        <DetailRow label={a.dossier.champs.zone}>
           {file.communes.length > 0 ? file.communes.map((ins) => communeName(ins) ?? ins).join(", ") : none}
-        </Row>
-        <Row label={a.dossier.champs.rayon}>
+        </DetailRow>
+        <DetailRow label={a.dossier.champs.rayon}>
           {p.rayons[zoneChoice({ radiusKm: profile.zoneRadiusKm, wholeBelgium: profile.zoneWholeBelgium })]}
-        </Row>
-        <Row label={a.dossier.champs.tarif}>
+        </DetailRow>
+        <DetailRow label={a.dossier.champs.tarif}>
           {profile.nightRateEur !== null ? fill(a.dossier.tarif, { montant: String(profile.nightRateEur) }) : unset}
-        </Row>
-        <Row label={a.dossier.champs.tarifHeure}>
+        </DetailRow>
+        <DetailRow label={a.dossier.champs.tarifHeure}>
           {profile.extraHourRateEur !== null
             ? fill(a.dossier.tarifHeure, { montant: String(profile.extraHourRateEur) })
             : unset}
-        </Row>
-        <Row label={a.dossier.champs.bio}>
+        </DetailRow>
+        <DetailRow label={a.dossier.champs.bio}>
           <span className="whitespace-pre-line">{profile.bio ?? unset}</span>
-        </Row>
+        </DetailRow>
         {profile.profession && REQUIREMENTS[profile.profession].inami ? (
-          <Row label={a.dossier.champs.inami}>{profile.inamiNumber ?? a.dossier.inamiNonRenseigne}</Row>
+          <DetailRow label={a.dossier.champs.inami}>{profile.inamiNumber ?? a.dossier.inamiNonRenseigne}</DetailRow>
         ) : null}
       </dl>
       {photo ? (
@@ -170,21 +162,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         <DocumentIcon aria-hidden className="size-6 shrink-0 text-icone" />
         <span><KeepWords text={a.dossier.sections.justificatifs} /></span>
       </h2>
-      {qualifications.length === 0 ? (
-        <EmptyState icon={DocumentIcon} text={a.dossier.aucunDocument} />
-      ) : (
-        <div className="grid gap-6 lg:grid-cols-2">
-          {qualifications.map((doc) => (
-            <DocumentView
-              key={doc.id}
-              id={doc.id}
-              fileName={doc.fileName}
-              contentType={doc.contentType}
-              label={a.file.documents[doc.kind]}
-            />
-          ))}
-        </div>
-      )}
+      <DocumentsList qualifications={qualifications} />
 
       <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.declarations} /></h2>
       {file.declarations.length === 0 ? (
