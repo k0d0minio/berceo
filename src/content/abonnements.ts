@@ -192,6 +192,11 @@ export const abonnements = catalogue({
       texte: "Cette action est réservée aux familles abonnées.",
       /** @relecture Surya — le lien vers les formules. */
       lien: "Choisir mon abonnement",
+      /** @relecture Surya — la mention sous « Publier » sur Mon espace, tant que la formule n'est pas réglée. */
+      mention: "Formule réglée requise",
+      /** @relecture Surya — ce que la formule ouvre, sur les deux pages « Publier ». */
+      ouvre:
+        "Une formule réglée vous permet de publier des demandes de garde, urgentes ou non, et de les adresser aux professionnelles.",
     },
 
     /** « Ne plus recevoir ces mails », le lien au pied des e-mails de fin de formule (JAM-631). */

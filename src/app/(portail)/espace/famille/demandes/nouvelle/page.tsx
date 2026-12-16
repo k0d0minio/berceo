@@ -7,7 +7,8 @@ import { SpaceShell } from "@/components/shell/space-shell";
 import { demandes } from "@/content/demandes";
 import { fill, words } from "@/content/locale";
 import { reservations } from "@/content/reservations";
-import { familyMayNow } from "@/lib/abonnements/subscriptions";
+import { planToFinish, signupChoiceOf } from "@/lib/abonnements/rules";
+import { familyMayNow, hasCompletedCheckout } from "@/lib/abonnements/subscriptions";
 import { requireAccess } from "@/lib/auth/guard";
 import { withQuery } from "@/lib/auth/routing";
 import { localityValue } from "@/lib/communes";
@@ -51,9 +52,10 @@ export default async function NouvelleDemandePage({
   const user = await requireAccess(withQuery(NEW_REQUEST_PATH, query));
   const urgent = query.urgente === "1";
   if (!(await familyMayNow(user.id, "publier", new Date()))) {
+    const toFinish = planToFinish(signupChoiceOf(user), await hasCompletedCheckout(user.id));
     return (
       <SpaceShell user={user} title={urgent ? t.formulaire.titreUrgent : t.formulaire.titre}>
-        <SubscriptionRequired />
+        <SubscriptionRequired publier={{ toFinish }} />
       </SpaceShell>
     );
   }

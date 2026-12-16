@@ -794,7 +794,12 @@ subscription mode (abonnements-catalogue-stripe). The family pays no service fee
   `familyMayNow(userId, action, now)` reads it for a page or an action.
   - Each page shows the invitation line (`SubscriptionRequired`,
     `src/components/abonnements/`) in place of a closed action. A page that is itself the
-    action (the new request, the edit, the priority request) shows only the line. The full
+    action (the edit, the priority request) shows only the line. The two « Publier » pages
+    (the new request, normal and `?urgente=1`) use `SubscriptionRequired publier={{ toFinish }}`
+    instead: a sentence on what a paid plan opens and one button, « Finaliser ma formule » (the
+    one-night pass, `startNightPassAction`) or « Finaliser mon abonnement » when she chose and did not pay a plan,
+    else « Voir les formules ». On Mon espace the two « Publier » buttons carry « Formule réglée
+    requise » while she has neither a running plan nor an open pass (JAM-871). The full
     profile shows her public teaser above the line (JAM-582).
   - Each server action reads the gate again before its write and goes back to its page.
     `sendMessage` holds the gate for the family side with the facts it reads.
