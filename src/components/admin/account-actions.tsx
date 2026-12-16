@@ -24,9 +24,7 @@ import {
   type AccountRefusal,
   type ContactError,
 } from "@/lib/admin/rules"
-
-const field =
-  "w-full rounded-carte border border-solid border-input bg-blanc px-6 py-4 font-sans text-champ text-taupe transition-[border-color] duration-200 ease-out focus-visible:border-sauge aria-invalid:border-destructive"
+import { Textarea } from "@/components/ui/textarea"
 
 /*
  * The guide's actions on an account (« Contacter l'utilisateur », « Suspendre
@@ -305,7 +303,7 @@ function ContactDialog({
           <label htmlFor={`${id}-message`} className="text-corps font-semibold text-taupe">
             {k.message}
           </label>
-          <textarea
+          <Textarea
             id={`${id}-message`}
             rows={8}
             maxLength={CONTACT_MESSAGE_MAX}
@@ -313,7 +311,6 @@ function ContactDialog({
             onChange={(event) => setMessage(event.target.value)}
             aria-invalid={errors.message ? true : undefined}
             aria-describedby={[`${id}-aide`, errors.message ? `${id}-message-erreur` : ""].filter(Boolean).join(" ")}
-            className={field}
           />
           <p id={`${id}-aide`} className="px-6 text-legende text-taupe">
             {k.messageAide}

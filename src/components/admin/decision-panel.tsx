@@ -11,6 +11,7 @@ import { admin } from "@/content/admin"
 import { fill, words } from "@/content/locale"
 import type { ProfileStatus } from "@/db/schema"
 import { REASON_MAX, checkReason, isReviewable, type Decision, type ReasonError } from "@/lib/admin/rules"
+import { Textarea } from "@/components/ui/textarea"
 
 /*
  * The three decisions on a file (the guide, "L'outil de vérification"), each
@@ -159,7 +160,7 @@ function ReasonDialog({
         <label htmlFor={`${id}-motif`} className="text-corps font-semibold text-taupe">
           {l.motif}
         </label>
-        <textarea
+        <Textarea
           id={`${id}-motif`}
           rows={4}
           maxLength={max}
@@ -167,7 +168,6 @@ function ReasonDialog({
           onChange={(event) => setReason(event.target.value)}
           aria-invalid={error ? true : undefined}
           aria-describedby={[`${id}-aide`, error ? `${id}-erreur` : ""].filter(Boolean).join(" ")}
-          className="w-full rounded-carte border border-solid border-input bg-blanc px-6 py-4 font-sans text-champ text-taupe transition-[border-color] duration-200 ease-out focus-visible:border-sauge aria-invalid:border-destructive"
         />
         <p id={`${id}-aide`} className="px-6 text-legende text-taupe">
           {l.motifAide}

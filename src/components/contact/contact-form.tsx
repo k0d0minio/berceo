@@ -8,6 +8,7 @@ import { contact } from "@/content/contact"
 import { words } from "@/content/locale"
 import { BRAND_MAX, MESSAGE_MAX, TRAP_FIELD } from "@/lib/contact/rules"
 import type { ContactState } from "@/lib/contact/send"
+import { Textarea } from "@/components/ui/textarea"
 
 /*
  * The contact form (JAM-327): the name, the e-mail address and the message,
@@ -89,7 +90,7 @@ function ContactForm({
         <label htmlFor="champ-message" className="text-corps font-semibold text-taupe">
           {t.champs.message}
         </label>
-        <textarea
+        <Textarea
           id="champ-message"
           name="message"
           rows={6}
@@ -98,7 +99,6 @@ function ContactForm({
           aria-invalid={messageError ? true : undefined}
           aria-describedby={messageError ? "champ-message-aide champ-message-erreur" : "champ-message-aide"}
           required
-          className="w-full rounded-carte border border-solid border-input bg-blanc px-6 py-4 font-sans text-champ text-taupe transition-[border-color] duration-200 ease-out focus-visible:border-sauge aria-invalid:border-destructive"
         />
         <p id="champ-message-aide" className="px-6 text-legende text-taupe">
           {t.champs.messageAide}

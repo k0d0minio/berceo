@@ -40,6 +40,8 @@ import {
 import { nightName } from "@/lib/disponibilites/format"
 import { characterCount } from "@/lib/famille/validation"
 import { cn } from "@/lib/utils"
+import { Select } from "@/components/ui/select"
+import { Textarea } from "@/components/ui/textarea"
 
 /*
  * The request form (the guide, "Les annonces"): the date in a month calendar
@@ -68,9 +70,6 @@ const c = words(comptes)
 const t = words(demandes)
 const f = words(famille).profil
 
-// The DA's field construction for a native select: same capsule as the input.
-const selectClasses =
-  "flex min-h-12 w-full min-w-0 appearance-none rounded-capsule border border-solid border-input bg-blanc px-6 font-sans text-champ text-taupe transition-[border-color] duration-200 ease-out focus-visible:border-sauge focus-visible:outline-none aria-invalid:border-destructive"
 const legend = "text-corps font-semibold text-taupe"
 const helpText = "px-6 text-legende text-taupe"
 const errorClasses = "px-6 text-legende font-semibold text-destructive"
@@ -135,7 +134,7 @@ function ReasonField({ defaultValue, error }: { defaultValue: string; error?: st
       <p id="champ-motif-aide" className={helpText}>
         {t.formulaire.aides.motif}
       </p>
-      <textarea
+      <Textarea
         id="champ-motif"
         name="motif"
         rows={4}
@@ -145,7 +144,7 @@ function ReasonField({ defaultValue, error }: { defaultValue: string; error?: st
         aria-describedby={["champ-motif-aide", "champ-motif-avertissement", error ? "champ-motif-erreur" : ""]
           .filter(Boolean)
           .join(" ")}
-        className="w-full min-w-0 rounded-carte border border-solid border-input bg-blanc px-6 py-4 font-sans text-champ text-taupe transition-[border-color] duration-200 ease-out focus-visible:border-sauge focus-visible:outline-none aria-invalid:border-destructive"
+        className="min-w-0 focus-visible:outline-none"
       />
       <p id="champ-motif-avertissement" className={helpText}>
         {t.formulaire.aides.motifAvertissement}{" "}
@@ -422,7 +421,7 @@ function RequestForm({
                       <label htmlFor={`champ-${nightStartField(date)}`} className={helpText}>
                         {t.formulaire.champs.heure}
                       </label>
-                      <select
+                      <Select
                         key={round}
                         id={`champ-${nightStartField(date)}`}
                         name={nightStartField(date)}
@@ -430,25 +429,23 @@ function RequestForm({
                         onChange={(event) => setNightHours(date, { heure: event.target.value })}
                         required
                         aria-invalid={missing ? true : undefined}
-                        className={selectClasses}
                       >
                         <StartOptions />
-                      </select>
+                      </Select>
                     </div>
                     <div className="flex flex-col gap-2">
                       <label htmlFor={`champ-${nightExtraField(date)}`} className={helpText}>
                         {t.formulaire.champs.heuresSupplementaires}
                       </label>
-                      <select
+                      <Select
                         key={round}
                         id={`champ-${nightExtraField(date)}`}
                         name={nightExtraField(date)}
                         value={night.extra}
                         onChange={(event) => setNightHours(date, { extra: event.target.value })}
-                        className={selectClasses}
                       >
                         <ExtraOptions />
-                      </select>
+                      </Select>
                     </div>
                   </div>
                   <EndTime start={night.heure} extra={night.extra} />
@@ -468,7 +465,7 @@ function RequestForm({
             <label htmlFor="champ-heure" className={legend}>
               {t.formulaire.champs.heure}
             </label>
-            <select
+            <Select
               key={round}
               id="champ-heure"
               name="heure"
@@ -477,10 +474,9 @@ function RequestForm({
               required
               aria-invalid={e.heure ? true : undefined}
               aria-describedby={e.heure ? "champ-heure-erreur" : undefined}
-              className={selectClasses}
             >
               <StartOptions />
-            </select>
+            </Select>
             {e.heure ? (
               <p id="champ-heure-erreur" className={errorClasses}>
                 {errorOf("heure")}
@@ -492,7 +488,7 @@ function RequestForm({
             <label htmlFor="champ-heures-supplementaires" className={legend}>
               {t.formulaire.champs.heuresSupplementaires}
             </label>
-            <select
+            <Select
               key={round}
               id="champ-heures-supplementaires"
               name="heuresSupplementaires"
@@ -505,10 +501,10 @@ function RequestForm({
               ]
                 .filter(Boolean)
                 .join(" ")}
-              className={cn(selectClasses, "max-w-xs")}
+              className="max-w-xs"
             >
               <ExtraOptions />
-            </select>
+            </Select>
             <p id="champ-heures-supplementaires-aide" className={helpText}>
               {t.formulaire.aides.heuresSupplementaires}
             </p>
@@ -527,7 +523,7 @@ function RequestForm({
         aria-describedby={["champ-enfants-aide", e.enfants ? "champ-enfants-erreur" : ""]
           .filter(Boolean)
           .join(" ")}
-      >
+            >
         <legend className={cn(legend, "mb-3")}>{t.formulaire.champs.enfants}</legend>
         <p id="champ-enfants-aide" className={helpText}>
           {t.formulaire.aides.enfants} {t.formulaire.aides.age}
@@ -555,28 +551,27 @@ function RequestForm({
                     onChange={(event) => setChild(index, { ageValeur: event.target.value })}
                     required
                   />
-                  <select
+                  <Select
                     key={round}
                     name="ageUnite"
                     aria-label={`${name}, ${t.formulaire.champs.ageUnite}`}
                     aria-invalid={invalid ? true : undefined}
                     value={child.ageUnite || "semaines"}
                     onChange={(event) => setChild(index, { ageUnite: event.target.value })}
-                    className={selectClasses}
                   >
                     {AGE_UNITS.map((unit) => (
                       <option key={unit} value={unit}>
                         {t.formulaire.unites[unit]}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                   {children.length > 1 ? (
                     <button
                       type="button"
                       aria-label={fill(t.formulaire.enfants.retirerEnfant, { n })}
                       onClick={() => setChildren((current) => current.filter((_, i) => i !== index))}
                       className="col-span-2 min-h-11 w-fit rounded-md px-2 text-corps font-semibold text-taupe underline underline-offset-4 sm:col-span-1"
-                    >
+                  >
                       {t.formulaire.enfants.retirer}
                     </button>
                   ) : null}
@@ -591,7 +586,7 @@ function RequestForm({
             variant="blanc"
             className="self-start"
             onClick={() => setChildren((current) => [...current, NEW_CHILD])}
-          >
+                  >
             {t.formulaire.enfants.ajouter}
           </Button>
         ) : null}
@@ -607,7 +602,7 @@ function RequestForm({
         aria-describedby={["champ-alimentation-aide", e.alimentation ? "champ-alimentation-erreur" : ""]
           .filter(Boolean)
           .join(" ")}
-      >
+                  >
         <legend className={cn(legend, "mb-3")}>{t.formulaire.champs.alimentation}</legend>
         <p id="champ-alimentation-aide" className={helpText}>
           {t.formulaire.aides.alimentation}
@@ -674,7 +669,7 @@ function RequestForm({
         <div
           key={`adresse-${v?.rue ?? ""}-${v?.numero ?? ""}-${v?.boite ?? ""}`}
           className="grid gap-6 md:grid-cols-[1fr_8rem_8rem]"
-        >
+                  >
           <Field
             name="rue"
             label={f.champs.rue}

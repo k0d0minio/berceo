@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { words } from "@/content/locale"
 import { messagerie } from "@/content/messagerie"
 import type { SendState } from "@/lib/messagerie/actions"
+import { Textarea } from "@/components/ui/textarea"
 
 /*
  * The field and « Envoyer » (E-01). Each message gets its id here, as it
@@ -48,14 +49,14 @@ function Composer({ action }: { action: (state: SendState, form: FormData) => Pr
       <label htmlFor="champ-message" className="text-corps font-semibold text-taupe">
         {t.conversation.champ}
       </label>
-      <textarea
+      <Textarea
         id="champ-message"
         name="message"
         rows={4}
         value={text}
         onChange={(event) => setText(event.target.value)}
         aria-invalid={state.error === "vide" || state.error === "tropLong" ? true : undefined}
-        className="w-full min-w-0 rounded-carte border border-solid border-input bg-blanc px-6 py-4 font-sans text-champ text-taupe transition-[border-color] duration-200 ease-out focus-visible:border-sauge focus-visible:outline-none aria-invalid:border-destructive"
+        className="min-w-0 focus-visible:outline-none"
       />
       <Button type="submit" disabled={pending} className="w-fit">
         {t.conversation.envoyer}
