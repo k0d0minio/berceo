@@ -145,6 +145,8 @@ function SignUpForm({
         name="confirmation"
         type="password"
         label={t.champs.confirmation}
+        showLabel={t.motDePasseVisible.afficherConfirmationLibelle}
+        hideLabel={t.motDePasseVisible.masquerConfirmationLibelle}
         autoComplete="new-password"
         error={fieldError(e.confirmation)}
         required

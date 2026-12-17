@@ -56,6 +56,7 @@ describe("the public professional page (D-14)", () => {
     expect(html).toContain('href="/garde-de-nuit/uccle"');
     expect(html).toContain("4,8");
     expect(html).toContain("Quelques mots sur moi");
+    expect(html).toMatch(/<h2[^>]*>Quelques mots sur moi<\/h2>/);
     expect(html).toContain("Sage-femme depuis dix ans");
   });
 

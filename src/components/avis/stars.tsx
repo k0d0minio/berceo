@@ -135,8 +135,10 @@ function GivenRating({
         {labels.map((label, i) => (
           <div key={label} className="flex flex-wrap items-center justify-between gap-x-4">
             <dt className="text-corps font-semibold text-taupe">{label}</dt>
-            <dd role="img" aria-label={starsText(scores[i])}>
-              <StarRow value={scores[i]} />
+            <dd>
+              <span role="img" aria-label={starsText(scores[i])} className="inline-flex">
+                <StarRow value={scores[i]} />
+              </span>
             </dd>
           </div>
         ))}

@@ -137,3 +137,16 @@ export function communeMeta(commune: string): { title: string; description: stri
     description: fill(t.meta.communeDescription, { commune }),
   };
 }
+
+/** A first name as typed, with its first letter in capitals: « emma » → « Emma ». */
+export function capitalizeName(name: string): string {
+  const first = name.charAt(0)
+  return first.toUpperCase() + name.slice(1)
+}
+
+/** « d'Emma » before a vowel or an h, « de Julie » before a consonant; accents ignored, any h counts as mute. */
+export function deName(name: string): string {
+  const capitalized = capitalizeName(name)
+  const initial = capitalized.normalize("NFD").charAt(0).toLowerCase()
+  return /^[aeiouyh]$/.test(initial) ? `d'${capitalized}` : `de ${capitalized}`
+}

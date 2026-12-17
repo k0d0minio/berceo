@@ -53,6 +53,7 @@ function ProfessionalTeaser({
   level = 1,
 }: TeaserProps & { level?: 1 | 2 }) {
   const Heading = level === 1 ? "h1" : "h2"
+  const Label = level === 1 ? "h2" : "h3"
   return (
     <article className="flex flex-col gap-6 rounded-carte bg-blanc px-6 py-8 [--ring:var(--sauge)] md:px-10">
       <div className="flex min-w-0 flex-col gap-1">
@@ -63,11 +64,11 @@ function ProfessionalTeaser({
         <p className="text-legende font-semibold text-taupe">{t.carte.verifie}</p>
       </div>
       <NoteDisplay note={note} />
-      <dl className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4">
         {zone.length > 0 ? (
           <div className="flex flex-col gap-1">
-            <dt className="text-legende font-semibold text-taupe">{t.fiche.zone}</dt>
-            <dd className="text-corps break-words text-taupe">
+            <Label className="text-legende font-semibold text-taupe">{t.fiche.zone}</Label>
+            <p className="text-corps break-words text-taupe">
               {zone.map((commune, i) => (
                 <span key={commune.name}>
                   {i > 0 ? ", " : null}
@@ -80,23 +81,23 @@ function ProfessionalTeaser({
                   )}
                 </span>
               ))}
-            </dd>
-            {reach ? <dd className="text-corps break-words text-taupe">{reach}</dd> : null}
+            </p>
+            {reach ? <p className="text-corps break-words text-taupe">{reach}</p> : null}
           </div>
         ) : null}
         {formations ? (
           <div className="flex flex-col gap-1">
-            <dt className="text-legende font-semibold text-taupe">{t.fiche.formations}</dt>
-            <dd className="text-corps break-words whitespace-pre-line text-taupe">{formations}</dd>
+            <Label className="text-legende font-semibold text-taupe">{t.fiche.formations}</Label>
+            <p className="text-corps break-words whitespace-pre-line text-taupe">{formations}</p>
           </div>
         ) : null}
         {bio ? (
           <div className="flex flex-col gap-1">
-            <dt className="text-h3 font-bold text-taupe">{t.fiche.bio}</dt>
-            <dd className="text-corps break-words whitespace-pre-line text-taupe">{bio}</dd>
+            <Label className="text-h3 font-bold text-taupe">{t.fiche.bio}</Label>
+            <p className="text-corps break-words whitespace-pre-line text-taupe">{bio}</p>
           </div>
         ) : null}
-      </dl>
+      </div>
     </article>
   )
 }

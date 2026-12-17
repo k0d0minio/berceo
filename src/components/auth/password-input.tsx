@@ -12,7 +12,16 @@ import { cn } from "@/lib/utils"
  * (JAM-583). The text is hidden on load. The button is type="button", so it
  * never submits the form. Its accessible name says what a press does next.
  */
-function PasswordInput({ className, ...props }: Omit<React.ComponentProps<typeof Input>, "type">) {
+function PasswordInput({
+  className,
+  showLabel,
+  hideLabel,
+  ...props
+}: Omit<React.ComponentProps<typeof Input>, "type"> & {
+  /** The button's name when the text is hidden / shown; the default names the password. */
+  showLabel?: string
+  hideLabel?: string
+}) {
   const [visible, setVisible] = React.useState(false)
   const t = words(comptes).motDePasseVisible
 
@@ -22,7 +31,7 @@ function PasswordInput({ className, ...props }: Omit<React.ComponentProps<typeof
       <button
         type="button"
         onClick={() => setVisible((v) => !v)}
-        aria-label={visible ? t.masquerLibelle : t.afficherLibelle}
+        aria-label={visible ? (hideLabel ?? t.masquerLibelle) : (showLabel ?? t.afficherLibelle)}
         aria-controls={props.id}
         className="absolute inset-y-0 right-0 rounded-capsule px-6 text-legende font-semibold text-taupe underline focus-visible:outline-2 focus-visible:outline-sauge"
       >
