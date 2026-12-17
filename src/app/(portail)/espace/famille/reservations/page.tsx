@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
 import { avis } from "@/content/avis";
+import { demandes } from "@/content/demandes";
 import { words } from "@/content/locale";
 import { reservations } from "@/content/reservations";
 import { requireAccess } from "@/lib/auth/guard";
@@ -18,6 +19,7 @@ import { familyRatingPath } from "@/lib/avis/paths";
 import { ratingsGiven } from "@/lib/avis/ratings";
 import { canRate } from "@/lib/avis/rules";
 import { cardTitle, childrenLine, nightLine, placeLine } from "@/lib/demandes/format";
+import { NEW_REQUEST_PATH } from "@/lib/demandes/paths";
 import { hasNightStarted } from "@/lib/demandes/rules";
 import { gardeState } from "@/lib/gardes/rules";
 import { familyBookings, type FamilyBooking } from "@/lib/reservations/bookings";
@@ -26,6 +28,7 @@ import { FAMILY_BOOKINGS_PATH, familyBookingPath, priorityPath } from "@/lib/res
 import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(reservations);
+const d = words(demandes);
 
 export const metadata: Metadata = {
   title: t.meta.reservations,
@@ -140,7 +143,13 @@ export default async function ReservationsPage() {
   return (
     <SpaceShell user={user} title={t.reservationsFamille.titre}>
       <p className="max-w-2xl text-intro text-taupe">{t.reservationsFamille.intro}</p>
-      {all.length === 0 ? <EmptyState icon={LuneIcon} text={t.reservationsFamille.vide} /> : null}
+      {all.length === 0 ? (
+        <EmptyState icon={LuneIcon} text={t.reservationsFamille.vide}>
+          <Button asChild variant="taupe">
+            <Link href={NEW_REQUEST_PATH}>{d.boutons.publier}</Link>
+          </Button>
+        </EmptyState>
+      ) : null}
       <List title={t.reservationsFamille.aVenir} items={coming} rated={rated} now={now} />
       <List title={t.reservationsFamille.passees} items={past} rated={rated} now={now} />
     </SpaceShell>

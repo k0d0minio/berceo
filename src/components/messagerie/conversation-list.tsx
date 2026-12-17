@@ -1,11 +1,14 @@
 import Link from "next/link"
 
 import { MobileIcon } from "@/components/berceo-icons"
+import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/ui/empty-state"
 import { Mark } from "@/components/ui/mark"
 import { cn } from "@/lib/utils"
 import { words } from "@/content/locale"
+import { demandes } from "@/content/demandes"
 import { messagerie } from "@/content/messagerie"
+import { NEW_REQUEST_PATH } from "@/lib/demandes/paths"
 import { professionLabel } from "@/lib/reservations/format"
 import { conversationList } from "@/lib/messagerie/conversations"
 import { listNight, preview } from "@/lib/messagerie/format"
@@ -22,6 +25,7 @@ import { isConversationOpen, type Side } from "@/lib/messagerie/rules"
  */
 
 const t = words(messagerie)
+const d = words(demandes)
 
 async function ConversationList({ userId, side }: { userId: string; side: Side }) {
   const rows = await conversationList(userId, side)
@@ -33,7 +37,13 @@ async function ConversationList({ userId, side }: { userId: string; side: Side }
         {side === "famille" ? t.liste.introFamille : t.liste.introProfessionnelle}
       </p>
       {rows.length === 0 ? (
-        <EmptyState icon={MobileIcon} text={t.liste.vide} />
+        <EmptyState icon={MobileIcon} text={t.liste.vide}>
+          {side === "famille" ? (
+            <Button asChild variant="taupe">
+              <Link href={NEW_REQUEST_PATH}>{d.boutons.publier}</Link>
+            </Button>
+          ) : null}
+        </EmptyState>
       ) : (
         <ul className="flex max-w-3xl flex-col gap-4">
           {rows.map((row) => (
