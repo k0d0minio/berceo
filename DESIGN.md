@@ -65,7 +65,8 @@ never over stripes), `espace-blanc` (signed-in spaces: a white panel gets a pear
 | `PublicHeader`, `MobileMenu`, `PublicFooter` | `src/components/shell/` | none | the public site, through `src/app/(public)/layout.tsx` | |
 | `PageHeader`, `VitrineSection` | `src/components/vitrine/page-header.tsx`, `section.tsx` | none | a vitrine page's title; a vitrine band | signed-in spaces |
 | `NoteDisplay`, `StarRow`, `GivenRating` | `src/components/avis/stars.tsx` | `tone` (StarRow) | showing a rating | entering one (`StarInput` in `avis/rating-form.tsx`) |
-| `GardeStateMark` | `src/components/gardes/garde-state.tsx` | by state | a garde's state | other statuses (today a local `Mark`) |
+| `Mark` | `src/components/ui/mark.tsx` | `className` (fill, border) | a flat status or label pill | |
+| `GardeStateMark` | `src/components/gardes/garde-state.tsx` | by state | a garde's state, built on `Mark` | other statuses |
 
 ## Patterns
 - **Forms and errors**: `Field` for each field; long text is a `Textarea`,

@@ -1,6 +1,7 @@
 import { gardes } from "@/content/gardes"
 import { words } from "@/content/locale"
 import type { GardeState } from "@/lib/gardes/rules"
+import { Mark } from "@/components/ui/mark"
 import { cn } from "@/lib/utils"
 
 /*
@@ -12,15 +13,15 @@ import { cn } from "@/lib/utils"
 function GardeStateMark({ state, className }: { state: GardeState; className?: string }) {
   const t = words(gardes).etats
   return (
-    <span
+    <Mark
       className={cn(
-        "inline-flex w-fit items-center rounded-capsule border border-solid border-taupe px-3 py-1 text-legende font-semibold text-taupe",
+        "border border-solid border-taupe",
         state === "en_cours" ? "bg-beurre" : "bg-blanc",
         className
       )}
     >
       {t[state]}
-    </span>
+    </Mark>
   )
 }
 

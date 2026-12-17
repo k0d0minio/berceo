@@ -1,8 +1,8 @@
-import type { ReactNode } from "react"
 import Link from "next/link"
 
 import { MobileIcon } from "@/components/berceo-icons"
 import { EmptyState } from "@/components/ui/empty-state"
+import { Mark } from "@/components/ui/mark"
 import { cn } from "@/lib/utils"
 import { words } from "@/content/locale"
 import { messagerie } from "@/content/messagerie"
@@ -22,19 +22,6 @@ import { isConversationOpen, type Side } from "@/lib/messagerie/rules"
  */
 
 const t = words(messagerie)
-
-function Mark({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex w-fit items-center rounded-capsule px-3 py-1 text-legende font-semibold text-taupe",
-        className
-      )}
-    >
-      {children}
-    </span>
-  )
-}
 
 async function ConversationList({ userId, side }: { userId: string; side: Side }) {
   const rows = await conversationList(userId, side)

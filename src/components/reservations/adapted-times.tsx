@@ -1,4 +1,4 @@
-import { Mark } from "@/components/demandes/request-card"
+import { Mark } from "@/components/ui/mark"
 import { fill, words } from "@/content/locale"
 import { reservations } from "@/content/reservations"
 
