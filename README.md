@@ -17,7 +17,7 @@ npm run dev      # http://localhost:3000
 
 ## Environments
 
-Where the build runs: `.icm/environments.md`.
+Where the build runs: the Environments section of BAXTER's berceo `CLIENT.md`.
 
 ## Where things live
 
@@ -176,12 +176,10 @@ npm run db:verify                      # every journal entry is in __drizzle_mig
 npm run db:studio                      # browse the database
 ```
 
-The blueprint owns the migrations (`.icm/_system/features/database.md`). The job `code` of
-`ci` applies every migration from zero on an empty Postgres 18, then the tests and the build
-run. The Vercel build of a preview or of UAT migrates its own database first
-(`vercel-build`: `db.sh build`, with `DATABASE_URL_UNPOOLED` of the Vercel environment), so no
-deployment serves before its migration. The workflow `promote` migrates production (secret
-`DATABASE_URL`) before the staged build is promoted; a production build does not migrate.
+The Vercel build of a preview or of UAT migrates its own database first
+(`vercel-build`: `scripts/vercel-build.sh`, with `DATABASE_URL_UNPOOLED` of the Vercel
+environment), so no deployment serves before its migration. BAXTER's deploy-uat-to-production
+migrates production before the staged build is promoted; a production build does not migrate.
 `db:migrate` and `db:verify` connect with `pg`, so they need a direct (unpooled) connection
 string; the app itself reads through Neon's HTTP driver.
 `src/db/migrations-journal.test.ts` refuses a journal whose stamps are out of order — the one
@@ -201,7 +199,7 @@ npm run demo:seed -- --check                           # only the guard
 npm run dev                                            # http://localhost:3000, on the branch
 ```
 
-The two values come from BAXTER's keyring for one command (`.icm/setup/local-demo-database.md`).
+The two values come from BAXTER's keyring for one command.
 Neither is stored or printed.
 
 - **`demo:db`** (`scripts/demo/db.ts`): deletes the branch `local` when it exists and makes it
@@ -906,7 +904,7 @@ registration fee (Jamie, 2026-12-01: in scope for the launch).
   file and her profile stay open.
 - **The payment:** a one-off Checkout in payment mode. Its price id is
   `STRIPE_PRICE_INSCRIPTION_PRO`: value in Vercel, never in git
-  (`.icm/setup/registration-fee-price.md`). No promotion code. The webhook tells the fee's
+  No promotion code. The webhook tells the fee's
   Checkout by its metadata (`kind: inscription_pro`). The return route
   `/espace/professionnelle/frais-inscription/retour` syncs it too.
 - **The row:** `registration_fees`: `en_attente`, `payee`, `terminee` or `dispensee`. At most one
@@ -1278,7 +1276,6 @@ names her.
   confirmation page and no redirect from Calendly. The page shows no price and takes no payment.
   Where the consultation page exists, `/confidentialite` names Calendly as the recipient of the
   booking data (`src/content/legal.ts`). Words in `src/content/consultation-sommeil.ts`.
-  `.icm/setup/sleep-consultation-url.md` has the setup act.
 - **The security headers (JAM-360):** `next.config.ts` sends three headers on each path
   (`/:path*`). The Content-Security-Policy is
   `frame-src 'self' https://calendly.com; frame-ancestors 'self'; object-src 'self'; base-uri 'self'`:
@@ -1303,7 +1300,6 @@ names her.
   and a label of its own: the address is never stored or logged. A row lives for one hour at
   most, and each read removes the rows whose hour is over. With no address or no secret, all
   visitors share one counter. If the counter cannot be read, no e-mail leaves.
-  `.icm/setup/contact-email.md` has the setup act.
 - **« Nos partenaires » is the brands' page (JAM-628).** `/nos-partenaires` has a section for
   the partners' advertisements (one line until the first partner arrives) and the brands'
   form: name, brand (120 characters at most), e-mail address and message. `sendPartnership`
@@ -1316,6 +1312,6 @@ names her.
 
 ## Notes
 
-- [.icm/docs/](.icm/docs/) holds the research and the client's cahier des charges.
+- The research and the client's cahier des charges are in BAXTER's berceo client folder.
 - Brand masters live in Drive. **Do not commit archives** — `.gitignore` blocks `*.zip`
   after a 58MB pack had to be purged from history.

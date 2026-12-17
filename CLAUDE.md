@@ -3,9 +3,10 @@
 The platform for Berceo, a Belgian two-sided marketplace connecting parents of newborns with
 professionals who take overnight post-partum care shifts (*gardes de nuit*). In French: the
 public site (the vitrine), accounts and the signed-in spaces, built increment by increment on
-`main`, tested on UAT (`uat.berceo.be`) and promoted to production as a batch. The work pipeline
-is the BAXTER blueprint (`.icm/_system/`, version in `.icm/_system/VERSION`, answers in
-`.icm/.copier-answers.yml`). This file is identity and routing only.
+`main`, tested on UAT (`uat.berceo.be`) and promoted to production as a batch. BAXTER runs the
+work from outside the repo: its ticket run plans, builds, checks and opens each pull request, and
+its client folder for berceo holds the brief, the environments and the setup notes. This file is
+identity and routing only.
 
 Next.js (App Router) · TypeScript · Tailwind CSS v4 · shadcn/ui · Drizzle on Neon Postgres,
 deployed on Vercel. The package is still named `berceo-shell`.
@@ -18,21 +19,12 @@ previews. If Berceo wants the brand kept quiet until launch, make `isIndexable` 
 
 ## Routing
 
-@.icm/_system/ROUTER.md
-
-The router has the commands, the stages and the lanes. A ticket is a Linear key of the team
-`JAM`. The files below belong to this repo.
+A ticket is a Linear key of the team `JAM`.
 
 | You are asked to | Go to |
 |---|---|
 | answer a question about the build, or review | read and answer. No ticket, no branch, no pull request |
-| read a decision, the epics or the backlog of before 2026-11-18 | `.icm/intake/README.md`, and `.icm/local/ROUTES.md` for the markdown stubs |
-| read where the build runs | `.icm/environments.md`, the one home of the addresses |
-| read the UAT batch, record the client's sign-off, promote, roll back | `.icm/_system/features/uat.md`, then `.icm/_system/scripts/promote.sh` |
-| change the database, read which database a deployment reads, migrate, or reset the preview database | `.icm/_system/features/database.md` (the blueprint: each Vercel build migrates its own database, `promote` migrates production), `.icm/environments.md` (the Neon databases), the setup act `.icm/setup/databases.md` |
-| do a setup act in Vercel, GitHub or Neon | `.icm/setup/`: one file for each act. A person ticks its boxes |
-| change what CI checks or how a release is cut | the blueprint. `ci.yml`, `promote.yml` and `icm.yml` come from it |
-| change a file below `.icm/_system/` | the blueprint, then an update of this repo. Never edit the folder here |
+| change the database, or read which database a deployment reads | `drizzle/`, `src/db/schema.ts`, and `scripts/vercel-build.sh` (each preview and UAT build migrates its own database) |
 
 | The task | Go to |
 |---|---|
@@ -46,10 +38,10 @@ The router has the commands, the stages and the lanes. A ticket is a Linear key 
 | Root metadata, the light root layout | [`src/app/layout.tsx`](src/app/layout.tsx) — `metadataBase` is production |
 | See every token and component | `/design-system` ([`src/app/(public)/design-system/`](src/app/(public)/design-system/)) and `/design-system/portail` — noindex |
 | Header, footer, portal shell | [`src/components/shell/`](src/components/shell/) — the public header of the deck's slide 19 (`public-header.tsx`, on the home's photograph or on the sage band, `header-frame.tsx`): Accueil, Histoire, Nos gardes de nuit, Contact, one account icon (JAM-327) |
-| The sleep-consultation page and its calendar | [`src/lib/consultation-sommeil/`](src/lib/consultation-sommeil/) (`config.ts`: the calendar's address is the environment variable `SLEEP_CONSULTATION_URL`, never in git; `embed.ts`: `canEmbed`, `embedAddress`, `isBookingMessage`, the rules of the frame and of Calendly's message, JAM-352), `src/app/(public)/consultation-sommeil/` (`calendar-embed.tsx`: the frame loads only after a click), words in `src/content/consultation-sommeil.ts`; the privacy page names Calendly (`src/content/legal.ts`); the setup act in `.icm/setup/sleep-consultation-url.md`; README → The vitrine |
+| The sleep-consultation page and its calendar | [`src/lib/consultation-sommeil/`](src/lib/consultation-sommeil/) (`config.ts`: the calendar's address is the environment variable `SLEEP_CONSULTATION_URL`, never in git; `embed.ts`: `canEmbed`, `embedAddress`, `isBookingMessage`, the rules of the frame and of Calendly's message, JAM-352), `src/app/(public)/consultation-sommeil/` (`calendar-embed.tsx`: the frame loads only after a click), words in `src/content/consultation-sommeil.ts`; the privacy page names Calendly (`src/content/legal.ts`); README → The vitrine |
 | The security headers of the site | `next.config.ts` (`contentSecurityPolicy`, `securityHeaders`, JAM-360), `src/app/security-headers.test.ts`; a new frame, plugin or script source changes the policy and its test; README → The vitrine |
 | The founders' list of communes: the count of validated professionals for each commune, the share link of its public page | [`src/lib/admin/communes.ts`](src/lib/admin/communes.ts) (rules, `ADMIN_COMMUNES_PATH`), `servingCounts` in `src/lib/recherche/professionals.ts` (the only read), [`src/components/admin/`](src/components/admin/) (`communes-table.tsx`, `commune-share.tsx`, `copy-link-button.tsx`, `commune-qr.tsx`); the QR code of a share link is `commune-qr.ts` (rules) and `commune-qr-render.ts` (the only import of the package `qrcode`) in `src/lib/admin/`, and the route `src/app/(portail)/admin/communes/[slug]/qr/`; page in `src/app/(portail)/admin/communes/`; words in `src/content/admin.ts` (`communes`); README → The answer and the booking |
-| The contact page | [`src/lib/contact/`](src/lib/contact/) (`config.ts`: the address is the environment variable `CONTACT_EMAIL`, never in git; `rules.ts`, `send.ts`, `rate-limit.ts`: 5 messages for each hour and each visitor, JAM-341), [`src/components/contact/`](src/components/contact/), `src/app/(public)/contact/`, words in `src/content/contact.ts`; the setup act in `.icm/setup/contact-email.md`; README → The vitrine |
+| The contact page | [`src/lib/contact/`](src/lib/contact/) (`config.ts`: the address is the environment variable `CONTACT_EMAIL`, never in git; `rules.ts`, `send.ts`, `rate-limit.ts`: 5 messages for each hour and each visitor, JAM-341), [`src/components/contact/`](src/components/contact/), `src/app/(public)/contact/`, words in `src/content/contact.ts`; README → The vitrine |
 | « Nos partenaires »: the partners' advertisements and the brands' form | `src/app/(public)/nos-partenaires/`, `sendPartnership` and `partnerErrors` in [`src/lib/contact/`](src/lib/contact/) (the contact form's path, address and limit), `ContactForm` with `brand`; words in `src/content/partenaires.ts` (JAM-628); README → The vitrine |
 | The footer's social icons and the addresses of Berceo's accounts | [`src/lib/reseaux/config.ts`](src/lib/reseaux/config.ts) (`SOCIAL_ACCOUNTS`: empty until Berceo gives them, an empty address hides its icon), `public-footer.tsx`, words in `src/content/common.ts` (`footer.social`, JAM-643); README → The vitrine |
 | Surya's 18 icons, the deck's screens | [`src/components/berceo-icons.tsx`](src/components/berceo-icons.tsx) — inlined, `currentColor`; each screen of the deck has a specimen on `/design-system` with its slide number (JAM-327) |
@@ -73,13 +65,12 @@ The router has the commands, the stages and the lanes. A ticket is a Linear key 
 | The four family subscriptions: the plans, the Checkout in subscription mode, the row the webhook keeps true, `hasActiveSubscription`, and `familyMay`, the one gate of what a subscription opens; Stripe's customer portal, the failed renewal's e-mail and its warning; the founders' list of subscriptions; the one-night plan at 14,75 € (`night_passes`) and the promotion codes of « Codes promo » (`promo-codes.ts`, JAM-304); the end e-mails of a subscription and of the one-night plan and their « Ne plus recevoir ces mails » (`end-emails.ts`, `/api/cron/fin-formules` scheduled by `.github/workflows/fin-formules.yml`, the page `src/app/(auth)/arret-des-mails/`, JAM-631) | [`src/lib/abonnements/`](src/lib/abonnements/) (rules, `subscriptions.ts`: the only reads and writes of `subscriptions` and `users.stripe_customer_id`, and the subscriptions' calls to Stripe; `notify.ts`: the failed renewal's e-mail), the webhook route it shares with the fee, [`src/components/abonnements/`](src/components/abonnements/) (the invitation line); pages in `src/app/(portail)/espace/famille/abonnement/` (and `retour/`, `portail/`), the list in `src/app/(portail)/admin/abonnements/`; README → The subscriptions |
 | A family's favourite professionals: the mark « mes professionnelles » on the full profile and the search card, and the list « Mes professionnelles », her favourites then the professionals of her past gardes | [`src/lib/favoris/`](src/lib/favoris/) (`favourites.ts`: the only reads and writes of `favourites`; `rules.ts`: the list's order and dedupe; `isolation.test.ts`), [`src/components/favoris/`](src/components/favoris/); the page and the action in `src/app/(portail)/espace/famille/professionnelles/`; README → The favourites |
 | The Berceo credits written before JAM-623 (none is issued, granted or spent since; no « Mes crédits », no « Crédits » page) | [`src/lib/credits/`](src/lib/credits/) (`credits.ts`: the statements the fees paid before JAM-623 still need; `rules.ts`: the pure rules; `isolation.test.ts`); README → The credits |
-| The BAXTER request button and the checktest accounts | the button: `<RequestButton />` in [`src/app/layout.tsx`](src/app/layout.tsx) and [`src/app/api/baxter-request/route.ts`](src/app/api/baxter-request/route.ts), code in `.icm/_system/request-button/` (blueprint, never edit), shown on a dev server and on UAT only; its look is the `--baxter-*` variables in `src/app/globals.css`; its Linear target is `requests` of `.icm/project.json` (team `JAM`, project `berceo`); the setup act `.icm/setup/request-button.md`. The checktest's admin role: `npm run seed:test-roles` (`scripts/seed-test-roles.ts`, rules in `src/lib/auth/seed-test-roles.ts`); the setup act `.icm/setup/checktest-accounts.md` |
+| The BAXTER request button and the checktest accounts | the button: `<RequestButton />` in [`src/app/layout.tsx`](src/app/layout.tsx) and [`src/app/api/baxter-request/route.ts`](src/app/api/baxter-request/route.ts), code in [`src/components/request-button/`](src/components/request-button/), shown on a dev server and on UAT only; its look is the `--baxter-*` variables in `src/app/globals.css`; its Linear target is `requests` of `src/components/request-button/project.ts` (team `JAM`, project `berceo`). The checktest's admin role: `npm run seed:test-roles` (`scripts/seed-test-roles.ts`, rules in `src/lib/auth/seed-test-roles.ts`) |
 | The professional's onboarding and documents | [`src/lib/professionnelle/`](src/lib/professionnelle/) (rules, `uploads.ts`: the only insert of a file, under the profile's lock; `removals.ts`: her removals, object before row), [`src/lib/documents/`](src/lib/documents/) (private bucket, `/api/fichiers/[id]`); pages in `src/app/(portail)/espace/professionnelle/`; README → The professional's onboarding |
-| The professional's registration fee of 14,90 €: the block on her home, the gate of the requests, gardes, availability and messages, the Checkout, the founders' view of its state | [`src/lib/frais-inscription/`](src/lib/frais-inscription/) (`rules.ts`: `feeOwed`, `isFeeGated`; `fees.ts`: the only reads and writes of `registration_fees`), the gate in `src/lib/auth/guard.ts`, the webhook route it shares with the fee, [`src/components/frais-inscription/`](src/components/frais-inscription/); the action and the return in `src/app/(portail)/espace/professionnelle/frais-inscription/`; words in `src/content/professionnelle.ts` (`frais`); the setup act `.icm/setup/registration-fee-price.md`; README → The professional's registration fee |
-| The local demo database: the Neon branch `local`, the demo seed, the sign-in accounts of the demo | [`scripts/demo/`](scripts/demo/) (`db.ts`: `npm run demo:db`; `seed.ts`: `npm run demo:seed`; `data.ts`: the data set), [`src/lib/demo/`](src/lib/demo/) (`guard.ts`: the walls of the seed; `accounts.ts`; `files.ts` and `serve.ts`: the demo's photos and documents, made on a local server only), the `demo/` keys in `src/app/api/fichiers/[id]/route.ts`; the setup act `.icm/setup/local-demo-database.md`; README → The local demo database (JAM-462) |
+| The professional's registration fee of 14,90 €: the block on her home, the gate of the requests, gardes, availability and messages, the Checkout, the founders' view of its state | [`src/lib/frais-inscription/`](src/lib/frais-inscription/) (`rules.ts`: `feeOwed`, `isFeeGated`; `fees.ts`: the only reads and writes of `registration_fees`), the gate in `src/lib/auth/guard.ts`, the webhook route it shares with the fee, [`src/components/frais-inscription/`](src/components/frais-inscription/); the action and the return in `src/app/(portail)/espace/professionnelle/frais-inscription/`; words in `src/content/professionnelle.ts` (`frais`); README → The professional's registration fee |
+| The local demo database: the Neon branch `local`, the demo seed, the sign-in accounts of the demo | [`scripts/demo/`](scripts/demo/) (`db.ts`: `npm run demo:db`; `seed.ts`: `npm run demo:seed`; `data.ts`: the data set), [`src/lib/demo/`](src/lib/demo/) (`guard.ts`: the walls of the seed; `accounts.ts`; `files.ts` and `serve.ts`: the demo's photos and documents, made on a local server only), the `demo/` keys in `src/app/api/fichiers/[id]/route.ts`; README → The local demo database (JAM-462) |
 | A schema change | edit the schema, `npm run db:generate -- --name <what>`, commit `drizzle/` |
 | shadcn components | [`src/components/ui/`](src/components/ui/) — retuned to the DA; red and green for confirm, cancel and refuse (JAM-300), and red for form errors through `destructive` (`src/components/auth/field.tsx`: `FieldError`, `BlockingCount`, `useFocusFirstBlocking`) |
-| The research behind the engagement | [`.icm/docs/`](.icm/docs/) — `REPORT.md`, `cahier-des-charges.md`, `QUESTIONS.md` |
 
 
 ## Rules
@@ -88,36 +79,31 @@ The router has the commands, the stages and the lanes. A ticket is a Linear key 
 - Technical text (pull request bodies, commits, questions) in Simplified Technical
   English: short active sentences, one instruction each, no semicolons. A question for Jamie
   is numbered and carries a default answer.
-- CI is truth: never run build, lint, typecheck, test, format or dev locally. Push, then read
-  the `ci` run and the Vercel preview.
+- BAXTER's ticket run installs, typechecks, lints and tests each change. CI runs only the
+  secrets scan, the workflow lint and the release pull request.
 - Secrets never in git: names only, values in GitHub or Vercel settings. Flag any plaintext
   credential found.
 - One ticket is one run, one branch and one pull request.
-- `main` changes by pull request. Gates are human checkboxes: read them, never tick them.
-  Jamie ticks Ready to merge. The Release stage merges.
+- `main` changes by pull request. A pull request merges on Jamie's word.
 - A ticket's merge reaches the UAT environment, where the client tests the batch. The merge of
   the release pull request makes the release tag and moves nothing. Production moves only on
-  Jamie's word, after the client's sign-off (`.icm/_system/features/uat.md`).
-- The blueprint migrates (`.icm/_system/features/database.md`, `database: postgres`; Jamie,
-  2026-11-27). The job `code` applies each migration from zero on an empty Postgres. The
-  Vercel build of a preview or of UAT migrates its own database before it builds
-  (`vercel-build`: `.icm/_system/scripts/db.sh build`). The workflow `promote` migrates
+  Jamie's word, after the client's sign-off. BAXTER's deploy-uat-to-production does it.
+- The Vercel build of a preview or of UAT migrates its own database before it builds
+  (`vercel-build`: `scripts/vercel-build.sh`). BAXTER's deploy-uat-to-production migrates
   production before the promotion. A production build does not migrate.
 - Linear: a ticket is a key of the team `JAM`. A session in this repo makes its own ticket
   acts in Linear with the BAXTER Linear tool (`linear_session_writes: true`; Jamie,
-  2026-11-24): a comment on the run's ticket, a new issue in Triage, a relation. Rule 5 of
-  `.icm/_system/rules/ticket.md` and `.icm/_system/features/linear-writes.md` have the
-  limits. No workflow moves a ticket (`linear_states: false`). A person or BAXTER moves the
+  2026-11-24): a comment on the run's ticket, a new issue in Triage, a relation. No workflow moves a ticket (`linear_states: false`). A person or BAXTER moves the
   states.
 - Never invent a commercial term. Rates, scope, launch dates and contact addresses come from
-  Jamie or from `.icm/docs/`. Berceo has no published email or domain yet; a blank is the
+  Jamie or from the brief in BAXTER's berceo client folder. Berceo has no published email or domain yet; a blank is the
   correct state until it does. The vitrine publishes no address for exactly this reason: « Contact » is a form, and its
   destination is the environment variable `CONTACT_EMAIL` (JAM-327, question 2). Where the
   variable is empty, the page and its links do not exist.
 - The platform is light, per Surya's web DA (`Direction artistique web.pdf`). Only the charter
   palette: white, sage, taupe, pearl, butter yellow, the stripes; text in the charter's sage and
   taupe, below AA by the client's decision until after launch (JAM-300, which replaces
-  finition-accueil D-1 and skips `src/app/contrast.test.ts`; `.icm/intake/README.md`). Comodo
+  finition-accueil D-1 and skips `src/app/contrast.test.ts`). Comodo
   in capitals for H1, H2 and the navigation (accents drawn as the base letter, JAM-640), Nunito for the
   rest; capsule buttons, 32 px cards, filled rounded icons, no numbered badges. No shadow, no
   gendered pink or blue, no naïve illustration but Surya's own yellow icons, sparingly, and never on white or pearl

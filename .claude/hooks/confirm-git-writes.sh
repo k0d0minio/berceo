@@ -21,7 +21,7 @@
 #                              (gh api -X PUT …/merge, gh api -X POST …/merges); the house
 #                              boundary says never merge or release, so the human makes that
 #                              call
-# The REST forms are what .icm/_system/scripts/merge.sh and promote.sh call. The hook reads
+# The REST forms are what a merge or a promotion script calls. The hook reads
 # only the command line the session types, so the scripts, which carry their own gate, stay
 # allowed.
 # Everything else git does — add, commit, ordinary push, fetch, merge, stash, checkout,

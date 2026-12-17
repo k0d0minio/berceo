@@ -6,7 +6,7 @@ import { texte, titre } from "./fonts";
 import { siteUrl } from "./site";
 import { themeColorJour } from "./theme-color";
 import "./globals.css";
-import { RequestButton } from "../../.icm/_system/request-button/RequestButton";
+import { RequestButton } from "@/components/request-button/RequestButton";
 
 /*
  * The platform's root: light, per Surya's web art direction (D-9). Fonts are

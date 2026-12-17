@@ -6,7 +6,7 @@ import type { UserRole } from "@/db/schema";
  * sent to her e-mail address; a family never does. A correct code trusts the
  * device for 30 days: a trusted device skips the code, never the password.
  * Neon Auth lists MFA as coming soon, so the site makes, sends and checks the
- * code itself (the decision: `.icm/intake/comptes-2fa/_done/comptes-2fa-recherche.md`).
+ * code itself.
  *
  * Pure, so the rules are a test. The reads and writes of `sign_in_codes` and
  * `trusted_devices` are in `second-factor-store.ts`.

@@ -4,7 +4,7 @@ import type { UserRole } from "@/db/schema";
  * The accounts of the local demo (JAM-462).
  *
  * - The three sign-in accounts are the checktest accounts
- *   `test+berceo-<role>@jamienisbet.com` (`.icm/setup/checktest-accounts.md`).
+ *   `test+berceo-<role>@jamienisbet.com`.
  *   They have a Neon Auth identity on the branch `local`, so a checktest run
  *   signs in with the password from BAXTER's data and the code from the test+
  *   mailbox, as on UAT.

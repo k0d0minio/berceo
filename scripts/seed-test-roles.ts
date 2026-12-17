@@ -1,5 +1,5 @@
 /**
- * Give a checktest account its role (`.icm/setup/checktest-accounts.md`).
+ * Give a checktest account its role.
  *
  *   npm run seed:test-roles -- --email <address> --role <role> --target local|uat
  *

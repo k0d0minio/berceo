@@ -38,7 +38,7 @@ function idOf(value: string | { id: string } | null | undefined): string | null 
 /** The fee's Stripe price id, from its environment variable; a missing one throws. */
 function feePriceId(): string {
   const value = process.env[FEE_PRICE_ENV];
-  if (!value) throw new Error(`${FEE_PRICE_ENV} is not set — the registration fee cannot be sold. See .icm/setup/registration-fee-price.md.`);
+  if (!value) throw new Error(`${FEE_PRICE_ENV} is not set — the registration fee cannot be sold.`);
   return value;
 }
 

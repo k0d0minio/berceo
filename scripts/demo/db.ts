@@ -4,7 +4,7 @@
  *   NEON_API_KEY=… BERCEO_DEMO_PASSWORD=… npm run demo:db
  *
  * The database is the Neon branch `local` of the project `uat-berceo`
- * (`.icm/environments.md`). A first run makes it from UAT's default branch. A
+ * (BAXTER's berceo `CLIENT.md`, Environments). A first run makes it from UAT's default branch. A
  * later run deletes it and makes it again, so each run starts from UAT of
  * today. The script then:
  *
@@ -18,7 +18,7 @@
  *
  * `NEON_API_KEY` is the operator's Neon API key, and `BERCEO_DEMO_PASSWORD` the
  * password of the checktest accounts. Both come from BAXTER's keyring for this
- * one command (`.icm/setup/local-demo-database.md`). Neither is stored or
+ * one command. Neither is stored or
  * printed.
  */
 import { spawnSync } from "node:child_process";
@@ -48,7 +48,7 @@ type ApiResult<T> = { ok: true; status: number; body: T } | { ok: false; status:
 
 async function neonApi<T>(method: string, path: string, body?: unknown): Promise<ApiResult<T>> {
   const key = process.env.NEON_API_KEY;
-  if (!key) fail("NEON_API_KEY is not set. See .icm/setup/local-demo-database.md.");
+  if (!key) fail("NEON_API_KEY is not set: take it from BAXTER's keyring for this one command.");
   const response = await fetch(`${API}${path}`, {
     method,
     headers: { authorization: `Bearer ${key}`, accept: "application/json", "content-type": "application/json" },
