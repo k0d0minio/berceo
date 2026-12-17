@@ -34,6 +34,8 @@ export const professionnelle = catalogue({
     },
 
     champs: {
+      /** @relecture Surya — le mot qui suit le libellé d'un champ facultatif, entre parenthèses. */
+      facultatif: "Facultatif",
       profession: "Ma profession",
       /** Le mot des fondatrices (retour 1, onboarding-retour-1). */
       formations: "Formations complémentaires",

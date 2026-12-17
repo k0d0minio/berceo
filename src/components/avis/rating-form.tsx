@@ -47,7 +47,6 @@ function StarInput({ name, label }: { name: string; label: string }) {
                 type="radio"
                 name={name}
                 value={n}
-                required
                 checked={value === n}
                 onChange={() => setValue(n)}
                 aria-label={starName(n)}
@@ -71,13 +70,28 @@ function RatingForm({
 }) {
   const [state, submit, pending] = useActionState(action, {})
   const { erreurs, refus } = words(avis)
+  const [missing, setMissing] = React.useState<string | null>(null)
   const error = state.error
   const message =
-    error === undefined ? null : error === "incomplet" || error === "generique" ? erreurs[error] : refus[error]
+    missing ??
+    (error === undefined ? null : error === "incomplet" || error === "generique" ? erreurs[error] : refus[error])
+
+  // The browser's bubble would hide our message and is not announced: check here, before the action.
+  function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    const data = new FormData(event.currentTarget)
+    const absent = labels.map((label, i) => ({ label, name: `score_${i + 1}` })).filter(({ name }) => !data.get(name))
+    if (absent.length === 0) {
+      setMissing(null)
+      return
+    }
+    event.preventDefault()
+    setMissing(fill(erreurs.manque, { criteres: absent.map(({ label }) => label).join(", ") }))
+    event.currentTarget.querySelector<HTMLInputElement>(`input[name="${absent[0].name}"]`)?.focus()
+  }
 
   return (
     // A white card on the pearl page (JAM-327).
-    <form action={submit} className="flex max-w-2xl flex-col gap-8 rounded-carte bg-blanc px-6 py-8 md:px-10">
+    <form action={submit} onSubmit={onSubmit} className="flex max-w-2xl flex-col gap-8 rounded-carte bg-blanc px-6 py-8 md:px-10">
       {message ? <FormMessage>{message}</FormMessage> : null}
       <p className="text-corps text-taupe">{t.consigne}</p>
       {labels.map((label, i) => (

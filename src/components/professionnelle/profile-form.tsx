@@ -44,6 +44,9 @@ type ProfileValues = {
 
 const legend = "text-corps font-semibold text-taupe"
 
+// An optional field says so after its label, like the INAMI number's « (facultatif) ».
+const optional = (label: string, word: string) => `${label} (${word})`
+
 function ProfileForm({
   saved,
   photo,
@@ -118,6 +121,7 @@ function ProfileForm({
               value={key}
               defaultChecked={profession === key}
               aria-invalid={e.profession ? true : undefined}
+              required
               className="size-5 shrink-0 accent-sauge"
             />
             {t.professions[key]}
@@ -130,7 +134,7 @@ function ProfileForm({
 
       <div className="flex flex-col gap-2">
         <label htmlFor="champ-formations" className={legend}>
-          {t.champs.formations}
+          {optional(t.champs.formations, t.champs.facultatif)}
         </label>
         <Textarea
           id="champ-formations"
@@ -167,6 +171,7 @@ function ProfileForm({
           defaultValue={v?.communes ?? saved.communes}
           describedBy={["champ-zone-aide", e.communes ? "champ-zone-erreur" : ""].filter(Boolean).join(" ")}
           invalid={Boolean(e.communes)}
+          required
         />
         <p id="champ-zone-aide" className="px-6 text-legende text-taupe">
           {t.aides.zone}
@@ -186,7 +191,7 @@ function ProfileForm({
         }
         aria-describedby={["champ-rayon-aide", e.rayon ? "champ-rayon-erreur" : ""].filter(Boolean).join(" ")}
       >
-        <legend className={legend}>{t.champs.rayon}</legend>
+        <legend className={legend}>{optional(t.champs.rayon, t.champs.facultatif)}</legend>
         {ZONE_CHOICES.map((choice) => (
           <label key={choice} className="flex items-center gap-3 text-corps text-taupe">
             <input
@@ -212,6 +217,7 @@ function ProfileForm({
         min={RATE_MIN}
         step={1}
         label={t.champs.tarif}
+        aria-required="true"
         help={t.aides.tarif}
         defaultValue={v?.tarif ?? (saved.nightRateEur !== null ? String(saved.nightRateEur) : "")}
         error={errorOf("tarif")}
@@ -225,6 +231,7 @@ function ProfileForm({
         min={EXTRA_HOUR_RATE_MIN}
         step={1}
         label={t.champs.tarifHeure}
+        aria-required="true"
         help={t.aides.tarifHeure}
         defaultValue={v?.tarifHeure ?? (saved.extraHourRateEur !== null ? String(saved.extraHourRateEur) : "")}
         error={errorOf("tarifHeure")}
@@ -242,6 +249,7 @@ function ProfileForm({
           value={bio}
           onChange={(event) => setBio(event.target.value)}
           aria-invalid={e.bio ? true : undefined}
+          aria-required="true"
           aria-describedby={["champ-bio-aide", "champ-bio-compteur", e.bio ? "champ-bio-erreur" : ""]
             .filter(Boolean)
             .join(" ")}
@@ -263,6 +271,7 @@ function ProfileForm({
         help={t.aides.photo}
         files={photo ? [photo] : []}
         error={errorOf("photo")}
+        required
       />
 
       <BlockingCount count={blocking} />
