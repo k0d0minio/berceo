@@ -6,6 +6,7 @@ import { PaymentsTable } from "@/components/admin/payments-table";
 import { RegistrationFeesTable } from "@/components/admin/registration-fees-table";
 import { DocumentIcon } from "@/components/berceo-icons";
 import { EmptyState } from "@/components/ui/empty-state";
+import { KeepWords } from "@/components/ui/keep-words";
 import { admin } from "@/content/admin";
 import { words } from "@/content/locale";
 import { RECENT_PERIOD, journalPage, recentPaymentCutoff } from "@/lib/admin/rules";
@@ -83,7 +84,7 @@ export default async function PaiementsPage({
         <PaymentsTable rows={rows} now={now} />
       )}
       <Pager page={page} pages={pages} href={(n) => href(n)} />
-      <h2 className="font-display text-h2 text-taupe">{a.fraisInscription.listeTitre}</h2>
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.fraisInscription.listeTitre} /></h2>
       {registrationFeeRows.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={a.fraisInscription.vide} />
       ) : (
