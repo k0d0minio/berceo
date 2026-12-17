@@ -85,6 +85,12 @@ BPOST_OVERRIDES: dict[tuple[str, str], str] = {
     ("SAINT-NICOLAS", "LIEGE"): "62093",  # not Sint-Niklaas, whose French name it shares
 }
 
+# Names the sources write without their accent, by REFNIS code. Slugs ignore accents, so they do not change.
+NAME_CORRECTIONS: dict[str, str] = {
+    "25023": "Court-Saint-Étienne",
+    "55050": "Écaussinnes",
+}
+
 ADMINVECTOR_URL = (
     "https://ac.ngi.be/remoteclient-open/ngi-standard-open/Vectordata/TerritorialDivisions/"
     "TerritorialDivisions-AdminVector/fb1e2993-2020-428c-9188-eb5f75e284b9_x-shapefile_4326.zip"
@@ -173,6 +179,7 @@ def write_data() -> set[str]:
             national = strip_paren(communes[code][0])
             aliases = {national} if key(national) != key(name) else set()
 
+        name = NAME_CORRECTIONS.get(code, name)
         entry = out_communes.setdefault(code, {"name": name, "aliases": set()})
         entry["aliases"] |= aliases
 
