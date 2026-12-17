@@ -50,6 +50,7 @@ function RatingScreen({
           labels={labels}
           scores={target.given.scores}
           date={formatDate(brusselsNow(target.given.createdAt).date)}
+          publication={fill(f.publication, { prenom })}
           className="max-w-2xl rounded-carte bg-blanc px-6 py-8 md:px-10"
         />
       ) : refusal ? (

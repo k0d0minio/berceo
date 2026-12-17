@@ -46,6 +46,7 @@ import { acceptAnswerAction, cancelRequestAction, republishRequestAction } from 
 
 import { SeriesRequest } from "./series-request";
 import { KeepWords } from "@/components/ui/keep-words";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(demandes);
 const r = words(reservations);
@@ -54,7 +55,7 @@ const m = words(messagerie);
 const p = words(paiement);
 
 export const metadata: Metadata = {
-  title: t.meta.detail,
+  title: familyTab(t.meta.detail),
   robots: { index: false, follow: false },
 };
 

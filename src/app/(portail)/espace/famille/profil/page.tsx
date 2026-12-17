@@ -12,12 +12,13 @@ import { PROFILE_PATH, safeProfileReturn } from "@/lib/famille/paths";
 import { ownFamilyProfile } from "@/lib/famille/profile";
 
 import { saveProfile } from "./actions";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(famille).profil;
 const completer = words(famille).accueil.completer;
 
 export const metadata: Metadata = {
-  title: t.titre,
+  title: familyTab(t.titre),
   robots: { index: false, follow: false },
 };
 

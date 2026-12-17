@@ -13,11 +13,12 @@ import { canEmbed } from "@/lib/consultation-sommeil/embed";
 import { FAMILY_SLEEP_CONSULTATION_PATH } from "@/lib/famille/paths";
 import { CalendarEmbed } from "@/app/(public)/consultation-sommeil/calendar-embed";
 import { KeepWords } from "@/components/ui/keep-words";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(consultationSommeil);
 
 export const metadata: Metadata = {
-  title: t.meta.title,
+  title: familyTab(t.title),
   robots: { index: false, follow: false },
 };
 

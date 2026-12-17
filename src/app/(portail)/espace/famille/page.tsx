@@ -36,6 +36,7 @@ import { FAMILY_PROFESSIONALS_PATH } from "@/lib/reservations/paths";
 import { siteOrigin } from "@/lib/site-origin";
 
 import { startNightPassAction, startSubscriptionAction } from "./abonnement/actions";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(comptes);
 const f = words(famille).accueil;
@@ -43,7 +44,7 @@ const d = words(demandes);
 const a = words(abonnements);
 
 export const metadata: Metadata = {
-  title: t.meta.espace,
+  title: familyTab(t.meta.espace),
   robots: { index: false, follow: false },
 };
 
@@ -53,7 +54,7 @@ export const dynamic = "force-dynamic";
  * The parent's space. Until her commune is saved it asks her to complete her
  * profile. The two ways to publish (D-60), the search, « Mes professionnelles »
  * (favoris-liste) and her requests are one tap away.
- * Her own note and gardes count close the page (avis-etoiles, D-121). « Votre
+ * Her own note and gardes count close the page, once she has had a garde (avis-etoiles, D-121). « Votre
  * abonnement » shows her plan and its renewal date, or leads to the four plans
  * (abonnements-catalogue-stripe); a cancelled one shows its end date and a
  * failed renewal one line of warning (abonnements-espace-echec-paiement). A family who left the Checkout of the plan
@@ -267,7 +268,7 @@ export default async function EspaceFamillePage() {
       <Button asChild variant="blanc" className="self-start">
         <Link href={FAMILY_CHARTER_PATH}>{f.charte}</Link>
       </Button>
-      <OwnNote note={note} />
+      {note.gardes > 0 ? <OwnNote note={note} /> : null}
     </SpaceShell>
   );
 }

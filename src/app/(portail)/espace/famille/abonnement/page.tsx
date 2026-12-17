@@ -9,19 +9,20 @@ import { abonnements } from "@/content/abonnements";
 import { fill, words } from "@/content/locale";
 import { monthlyLine, planWords, renewalDate } from "@/lib/abonnements/format";
 import { SUBSCRIPTION_PATH, SUBSCRIPTION_RETURN_PATH } from "@/lib/abonnements/paths";
-import { PLANS, subscriptionState } from "@/lib/abonnements/rules";
-import { familyNightPass, liveSubscription, unpaidInvoiceUrl } from "@/lib/abonnements/subscriptions";
+import { NIGHT_PASS_CHOICE, PLANS, planToFinish, signupChoiceOf, subscriptionState } from "@/lib/abonnements/rules";
+import { familyNightPass, hasCompletedCheckout, liveSubscription, unpaidInvoiceUrl } from "@/lib/abonnements/subscriptions";
 import { requireAccess } from "@/lib/auth/guard";
 import { withQuery } from "@/lib/auth/routing";
 import { isSessionId } from "@/lib/paiements/rules";
 
 import { SubmitButton } from "./submit-button";
 import { openPortalAction, startNightPassAction, startSubscriptionAction } from "./actions";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(abonnements);
 
 export const metadata: Metadata = {
-  title: t.espace.titre,
+  title: familyTab(t.espace.titre),
   robots: { index: false, follow: false },
 };
 
@@ -33,6 +34,11 @@ const NOTICES = ["active", "enCours", "abandonne", "dejaAbonnee", "erreur", "por
 
 function noticeKey(retour: string | undefined): (typeof NOTICES)[number] | null {
   return (NOTICES as readonly string[]).includes(retour ?? "") ? (retour as (typeof NOTICES)[number]) : null;
+}
+
+/** The mark of the plan the family chose at sign-up. */
+function ChosenMark() {
+  return <p className="text-legende font-semibold text-taupe">{t.espace.votreChoix}</p>;
 }
 
 /*
@@ -60,6 +66,9 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
   const invoiceUrl = unpaid && running?.stripeSubscriptionId ? await unpaidInvoiceUrl(running.stripeSubscriptionId) : null;
   const pass = running || pending ? null : await familyNightPass(user.id, new Date());
   const uneNuit = words(abonnements).uneNuit;
+  // The plan the family chose at sign-up and did not pay: marked on its card, whose button finishes it.
+  const toFinish =
+    running || pending ? null : planToFinish(signupChoiceOf(user), await hasCompletedCheckout(user.id));
 
   return (
     <SpaceShell user={user} title={t.espace.titre}>
@@ -136,11 +145,14 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
             {pass ? null : (
               <li>
                 <article className="flex h-full flex-col gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
+                  {toFinish === NIGHT_PASS_CHOICE ? <ChosenMark /> : null}
                   <h2 className="text-h3 font-bold text-taupe">{uneNuit.name}</h2>
                   <p className="text-corps text-taupe">{t.espace.uneNuit.texte}</p>
                   <p className="text-corps font-semibold text-taupe">{uneNuit.prix}</p>
                   <form action={startNightPassAction} className="mt-auto">
-                    <SubmitButton>{fill(t.espace.choisir, { plan: uneNuit.name })}</SubmitButton>
+                    <SubmitButton>
+                      {toFinish === NIGHT_PASS_CHOICE ? t.espace.finaliser : fill(t.espace.choisir, { plan: uneNuit.name })}
+                    </SubmitButton>
                   </form>
                 </article>
               </li>
@@ -151,12 +163,15 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
               return (
                 <li key={plan}>
                   <article className="flex h-full flex-col gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
+                    {toFinish === plan ? <ChosenMark /> : null}
                     <h2 className="text-h3 font-bold text-taupe">{name}</h2>
                     <p className="text-corps text-taupe">{fill(t.espace.duree, { duree })}</p>
                     <p className="text-corps font-semibold text-taupe">{prix}</p>
                     {parMois ? <p className="text-corps text-taupe">{parMois}</p> : null}
                     <form action={startSubscriptionAction.bind(null, plan)} className="mt-auto">
-                      <SubmitButton>{fill(t.espace.choisir, { plan: name })}</SubmitButton>
+                      <SubmitButton>
+                        {toFinish === plan ? t.espace.finaliser : fill(t.espace.choisir, { plan: name })}
+                      </SubmitButton>
                     </form>
                   </article>
                 </li>

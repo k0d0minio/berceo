@@ -141,7 +141,7 @@ export default async function GardePage({
         <h2 className="text-h3 font-bold text-taupe">{t.gardes.famille}</h2>
         <dl className="flex flex-col gap-4">
           <Row label={t.gardes.nom}>{`${family.firstName} ${family.lastName}`}</Row>
-          <Row label={words(avis).note.famille}>
+          <Row label={words(avis).note.saNote}>
             <NoteDisplay note={familyNote} />
           </Row>
           <Row label={t.gardes.adresse}>

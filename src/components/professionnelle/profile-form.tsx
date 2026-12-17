@@ -279,7 +279,7 @@ function ProfileForm({
       <div className="flex flex-wrap gap-4">
         {mode === "onboarding" ? (
           <>
-            <Button type="submit" name="intent" value="continuer" disabled={pending}>
+            <Button type="submit" name="intent" value="continuer" variant="sauge" disabled={pending}>
               {pending ? t.boutons.enCours : t.boutons.continuer}
             </Button>
             <Button type="submit" name="intent" value="plus-tard" variant="raye" disabled={pending}>

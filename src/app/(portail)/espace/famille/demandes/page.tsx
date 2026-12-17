@@ -28,12 +28,13 @@ import { pendingCounts } from "@/lib/reservations/answers";
 import { answersCount } from "@/lib/reservations/format";
 
 import { cancelSeriesAction } from "./actions";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(demandes);
 const c = words(comptes);
 
 export const metadata: Metadata = {
-  title: t.meta.liste,
+  title: familyTab(t.meta.liste),
   robots: { index: false, follow: false },
 };
 
@@ -63,6 +64,7 @@ export default async function MesDemandesPage({ searchParams }: { searchParams: 
   const now = new Date();
   const [requests, counts] = await Promise.all([familyRequests(user.id, now), pendingCounts(user.id)]);
   const notice = message(query);
+  const entries = groupForList(requests);
 
   function noteOf(request: ListedRequest): string | undefined {
     return isChangeable(request, now) && counts.get(request.id) ? answersCount(counts.get(request.id) ?? 0) : undefined;
@@ -83,9 +85,9 @@ export default async function MesDemandesPage({ searchParams }: { searchParams: 
       {requests.length === 0 ? (
         <EmptyState icon={LuneIcon} text={t.famille.vide} />
       ) : (
-        <CardField className="max-w-4xl">
-          <ul className="grid gap-6 md:grid-cols-2">
-            {groupForList(requests).map((entry) =>
+        <CardField className={entries.length > 1 ? "max-w-4xl" : "max-w-2xl"}>
+          <ul className={entries.length > 1 ? "grid gap-6 md:grid-cols-2" : "grid gap-6"}>
+            {entries.map((entry) =>
               entry.kind === "nuit" ? (
                 <li key={entry.request.id}>
                   <RequestCard

@@ -307,7 +307,7 @@ export const comptes = catalogue({
       /** @relecture Surya — titre du bloc. */
       titre: "Mon compte",
       /** @relecture Surya — introduction du bloc. */
-      intro: "Vous pouvez vous déconnecter, suspendre votre compte ou le supprimer.",
+      intro: "Vous pouvez suspendre votre compte ou le supprimer.",
       /** @relecture Surya — bouton de suspension. */
       suspendre: "Suspendre mon compte",
       /** @relecture Surya — bouton de suppression. */

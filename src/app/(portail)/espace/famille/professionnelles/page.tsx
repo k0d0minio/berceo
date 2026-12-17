@@ -24,11 +24,12 @@ import { listedProfiles, type ListedProfile } from "@/lib/reservations/profiles"
 
 import { markAction } from "./actions";
 import { KeepWords } from "@/components/ui/keep-words";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(favoris);
 
 export const metadata: Metadata = {
-  title: t.nav,
+  title: familyTab(t.nav),
   robots: { index: false, follow: false },
 };
 

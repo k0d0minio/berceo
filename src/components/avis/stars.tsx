@@ -119,11 +119,14 @@ function GivenRating({
   labels,
   scores,
   date,
+  publication,
   className,
 }: {
   labels: readonly string[]
   scores: Scores
   date: string
+  /** When the avis counts in the note: the double-blind line, under the date. */
+  publication?: string
   className?: string
 }) {
   const t = words(avis).donne
@@ -131,6 +134,7 @@ function GivenRating({
     <section className={cn("flex flex-col gap-3", className)}>
       <h2 className="text-h3 font-bold text-taupe">{t.titre}</h2>
       <p className="text-legende text-taupe">{fill(t.date, { date })}</p>
+      {publication ? <p className="text-corps text-taupe">{publication}</p> : null}
       <dl className="flex flex-col gap-2">
         {labels.map((label, i) => (
           <div key={label} className="flex flex-wrap items-center justify-between gap-x-4">

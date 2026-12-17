@@ -6,11 +6,12 @@ import { charte } from "@/content/charte";
 import { words } from "@/content/locale";
 import { requireAccess } from "@/lib/auth/guard";
 import { FAMILY_CHARTER_PATH } from "@/lib/famille/paths";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(charte);
 
 export const metadata: Metadata = {
-  title: t.title,
+  title: familyTab(t.title),
   robots: { index: false, follow: false },
 };
 

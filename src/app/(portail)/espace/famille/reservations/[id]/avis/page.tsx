@@ -12,11 +12,12 @@ import { ratingTarget } from "@/lib/avis/ratings";
 import { familyBookingPath } from "@/lib/reservations/paths";
 
 import { rateFamilyAction } from "./actions";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(avis);
 
 export const metadata: Metadata = {
-  title: t.meta.titre,
+  title: familyTab(t.meta.titre),
   robots: { index: false, follow: false },
 };
 

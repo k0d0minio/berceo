@@ -99,7 +99,9 @@ export const faq = catalogue({
           {
             question: "Que se passe-t-il en cas d'annulation ?",
             answer:
-              "Vous pouvez annuler une garde jusqu'à son heure de début, depuis votre réservation. La professionnelle est prévenue par e-mail. Si elle annule ou ne se présente pas, vous pouvez republier votre demande. En cas de difficulté, contactez l'équipe Berceo.",
+              "Vous pouvez annuler une garde jusqu'à son heure de début, depuis votre réservation. La professionnelle est prévenue par e-mail. Si elle annule ou ne se présente pas, vous pouvez republier votre demande. En cas de difficulté, ",
+            /** The words of the answer that link to `/contact`, then what follows them. */
+            contactLink: { label: "contactez l'équipe Berceo", after: "." },
           },
         ],
       },

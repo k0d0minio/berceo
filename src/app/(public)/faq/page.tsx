@@ -46,7 +46,20 @@ export default function FaqPage() {
                   <KeepWords text={item.question} />
                 </h3>
                 <div className="flex flex-col gap-3">
-                  <p>{item.answer}</p>
+                  <p>
+                    {item.answer}
+                    {"contactLink" in item ? (
+                      <>
+                        <Link
+                          href={c.nav.contact.href}
+                          className="font-semibold text-taupe underline underline-offset-4"
+                        >
+                          {item.contactLink.label}
+                        </Link>
+                        {item.contactLink.after}
+                      </>
+                    ) : null}
+                  </p>
                   {"link" in item ? (
                     <Link
                       href={

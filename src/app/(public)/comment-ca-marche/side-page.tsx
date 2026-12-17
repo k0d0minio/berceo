@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { KeepWords } from "@/components/ui/keep-words";
+import { CommuneFinder } from "@/components/vitrine/commune-finder";
 import { PageHeader } from "@/components/vitrine/page-header";
 import { PersonaSwitch } from "@/components/vitrine/persona-switch";
 import { ReasonGrid } from "@/components/vitrine/reason-grid";
@@ -81,6 +82,12 @@ export function SidePage({ side }: { side: Side }) {
       <VitrineSection title={page.stepsTitle}>
         <StepList steps={page.steps} icons={stepIcons[side]} />
       </VitrineSection>
+
+      {side === "familles" ? (
+        <VitrineSection>
+          <CommuneFinder />
+        </VitrineSection>
+      ) : null}
 
       <VitrineSection title={t.garanties.title} tone="sauge">
         <ReasonGrid items={side === "familles" ? t.garanties.items : t.garanties.itemsProfessionnelles} />

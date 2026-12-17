@@ -68,7 +68,7 @@ export default async function CommunePage({ params }: { params: Promise<{ commun
                   href={publicProfessionalPath(teaser.firstName, teaser.id)}
                   firstName={teaser.firstName}
                   profession={teaser.profession}
-                  zone={zoneNames(teaser.communes, [ins])}
+                  zone={zoneNames(teaser.communes, [ins], [ins])}
                   reach={teaser}
                   note={teaser.note}
                   className="h-full"

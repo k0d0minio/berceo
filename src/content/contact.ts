@@ -18,7 +18,8 @@ export const contact = catalogue({
     /** The deck's navigation label (slide 19). */
     title: "Contact",
     /** @relecture Surya — introduction de la page de contact. */
-    intro: "Une question ? Écrivez-nous. L'équipe Berceo vous répond par e-mail.",
+    intro:
+      "Une question ? Écrivez-nous. L'équipe Berceo vous répond par e-mail dans les 24 heures ouvrables.",
     champs: {
       /** @relecture Surya — champ du formulaire de contact. */
       nom: "Votre nom",
