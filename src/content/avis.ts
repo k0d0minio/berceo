@@ -103,6 +103,8 @@ export const avis = catalogue({
       gardes: "{n} gardes avec Berceo",
       /** @relecture Surya — la note de la famille sur la carte d'une demande (D-118). */
       famille: "La famille",
+      /** @relecture Surya — la note de la famille sur la page d'une garde de la professionnelle. */
+      saNote: "Sa note",
       /** @relecture Surya — sa propre note, sur l'accueil de son espace (D-121). */
       vous: "Votre note",
       /** @relecture Surya — ce que la note mesure, sous sa propre note. */
