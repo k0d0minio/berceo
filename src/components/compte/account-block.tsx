@@ -3,10 +3,8 @@
 import * as React from "react"
 import { useTransition } from "react"
 
-import { signOut } from "@/app/(auth)/actions"
 import { deleteOwnAction, pauseOwnAction, type OwnActState } from "@/app/(portail)/espace/compte/actions"
 import { FormMessage } from "@/components/auth/field"
-import { SignOutDialog } from "@/components/shell/sign-out-dialog"
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 import { comptes } from "@/content/comptes"
@@ -16,7 +14,7 @@ import { KeepWords } from "@/components/ui/keep-words"
 
 /*
  * « Mon compte » (JAM-651), at the bottom of the profile page in both spaces:
- * sign out, pause the account, delete it. Each act asks first (D-24: red for
+ * pause the account, delete it (the header's « Se déconnecter » signs out). Each act asks first (D-24: red for
  * the sensitive answer, green for the one that changes nothing); the deletion
  * asks for her last name, as the founders' does (D-136). A done act ends on the
  * sign-in page, which says what happened; a refused one is said above the
@@ -36,14 +34,13 @@ function AccountBlock({ side, lastName }: { side: "famille" | "professionnelle";
     })
 
   return (
-    <section aria-labelledby="mon-compte" className="flex max-w-2xl flex-col gap-4 rounded-carte bg-blanc px-6 py-6">
-      <h2 id="mon-compte" className="font-display text-h2 text-taupe">
+    <section aria-labelledby="mon-compte" className="flex max-w-2xl flex-col gap-4 rounded-carte bg-blanc px-6 py-8 md:px-10">
+      <h2 id="mon-compte" className="text-h3 font-bold text-taupe">
         <KeepWords text={t.titre} />
       </h2>
       <p className="text-corps text-taupe">{t.intro}</p>
       {message ? <FormMessage>{message}</FormMessage> : null}
       <div className="flex flex-wrap gap-4">
-        <SignOutDialog onSignOut={signOut} variant="blanc" />
         <ConfirmDialog
           trigger={
             <Button type="button" variant="raye" disabled={pending}>
