@@ -14,6 +14,7 @@ import {
   recentPaymentCutoff,
   reportFilter,
   requestFilter,
+  roleFilter,
   searchTerms,
   suspendRefusal,
   type AccountFacts,
@@ -143,5 +144,14 @@ describe("the overview's filters (D-133, D-139)", () => {
     expect(requestFilter(undefined)).toBeNull();
     expect(reportFilter(undefined)).toBe("a-traiter");
     expect(reportFilter("tous")).toBe("tous");
+  });
+});
+
+describe("the users' role filter (JAM-887)", () => {
+  it("reads the two roles it lists and nothing else", () => {
+    expect(roleFilter("professionnel")).toBe("professionnel");
+    expect(roleFilter("parent")).toBe("parent");
+    expect(roleFilter("admin")).toBeNull();
+    expect(roleFilter(undefined)).toBeNull();
   });
 });

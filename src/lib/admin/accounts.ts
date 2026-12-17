@@ -117,8 +117,9 @@ function searchCondition(raw: string | undefined): SQL | undefined {
 export async function searchAccounts(
   raw: string | undefined,
   page: number,
+  role: UserRole | null = null,
 ): Promise<{ rows: AccountRow[]; pages: number }> {
-  const where = searchCondition(raw);
+  const where = and(searchCondition(raw), role ? eq(users.role, role) : undefined);
   const [rows, [total]] = await Promise.all([
     db
       .select(rowColumns)

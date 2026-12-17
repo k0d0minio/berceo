@@ -7,6 +7,7 @@ import { planWords } from "@/lib/abonnements/format"
 import type { AdminNightPass, AdminSubscription } from "@/lib/abonnements/subscriptions"
 import { adminUserPath } from "@/lib/admin/paths"
 import { eurosFromCents } from "@/lib/paiements/rules"
+import { NO_VALUE } from "@/lib/admin/format"
 
 const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "short", timeZone: "Europe/Brussels" })
 const link = "font-semibold text-taupe underline underline-offset-4"
@@ -19,9 +20,9 @@ const link = "font-semibold text-taupe underline underline-offset-4"
  * payment with its discount (JAM-304), and the subscription in Stripe.
  * Nothing on this page changes a subscription: Stripe does.
  */
-/** « BIENVENUE, 5,00 € »: the code typed on the Checkout and its discount; empty without one. */
+/** « BIENVENUE, 5,00 € »: the code typed on the Checkout and its discount; « — » without one. */
 function discount(code: string | null, cents: number | null): string {
-  if (!code) return ""
+  if (!code) return NO_VALUE
   return fill(words(admin).abonnements.remise, { code, montant: eurosFromCents(cents ?? 0) })
 }
 
@@ -50,12 +51,12 @@ function SubscriptionsTable({ rows }: { rows: AdminSubscription[] }) {
               row.state === "terminee"
                 ? row.endedAt
                   ? fill(t.termineLe, { date: date.format(row.endedAt) })
-                  : ""
+                  : NO_VALUE
                 : row.cancelsAt
                   ? fill(t.finLe, { date: date.format(row.cancelsAt) })
                   : row.currentPeriodEnd
                     ? date.format(row.currentPeriodEnd)
-                    : ""
+                    : NO_VALUE
             return (
               <TableRow key={row.id} className="align-top">
                 <TableCell>
@@ -71,7 +72,7 @@ function SubscriptionsTable({ rows }: { rows: AdminSubscription[] }) {
                 <TableCell className="font-semibold">{t.etats[row.state]}</TableCell>
                 <TableCell>{date.format(row.createdAt)}</TableCell>
                 <TableCell>{renewal}</TableCell>
-                <TableCell>{row.graceEndsAt ? fill(t.graceJusquau, { date: date.format(row.graceEndsAt) }) : ""}</TableCell>
+                <TableCell>{row.graceEndsAt ? fill(t.graceJusquau, { date: date.format(row.graceEndsAt) }) : NO_VALUE}</TableCell>
                 <TableCell>{discount(row.promotionCode, row.amountDiscount)}</TableCell>
                 <TableCell>
                   {row.stripeUrl ? (
@@ -128,8 +129,8 @@ function NightPassesTable({ rows }: { rows: AdminNightPass[] }) {
                   )}
                 </TableCell>
                 <TableCell className="font-semibold">{t.etats[row.state]}</TableCell>
-                <TableCell>{row.paidAt ? date.format(row.paidAt) : ""}</TableCell>
-                <TableCell>{row.amountTotal !== null ? fill(t.montant, { montant: eurosFromCents(row.amountTotal) }) : ""}</TableCell>
+                <TableCell>{row.paidAt ? date.format(row.paidAt) : NO_VALUE}</TableCell>
+                <TableCell>{row.amountTotal !== null ? fill(t.montant, { montant: eurosFromCents(row.amountTotal) }) : NO_VALUE}</TableCell>
                 <TableCell>{discount(row.promotionCode, row.amountDiscount)}</TableCell>
                 <TableCell>
                   {row.stripeUrl ? (

@@ -2,10 +2,10 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import type Stripe from "stripe";
 
-import { db, professionalProfiles, registrationFees, type RegistrationFee, type User } from "@/db";
+import { db, professionalProfiles, registrationFees, users, type RegistrationFee, type User } from "@/db";
 import { checkoutExpiry } from "@/lib/abonnements/rules";
 import { isUniqueViolation } from "@/lib/demandes/requests";
 import { isSessionId } from "@/lib/paiements/rules";
@@ -65,6 +65,34 @@ export async function feeOwedNow(userId: string): Promise<boolean> {
 /** The fee's state for the founders' pages. */
 export async function adminFeeOf(userId: string): Promise<AdminFeeState> {
   return adminFeeState(await rowsOf(userId));
+}
+
+/** One registration fee paid, for the founders' list: when, by whom, how much (in cents). */
+export type PaidRegistrationFee = {
+  id: string
+  paidAt: Date
+  amountTotal: number | null
+  userId: string
+  firstName: string
+  lastName: string
+}
+
+/** Every registration fee paid, the latest first, with the professional who paid it. */
+export async function paidRegistrationFees(): Promise<PaidRegistrationFee[]> {
+  const rows = await db
+    .select({
+      id: registrationFees.id,
+      paidAt: registrationFees.paidAt,
+      amountTotal: registrationFees.amountTotal,
+      userId: users.id,
+      firstName: users.firstName,
+      lastName: users.lastName,
+    })
+    .from(registrationFees)
+    .innerJoin(users, eq(users.id, registrationFees.userId))
+    .where(eq(registrationFees.status, "payee"))
+    .orderBy(desc(registrationFees.paidAt));
+  return rows.flatMap((row) => (row.paidAt ? [{ ...row, paidAt: row.paidAt }] : []));
 }
 
 async function rowBySession(sessionId: string): Promise<RegistrationFee | null> {

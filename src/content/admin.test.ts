@@ -10,7 +10,7 @@ import {
 import { BOOKING_FILTERS, REPORT_FILTERS, REQUEST_FILTERS } from "@/lib/admin/rules";
 
 import { admin } from "./admin";
-import { words } from "./locale";
+import { fill, words } from "./locale";
 import { professionnelle } from "./professionnelle";
 
 /**
@@ -64,14 +64,13 @@ describe("the guide's lines, verbatim", () => {
 });
 
 describe("the back-office's lines, verbatim (back-office-admin, D-19)", () => {
-  it("keeps the overview's title and its four blocks, and adds the subscriptions' after them", () => {
+  it("keeps the overview's title and its three blocks, and adds the subscriptions' after them", () => {
     expect(a.vueEnsemble.titre).toBe("Vue d'ensemble");
     const { abonnements, ...guide } = a.vueEnsemble.blocs;
     expect(Object.values(guide)).toEqual([
       "Dossiers en attente de validation",
       "Réservations en cours",
       "Signalements à traiter",
-      "Paiements récents",
     ]);
     // Ours (abonnements-back-office), not the guide's.
     expect(abonnements).toBe("Abonnements actifs");
@@ -185,5 +184,29 @@ describe("the list of communes (JAM-361)", () => {
     expect(qr.afficher).toBe("Afficher le code QR");
     expect([qr.svg, qr.png]).toEqual(["Télécharger en SVG", "Télécharger en PNG"]);
     for (const text of [qr.alt, qr.svgDe, qr.pngDe]) expect(text).toContain("{commune}");
+  });
+});
+
+// Spec (JAM-887, the UX audit): the tab's title names the person, the pager gives the page count,
+// the filtered empty list names its filter, and the settings have their own tab.
+describe("the small corrections of the UX audit (JAM-887)", () => {
+  it("names the person in the tab's title of a file and of an account", () => {
+    expect(fill(a.dossier.titre, { nom: "Awa Diallo" })).toBe("Dossier de Awa Diallo");
+    expect(fill(a.compte.titre, { nom: "Awa Diallo" })).toBe("Awa Diallo");
+  });
+
+  it("shows the page count and names the pager's navigation", () => {
+    expect(fill(a.pages.position, { n: "1", total: "3" })).toBe("Page 1 sur 3");
+    expect(a.pages.libelle).toBe("Pages");
+  });
+
+  it("names the filter in the empty list of the requests", () => {
+    expect(a.demandes.videFiltre.ouverte).toBe("Aucune demande ouverte.");
+    expect(Object.keys(a.demandes.videFiltre)).toEqual(Object.keys(a.demandes.filtres).filter((key) => key !== "toutes"));
+  });
+
+  it("has an entry for the settings in the navigation, and a role filter on the users", () => {
+    expect(a.nav.reglages).toBe("Réglages");
+    expect(Object.keys(a.utilisateurs.filtres)).toEqual(["libelle", "tous", "parent", "professionnel"]);
   });
 });

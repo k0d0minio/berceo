@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 
 import { profileStatusEnum, type ProfileStatus } from "@/db/schema";
 import { fullName } from "@/lib/admin/journal";
-import { ADMIN_FILES_PATH } from "@/lib/admin/paths";
+import { ADMIN_FILES_PATH, ADMIN_SETTINGS_PATH } from "@/lib/admin/paths";
 import { decide, type DecisionResult } from "@/lib/admin/review";
 import { isDecision } from "@/lib/admin/rules";
 import { currentUser } from "@/lib/auth/current-user";
@@ -42,7 +42,7 @@ export async function setStudents(value: boolean): Promise<SettingResult> {
     console.error("[admin] students switch not saved", { error });
     return { ok: false };
   }
-  revalidatePath(ADMIN_FILES_PATH);
+  revalidatePath(ADMIN_SETTINGS_PATH);
   return { ok: true };
 }
 
@@ -60,7 +60,7 @@ export async function setCancellationDelay(hours: number): Promise<DelayResult> 
     console.error("[admin] cancellation delay not saved", { error });
     return { ok: false, error: "generique" };
   }
-  revalidatePath(ADMIN_FILES_PATH);
+  revalidatePath(ADMIN_SETTINGS_PATH);
   return { ok: true };
 }
 

@@ -12,6 +12,7 @@ export const ADMIN_REQUESTS_PATH = `${SPACES.admin}/demandes`;
 export const ADMIN_BOOKINGS_PATH = `${SPACES.admin}/reservations`;
 export const ADMIN_REPORTS_PATH = `${SPACES.admin}/signalements`;
 export const ADMIN_JOURNAL_PATH = `${SPACES.admin}/journal`;
+export const ADMIN_SETTINGS_PATH = `${SPACES.admin}/reglages`;
 
 export function adminUserPath(userId: string): string {
   return `${ADMIN_USERS_PATH}/${userId}`;

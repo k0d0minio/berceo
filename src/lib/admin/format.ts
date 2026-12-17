@@ -36,3 +36,6 @@ export function upcomingGardeLine(garde: {
     record: agreedStartLine(garde),
   };
 }
+
+/** What a table cell without a value shows. Held here, not in the catalogue: the writing rules keep the dash out of its sentences. */
+export const NO_VALUE = "—";

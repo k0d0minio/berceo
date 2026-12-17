@@ -71,7 +71,15 @@ function PromoCodeForm() {
             </label>
           ))}
         </fieldset>
-        <Field name="valeur" label={f.valeur} help={f.valeurAide} error={fieldError("remise")} inputMode="decimal" required />
+        <Field
+          name="valeur"
+          label={f.valeur}
+          help={f.valeurAide}
+          error={fieldError("remise")}
+          inputMode="decimal"
+          suffix={kind === "pourcentage" ? f.unitePourcentage : f.uniteEuros}
+          required
+        />
         <Field name="fin" label={f.fin} help={f.finAide} error={fieldError("fin")} type="date" />
         <Field
           name="utilisations"

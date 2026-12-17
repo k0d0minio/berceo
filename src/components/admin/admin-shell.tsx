@@ -1,6 +1,6 @@
 import * as React from "react"
-import Link from "next/link"
 
+import { AdminNavLink } from "@/components/admin/admin-nav-link"
 import { SpaceShell } from "@/components/shell/space-shell"
 import { admin } from "@/content/admin"
 import { words } from "@/content/locale"
@@ -13,6 +13,7 @@ import {
   ADMIN_OVERVIEW_PATH,
   ADMIN_REPORTS_PATH,
   ADMIN_REQUESTS_PATH,
+  ADMIN_SETTINGS_PATH,
   ADMIN_USERS_PATH,
 } from "@/lib/admin/paths"
 import { ADMIN_COMMUNES_PATH } from "@/lib/admin/communes"
@@ -34,6 +35,7 @@ type AdminSection =
   | "avis"
   | "communes"
   | "journal"
+  | "reglages"
 
 const SECTIONS: readonly [AdminSection, string][] = [
   ["vueEnsemble", ADMIN_OVERVIEW_PATH],
@@ -48,12 +50,14 @@ const SECTIONS: readonly [AdminSection, string][] = [
   ["avis", ADMIN_RATINGS_PATH],
   ["communes", ADMIN_COMMUNES_PATH],
   ["journal", ADMIN_JOURNAL_PATH],
+  ["reglages", ADMIN_SETTINGS_PATH],
 ]
 
 /*
  * Every back-office page: the admin's space with the back-office navigation
- * above the page (D-132). The capsules wrap on a phone rather than scroll;
- * the current one reads as the current page and carries the butter fill. The
+ * above the page (D-132). On a phone the capsules stay on one line that scrolls sideways,
+ * so the page starts in the first screen; from md they wrap and all show. The
+ * current one reads as the current page and carries the butter fill. The
  * page is pearl (JAM-327), so a capsule that is not the current one is white.
  */
 async function AdminShell({
@@ -72,19 +76,19 @@ async function AdminShell({
   return (
     <SpaceShell user={user} title={title}>
       <nav aria-label={t.libelle}>
-        <ul className="flex flex-wrap gap-2">
+        <ul className="-mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible">
           {SECTIONS.map(([section, href]) => (
-            <li key={section}>
-              <Link
+            <li key={section} className="shrink-0">
+              <AdminNavLink
                 href={href}
-                aria-current={section === current ? "page" : undefined}
+                current={section === current}
                 className={cn(
                   "inline-flex min-h-12 items-center rounded-capsule border border-solid border-sauge bg-blanc px-5 text-corps font-semibold text-taupe transition-colors duration-200 ease-out hover:bg-beurre",
                   section === current && "border-beurre bg-beurre",
                 )}
               >
                 {t[section]}
-              </Link>
+              </AdminNavLink>
             </li>
           ))}
         </ul>

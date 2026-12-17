@@ -3,12 +3,15 @@ import type { Metadata } from "next";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { FilterLinks, listHref, Pager } from "@/components/admin/list-controls";
 import { PaymentsTable } from "@/components/admin/payments-table";
+import { RegistrationFeesTable } from "@/components/admin/registration-fees-table";
 import { DocumentIcon } from "@/components/berceo-icons";
 import { EmptyState } from "@/components/ui/empty-state";
+import { KeepWords } from "@/components/ui/keep-words";
 import { admin } from "@/content/admin";
 import { words } from "@/content/locale";
 import { RECENT_PERIOD, journalPage, recentPaymentCutoff } from "@/lib/admin/rules";
 import { requireAccess } from "@/lib/auth/guard";
+import { paidRegistrationFees } from "@/lib/frais-inscription/fees";
 import { ADMIN_PAYMENTS_PATH } from "@/lib/paiements/paths";
 import { readPayments, type PaymentsView } from "@/lib/paiements/payments";
 import { isToRefundFilter, TO_REFUND } from "@/lib/paiements/rules";
@@ -55,7 +58,7 @@ export default async function PaiementsPage({
       : filter === "recents"
         ? { kind: "depuis", since: recentPaymentCutoff(now) }
         : { kind: "tous" };
-  const { rows, pages } = await readPayments(page, view);
+  const [{ rows, pages }, registrationFeeRows] = await Promise.all([readPayments(page, view), paidRegistrationFees()]);
   const t = a.paiements;
   const href = (n: number, to: Filter = filter) =>
     listHref(ADMIN_PAYMENTS_PATH, {
@@ -81,6 +84,12 @@ export default async function PaiementsPage({
         <PaymentsTable rows={rows} now={now} />
       )}
       <Pager page={page} pages={pages} href={(n) => href(n)} />
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.fraisInscription.listeTitre} /></h2>
+      {registrationFeeRows.length === 0 ? (
+        <EmptyState icon={DocumentIcon} text={a.fraisInscription.vide} />
+      ) : (
+        <RegistrationFeesTable rows={registrationFeeRows} />
+      )}
     </AdminShell>
   );
 }

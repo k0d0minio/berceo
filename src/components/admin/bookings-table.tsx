@@ -7,7 +7,6 @@ import { fill, words } from "@/content/locale"
 import type { AdminBookingRow } from "@/lib/admin/lists"
 import { adminUserPath } from "@/lib/admin/paths"
 import { formatDate, formatTime } from "@/lib/demandes/format"
-import { eurosFromCents } from "@/lib/paiements/rules"
 import { agreedStartLine } from "@/lib/reservations/format"
 
 import { BerceoCancelButton } from "./berceo-cancel-button"
@@ -15,7 +14,7 @@ import { BerceoCancelButton } from "./berceo-cancel-button"
 /*
  * Every booking (back-office-admin): the night, the family and the
  * professional (opening their accounts, « Suspendu » beside a suspended one),
- * the rate, the fee and its status, the garde's state by the clock, and
+ * the rate, the garde's state by the clock, and
  * « Annuler la garde » for Berceo on a garde to come or under way
  * (annulations-back-office).
  */
@@ -43,7 +42,6 @@ function BookingsTable({ rows }: { rows: AdminBookingRow[] }) {
             <TableHead>{t.colonnes.famille}</TableHead>
             <TableHead>{t.colonnes.professionnelle}</TableHead>
             <TableHead>{t.colonnes.tarif}</TableHead>
-            <TableHead>{t.colonnes.frais}</TableHead>
             <TableHead>{t.colonnes.etat}</TableHead>
             <TableHead>{t.action}</TableHead>
           </TableRow>
@@ -59,16 +57,6 @@ function BookingsTable({ rows }: { rows: AdminBookingRow[] }) {
               <TableCell>{person(row.family)}</TableCell>
               <TableCell>{person(row.professional)}</TableCell>
               <TableCell>{fill(p.montant, { montant: String(row.nightRateEur) })}</TableCell>
-              <TableCell>
-                {row.fee ? (
-                  <>
-                    {fill(p.montant, { montant: eurosFromCents(row.fee.amountCents) })}
-                    <span className="block text-legende">{p.statuts[row.fee.status]}</span>
-                  </>
-                ) : (
-                  t.sansFrais
-                )}
-              </TableCell>
               <TableCell>{etats[row.state]}</TableCell>
               <TableCell>
                 {row.state === "a_venir" || row.state === "en_cours" ? (

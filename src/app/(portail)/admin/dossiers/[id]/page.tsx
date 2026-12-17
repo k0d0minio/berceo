@@ -19,7 +19,7 @@ import { professionnelle } from "@/content/professionnelle";
 import { db, users } from "@/db";
 import { fullName, journalFor } from "@/lib/admin/journal";
 import { ADMIN_FILES_PATH } from "@/lib/admin/paths";
-import { isHeldStudent } from "@/lib/admin/rules";
+import { isHeldStudent, isReviewable } from "@/lib/admin/rules";
 import { requireAccess } from "@/lib/auth/guard";
 import { adminFeeOf } from "@/lib/frais-inscription/fees";
 import { SPACES } from "@/lib/auth/routing";
@@ -33,10 +33,22 @@ import { KeepWords } from "@/components/ui/keep-words";
 const a = words(admin);
 const p = words(professionnelle);
 
-export const metadata: Metadata = {
-  title: a.file.titre,
-  robots: { index: false, follow: false },
-};
+/** The tab's title carries her name: « Dossier de Prénom Nom », for an admin only (the same gate as the page). */
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  await requireAccess(`${SPACES.admin}/dossiers/${id}`);
+  const robots = { index: false, follow: false };
+  if (!UUID.test(id)) return { title: a.file.titre, robots };
+  const file = await loadFileById(id);
+  const [owner] = file
+    ? await db
+        .select({ firstName: users.firstName, lastName: users.lastName })
+        .from(users)
+        .where(eq(users.id, file.profile.userId))
+        .limit(1)
+    : [];
+  return { title: owner ? fill(a.dossier.titre, { nom: fullName(owner) }) : a.file.titre, robots };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -77,6 +89,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
   const qualifications = file.documents.filter((d) => d.kind !== "photo");
   const none = <span>{a.dossier.aucune}</span>;
   const unset = a.dossier.nonRenseigne;
+  const awaitsDecision = isReviewable(profile.status);
   const decision = (
     <DecisionPanel
       profileId={profile.id}
@@ -96,9 +109,13 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         {a.dossier.retour}
       </Link>
 
-      {/* The decisions at the top too, so a founder need not scroll the whole file (JAM-648). */}
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.decision} /></h2>
-      {decision}
+      {/* The decisions at the top too, so a founder need not scroll the whole file (JAM-648); none when the file awaits none. */}
+      {awaitsDecision ? (
+        <>
+          <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.decision} /></h2>
+          {decision}
+        </>
+      ) : null}
 
       <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.identite} /></h2>
       <dl className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8 text-corps text-taupe">
@@ -188,8 +205,12 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         <JournalTable entries={history} />
       )}
 
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.decision} /></h2>
-      {decision}
+      {awaitsDecision ? (
+        <>
+          <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.decision} /></h2>
+          {decision}
+        </>
+      ) : null}
     </AdminShell>
   );
 }

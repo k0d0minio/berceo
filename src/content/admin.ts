@@ -49,6 +49,14 @@ export const admin = catalogue({
       payee: "Payés le {date}",
       dispensee: "Dispensée (dossier envoyé avant les frais)",
       nonPayee: "Non payés",
+      /** @relecture Surya — la liste des frais payés, sous les paiements. */
+      listeTitre: "Frais d'inscription payés",
+      colonnes: {
+        date: "Payés le",
+        professionnelle: "Professionnelle",
+        montant: "Montant",
+      },
+      vide: "Aucun frais d'inscription payé.",
     },
 
     dossier: {
@@ -203,11 +211,8 @@ export const admin = catalogue({
       },
       /** @relecture Surya — l'auteur d'une action automatique. */
       automatique: "Berceo (automatique)",
-      /** @relecture Surya — journal vide et pagination. */
+      /** @relecture Surya — journal vide. */
       vide: "Aucune action enregistrée.",
-      precedente: "Page précédente",
-      suivante: "Page suivante",
-      page: "Page {n}",
     },
 
     reglages: {
@@ -314,12 +319,6 @@ export const admin = catalogue({
       },
       /** @relecture Surya — aucun avis encore. */
       vide: "Aucun avis pour l'instant.",
-      /** @relecture Surya — pagination. */
-      pages: {
-        precedente: "Page précédente",
-        suivante: "Page suivante",
-        position: "Page {page}",
-      },
     },
 
     /** Les frais de service payés par les familles (frais-de-service, D-101, D-93). */
@@ -398,7 +397,7 @@ export const admin = catalogue({
       vide: "Aucun paiement enregistré.",
       precedente: "Page précédente",
       suivante: "Page suivante",
-      page: "Page {n}",
+      page: "Page {n} sur {total}",
       /** @relecture Surya — le filtre des paiements récents (back-office-admin, D-133). */
       filtres: {
         /** @relecture Surya — le nom des filtres pour les lecteurs d'écran (D-164). */
@@ -505,6 +504,9 @@ export const admin = catalogue({
         pourcentage: "Pourcentage",
         montant: "Montant en euros",
         valeur: "Remise",
+        /** @relecture Surya — l'unité de la remise, selon le type choisi. */
+        unitePourcentage: "%",
+        uniteEuros: "€",
         valeurAide: "Un pourcentage entier de 1 à 100, ou un montant en euros (par exemple 5 ou 5,50).",
         fin: "Date de fin (facultatif)",
         finAide: "Le code n'est plus accepté après ce jour.",
@@ -564,6 +566,8 @@ export const admin = catalogue({
       /** @relecture Surya — la liste des communes et de leurs liens à partager (JAM-361). */
       communes: "Communes",
       journal: "Journal",
+      /** @relecture Surya — les réglages de la plateforme, sortis de la page des dossiers. */
+      reglages: "Réglages",
     },
 
     /** Le tableau de bord (le guide, « Le backoffice »). */
@@ -573,7 +577,6 @@ export const admin = catalogue({
         dossiers: "Dossiers en attente de validation",
         reservations: "Réservations en cours",
         signalements: "Signalements à traiter",
-        paiements: "Paiements récents",
         /** @relecture Surya — le bloc des abonnements (abonnements-back-office). */
         abonnements: "Abonnements actifs",
       },
@@ -582,13 +585,10 @@ export const admin = catalogue({
         dossiers: "Dossiers envoyés ou en attente d'un complément",
         reservations: "Gardes confirmées à venir ou en cours",
         signalements: "Gardes annulées et absences signalées, pas encore traitées",
-        paiements: "Frais de service payés ces 7 derniers jours",
         abonnements: "Abonnements en cours, période de grâce comprise",
       },
       /** @relecture Surya — le lien de chaque bloc. */
       voir: "Voir la liste complète",
-      /** @relecture Surya — les frais encore dus, dans le bloc des paiements (D-164). */
-      aRembourser: "{n} frais à rembourser",
     },
 
     /** La page des dossiers : la file et le réglage des étudiantes, déplacés de l'accueil (D-132). */
@@ -608,6 +608,13 @@ export const admin = catalogue({
       /** @relecture Surya — ce que la liste montre. */
       recents: "Les comptes les plus récents, du plus récent au plus ancien.",
       resultats: "Comptes trouvés pour « {q} »",
+      /** @relecture Surya — le filtre par rôle. */
+      filtres: {
+        libelle: "Rôle",
+        tous: "Tous",
+        parent: "Familles",
+        professionnel: "Professionnelles",
+      },
       /** @relecture Surya — colonnes. */
       colonnes: {
         nom: "Nom",
@@ -636,6 +643,8 @@ export const admin = catalogue({
 
     /** La fiche d'un compte (« Voir le profil »). */
     compte: {
+      /** @relecture Surya — titre de l'onglet : le nom de la personne. */
+      titre: "{nom}",
       /** @relecture Surya — titres des sections. */
       sections: {
         identite: "Identité",
@@ -793,6 +802,13 @@ export const admin = catalogue({
       toutesLesDemandes: "Voir toutes les demandes",
       /** @relecture Surya — liste vide. */
       vide: "Aucune demande.",
+      /** @relecture Surya — liste vide d'un filtre, qui le nomme. */
+      videFiltre: {
+        ouverte: "Aucune demande ouverte.",
+        passee: "Aucune demande passée.",
+        attribuee: "Aucune demande attribuée.",
+        annulee: "Aucune demande annulée.",
+      },
       /** @relecture Surya — la réponse facultative de la famille, dépliée sous la ligne (demande-motif-facultatif). */
       motif: "Motif de la famille",
     },
@@ -807,7 +823,6 @@ export const admin = catalogue({
         famille: "Famille",
         professionnelle: "Professionnelle",
         tarif: "Tarif",
-        frais: "Frais",
         etat: "État",
       },
       /** @relecture Surya — filtres ; « En cours » compte les gardes à venir et celles de cette nuit. */
@@ -819,9 +834,8 @@ export const admin = catalogue({
         terminee: "Terminées",
         annulee: "Annulées",
       },
-      /** @relecture Surya — compte suspendu, frais absents. */
+      /** @relecture Surya — compte suspendu. */
       suspendu: "Suspendu",
-      sansFrais: "Aucun",
       /** @relecture Surya — le filtre sur un compte. */
       deCompte: "Les réservations de {nom}",
       toutesLesReservations: "Voir toutes les réservations",
@@ -984,7 +998,9 @@ export const admin = catalogue({
       /** @relecture Surya — pagination. */
       precedente: "Page précédente",
       suivante: "Page suivante",
-      position: "Page {n}",
+      position: "Page {n} sur {total}",
+      /** @relecture Surya — nom de la navigation entre les pages, pour les lecteurs d'écran. */
+      libelle: "Pages",
     },
   },
 });
