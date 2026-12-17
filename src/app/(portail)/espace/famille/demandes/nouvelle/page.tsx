@@ -19,12 +19,13 @@ import { ownFamilyProfile } from "@/lib/famille/profile";
 import { publicProfile } from "@/lib/reservations/profiles";
 
 import { publishRequestAction } from "../actions";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(demandes);
 const r = words(reservations);
 
 export const metadata: Metadata = {
-  title: t.meta.nouvelle,
+  title: familyTab(t.meta.nouvelle),
   robots: { index: false, follow: false },
 };
 

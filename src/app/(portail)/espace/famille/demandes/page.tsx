@@ -28,12 +28,13 @@ import { pendingCounts } from "@/lib/reservations/answers";
 import { answersCount } from "@/lib/reservations/format";
 
 import { cancelSeriesAction } from "./actions";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(demandes);
 const c = words(comptes);
 
 export const metadata: Metadata = {
-  title: t.meta.liste,
+  title: familyTab(t.meta.liste),
   robots: { index: false, follow: false },
 };
 

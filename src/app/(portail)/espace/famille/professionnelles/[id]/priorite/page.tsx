@@ -25,12 +25,13 @@ import { publicProfile } from "@/lib/reservations/profiles";
 
 import { sendInPriorityAction } from "../../../demandes/actions";
 import { KeepWords } from "@/components/ui/keep-words";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const r = words(reservations);
 const d = words(demandes);
 
 export const metadata: Metadata = {
-  title: r.meta.priorite,
+  title: familyTab(r.meta.priorite),
   robots: { index: false, follow: false },
 };
 

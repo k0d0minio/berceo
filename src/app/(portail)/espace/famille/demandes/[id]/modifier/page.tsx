@@ -16,11 +16,12 @@ import { ownRequestAddress } from "@/lib/famille/request-address";
 import { answersEver } from "@/lib/reservations/answers";
 
 import { updateRequestAction } from "../../actions";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(demandes);
 
 export const metadata: Metadata = {
-  title: t.formulaire.titreModification,
+  title: familyTab(t.formulaire.titreModification),
   robots: { index: false, follow: false },
 };
 

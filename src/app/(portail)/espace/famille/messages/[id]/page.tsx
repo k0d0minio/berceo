@@ -9,11 +9,12 @@ import { isSubscribed } from "@/lib/abonnements/subscriptions";
 import { requireAccess } from "@/lib/auth/guard";
 import { conversationTitle } from "@/lib/messagerie/format";
 import { conversationPath } from "@/lib/messagerie/paths";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(messagerie);
 
 export const metadata: Metadata = {
-  title: t.meta.conversation,
+  title: familyTab(t.meta.conversation),
   robots: { index: false, follow: false },
 };
 

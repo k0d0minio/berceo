@@ -6,11 +6,12 @@ import { words } from "@/content/locale";
 import { messagerie } from "@/content/messagerie";
 import { requireAccess } from "@/lib/auth/guard";
 import { FAMILY_MESSAGES_PATH } from "@/lib/messagerie/paths";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(messagerie);
 
 export const metadata: Metadata = {
-  title: t.meta.liste,
+  title: familyTab(t.meta.liste),
   robots: { index: false, follow: false },
 };
 

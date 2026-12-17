@@ -26,12 +26,13 @@ import { familyBookings, type FamilyBooking } from "@/lib/reservations/bookings"
 import { agreedStartLine, professionLabel, rateLine } from "@/lib/reservations/format";
 import { FAMILY_BOOKINGS_PATH, familyBookingPath, priorityPath } from "@/lib/reservations/paths";
 import { KeepWords } from "@/components/ui/keep-words";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(reservations);
 const d = words(demandes);
 
 export const metadata: Metadata = {
-  title: t.meta.reservations,
+  title: familyTab(t.meta.reservations),
   robots: { index: false, follow: false },
 };
 

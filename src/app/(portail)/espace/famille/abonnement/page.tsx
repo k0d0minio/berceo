@@ -17,11 +17,12 @@ import { isSessionId } from "@/lib/paiements/rules";
 
 import { SubmitButton } from "./submit-button";
 import { openPortalAction, startNightPassAction, startSubscriptionAction } from "./actions";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(abonnements);
 
 export const metadata: Metadata = {
-  title: t.espace.titre,
+  title: familyTab(t.espace.titre),
   robots: { index: false, follow: false },
 };
 

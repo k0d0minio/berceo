@@ -27,11 +27,12 @@ import { SEARCH_PATH } from "@/lib/recherche/slugs";
 import { professionalProfilePath } from "@/lib/reservations/paths";
 
 import { markAction } from "../professionnelles/actions";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(recherche);
 
 export const metadata: Metadata = {
-  title: t.meta.recherche,
+  title: familyTab(t.meta.recherche),
   robots: { index: false, follow: false },
 };
 

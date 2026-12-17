@@ -36,11 +36,12 @@ import { publicProfile } from "@/lib/reservations/profiles";
 import { acceptAnswerAction } from "../../demandes/actions";
 import { markAction } from "../actions";
 import { KeepWords } from "@/components/ui/keep-words";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const r = words(reservations);
 
 export const metadata: Metadata = {
-  title: r.meta.profil,
+  title: familyTab(r.meta.profil),
   robots: { index: false, follow: false },
 };
 

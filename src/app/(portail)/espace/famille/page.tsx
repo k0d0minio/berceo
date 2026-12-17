@@ -36,6 +36,7 @@ import { FAMILY_PROFESSIONALS_PATH } from "@/lib/reservations/paths";
 import { siteOrigin } from "@/lib/site-origin";
 
 import { startNightPassAction, startSubscriptionAction } from "./abonnement/actions";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(comptes);
 const f = words(famille).accueil;
@@ -43,7 +44,7 @@ const d = words(demandes);
 const a = words(abonnements);
 
 export const metadata: Metadata = {
-  title: t.meta.espace,
+  title: familyTab(t.meta.espace),
   robots: { index: false, follow: false },
 };
 

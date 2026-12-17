@@ -48,6 +48,7 @@ import {
 } from "@/lib/reservations/paths";
 
 import { cancelGardeAction, contestAbsenceAction, reportAbsenceAction, republishGardeAction } from "../actions";
+import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(reservations);
 const m = words(messagerie);
@@ -75,7 +76,7 @@ function noticeText(notice: Notice, prenom: string): string | null {
 }
 
 export const metadata: Metadata = {
-  title: t.meta.reservation,
+  title: familyTab(t.meta.reservation),
   robots: { index: false, follow: false },
 };
 
