@@ -21,3 +21,7 @@ export function adminUserPath(userId: string): string {
 export function adminFilePath(profileId: string): string {
   return `${ADMIN_FILES_PATH}/${profileId}`;
 }
+
+export function adminBookingPath(bookingId: string): string {
+  return `${ADMIN_BOOKINGS_PATH}/${bookingId}`;
+}

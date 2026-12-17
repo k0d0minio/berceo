@@ -854,6 +854,30 @@ export const admin = catalogue({
         oui: "Oui, annuler la garde",
         non: "Non, ne rien changer",
       },
+      /** @relecture Surya — la page d'une réservation : titre, retour, sections et libellés. */
+      page: {
+        titre: "Réservation du {date}",
+        retour: "Retour aux réservations",
+        sections: {
+          demande: "La demande",
+          famille: "La famille",
+          professionnelle: "La professionnelle",
+          garde: "La garde",
+          journal: "Le journal",
+        },
+        champs: {
+          nuit: "Nuit",
+          heuresSupplementaires: "Heures supplémentaires",
+          tarifNuit: "Tarif de la nuit",
+          tarifHeure: "Tarif de l'heure supplémentaire",
+          statutDemande: "État de la demande",
+          adresse: "Adresse",
+          etat: "État de la garde",
+        },
+        /** La boîte de l'adresse. */
+        boite: "boîte {boite}",
+        aucunJournal: "Aucune ligne du journal pour cette garde.",
+      },
       /** @relecture Surya — résultats de l'annulation par Berceo. */
       annulationResultats: {
         ok: "La garde est annulée. Les deux parties sont prévenues.",
