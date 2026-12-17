@@ -207,6 +207,42 @@ export async function bookingCount(filter: BookingFilter | null): Promise<number
   return row?.n ?? 0;
 }
 
+/** The bookings' columns with the joins that name the night, the family and the professional. */
+function selectBookings() {
+  return db
+    .select(bookingColumns)
+    .from(bookings)
+    .innerJoin(careRequests, eq(careRequests.id, bookings.requestId))
+    .innerJoin(familyUser, eq(familyUser.id, bookings.familyUserId))
+    .innerJoin(professionalProfiles, eq(professionalProfiles.id, bookings.profileId))
+    .innerJoin(professionalUser, eq(professionalUser.id, professionalProfiles.userId));
+}
+
+type BookingSelected = Awaited<ReturnType<typeof selectBookings>>[number];
+
+/** A selected row as the list and the booking's page read it. */
+function bookingRow(row: BookingSelected, fees: Map<string, BookingFee>, now: Date): AdminBookingRow {
+  return {
+    id: row.id,
+    nightDate: row.nightDate,
+    startTime: row.startTime,
+    requestedStartTime: row.requestedStartTime,
+    nightRateEur: row.nightRateEur,
+    state: gardeState(row, now),
+    family: {
+      id: row.familyId,
+      name: fullName({ firstName: row.familyFirst, lastName: row.familyLast }),
+      suspended: row.familySuspendedAt !== null,
+    },
+    professional: {
+      id: row.professionalId,
+      name: fullName({ firstName: row.professionalFirst, lastName: row.professionalLast }),
+      suspended: row.professionalSuspendedAt !== null,
+    },
+    fee: fees.get(row.id) ?? null,
+  };
+}
+
 /** One page of bookings, the nearest night first. */
 export async function readBookings(
   filter: BookingFilter | null,
@@ -216,13 +252,7 @@ export async function readBookings(
 ): Promise<{ rows: AdminBookingRow[]; pages: number }> {
   const where = bookingCondition(filter, accountId);
   const [rows, [total]] = await Promise.all([
-    db
-      .select(bookingColumns)
-      .from(bookings)
-      .innerJoin(careRequests, eq(careRequests.id, bookings.requestId))
-      .innerJoin(familyUser, eq(familyUser.id, bookings.familyUserId))
-      .innerJoin(professionalProfiles, eq(professionalProfiles.id, bookings.profileId))
-      .innerJoin(professionalUser, eq(professionalUser.id, professionalProfiles.userId))
+    selectBookings()
       .where(where)
       .orderBy(sql`abs(${careRequests.nightDate} - current_date)`, desc(careRequests.nightDate), desc(bookings.id))
       .limit(LIST_PAGE_SIZE)
@@ -235,26 +265,47 @@ export async function readBookings(
   ]);
   const fees = await bookingFees(rows.map((row) => row.id));
   return {
-    rows: rows.map((row) => ({
-      id: row.id,
-      nightDate: row.nightDate,
-      startTime: row.startTime,
-      requestedStartTime: row.requestedStartTime,
-      nightRateEur: row.nightRateEur,
-      state: gardeState(row, now),
-      family: {
-        id: row.familyId,
-        name: fullName({ firstName: row.familyFirst, lastName: row.familyLast }),
-        suspended: row.familySuspendedAt !== null,
-      },
-      professional: {
-        id: row.professionalId,
-        name: fullName({ firstName: row.professionalFirst, lastName: row.professionalLast }),
-        suspended: row.professionalSuspendedAt !== null,
-      },
-      fee: fees.get(row.id) ?? null,
-    })),
+    rows: rows.map((row) => bookingRow(row, fees, now)),
     pages: pages(total.n),
+  };
+}
+
+/** One booking with its request, for its own page: the row of the list, plus what the request and the answer hold. */
+export type AdminBookingDetail = AdminBookingRow & {
+  extraHours: number;
+  extraHourRateEur: number | null;
+  requestStatus: "ouverte" | "annulee" | "attribuee";
+  postcode: string;
+  locality: string;
+};
+
+/** One booking by id, or null for an id that names none (the page answers 404). */
+export async function readBooking(id: string, now: Date): Promise<AdminBookingDetail | null> {
+  if (!UUID.test(id)) return null;
+  const [row] = await db
+    .select({
+      ...bookingColumns,
+      extraHourRateEur: bookings.extraHourRateEur,
+      requestStatus: careRequests.status,
+      postcode: careRequests.postcode,
+      locality: careRequests.locality,
+    })
+    .from(bookings)
+    .innerJoin(careRequests, eq(careRequests.id, bookings.requestId))
+    .innerJoin(familyUser, eq(familyUser.id, bookings.familyUserId))
+    .innerJoin(professionalProfiles, eq(professionalProfiles.id, bookings.profileId))
+    .innerJoin(professionalUser, eq(professionalUser.id, professionalProfiles.userId))
+    .where(eq(bookings.id, id))
+    .limit(1);
+  if (!row) return null;
+  const fees = await bookingFees([row.id]);
+  return {
+    ...bookingRow(row, fees, now),
+    extraHours: row.extraHours,
+    extraHourRateEur: row.extraHourRateEur,
+    requestStatus: row.requestStatus,
+    postcode: row.postcode,
+    locality: row.locality,
   };
 }
 

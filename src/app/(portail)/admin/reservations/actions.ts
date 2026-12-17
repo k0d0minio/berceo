@@ -44,7 +44,7 @@ export async function cancelForBerceoAction(bookingId: string, note: string): Pr
   const origin = await siteOrigin();
   after(() => notifyCancellation(bookingId, origin));
   revalidatePath(SPACES.admin);
-  revalidatePath(ADMIN_BOOKINGS_PATH);
+  revalidatePath(ADMIN_BOOKINGS_PATH, "layout");
   revalidatePath(ADMIN_REPORTS_PATH);
   revalidatePath(ADMIN_USERS_PATH, "layout");
   revalidatePath(SPACES.parent, "layout");

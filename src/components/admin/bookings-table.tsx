@@ -5,7 +5,7 @@ import { admin } from "@/content/admin"
 import { gardes } from "@/content/gardes"
 import { fill, words } from "@/content/locale"
 import type { AdminBookingRow } from "@/lib/admin/lists"
-import { adminUserPath } from "@/lib/admin/paths"
+import { adminBookingPath, adminUserPath } from "@/lib/admin/paths"
 import { formatDate, formatTime } from "@/lib/demandes/format"
 import { agreedStartLine } from "@/lib/reservations/format"
 
@@ -50,7 +50,9 @@ function BookingsTable({ rows }: { rows: AdminBookingRow[] }) {
           {rows.map((row) => (
             <TableRow key={row.id}>
               <TableCell>
-                {fill(a.demandes.nuit, { date: formatDate(row.nightDate), heure: formatTime(row.startTime) })}
+                <Link href={adminBookingPath(row.id)} className="text-taupe underline underline-offset-4">
+                  {fill(a.demandes.nuit, { date: formatDate(row.nightDate), heure: formatTime(row.startTime) })}
+                </Link>
                 {/* Booked at a start the professional proposed (JAM-306): the family's own start, as a record. */}
                 {agreedStartLine(row) ? <span className="block text-legende">{agreedStartLine(row)}</span> : null}
               </TableCell>

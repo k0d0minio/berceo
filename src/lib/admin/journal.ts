@@ -1,6 +1,6 @@
 import "server-only";
 
-import { count, desc, eq, sql, type SQL } from "drizzle-orm";
+import { and, count, desc, eq, inArray, sql, type SQL } from "drizzle-orm";
 
 import { adminJournal, db, type AdminAction, type AdminJournalEntry } from "@/db";
 
@@ -128,5 +128,21 @@ export async function journalFor(subjectUserId: string): Promise<AdminJournalEnt
     .select()
     .from(adminJournal)
     .where(eq(adminJournal.subjectUserId, subjectUserId))
+    .orderBy(desc(adminJournal.occurredAt), desc(adminJournal.id));
+}
+
+/**
+ * The entries of one garde: those about its family or its professional whose
+ * detail names the garde's night (YYYY-MM-DD). The journal holds no booking
+ * column, so the night date is the link.
+ */
+export async function journalForBooking(
+  accountIds: string[],
+  nightDate: string,
+): Promise<AdminJournalEntry[]> {
+  return db
+    .select()
+    .from(adminJournal)
+    .where(and(inArray(adminJournal.subjectUserId, accountIds), sql`strpos(${adminJournal.detail}, ${nightDate}) > 0`))
     .orderBy(desc(adminJournal.occurredAt), desc(adminJournal.id));
 }
