@@ -100,6 +100,11 @@ describe("the zone", () => {
     expect(zoneNames(["21015", "21009", "21004"], ["21009"])).toEqual(["Ixelles", "Bruxelles", "Schaerbeek"]);
   });
 
+  it("names the page's commune first when she reaches it by her radius", () => {
+    expect(zoneNames(["21015", "21004"], ["21009"], ["21009"])).toEqual(["Ixelles", "Bruxelles", "Schaerbeek"]);
+    expect(zoneNames(["21015", "21009"], ["21009"], ["21009"])).toEqual(["Ixelles", "Schaerbeek"]);
+  });
+
   it("shows at most three communes on a card, then how many more", () => {
     expect(zoneLine(["Ixelles"])).toBe("Se déplace à Ixelles");
     expect(zoneLine(["A", "B", "C", "D"])).toBe("Se déplace à A, B, C et 1 autre commune");

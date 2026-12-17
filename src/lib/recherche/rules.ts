@@ -78,14 +78,25 @@ export function orderProfessionals<T extends Orderable>(list: readonly T[]): T[]
   return [...list].sort(compareProfessionals);
 }
 
-/** Her communes' names, the given ones first (the searched commune), then the rest by name. */
-export function zoneNames(communes: readonly string[], first: readonly string[] = []): string[] {
+/**
+ * Her communes' names, the given ones first (the searched commune), then the rest by name.
+ * `always` names communes that lead even when they are not among hers: the page of a
+ * commune she reaches by her radius (`communes` unchanged, so the other names keep their order).
+ */
+export function zoneNames(
+  communes: readonly string[],
+  first: readonly string[] = [],
+  always: readonly string[] = [],
+): string[] {
   const named = communes.map((ins) => ({ ins, name: communeName(ins) ?? ins }));
+  const outside = always
+    .filter((ins) => !communes.includes(ins))
+    .map((ins) => ({ ins, name: communeName(ins) ?? ins }));
   const lead = named.filter((c) => first.includes(c.ins));
   const rest = named
     .filter((c) => !first.includes(c.ins))
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));
-  return [...lead, ...rest].map((c) => c.name);
+  return [...outside, ...lead, ...rest].map((c) => c.name);
 }
 
 /** A card's zone line: at most three names, then how many more. */
