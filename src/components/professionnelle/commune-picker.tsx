@@ -22,11 +22,13 @@ function CommunePicker({
   defaultValue,
   describedBy,
   invalid,
+  required,
 }: {
   id: string
   defaultValue: string[]
   describedBy?: string
   invalid?: boolean
+  required?: boolean
 }) {
   const t = words(professionnelle).aides
   const [selected, setSelected] = React.useState<string[]>(defaultValue)
@@ -102,6 +104,7 @@ function CommunePicker({
           aria-activedescendant={open && suggestions[active] ? `${listId}-${suggestions[active].ins}` : undefined}
           aria-describedby={describedBy}
           aria-invalid={invalid ? true : undefined}
+          aria-required={required ? true : undefined}
           aria-label={t.rechercheCommune}
           autoComplete="off"
           value={query}
