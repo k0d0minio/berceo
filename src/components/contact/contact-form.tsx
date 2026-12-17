@@ -21,6 +21,15 @@ import { Textarea } from "@/components/ui/textarea"
  * The partners' form of « Nos partenaires » (JAM-628) is this form with its
  * own words and one more field, the brand.
  */
+/**
+ * Whether the note that a paste was cut stays shown after the field changes. The browser cuts the
+ * paste at the maximum and then fires the change, so a change keeps the note; only a shorter text
+ * clears it.
+ */
+function keepsCut(cut: boolean, before: number, after: number) {
+  return cut && after >= before
+}
+
 type FormWords = {
   champs: { nom: string; marque?: string; email: string; message: string; messageAide: string }
   bouton: string
@@ -58,7 +67,7 @@ function ContactForm({
   const messageError = state.errors?.message ? t.erreurs[state.errors.message] : undefined
 
   return (
-    <form action={submit} noValidate className="flex flex-col gap-6">
+    <form action={submit} onSubmit={() => setCut(false)} noValidate className="flex flex-col gap-6">
       {state.failed ? <FormMessage>{t.erreurs.envoi}</FormMessage> : null}
       {state.limited ? <FormMessage>{t.erreurs.limite}</FormMessage> : null}
       <Field
@@ -100,8 +109,9 @@ function ContactForm({
           maxLength={MESSAGE_MAX}
           defaultValue={state.values?.message}
           onChange={(event) => {
-            setUsed([...event.currentTarget.value].length)
-            setCut(false)
+            const after = [...event.currentTarget.value].length
+            setCut((cut) => keepsCut(cut, used, after))
+            setUsed(after)
           }}
           onPaste={(event) => {
             // The field stops at the maximum: a paste that goes past it is cut, and the person is told.
@@ -119,11 +129,9 @@ function ContactForm({
         <p className="px-6 text-legende text-taupe">
           {fill(extra.messageCompteur, { n: used.toLocaleString("fr-BE") })}
         </p>
-        {cut ? (
-          <p role="status" className="px-6 text-legende font-semibold text-taupe">
-            {extra.messageCoupe}
-          </p>
-        ) : null}
+        <p role="status" className="px-6 text-legende font-semibold text-taupe empty:hidden">
+          {cut ? extra.messageCoupe : null}
+        </p>
         {messageError ? <FieldError id="champ-message-erreur">{messageError}</FieldError> : null}
       </div>
       <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
@@ -139,4 +147,4 @@ function ContactForm({
   )
 }
 
-export { ContactForm }
+export { ContactForm, keepsCut }
