@@ -12,14 +12,15 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import { cn } from "@/lib/utils"
+import { buttonVariants } from "@/components/ui/button"
 
 /*
  * The confirmation dialog (DA, Couleurs de confirmation; JAM-300).
  *
  * The confirmation colours are for important choices only: red for the
  * sensitive answer (cancel, refuse, leave), green for the confirming one. The
- * founders' « refuser » button is red too (Button `rouge`). The red also marks
+ * founders' « refuser » button is red too (Button `rouge`); the answers take
+ * their look from Button (`rouge`, `vert`). The red also marks
  * form errors, through the `destructive` token (onboarding-retour-1). Each answer says which it is, so a
  * dialog reads the same whichever of the two actually runs the action. Both
  * answers write in white: taupe on the green was near invisible and read as
@@ -37,16 +38,8 @@ import { cn } from "@/lib/utils"
 
 type Tone = "sensible" | "confirmation"
 
-const toneClasses: Record<Tone, string> = {
-  sensible:
-    "border-rouge-confirmation bg-rouge-confirmation text-blanc hover:border-rouge-confirmation hover:bg-rouge-confirmation",
-  confirmation:
-    "border-vert-confirmation bg-vert-confirmation text-blanc hover:border-vert-confirmation hover:bg-vert-confirmation",
-}
-
-/* The DA's button construction, with the confirmation fill instead of a background variant. */
-const answerClasses =
-  "inline-flex min-h-12 w-full origin-center items-center justify-center rounded-capsule border border-solid px-7 font-sans text-bouton font-semibold whitespace-nowrap select-none transition-[transform,background-color,border-color,color] duration-200 ease-out hover:[transform:scale(1.03)] motion-reduce:hover:[transform:none] disabled:pointer-events-none disabled:opacity-50"
+/* The answer's look is the Button's: `rouge` for the sensitive tone, `vert` for the confirming one. */
+const toneVariant = { sensible: "rouge", confirmation: "vert" } as const
 
 type Answer = {
   label: string
@@ -85,13 +78,13 @@ function ConfirmDialog({
         {children}
         <AlertDialogFooter>
           <AlertDialogAction
-            className={cn(answerClasses, toneClasses[action.tone])}
+            className={buttonVariants({ variant: toneVariant[action.tone], className: "w-full" })}
             onClick={action.onSelect}
           >
             {action.label}
           </AlertDialogAction>
           <AlertDialogCancel
-            className={cn(answerClasses, toneClasses[cancel.tone])}
+            className={buttonVariants({ variant: toneVariant[cancel.tone], className: "w-full" })}
             onClick={cancel.onSelect}
           >
             {cancel.label}

@@ -31,6 +31,9 @@ const buttonVariants = cva(
         /** The founders' « refuser » (JAM-300): the DA's confirmation red, on any background. */
         rouge:
           "border-rouge-confirmation bg-rouge-confirmation text-blanc hover:border-rouge-confirmation hover:bg-rouge-confirmation hover:text-blanc",
+        /** The confirming answer of a dialog (DA, Couleurs de confirmation): the confirmation green, on any background. */
+        vert:
+          "border-vert-confirmation bg-vert-confirmation text-blanc hover:border-vert-confirmation hover:bg-vert-confirmation hover:text-blanc",
       },
       size: {
         default: "",
