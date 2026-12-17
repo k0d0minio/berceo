@@ -166,7 +166,9 @@ export default async function EspaceProfessionnellePage({
           </Link>
         </section>
       ))}
-      <p className="max-w-2xl text-intro text-taupe">{line}</p>
+      {justSent && status === "en_attente" && !held ? null : (
+        <p className="max-w-2xl text-intro text-taupe">{line}</p>
+      )}
       {showReason ? (
         <p className="max-w-2xl text-corps text-taupe">{fill(p.messages.motif, { motif: showReason })}</p>
       ) : null}
