@@ -312,7 +312,7 @@ export async function ownSeriesNights(userId: string, seriesId: string): Promise
  * its nights. A withdrawn or declined answer counts: to change a request that
  * was answered, the family cancels it and publishes a new one.
  */
-export function neverAnswered(id: string) {
+function neverAnswered(id: string) {
   return sql`not exists (
     select 1 from care_request_applications a
     join care_requests ar on ar.id = a.request_id
@@ -332,7 +332,7 @@ function changeable(userId: string, id: string) {
   );
 }
 
-export type ChangeResult = "ok" | "nonModifiable" | "doublon";
+type ChangeResult = "ok" | "nonModifiable" | "doublon";
 
 /**
  * Saves an edit: the night, the start, the children, the age, the feeding,
@@ -574,7 +574,7 @@ export async function liveRequestOn(userId: string, nightDate: string): Promise<
   return row?.id ?? null;
 }
 
-export type PriorityResult = "ok" | "nonModifiable";
+type PriorityResult = "ok" | "nonModifiable";
 
 /**
  * Sends her open request « en priorité » to a validated professional (D-71):
@@ -707,7 +707,7 @@ export type ProfessionalRequest = RequestCard & {
   seriesNights: number;
 };
 
-export type ProfessionalView =
+type ProfessionalView =
   | { validated: false }
   | {
       validated: true;
@@ -903,7 +903,7 @@ export function wholeBelgiumQuery() {
     .where(and(validNotSuspended, eq(professionalProfiles.zoneWholeBelgium, true)));
 }
 
-export type NoticeRequest = RequestCard & {
+type NoticeRequest = RequestCard & {
   status: RequestStatus;
   priorityProfileId: string | null;
   republishCount: number;

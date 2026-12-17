@@ -15,7 +15,7 @@ import type { UserRole } from "@/db/schema";
  */
 
 /** The one form of a demo address. */
-export const DEMO_ADDRESS = /^test\+berceo-[a-z0-9-]+@jamienisbet\.com$/;
+const DEMO_ADDRESS = /^test\+berceo-[a-z0-9-]+@jamienisbet\.com$/;
 
 /** Whether an address is a demo address. */
 export function isDemoAddress(email: string): boolean {

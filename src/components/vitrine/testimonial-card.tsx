@@ -105,4 +105,4 @@ function TestimonialRow({
   )
 }
 
-export { TestimonialCard, TestimonialRow, type Testimonial }
+export { TestimonialRow }

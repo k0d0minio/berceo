@@ -43,7 +43,7 @@ export const CANCELLATION_DELAY_MIN = 1;
 export const CANCELLATION_DELAY_MAX = 168;
 
 /** The reminder of the day before leaves between 10:00 and 10:59 in Brussels (D-108). */
-export const REMINDER_HOUR = 10;
+const REMINDER_HOUR = 10;
 
 /** `YYYY-MM-DDTHH:MM`, the form every comparison below uses. */
 function stamp(date: string, time: string): string {
@@ -56,7 +56,7 @@ function nowStamp(now: Date): string {
 }
 
 /** The last moment an absence can be reported: the night's end plus 24 hours. */
-export function absenceDeadline(nightDate: string, startTime: string, extraHours: number): string {
+function absenceDeadline(nightDate: string, startTime: string, extraHours: number): string {
   return stamp(addDays(nightDate, 2), endTime(startTime, extraHours));
 }
 

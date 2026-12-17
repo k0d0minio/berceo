@@ -42,7 +42,7 @@ function textOf(el: Element): string {
   return redactText(oneLine(own)).slice(0, 120);
 }
 
-export function describe(el: Element): PickedElement {
+function describe(el: Element): PickedElement {
   const r = el.getBoundingClientRect();
   return {
     selector: selectorOf(el),

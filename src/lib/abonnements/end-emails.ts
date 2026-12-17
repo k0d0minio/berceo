@@ -30,7 +30,7 @@ import { isSubscribed } from "./subscriptions";
  * and gets nothing.
  */
 
-export type EndEmailOutcome = { sent: number; skipped: number; failed: number };
+type EndEmailOutcome = { sent: number; skipped: number; failed: number };
 
 type Due = { kind: "abonnement" | "nuit"; id: string; userId: string };
 

@@ -44,7 +44,7 @@ export type SignUpInput = {
   formule: string;
 };
 
-export type SignUpValues = {
+type SignUpValues = {
   firstName: string;
   lastName: string;
   email: string;
@@ -56,12 +56,12 @@ export type SignUpValues = {
 
 export type FieldErrors<F extends string> = Partial<Record<F, FieldError>>;
 
-export type Validated<V, F extends string> =
+type Validated<V, F extends string> =
   | { ok: true; values: V }
   | { ok: false; errors: FieldErrors<F> };
 
-export const PASSWORD_MIN = 8;
-export const PASSWORD_MAX = 128;
+const PASSWORD_MIN = 8;
+const PASSWORD_MAX = 128;
 
 /** Trimmed and lower-cased: the form Neon Auth and `users.email` both store. */
 export function normalizeEmail(raw: string): string {

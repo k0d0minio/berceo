@@ -7,7 +7,7 @@ import { signInCodeEmail } from "@/lib/email/templates";
 
 import { issueSignInCode, type IssuedCode } from "./second-factor-store";
 
-export type SentCode = "sent" | "too-soon" | "failed";
+type SentCode = "sent" | "too-soon" | "failed";
 
 /**
  * Makes a code for `user` and sends it to her account's address. `too-soon`

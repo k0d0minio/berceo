@@ -33,7 +33,7 @@ export type CreditFacts = {
  * How a credit reads at `now`: still usable, spent to the last cent, cancelled
  * by a contested absence, or past its expiry.
  */
-export type CreditState = "disponible" | "utilise" | "annule" | "expire";
+type CreditState = "disponible" | "utilise" | "annule" | "expire";
 
 export function isExpired(credit: Pick<CreditFacts, "expiresAt">, now: Date): boolean {
   return credit.expiresAt.getTime() <= now.getTime();
@@ -62,7 +62,7 @@ export function balanceCents(credits: readonly CreditFacts[], now: Date): number
 
 export type SpendableCredit = CreditFacts & { id: string; issuedAt: Date };
 
-export type Take = { id: string; cents: number };
+type Take = { id: string; cents: number };
 
 /**
  * Which credits pay `cents` (credits-au-paiement): the earliest expiry first,
@@ -129,7 +129,7 @@ export function splitShare(shareCents: number, feesCents: readonly number[]): nu
 }
 
 /** A planned take with the credit's spent amount it is guarded on. */
-export type GuardedTake = Take & { spentBefore: number };
+type GuardedTake = Take & { spentBefore: number };
 
 /**
  * The takes of one share, cut into one list per fee by the amounts of

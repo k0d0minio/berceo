@@ -24,7 +24,7 @@ export async function studentsAdmitted(): Promise<boolean> {
 }
 
 /** The journal's detail for the switch's new value (`admin.journal.details`). */
-export const STUDENTS_DETAIL = { true: "admises", false: "non_admises" } as const;
+const STUDENTS_DETAIL = { true: "admises", false: "non_admises" } as const;
 
 /**
  * Records the switch, who flipped it and when, and its journal entry in the
@@ -114,7 +114,7 @@ export async function countInWindow(input: {
  * default; a missing or broken row reads as the default. The rules of
  * `src/lib/gardes/rules.ts` take it as `delayHours`.
  */
-export const CANCELLATION_DELAY = "delai_annulation_heures";
+const CANCELLATION_DELAY = "delai_annulation_heures";
 
 function delayOf(value: unknown): number {
   return isCancellationDelay(value) ? value : CANCELLATION_DELAY_HOURS;

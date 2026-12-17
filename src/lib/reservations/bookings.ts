@@ -36,7 +36,7 @@ import { acceptRefusal, effectiveStart, proposalsSignature, type AcceptRefusal }
  * (`src/lib/paiements/`, D-102).
  */
 
-export type AcceptCheck =
+type AcceptCheck =
   | {
       ok: true;
       nightDate: string;
@@ -54,7 +54,7 @@ export type AcceptCheck =
  * Whether the family may book this answer now, with the night and the rate
  * the answer froze (D-74). `acceptAnswer` reads the rules again in its batch.
  */
-export async function acceptCheck(
+async function acceptCheck(
   userId: string,
   requestId: string,
   applicationId: string,
@@ -112,7 +112,7 @@ export async function acceptCheck(
   };
 }
 
-export type SeriesNight = {
+type SeriesNight = {
   requestId: string;
   applicationId: string;
   nightDate: string;
@@ -122,7 +122,7 @@ export type SeriesNight = {
   nightRateEur: number;
 };
 
-export type SeriesAcceptCheck =
+type SeriesAcceptCheck =
   | { ok: true; nights: SeriesNight[] }
   | { ok: false; reason: AcceptRefusal | "introuvable" };
 
@@ -133,7 +133,7 @@ export type SeriesAcceptCheck =
  * nights come back in night order, with the rate each answer froze, for the
  * booking of all the nights.
  */
-export async function acceptSeriesCheck(
+async function acceptSeriesCheck(
   userId: string,
   seriesId: string,
   profileId: string,
@@ -553,7 +553,7 @@ export async function professionalBookings(userId: string): Promise<Professional
 }
 
 /** The family, as the professional booked reads her on her booking: her names and phone (D-72). */
-export type BookedFamily = {
+type BookedFamily = {
   firstName: string;
   lastName: string;
   phone: string | null;

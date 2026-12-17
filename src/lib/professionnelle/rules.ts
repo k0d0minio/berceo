@@ -79,7 +79,7 @@ export function needsNewDeclarations(status: ProfileStatus, version: string | nu
 // What each profession provides at step 3
 // ---------------------------------------------------------------------------
 
-export type Requirement = {
+type Requirement = {
   /** The document kinds she must upload, one to three files each. */
   documents: readonly Exclude<DocumentKind, "photo">[];
   /**
@@ -109,27 +109,27 @@ export const EXTRA_HOUR_RATE_MIN = 1;
  * The largest rate the database holds with its fee: the fee in cents is the
  * rate × 3, in a Postgres integer. A guard against a typing error, not a ceiling.
  */
-export const RATE_STORABLE_MAX = Math.floor(2_147_483_647 / 3);
+const RATE_STORABLE_MAX = Math.floor(2_147_483_647 / 3);
 export const BIO_MAX = 500;
 /** « Formations complémentaires », free text: hundreds of trainings exist (onboarding-retour-1). */
 export const FORMATIONS_MAX = 300;
-export const COMMUNES_MIN = 1;
+const COMMUNES_MIN = 1;
 export const COMMUNES_MAX = 50;
 /**
  * The radius around her communes (profil-zone-rayon-saisie): 0 is her communes
  * only. The database checks the same values.
  */
-export const ZONE_RADII_KM = [0, 10, 20, 30, 40, 50] as const;
+const ZONE_RADII_KM = [0, 10, 20, 30, 40, 50] as const;
 /** The form's value for « Toute la Belgique ». */
-export const WHOLE_BELGIUM = "belgique";
+const WHOLE_BELGIUM = "belgique";
 /** The seven choices of the radius field, in the order the form shows them. */
 export const ZONE_CHOICES = ["0", "10", "20", "30", "40", "50", WHOLE_BELGIUM] as const;
-export type ZoneChoice = (typeof ZONE_CHOICES)[number];
+type ZoneChoice = (typeof ZONE_CHOICES)[number];
 export const FILES_PER_DOCUMENT_MAX = 3;
 
-export const MB = 1024 * 1024;
-export const DOCUMENT_MAX_BYTES = 10 * MB;
-export const PHOTO_MAX_BYTES = 5 * MB;
+const MB = 1024 * 1024;
+const DOCUMENT_MAX_BYTES = 10 * MB;
+const PHOTO_MAX_BYTES = 5 * MB;
 
 export const DOCUMENT_TYPES = [
   "application/pdf",
@@ -139,7 +139,7 @@ export const DOCUMENT_TYPES = [
 ] as const;
 export const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
-export type FileType = (typeof DOCUMENT_TYPES)[number];
+type FileType = (typeof DOCUMENT_TYPES)[number];
 
 // ---------------------------------------------------------------------------
 // Parsing and checking what she typed
@@ -174,7 +174,7 @@ export type ProfileField =
 
 export type FieldErrors<F extends string> = Partial<Record<F, FieldError>>;
 
-export function isProfession(value: unknown): value is Profession {
+function isProfession(value: unknown): value is Profession {
   return (PROFESSIONS as readonly unknown[]).includes(value);
 }
 
@@ -356,7 +356,7 @@ export type FileState = {
   files: Partial<Record<DocumentKind, number>>;
 };
 
-export function isProfileComplete(file: FileState): boolean {
+function isProfileComplete(file: FileState): boolean {
   return Object.keys(missingProfile(file.draft, (file.files.photo ?? 0) > 0)).length === 0;
 }
 
@@ -423,7 +423,7 @@ export function isEditable(status: ProfileStatus): boolean {
 }
 
 /** A change she makes on a submitted file. */
-export type Change = "profession" | "documents" | "details";
+type Change = "profession" | "documents" | "details";
 
 /**
  * Whether a change needs the founders to look again. On a validated file a new
@@ -455,7 +455,7 @@ export function reopenedStatus(status: ProfileStatus): ProfileStatus {
 // ---------------------------------------------------------------------------
 
 /** Which kinds she may upload now: her photo, and her profession's documents. */
-export function allowedKinds(profession: Profession | null): DocumentKind[] {
+function allowedKinds(profession: Profession | null): DocumentKind[] {
   return ["photo", ...(profession ? REQUIREMENTS[profession].documents : [])];
 }
 
@@ -524,7 +524,7 @@ export function replacesPhotos(kind: DocumentKind, outcome: RecordOutcome): bool
 }
 
 /** The first bytes each accepted type starts with. */
-export function sniffType(head: Uint8Array): FileType | null {
+function sniffType(head: Uint8Array): FileType | null {
   const starts = (...bytes: number[]) => bytes.every((b, i) => head[i] === b);
   if (starts(0x25, 0x50, 0x44, 0x46, 0x2d)) return "application/pdf"; // %PDF-
   if (starts(0xff, 0xd8, 0xff)) return "image/jpeg";

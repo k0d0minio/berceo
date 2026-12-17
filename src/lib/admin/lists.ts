@@ -50,7 +50,7 @@ function pages(total: number): number {
 // ---------------------------------------------------------------------------
 
 /** Each request filter in SQL, as `displayStatus` reads it. */
-export function requestCondition(filter: RequestFilter | null, familyUserId: string | null): SQL | undefined {
+function requestCondition(filter: RequestFilter | null, familyUserId: string | null): SQL | undefined {
   const state: Record<RequestFilter, SQL> = {
     ouverte: sql`(${careRequests.status} = 'ouverte' AND ${nightStart} > ${localNow})`,
     passee: sql`(${careRequests.status} = 'ouverte' AND ${nightStart} <= ${localNow})`,
@@ -267,7 +267,7 @@ export async function readBookings(
  * « À traiter » until marked handled; « Litige » once the side reported
  * absent contested, handled or not (annulations-back-office).
  */
-export function reportCondition(filter: ReportFilter): SQL | undefined {
+function reportCondition(filter: ReportFilter): SQL | undefined {
   const narrow: Record<ReportFilter, SQL | undefined> = {
     "a-traiter": isNull(bookings.reportHandledAt),
     litige: isNotNull(bookings.disputedAt),

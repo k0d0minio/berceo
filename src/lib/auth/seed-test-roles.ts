@@ -15,7 +15,7 @@ import { normalizeEmail } from "./validation";
  * to the database of the target.
  */
 
-export const SEED_TARGETS = ["local", "uat"] as const;
+const SEED_TARGETS = ["local", "uat"] as const;
 export type SeedTarget = (typeof SEED_TARGETS)[number];
 
 const ROLES: readonly UserRole[] = ["parent", "professionnel", "admin"];
@@ -34,7 +34,7 @@ export const UAT_VARIABLE = "UAT_DATABASE_URL";
 
 export type SeedArgs = { email: string; role: UserRole; target: SeedTarget };
 
-export type ParseResult = { ok: true; args: SeedArgs } | { ok: false; reason: string };
+type ParseResult = { ok: true; args: SeedArgs } | { ok: false; reason: string };
 
 function flag(argv: readonly string[], name: string): string | undefined {
   const inline = argv.find((arg) => arg.startsWith(`--${name}=`));
@@ -91,12 +91,12 @@ export function databaseRefusal(env: Record<string, string | undefined>): string
   return null;
 }
 
-export type SeedStore = {
+type SeedStore = {
   roleOf: (email: string) => Promise<UserRole | null>;
   makeAdmin: (email: string) => Promise<void>;
 };
 
-export type SeedResult = { ok: true; message: string } | { ok: false; reason: string };
+type SeedResult = { ok: true; message: string } | { ok: false; reason: string };
 
 export async function seedRole(args: SeedArgs, store: SeedStore): Promise<SeedResult> {
   const before = await store.roleOf(args.email);

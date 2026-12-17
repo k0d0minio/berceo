@@ -121,7 +121,7 @@ function dedupe(recipients: Recipient[]): Recipient[] {
   return [...new Map(recipients.map((r) => [r.profileId, r])).values()];
 }
 
-export type DigestOutcome =
+type DigestOutcome =
   | { skipped: "avant-18h" | "deja-envoye" }
   | { requests: number; professionals: number; failed: number };
 

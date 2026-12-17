@@ -18,7 +18,7 @@ import { refundFee } from "@/lib/paiements/payments";
  * refuses a fee that became a credit (annulations-table).
  */
 
-export type RefundActionResult =
+type RefundActionResult =
   | { ok: true; status: "remboursee" | "remboursement_echoue" }
   | { ok: false; error: "statut" | "credit" | "generique" | "motifRequis" | "motifLong" };
 

@@ -21,7 +21,7 @@ import { reservations } from "@/content/reservations"
  * confirmed, and the server books only that proposal.
  */
 
-export type Recap = {
+type Recap = {
   /** One date, or every night of a regular request (JAM-302). */
   date: string
   /** « 4 nuits »: a regular request booked at once (JAM-302); absent for one night. */

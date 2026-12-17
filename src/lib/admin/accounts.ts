@@ -96,7 +96,7 @@ function contains(text: string): string {
  * name, « prénom nom » and e-mail, folded; the phone by its digits. A deleted
  * account is never found.
  */
-export function searchCondition(raw: string | undefined): SQL | undefined {
+function searchCondition(raw: string | undefined): SQL | undefined {
   const terms = searchTerms(raw);
   const alive = isNull(users.deletedAt);
   if (!terms) return alive;
@@ -135,7 +135,7 @@ export async function searchAccounts(
 const otherUser = alias(users, "other_user");
 const professionalUser = alias(users, "professional_user");
 
-export type UpcomingGarde = {
+type UpcomingGarde = {
   bookingId: string;
   nightDate: string;
   /** The garde's start: the start the two sides agreed on (JAM-306). */
@@ -183,7 +183,7 @@ export async function upcomingGardes(userId: string): Promise<UpcomingGarde[]> {
   });
 }
 
-export type AccountView = {
+type AccountView = {
   user: Pick<
     User,
     | "id"
@@ -326,7 +326,7 @@ export type ActResult =
   | { ok: true }
   | { ok: false; error: AccountRefusal | "introuvable" | "generique" };
 
-export type SuspendResult = (ActResult & { ok: false }) | { ok: true; declined: string[] };
+type SuspendResult = (ActResult & { ok: false }) | { ok: true; declined: string[] };
 
 /**
  * « Suspendre le compte » (D-134), in one transaction: the account marked

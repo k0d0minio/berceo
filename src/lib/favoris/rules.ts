@@ -19,7 +19,7 @@ export type PastGardeFacts = {
   extraHours: number;
 };
 
-export type ListedIds = {
+type ListedIds = {
   /** The profiles she marked, the last marked first. */
   marked: string[];
   /** The profiles of her past gardes that she did not mark, the most recent night first. */

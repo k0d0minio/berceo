@@ -390,7 +390,7 @@ export async function abandonCheckout(paymentId: string, userId: string): Promis
 // Refunds
 // ---------------------------------------------------------------------------
 
-export type RefundResult =
+type RefundResult =
   | {
       ok: true;
       status: Extract<PaymentStatus, "remboursee" | "remboursement_echoue">;
@@ -400,7 +400,7 @@ export type RefundResult =
   | { ok: false; reason: "introuvable" | "statut" | "credit" };
 
 /** Who asked for a refund from the back office, for the journal (D-101). */
-export type RefundBy = { admin: Person; motif: string };
+type RefundBy = { admin: Person; motif: string };
 
 /**
  * The one refund (D-94): the whole fee, a `payee` payment only (or one whose

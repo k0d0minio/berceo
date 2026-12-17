@@ -14,14 +14,14 @@ import { hasNightEnded, type Side } from "@/lib/demandes/rules";
 export const MESSAGE_MAX = 2000;
 
 /** The reminder line falls after every third message the two people wrote (D-88). */
-export const REMINDER_EVERY = 3;
+const REMINDER_EVERY = 3;
 
 /** The two sides of a conversation, as `messages.author` names them. */
 export type { Side };
 
 export type Author = Side | "berceo";
 
-export type BodyResult = { ok: true; body: string } | { ok: false; reason: "vide" | "tropLong" };
+type BodyResult = { ok: true; body: string } | { ok: false; reason: "vide" | "tropLong" };
 
 /** Trims the text, keeps its line breaks (as `\n`), and holds it to 1 to 2 000 characters. */
 export function normalizeBody(raw: string): BodyResult {
@@ -32,7 +32,7 @@ export function normalizeBody(raw: string): BodyResult {
   return { ok: true, body };
 }
 
-export type ConversationRequest = {
+type ConversationRequest = {
   status: "ouverte" | "annulee" | "attribuee";
   nightDate: string;
   startTime: string;

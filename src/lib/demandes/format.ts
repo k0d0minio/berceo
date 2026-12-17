@@ -65,7 +65,7 @@ export function extraHoursLabel(extraHours: number): string {
 }
 
 /** « trois mois », « une semaine », « moins d'une semaine ». */
-export function ageText(value: number, unit: AgeUnit): string {
+function ageText(value: number, unit: AgeUnit): string {
   if (unit === "semaines") {
     if (value === 0) return t.age.nouveauNe;
     if (value === 1) return t.age.uneSemaine;

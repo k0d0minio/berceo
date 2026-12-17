@@ -7,21 +7,21 @@
  * that code. French defines the shape; `Catalogue<T>` makes TypeScript refuse
  * a locale that misses a key.
  */
-export const locales = ["fr"] as const;
+const locales = ["fr"] as const;
 
-export type Locale = (typeof locales)[number];
+type Locale = (typeof locales)[number];
 
-export const defaultLocale: Locale = "fr";
+const defaultLocale: Locale = "fr";
 
 /** The shape of a set of words, with the French literals widened to `string`. */
-export type Shape<T> = T extends string
+type Shape<T> = T extends string
   ? string
   : T extends readonly (infer U)[]
     ? readonly Shape<U>[]
     : { readonly [K in keyof T]: Shape<T[K]> };
 
 /** One surface's words: French as written, every other locale in the same shape. */
-export type Catalogue<T> = { readonly fr: T } & {
+type Catalogue<T> = { readonly fr: T } & {
   readonly [L in Exclude<Locale, "fr">]: Shape<T>;
 };
 

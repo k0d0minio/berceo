@@ -136,7 +136,7 @@ export async function notifyAbsence(bookingId: string, siteUrl: string): Promise
   }
 }
 
-export type ReminderOutcome = { gardes: number; failed: number };
+type ReminderOutcome = { gardes: number; failed: number };
 
 /** Both reminders of one garde; returns how many of its two sends failed. */
 async function remind(bookingId: string, siteUrl: string): Promise<number> {

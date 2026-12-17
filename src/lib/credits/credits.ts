@@ -93,7 +93,7 @@ export async function creditPartHeld(paymentId: string, creditCents: number): Pr
 // The end of a garde (annulations-table)
 // ---------------------------------------------------------------------------
 
-export type GardeCredit = { amountCents: number; expiresAt: Date; origin: CreditOrigin };
+type GardeCredit = { amountCents: number; expiresAt: Date; origin: CreditOrigin };
 
 /**
  * The live credit of each of these gardes, by booking id, issued before

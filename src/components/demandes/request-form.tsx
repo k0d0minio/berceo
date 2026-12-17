@@ -64,7 +64,7 @@ import { Textarea } from "@/components/ui/textarea"
  * form keeps what was typed.
  */
 
-export type RequestFormMode = "normale" | "urgente" | "modification"
+type RequestFormMode = "normale" | "urgente" | "modification"
 
 const c = words(comptes)
 const t = words(demandes)

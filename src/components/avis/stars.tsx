@@ -157,4 +157,4 @@ function OwnNote({ note, className }: { note: Note; className?: string }) {
   )
 }
 
-export { GivenRating, NoteDisplay, OwnNote, Star, StarRow, starsText }
+export { GivenRating, NoteDisplay, OwnNote, Star }

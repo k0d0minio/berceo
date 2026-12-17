@@ -19,7 +19,7 @@ import { JOURNAL_PAGE_SIZE } from "./rules";
 
 export type Person = { id: string; name: string };
 
-export type NewJournalEntry = {
+type NewJournalEntry = {
   action: AdminAction;
   subject: Person | null;
   admin: Person | null;
@@ -57,7 +57,7 @@ const JOURNAL_COLUMNS = sql`(occurred_at, action, subject_user_id, subject_name,
 
 type JournalValue = string | null | SQL;
 
-export type JournalSelectEntry = {
+type JournalSelectEntry = {
   action: AdminAction;
   subject: { id: JournalValue; name: JournalValue } | null;
   admin: Person | null;

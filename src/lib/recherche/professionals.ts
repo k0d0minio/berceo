@@ -36,7 +36,7 @@ export const teaserColumns = {
 export const cardColumns = { ...teaserColumns, photoId };
 
 /** A public teaser: what a signed-out visitor may read of her. */
-export type Teaser = {
+type Teaser = {
   id: string;
   firstName: string;
   profession: Profession | null;
@@ -53,7 +53,7 @@ export type Teaser = {
 };
 
 /** A signed-in family's card: the teaser, her photo and her next nights. */
-export type Card = Teaser & { photoId: string | null; nights: string[] };
+type Card = Teaser & { photoId: string | null; nights: string[] };
 
 // Validated and not suspended (D-134): a suspended professional reads as unknown too.
 const isValid = and(eq(professionalProfiles.status, "valide"), notSuspended(professionalProfiles.userId));

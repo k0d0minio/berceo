@@ -22,7 +22,7 @@ export const CRITERIA = {
 } as const satisfies Record<RatingSide, readonly [string, string, string, string]>;
 
 /** Whole stars, 1 to 5. */
-export const MIN_SCORE = 1;
+const MIN_SCORE = 1;
 export const MAX_SCORE = 5;
 
 /** A garde can be rated for 14 days after the night ends (D-117). */
@@ -101,7 +101,7 @@ export function formatNote(note: number): string {
 }
 
 /** Whether `value` is a whole number of stars. */
-export function isScore(value: unknown): value is number {
+function isScore(value: unknown): value is number {
   return typeof value === "number" && Number.isInteger(value) && value >= MIN_SCORE && value <= MAX_SCORE;
 }
 

@@ -32,7 +32,7 @@ function logError(what: string, context: Record<string, unknown>, error?: unknow
 }
 
 /** A promotion code's id at Stripe. */
-export const PROMOTION_CODE_ID = /^promo_[A-Za-z0-9]+$/;
+const PROMOTION_CODE_ID = /^promo_[A-Za-z0-9]+$/;
 
 export type PromoCodeRow = {
   id: string;
@@ -91,7 +91,7 @@ async function subscriptionProducts(): Promise<string[]> {
   return [...new Set(prices.map((price) => (typeof price.product === "string" ? price.product : price.product.id)))];
 }
 
-export type CreatePromoCodeResult = { ok: true; code: string } | { ok: false; error: "pris" | "generique" };
+type CreatePromoCodeResult = { ok: true; code: string } | { ok: false; error: "pris" | "generique" };
 
 /** Whether Stripe refused the code because an active one already has it. */
 function isTaken(error: unknown): boolean {

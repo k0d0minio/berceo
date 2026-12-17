@@ -743,7 +743,7 @@ export function savedRatesQuery(userId: string, requestIds: string[]) {
 }
 
 /** An answer as the family compares it. */
-export type Applicant = {
+type Applicant = {
   applicationId: string;
   profileId: string;
   firstName: string;
@@ -797,7 +797,7 @@ export async function familyAnswers(userId: string, requestId: string): Promise<
 }
 
 /** An answer to a regular request (JAM-302): one professional for all its open nights ahead. */
-export type SeriesApplicant = Applicant & {
+type SeriesApplicant = Applicant & {
   /** Her answer on each open night ahead, in night order, with the start she proposes for it (JAM-306). */
   nights: {
     requestId: string;

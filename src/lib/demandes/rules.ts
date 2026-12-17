@@ -23,13 +23,13 @@ export const NIGHT_HOURS = 11;
  * round 1; the half hours are feedback round 2, JAM-303). The latest night
  * ends the next day at 16:00: 23:00 + 11 + 6.
  */
-export const MAX_EXTRA_HOURS = 6;
+const MAX_EXTRA_HOURS = 6;
 
 /** Every choice of extra hours, in order: 0, 0.5, 1, and so on to 6. */
 export const EXTRA_HOURS: readonly number[] = Array.from({ length: MAX_EXTRA_HOURS * 2 + 1 }, (_, i) => i / 2);
 
 /** A normal request: from the day after tomorrow up to 8 weeks ahead (D-60). */
-export const NORMAL_FIRST_DAY = 2;
+const NORMAL_FIRST_DAY = 2;
 export const NORMAL_LAST_DAY = 56;
 
 /** An urgent request: tonight or tomorrow night (D-60). */
@@ -89,7 +89,7 @@ export type Feeding = (typeof FEEDINGS)[number];
 export const REASON_MAX = 300;
 
 /** The daily digest leaves at 18:00 in Brussels, or at the first call after (D-61). */
-export const DIGEST_HOUR = 18;
+const DIGEST_HOUR = 18;
 
 function pad(n: number): string {
   return String(n).padStart(2, "0");
@@ -221,7 +221,7 @@ export function parseExtraHours(value: string): number {
 }
 
 /** The night's length: 11 hours plus the extra hours. */
-export function nightHours(extraHours: number): number {
+function nightHours(extraHours: number): number {
   return NIGHT_HOURS + extraHours;
 }
 
@@ -249,7 +249,7 @@ export function isChildCount(count: number): boolean {
   return Number.isInteger(count) && count >= 1 && count <= MAX_CHILDREN;
 }
 
-export function isFeeding(value: string): value is Feeding {
+function isFeeding(value: string): value is Feeding {
   return (FEEDINGS as readonly string[]).includes(value);
 }
 

@@ -18,13 +18,13 @@ export function needsSecondFactor(role: UserRole): boolean {
 }
 
 /** A code lives 10 minutes. */
-export const CODE_LIFETIME_MS = 10 * 60 * 1000;
+const CODE_LIFETIME_MS = 10 * 60 * 1000;
 /** The fifth wrong try ends the code. */
-export const CODE_MAX_ATTEMPTS = 5;
+const CODE_MAX_ATTEMPTS = 5;
 /** At most one code per 60 seconds per account. */
-export const CODE_RESEND_GAP_MS = 60 * 1000;
+const CODE_RESEND_GAP_MS = 60 * 1000;
 /** A device stays trusted 30 days after the code. A sign-in does not extend it. */
-export const DEVICE_TRUST_MS = 30 * 24 * 60 * 60 * 1000;
+const DEVICE_TRUST_MS = 30 * 24 * 60 * 60 * 1000;
 
 export const CODE_LENGTH = 6;
 
@@ -61,7 +61,7 @@ export function mayResend(lastCreatedAt: Date | null, now: Date): boolean {
   return !lastCreatedAt || now.getTime() - lastCreatedAt.getTime() >= CODE_RESEND_GAP_MS;
 }
 
-export type CodeState = "live" | "expired" | "dead";
+type CodeState = "live" | "expired" | "dead";
 
 /** What a stored code is before any try: still live, past its 10 minutes, or ended by five wrong tries. */
 export function codeState(row: { expiresAt: Date; attempts: number }, now: Date): CodeState {

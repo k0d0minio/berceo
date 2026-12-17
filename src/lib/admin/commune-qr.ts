@@ -23,7 +23,7 @@ export const QR_OPTIONS = { errorCorrectionLevel: "M", margin: 4 } as const;
 /** The side of the PNG in pixels. The SVG has no size: it scales. */
 export const QR_PNG_WIDTH = 1024;
 
-export const QR_CONTENT_TYPES: Record<QrFormat, string> = {
+const QR_CONTENT_TYPES: Record<QrFormat, string> = {
   svg: "image/svg+xml; charset=utf-8",
   png: "image/png",
 };
@@ -43,7 +43,7 @@ export function communeQrPath(slug: string, format: QrFormat, download = false):
   return `${ADMIN_COMMUNES_PATH}/${slug}/qr?format=${format}${download ? "&download=1" : ""}`;
 }
 
-export type QrRequest = { ins: string; slug: string; commune: string; format: QrFormat; download: boolean };
+type QrRequest = { ins: string; slug: string; commune: string; format: QrFormat; download: boolean };
 
 /**
  * What a request names, or null (a 404): the slug of a commune of the official

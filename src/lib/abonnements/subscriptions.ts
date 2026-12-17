@@ -620,7 +620,7 @@ export async function syncFromInvoice(invoice: Stripe.Invoice, now: Date): Promi
 // ---------------------------------------------------------------------------
 
 /** The page size of the founders' list, the journal's (`LIST_PAGE_SIZE` in `src/lib/admin/rules.ts`). */
-export const ADMIN_SUBSCRIPTIONS_PAGE_SIZE = 50;
+const ADMIN_SUBSCRIPTIONS_PAGE_SIZE = 50;
 
 /**
  * The rows the founders' list holds: every subscription Stripe created, so a
@@ -629,7 +629,7 @@ export const ADMIN_SUBSCRIPTIONS_PAGE_SIZE = 50;
  * grace period's end. The overview's count and the list's filter both read
  * this one condition (D-133).
  */
-export function subscriptionListCondition(active: boolean, now: Date): SQL | undefined {
+function subscriptionListCondition(active: boolean, now: Date): SQL | undefined {
   return and(
     isNotNull(subscriptions.stripeSubscriptionId),
     active
@@ -772,7 +772,7 @@ async function passBooking(userId: string, paidAt: Date): Promise<PassBooking | 
 }
 
 /** Whether the family's one-night pass opens her actions now (`nightPassOpen`). */
-export async function nightPassOpenNow(userId: string, now: Date): Promise<boolean> {
+async function nightPassOpenNow(userId: string, now: Date): Promise<boolean> {
   const pass = await latestPaidPass(userId);
   if (!pass?.paidAt) return false;
   return nightPassOpen(pass, await passBooking(userId, pass.paidAt), now);

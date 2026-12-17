@@ -20,7 +20,7 @@ import { claimInvitation, invitationsDue, logError, releaseInvitation } from "./
  * garde not annulée, inside its window, a side that has not rated.
  */
 
-export type InvitationOutcome = { sent: number; failed: number };
+type InvitationOutcome = { sent: number; failed: number };
 
 async function invite(bookingId: string, side: RatingSide, siteUrl: string): Promise<void> {
   const notice = await bookingNotice(bookingId);

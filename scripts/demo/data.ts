@@ -57,7 +57,7 @@ import { demoDocumentKey, demoPhotoKey } from "../../src/lib/demo/files";
 export type DemoIdentities = Record<UserRole, string>;
 
 /** A demo account, as the seed prints it. */
-export type DemoAccount = {
+type DemoAccount = {
   id: string;
   key: string;
   email: string;
@@ -68,7 +68,7 @@ export type DemoAccount = {
   note: string;
 };
 
-export type DemoRows = {
+type DemoRows = {
   users: (typeof users.$inferInsert)[];
   userConsents: (typeof userConsents.$inferInsert)[];
   families: (typeof familyProfiles.$inferInsert)[];
@@ -94,7 +94,7 @@ export type DemoRows = {
   adminJournal: (typeof adminJournal.$inferInsert)[];
 };
 
-export type DemoData = { rows: DemoRows; accounts: DemoAccount[] };
+type DemoData = { rows: DemoRows; accounts: DemoAccount[] };
 
 /** Builds the data set. `today` is the day of the seed in Brussels, `YYYY-MM-DD`. */
 export function buildDemoData(today: string, identities: DemoIdentities): DemoData {

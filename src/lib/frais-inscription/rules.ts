@@ -18,9 +18,9 @@ export const FEE_PRICE_ENV = "STRIPE_PRICE_INSCRIPTION_PRO";
 export const FEE_SESSION_KIND = "inscription_pro";
 
 /** The statuses that settle the fee: paid, or exempt. */
-export const SETTLED: readonly RegistrationFeeStatus[] = ["payee", "dispensee"];
+const SETTLED: readonly RegistrationFeeStatus[] = ["payee", "dispensee"];
 
-export function isSettled(status: RegistrationFeeStatus): boolean {
+function isSettled(status: RegistrationFeeStatus): boolean {
   return SETTLED.includes(status);
 }
 
@@ -34,7 +34,7 @@ export function feeOwed(profileStatus: ProfileStatus | null, statuses: readonly 
 }
 
 /** The parts of her space the fee opens: the requests, the gardes, the availability and the messages. */
-export const FEE_GATED_PATHS: readonly string[] = [
+const FEE_GATED_PATHS: readonly string[] = [
   PROFESSIONAL_REQUESTS_PATH,
   PROFESSIONAL_BOOKINGS_PATH,
   AVAILABILITY_PATH,

@@ -46,7 +46,7 @@ export function isHeldStudent(file: Pick<ReviewFile, "status" | "profession">, s
 }
 
 /** The queue's Statut column (`admin.file.statuts`). */
-export type QueueStatus = "enAttente" | "complementDemande" | "complementRecu" | "etudiantes";
+type QueueStatus = "enAttente" | "complementDemande" | "complementRecu" | "etudiantes";
 
 export function queueStatus(file: ReviewFile, studentsAdmitted: boolean): QueueStatus {
   if (file.status === "complement_demande") return "complementDemande";
@@ -134,7 +134,7 @@ export function checkReason(
 // The purge of a refused file
 // ---------------------------------------------------------------------------
 
-export const PURGE_AFTER_DAYS = 30;
+const PURGE_AFTER_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Refusals taken before this moment are due for the purge. */
@@ -174,7 +174,7 @@ export function journalPage(raw: string | undefined): number {
 export const LIST_PAGE_SIZE = JOURNAL_PAGE_SIZE;
 
 /** « Paiements récents »: the fees paid in the last 7 days, by payment instant (D-133). */
-export const RECENT_PAYMENT_DAYS = 7;
+const RECENT_PAYMENT_DAYS = 7;
 
 /** The `?periode=` value the overview links to, and the only one the payments page reads. */
 export const RECENT_PERIOD = "7j";
@@ -227,7 +227,7 @@ export type ReportFacts = {
 };
 
 /** Where the delay stood for a cancellation: « dans le délai » (a credit) or « hors délai » (the fee kept). */
-export type DelayVerdict = "dansLeDelai" | "horsDelai";
+type DelayVerdict = "dansLeDelai" | "horsDelai";
 
 /**
  * The line of the founders' table a cancellation fell on (annulations-back-office,
@@ -245,7 +245,7 @@ export function delayVerdict(facts: ReportFacts): DelayVerdict | null {
 }
 
 /** What became of the fee, as the founders read it on « Signalements ». */
-export type ReportOutcome = "litige" | "credit" | "geste" | "conserves" | "rembourses" | "aRembourser" | "aucun";
+type ReportOutcome = "litige" | "credit" | "geste" | "conserves" | "rembourses" | "aRembourser" | "aucun";
 
 /**
  * The fee's outcome on a report (annulations-back-office): a litige until the
@@ -293,7 +293,7 @@ export function foldText(value: string): string {
   return out.replace(/\s+/g, " ").trim();
 }
 
-export type SearchTerms = {
+type SearchTerms = {
   /** The folded text, matched inside first name, last name, « prénom nom » and e-mail. */
   text: string;
   /**
@@ -374,7 +374,7 @@ export const CONTACT_MESSAGE_MAX = 5000;
 
 export type ContactError = "objetRequis" | "objetLong" | "messageRequis" | "messageLong";
 
-export type ContactValues = { subject: string; message: string };
+type ContactValues = { subject: string; message: string };
 
 /** A subject of 1 to 150 characters on one line, a message of 1 to 5,000; both trimmed. */
 export function checkContact(
