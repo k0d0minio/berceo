@@ -131,6 +131,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
             </section>
           ) : null}
           <p className="max-w-2xl text-intro text-taupe">{t.espace.intro}</p>
+          <p className="max-w-2xl text-corps text-taupe">{t.inscription.donne}</p>
           <ul className="grid max-w-4xl gap-6 md:grid-cols-2">
             {pass ? null : (
               <li>

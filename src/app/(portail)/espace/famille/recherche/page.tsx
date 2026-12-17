@@ -161,7 +161,7 @@ export default async function RecherchePage({
             </CardField>
           ) : (
             <>
-              <SubscriptionRequired />
+              <SubscriptionRequired action="voir le profil complet des professionnelles" />
               <CardField>
                 <ul className="grid gap-6 md:grid-cols-2">
                   {cards.map((card) => (

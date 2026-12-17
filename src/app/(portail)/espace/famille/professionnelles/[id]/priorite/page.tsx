@@ -61,7 +61,16 @@ export default async function PrioritePage({
   if (!(await familyMayNow(user.id, "priorite", new Date()))) {
     return (
       <SpaceShell user={user} title={r.meta.priorite}>
-        <SubscriptionRequired />
+        <SubscriptionRequired
+          action={
+            <>
+              envoyer votre demande en priorité à{" "}
+              <Link href={professionalProfilePath(profile.id)} className="font-semibold text-taupe underline underline-offset-4">
+                {profile.firstName}
+              </Link>
+            </>
+          }
+        />
       </SpaceShell>
     );
   }

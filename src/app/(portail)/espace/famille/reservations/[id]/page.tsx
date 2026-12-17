@@ -204,7 +204,7 @@ export default async function ReservationPage({
           className="max-w-2xl rounded-carte bg-blanc px-6 py-8 md:px-10"
         />
       ) : null}
-      {republishable && !liveRequest && !mayRepublish ? <SubscriptionRequired /> : null}
+      {republishable && !liveRequest && !mayRepublish ? <SubscriptionRequired action="republier cette demande" /> : null}
       <div className="flex flex-wrap gap-3">
         {canRate(facts, myRating !== null, now) ? (
           <Button asChild>

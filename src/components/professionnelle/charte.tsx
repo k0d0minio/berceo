@@ -24,7 +24,7 @@ function Charte({ level, id, hideTitle = false }: { level: 1 | 2; id?: string; h
   return (
     <div className="flex flex-col gap-8 text-corps text-taupe">
       {hideTitle ? null : (
-        <Title id={id} className={`font-display ${level === 1 ? "text-h1" : "text-h2"} text-balance text-taupe`}>
+        <Title id={id} className={`font-display ${level === 1 ? "text-h1" : "text-[length:min(2rem,calc((100vw-6rem)/11.5))] leading-[1.15] md:text-h2"} text-balance text-taupe`}>
           <KeepWords text={t.title} />
         </Title>
       )}

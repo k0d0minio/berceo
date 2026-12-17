@@ -76,7 +76,6 @@ function ProfileForm({
     <form ref={form} action={submit} noValidate className="flex max-w-2xl flex-col gap-10 rounded-carte bg-blanc px-6 py-8 md:px-10">
       {retour ? <input type="hidden" name="retour" value={retour} /> : null}
       {state.message ? <FormMessage>{c.erreurs[state.message]}</FormMessage> : null}
-      {state.saved ? <FormMessage>{t.enregistre}</FormMessage> : null}
 
       <section className="flex flex-col gap-6">
         <SectionTitle>{t.sections.coordonnees}</SectionTitle>
@@ -231,6 +230,7 @@ function ProfileForm({
       <Button type="submit" disabled={pending} className="self-start">
         {pending ? t.enCours : t.bouton}
       </Button>
+      {state.saved ? <FormMessage>{t.enregistre}</FormMessage> : null}
     </form>
   )
 }

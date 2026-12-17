@@ -80,6 +80,7 @@ async function SpaceShell({
       ]}
       home={home}
       actions={<SignOutDialog onSignOut={signOut} variant="sauge" />}
+      pageActions={<SignOutDialog onSignOut={signOut} />}
       footer={
         user.role === "parent" || user.role === "professionnel"
           ? spaceFooterLinks(user.role, contactEnabled())

@@ -137,7 +137,7 @@ export async function SeriesRequest({
           ) : (
             <>
               <p className="max-w-2xl text-corps text-taupe">{r.famille.reponsesSerie}</p>
-              {!mayBook ? <SubscriptionRequired /> : null}
+              {!mayBook ? <SubscriptionRequired action="accepter une réponse et réserver" /> : null}
               {mayBook && !hasAddress ? (
                 <div className="flex max-w-2xl flex-col gap-3">
                   <p className="text-corps text-taupe">{r.famille.adresseRequise}</p>
@@ -218,9 +218,9 @@ export async function SeriesRequest({
         </p>
       ) : null}
 
-      {editable && !familyMay("modifier", { subscribed }) ? <SubscriptionRequired /> : null}
+      {editable && !familyMay("modifier", { subscribed }) ? <SubscriptionRequired action="modifier votre demande" /> : null}
       {/* The invitation line of the answers stands for the republication too. With no answer in the list, it is here. */}
-      {republishable && !mayRepublish && answers.length === 0 ? <SubscriptionRequired /> : null}
+      {republishable && !mayRepublish && answers.length === 0 ? <SubscriptionRequired action="republier cette demande" /> : null}
       <div className="flex flex-wrap gap-3">
         {editable && familyMay("modifier", { subscribed }) ? (
           <Button asChild>

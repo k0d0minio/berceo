@@ -225,7 +225,7 @@ export default async function DemandePage({
             <EmptyState icon={MobileIcon} text={r.famille.aucuneReponse} />
           ) : (
             <>
-              {!mayBook ? <SubscriptionRequired /> : null}
+              {!mayBook ? <SubscriptionRequired action="accepter une réponse et réserver" /> : null}
               {mayBook && !hasAddress ? (
                 <div className="flex max-w-2xl flex-col gap-3">
                   <p className="text-corps text-taupe">{r.famille.adresseRequise}</p>
@@ -300,7 +300,7 @@ export default async function DemandePage({
 
       {open && answered > 0 ? <p className="max-w-2xl text-corps text-taupe">{r.famille.verrou}</p> : null}
 
-      {editable && !familyMay("modifier", { subscribed }) ? <SubscriptionRequired /> : null}
+      {editable && !familyMay("modifier", { subscribed }) ? <SubscriptionRequired action="modifier votre demande" /> : null}
       <div className="flex flex-wrap gap-3">
         {editable && familyMay("modifier", { subscribed }) ? (
           <Button asChild>
