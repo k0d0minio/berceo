@@ -41,7 +41,7 @@ never over stripes), `espace-blanc` (signed-in spaces: a white panel gets a pear
 ## Components
 | Component | File | Variants | Use when | Not for |
 |---|---|---|---|---|
-| `Button` | `src/components/ui/button.tsx` | variant by the background it sits on: `blanc` (default), `raye`, `sauge`, `taupe`; `rouge` (the founders' refuse); size `default`, `icon` | every action; a link that looks like a button (`buttonVariants` with `asChild`) | a text link inside a sentence |
+| `Button` | `src/components/ui/button.tsx` | variant by the background it sits on: `blanc` (default), `raye`, `sauge`, `taupe`; `rouge` (the founders' refuse); `vert` (the confirming answer); size `default`, `icon` | every action; a link that looks like a button (`buttonVariants` with `asChild`) | a text link inside a sentence |
 | `Card` and parts | `src/components/ui/card.tsx` | tone `blanc`, `taupe`, `sauge`; size `default`, `sm` | a content block with a title | a full-width band (`VitrineSection`, `StripedSection`) |
 | `CardField` | `src/components/ui/card-field.tsx` | none | the sage zone under a list of white cards | text placed straight on sage |
 | `Input` | `src/components/ui/input.tsx` | none | a one-line field | a field with label and error: use `Field` |
