@@ -52,13 +52,13 @@ export const commentCaMarche = catalogue({
           text: "Les professionnelles disponibles dans votre commune vous répondent. Vous comparez leurs profils et vous choisissez.",
         },
         {
-          title: "Dormez enfin",
+          title: "Reposez-vous enfin",
           text: "Votre professionnelle arrive chez vous pour une nuit de onze heures. Votre bébé est entre de bonnes mains, vous vous reposez.",
         },
       ],
       appel: {
         /** @relecture Surya — titre du bloc de fin. */
-        title: "Dormez enfin, votre bébé est entre de bonnes mains",
+        title: "Reposez-vous enfin, votre bébé est entre de bonnes mains",
         /** @relecture Surya — texte du bloc de fin. */
         text: "Des professionnelles de santé veillent sur votre bébé pour que vous puissiez enfin dormir.",
       },

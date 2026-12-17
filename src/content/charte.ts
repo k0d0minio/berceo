@@ -21,6 +21,9 @@ export const charte = catalogue({
 
     title: "Charte des professionnelles Berceo",
 
+    /** The list of the 17 sections, at the top of the public page. */
+    sommaire: "Dans cette charte",
+
     intro: {
       title: "Notre engagement",
       paragraphs: [

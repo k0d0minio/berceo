@@ -46,7 +46,7 @@ function PlaceholderPage({
           aria-hidden
           className="pointer-events-none absolute top-4 right-4 size-10 text-beurre md:size-14"
         />
-        <Title className="font-display text-h2 text-balance"><KeepWords text={title} /></Title>
+        <Title className={`font-display ${titleLevel === 1 ? "text-h1" : "text-h2"} text-balance`}><KeepWords text={title} /></Title>
         <p className="text-intro">{text}</p>
         {closing ? <p>{closing}</p> : null}
         {cta ? (
