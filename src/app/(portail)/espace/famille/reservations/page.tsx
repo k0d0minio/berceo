@@ -70,9 +70,11 @@ function List({
   return (
     <section className="flex flex-col gap-4">
       <h2 className="font-display text-h2 text-taupe"><KeepWords text={title} /></h2>
-      <CardField className="max-w-4xl">
-        <ul className="grid gap-6 md:grid-cols-2">
-          {items.map(({ id, request, professional, garde, nightRateEur }) => (
+      <CardField className={items.length > 1 ? "max-w-4xl" : "max-w-2xl"}>
+        <ul className={items.length > 1 ? "grid gap-6 md:grid-cols-2" : "grid gap-6"}>
+          {items.map(({ id, request, professional, garde, nightRateEur }) => {
+            const toRate = canRate({ ...request, status: garde.status }, rated.has(id), now);
+            return (
             <li key={id}>
               <article className="flex h-full flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-taupe md:px-10">
                 <GardeStateMark state={gardeState({ ...request, status: garde.status }, now)} />
@@ -104,20 +106,23 @@ function List({
                     <span className="font-semibold text-taupe">{rateLine(nightRateEur)}</span>
                   </Fact>
                 </ul>
-                {canRate({ ...request, status: garde.status }, rated.has(id), now) ? (
-                  <Link href={familyRatingPath(id)} className={link}>
-                    {words(avis).lien}
-                  </Link>
-                ) : null}
                 <Link href={priorityPath(professional.profileId)} className={link}>
                   {t.reservationsFamille.recontacter}
                 </Link>
-                <Button asChild variant="sauge" className="mt-auto self-start">
-                  <Link href={familyBookingPath(id)}>{t.reservationsFamille.voir}</Link>
-                </Button>
+                <div className="mt-auto flex flex-wrap gap-3">
+                  {toRate ? (
+                    <Button asChild variant="sauge">
+                      <Link href={familyRatingPath(id)}>{words(avis).lien}</Link>
+                    </Button>
+                  ) : null}
+                  <Button asChild variant={toRate ? "raye" : "sauge"}>
+                    <Link href={familyBookingPath(id)}>{t.reservationsFamille.voir}</Link>
+                  </Button>
+                </div>
               </article>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </CardField>
     </section>
