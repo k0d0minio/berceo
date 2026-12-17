@@ -47,7 +47,7 @@ export default async function SignalementsPage({
 
   return (
     <AdminShell user={user} title={t.titre} current="signalements">
-      <p className="max-w-[56ch] text-corps text-taupe">{t.intro}</p>
+      <p className="max-w-[54ch] text-corps text-taupe">{t.intro}</p>
       <FilterLinks
         label={t.colonnes.suivi}
         options={REPORT_FILTERS.map((filter) => ({
