@@ -15,10 +15,22 @@ type ListEntry<T> = { kind: "nuit"; request: T } | { kind: "serie"; seriesId: st
  * night is left is still a series: the family published it as one.
  */
 export function groupForList<T extends { seriesId: string | null; nightDate: string }>(rows: readonly T[]): ListEntry<T>[] {
+  return groupSeries(rows, () => false);
+}
+
+/**
+ * The one grouping loop: a row with no series, or one `isStandalone` says so
+ * of, is a night of its own; the others join their series, which takes the
+ * place of its first night, its nights in date order.
+ */
+function groupSeries<T extends { seriesId: string | null; nightDate: string }>(
+  rows: readonly T[],
+  isStandalone: (row: T) => boolean,
+): ListEntry<T>[] {
   const entries: ListEntry<T>[] = [];
   const series = new Map<string, T[]>();
   for (const row of rows) {
-    if (row.seriesId === null) {
+    if (isStandalone(row) || row.seriesId === null) {
       entries.push({ kind: "nuit", request: row });
       continue;
     }
@@ -81,22 +93,5 @@ type ProfessionalEntry<T> =
 export function groupForProfessional<T extends { seriesId: string | null; seriesWhole: boolean; nightDate: string }>(
   rows: readonly T[],
 ): ProfessionalEntry<T>[] {
-  const entries: ProfessionalEntry<T>[] = [];
-  const series = new Map<string, T[]>();
-  for (const row of rows) {
-    if (!row.seriesWhole || row.seriesId === null) {
-      entries.push({ kind: "nuit", request: row });
-      continue;
-    }
-    const nights = series.get(row.seriesId);
-    if (nights) {
-      nights.push(row);
-      continue;
-    }
-    const first = [row];
-    series.set(row.seriesId, first);
-    entries.push({ kind: "serie", seriesId: row.seriesId, requests: first });
-  }
-  for (const nights of series.values()) nights.sort((a, b) => a.nightDate.localeCompare(b.nightDate));
-  return entries;
+  return groupSeries(rows, (row) => !row.seriesWhole);
 }
