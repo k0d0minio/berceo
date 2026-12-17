@@ -71,6 +71,10 @@ export const comptes = catalogue({
       afficherLibelle: "Afficher le mot de passe",
       /** @relecture Surya — nom du bouton lu par un lecteur d'écran. */
       masquerLibelle: "Masquer le mot de passe",
+      /** @relecture Surya — nom du bouton du second champ du formulaire d'inscription. */
+      afficherConfirmationLibelle: "Afficher la confirmation du mot de passe",
+      /** @relecture Surya — nom du bouton du second champ du formulaire d'inscription. */
+      masquerConfirmationLibelle: "Masquer la confirmation du mot de passe",
     },
 
     inscription: {

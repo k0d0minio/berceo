@@ -11,7 +11,7 @@ import type { Note } from "@/lib/avis/ratings"
 import { nightName } from "@/lib/disponibilites/format"
 import type { Profession } from "@/db/schema"
 import { professionLabel } from "@/lib/reservations/format"
-import { reachLine, zoneLine } from "@/lib/recherche/rules"
+import { capitalizeName, deName, reachLine, zoneLine } from "@/lib/recherche/rules"
 import { cn } from "@/lib/utils"
 
 /*
@@ -21,8 +21,8 @@ import { cn } from "@/lib/utils"
  * vérifié par Berceo », then one line for each fact with one of Surya's icons
  * in taupe: her zone with the searched commune first and her radius
  * (zone-rayon-lecture), her note and gardes count, her next indicative
- * nights. The whole card is one link to her full profile, named by her first
- * name; the capsule « Voir le profil complet » at its foot is that link's
+ * nights. The whole card is one link to her full profile, named from its
+ * content; the capsule « Voir le profil complet » at its foot is that link's
  * visible end. A white card of 32 px on a sage or pearl zone, no shadow. A
  * subscribed family's card carries the mark « mes professionnelles » at its
  * foot (favoris-marquer), outside the link: a button never sits inside a
@@ -48,23 +48,30 @@ const CARD = "flex min-w-0 flex-col gap-5 rounded-carte bg-blanc px-6 py-8 text-
 const CAPSULE =
   "mt-auto inline-flex min-h-12 items-center justify-center self-center rounded-capsule border border-solid border-sauge px-7 text-bouton font-semibold text-taupe"
 
+/** The capsule: its visible words, and the link's name, which starts with them and ends with her name. */
+function Capsule({ visible, name }: { visible: string; name: string }) {
+  return (
+    <span className={CAPSULE}>
+      <span aria-hidden>{visible}</span>
+      <span className="sr-only">{name}</span>
+    </span>
+  )
+}
+
 function CardFrame({
   href,
-  firstName,
   children,
   footer,
   className,
 }: {
   href: string
-  firstName: string
   children: React.ReactNode
   footer?: React.ReactNode
   className?: string
 }) {
-  const label = fill(t.voirProfil, { prenom: firstName })
   if (!footer) {
     return (
-      <Link href={href} aria-label={label} className={cn(CARD, className)}>
+      <Link href={href} className={cn(CARD, className)}>
         {children}
       </Link>
     )
@@ -72,7 +79,7 @@ function CardFrame({
   // The card's look moves to the frame. The link keeps the content, the foot holds the button.
   return (
     <div className={cn(CARD, className)}>
-      <Link href={href} aria-label={label} className="flex min-w-0 flex-1 flex-col gap-5">
+      <Link href={href} className="flex min-w-0 flex-1 flex-col gap-5">
         {children}
       </Link>
       <div className="flex justify-end">{footer}</div>
@@ -151,7 +158,7 @@ function ProfessionalCard({
   ...props
 }: CardProps & { photoId: string | null; nights: readonly string[]; mark?: React.ReactNode }) {
   return (
-    <CardFrame href={props.href} firstName={props.firstName} footer={mark} className={props.className}>
+    <CardFrame href={props.href} footer={mark} className={props.className}>
       <VerifiedPhoto photoId={photoId} firstName={props.firstName} />
       <Identity firstName={props.firstName} profession={props.profession} />
       <Zone zone={props.zone} reach={props.reach} />
@@ -170,7 +177,7 @@ function ProfessionalCard({
           </ul>
         )}
       </Fact>
-      <span className={CAPSULE}>{t.voirComplet}</span>
+      <Capsule visible={t.voirComplet} name={fill(t.voirCompletNom, { deprenom: deName(props.firstName) })} />
     </CardFrame>
   )
 }
@@ -178,11 +185,11 @@ function ProfessionalCard({
 /** A public teaser card (a commune page): no photo, no availability (D-126). */
 function TeaserCard(props: CardProps) {
   return (
-    <CardFrame href={props.href} firstName={props.firstName} className={props.className}>
+    <CardFrame href={props.href} className={props.className}>
       <Identity firstName={props.firstName} profession={props.profession} />
       <Zone zone={props.zone} reach={props.reach} />
       <Rating note={props.note} />
-      <span className={CAPSULE}>{t.voirSon}</span>
+      <Capsule visible={t.voirSon} name={fill(t.voirSonNom, { prenom: capitalizeName(props.firstName) })} />
     </CardFrame>
   )
 }
