@@ -10,7 +10,7 @@ import { comptes } from "@/content/comptes";
 import { fill, words } from "@/content/locale";
 import { familiesOpen } from "@/flags";
 import { monthlyLine, planWords } from "@/lib/abonnements/format";
-import { NIGHT_PASS_CHOICE, PLANS } from "@/lib/abonnements/rules";
+import { isSignupChoice, NIGHT_PASS_CHOICE, PLANS, POPULAR_PLAN } from "@/lib/abonnements/rules";
 import { redirectIfSignedIn } from "@/lib/auth/guard";
 import { safeReturnPath, SIGN_IN_PATH, withReturn } from "@/lib/auth/routing";
 
@@ -31,12 +31,14 @@ const plans = {
       duree: fill(a.espace.duree, { duree: a.uneNuit.duree }),
       prix: a.uneNuit.prix,
       parMois: null,
+      populaire: false,
     },
     ...PLANS.map((plan) => {
       const { name, duree, prix } = planWords(plan);
-      return { value: plan, name, duree: fill(a.espace.duree, { duree }), prix, parMois: monthlyLine(plan) };
+      return { value: plan, name, duree: fill(a.espace.duree, { duree }), prix, parMois: monthlyLine(plan), populaire: plan === POPULAR_PLAN };
     }),
   ],
+  populaire: a.populaire,
   legende: a.inscription.legende,
   lignes: [a.inscription.donne, a.inscription.suite, a.inscription.codePromo],
 };
@@ -62,7 +64,10 @@ function first(value: string | string[] | undefined): string | undefined {
  * confirming her e-mail in this browser (D-129).
  */
 export default async function InscriptionFamillePage({ searchParams }: PageProps<"/inscription-famille">) {
-  const retour = safeReturnPath(first((await searchParams).retour));
+  const params = await searchParams;
+  const retour = safeReturnPath(first(params.retour));
+  const chosen = first(params.formule);
+  const formule = isSignupChoice(chosen) ? chosen : undefined;
   await redirectIfSignedIn(retour);
 
   // While families are closed (`families-open` off, JAM-709), no form: a short note and the way to the professional sign-up.
@@ -88,6 +93,7 @@ export default async function InscriptionFamillePage({ searchParams }: PageProps
         action={signUp.bind(null, "parent", retour)}
         signInHref={withReturn(SIGN_IN_PATH, retour)}
         plans={plans}
+        defaultFormule={formule}
       />
     </AuthPage>
   );

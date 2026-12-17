@@ -21,6 +21,8 @@ export const faq = catalogue({
     },
 
     title: "Questions fréquentes",
+    /** @relecture Surya — titre de la liste des sections, en haut de la page. */
+    sommaire: "Dans cette page",
     intro:
       "Les réponses aux questions que se posent les familles et les professionnelles de santé sur Berceo.",
 

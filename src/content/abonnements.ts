@@ -49,6 +49,9 @@ export const abonnements = catalogue({
      */
     populaire: "Le plus populaire",
 
+    /** @relecture Surya — le bouton de chaque formule sur `/tarifs`, qui ouvre l'inscription avec cette formule cochée. */
+    choisirCetteFormule: "Choisir cette formule",
+
     /** @relecture Surya — la formule une nuit (retour des fondatrices, tour 2) : le nom est à confirmer. */
     uneNuit: { name: "Une nuit", duree: "1 réservation", prix: "14,75 €" },
 

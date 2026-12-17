@@ -4,6 +4,7 @@ import Link from "next/link";
 import { setNewPassword } from "@/app/(auth)/actions";
 import { FormMessage } from "@/components/auth/field";
 import { AuthPage } from "@/components/auth/auth-page";
+import { Button } from "@/components/ui/button";
 import { NewPasswordForm } from "@/components/auth/password-forms";
 import { comptes } from "@/content/comptes";
 import { words } from "@/content/locale";
@@ -22,17 +23,18 @@ export default async function NouveauMotDePassePage({
   searchParams,
 }: PageProps<"/nouveau-mot-de-passe">) {
   const token = (await searchParams).token;
+  const valid = typeof token === "string" && token !== "";
 
   return (
-    <AuthPage title={t.nouveauMotDePasse.title}>
-      {typeof token === "string" && token !== "" ? (
+    <AuthPage title={valid ? t.nouveauMotDePasse.title : t.nouveauMotDePasse.lienExpire}>
+      {valid ? (
         <NewPasswordForm action={setNewPassword.bind(null, token)} />
       ) : (
         <div className="flex flex-col gap-6">
           <FormMessage>{t.erreurs.lienInvalide}</FormMessage>
-          <Link href="/mot-de-passe-oublie" className="self-start text-corps text-taupe underline">
-            {t.connexion.oublie}
-          </Link>
+          <Button asChild className="self-start">
+            <Link href="/mot-de-passe-oublie">{t.nouveauMotDePasse.nouveauLien}</Link>
+          </Button>
         </div>
       )}
     </AuthPage>

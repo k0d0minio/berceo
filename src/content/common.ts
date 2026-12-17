@@ -107,6 +107,18 @@ export const common = catalogue({
       },
     },
 
+    /** The 404 pages: the public one and the two spaces' (the audit of 2026-12-16). */
+    introuvable: {
+      /** @relecture Surya — titre des pages introuvables. */
+      title: "Page introuvable",
+      /** @relecture Surya — texte des pages introuvables. */
+      texte: "Cette adresse ne mène à aucune page. Elle a peut-être changé, ou comporte une faute de frappe.",
+      /** @relecture Surya — lien de la page publique introuvable. */
+      accueil: "Retour à l'accueil",
+      /** @relecture Surya — lien de la page introuvable d'un espace. */
+      monEspace: "Mon espace",
+    },
+
     /**
      * The two calls to action of D-25. "moonie" (JAM-625) is a button only
      * where the text above has said these are health professionals; everywhere

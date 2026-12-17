@@ -19,7 +19,7 @@ function AuthPage({
   children: React.ReactNode
 }) {
   return (
-    <div className="bg-sauge px-4 pt-6 pb-12 text-blanc [--ring:var(--blanc)] md:pt-10 md:pb-20">
+    <div className="flex-1 bg-sauge px-4 pt-6 pb-12 text-blanc [--ring:var(--blanc)] md:pt-10 md:pb-20">
       <div className="mx-auto flex max-w-2xl flex-col gap-8">
         <header className="flex flex-col gap-4">
           {eyebrow ? <p className="text-legende font-semibold">{eyebrow}</p> : null}

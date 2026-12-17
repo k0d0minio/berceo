@@ -22,8 +22,23 @@ export default function FaqPage() {
     <>
       <PageHeader title={t.title} intro={t.intro} />
 
-      {t.groups.map((group) => (
-        <VitrineSection key={group.title} title={group.title}>
+      <VitrineSection>
+        <nav aria-label={t.sommaire}>
+          <h2 className="font-display text-h3">{t.sommaire}</h2>
+          <ul className="mt-4 flex flex-col gap-2">
+            {t.groups.map((group, index) => (
+              <li key={group.title}>
+                <a href={`#section-${index + 1}`} className="font-semibold text-taupe underline underline-offset-4">
+                  {group.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </VitrineSection>
+
+      {t.groups.map((group, index) => (
+        <VitrineSection key={group.title} id={`section-${index + 1}`} title={group.title}>
           <div className="grid gap-10 md:grid-cols-2">
             {group.items.map((item) => (
               <div key={item.question} className="flex flex-col gap-3">

@@ -28,6 +28,10 @@ export const contact = catalogue({
       message: "Votre message",
       /** @relecture Surya — aide sous le champ du message. */
       messageAide: "2 000 caractères au maximum.",
+      /** Le compteur sous le message : caractères utilisés sur le maximum. */
+      messageCompteur: "{n} / 2 000",
+      /** @relecture Surya — le collage dépassait le maximum. */
+      messageCoupe: "Votre message dépassait 2 000 caractères : il a été coupé.",
     },
     /** @relecture Surya — bouton d'envoi du formulaire de contact. */
     bouton: "Envoyer le message",

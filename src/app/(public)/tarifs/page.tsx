@@ -10,7 +10,7 @@ import { common } from "@/content/common";
 import { words } from "@/content/locale";
 import { tarifs } from "@/content/tarifs";
 import { monthlyLine, planWords } from "@/lib/abonnements/format";
-import { PLANS, POPULAR_PLAN } from "@/lib/abonnements/rules";
+import { NIGHT_PASS_CHOICE, PLANS, POPULAR_PLAN } from "@/lib/abonnements/rules";
 import { pageMetadata } from "../page-metadata";
 
 const t = words(tarifs);
@@ -30,9 +30,10 @@ export const metadata = pageMetadata(t.meta, c.pages.tarifs.href);
  */
 export default function TarifsPage() {
   const cards = [
-    { ...a.uneNuit, parMois: null, populaire: false },
+    { ...a.uneNuit, value: NIGHT_PASS_CHOICE as string, parMois: null, populaire: false },
     ...PLANS.map((plan) => ({
       ...planWords(plan),
+      value: plan as string,
       parMois: monthlyLine(plan),
       populaire: plan === POPULAR_PLAN,
     })),
@@ -73,6 +74,11 @@ export default function TarifsPage() {
                     {plan.prix}
                   </p>
                   {plan.parMois ? <p>{plan.parMois}</p> : null}
+                  <Button asChild variant="blanc" className="mt-4 self-start">
+                    <Link href={`${c.pages.inscriptionFamille.href}?formule=${plan.value}`}>
+                      {a.choisirCetteFormule}
+                    </Link>
+                  </Button>
                 </CardContent>
               </Card>
             </li>
