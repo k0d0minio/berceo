@@ -11,6 +11,7 @@ import {
 } from "@/app/(portail)/admin/utilisateurs/actions"
 import { FieldError, FormMessage } from "@/components/auth/field"
 import { Button } from "@/components/ui/button"
+import { DeleteDialog } from "@/components/compte/delete-dialog"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 import { Input } from "@/components/ui/input"
 import { admin } from "@/content/admin"
@@ -20,7 +21,6 @@ import {
   CONTACT_MESSAGE_MAX,
   CONTACT_SUBJECT_MAX,
   checkContact,
-  confirmsLastName,
   type AccountRefusal,
   type ContactError,
 } from "@/lib/admin/rules"
@@ -129,7 +129,13 @@ function AccountActions({
           </div>
         ) : (
           <DeleteDialog
-            name={name}
+            triggerLabel={t.supprimer}
+            title={fill(c.supprimerTitre, { nom: name })}
+            description={c.supprimer}
+            actionLabel={c.oui}
+            cancelLabel={c.non}
+            fieldLabel={fill(c.nom, { nom: lastName })}
+            mismatchMessage={t.erreurs.nomDifferent}
             lastName={lastName}
             disabled={pending}
             onConfirm={(typed) => run(() => deleteAction(userId, typed), t.resultats.supprime)}
@@ -137,75 +143,6 @@ function AccountActions({
         )}
       </div>
     </div>
-  )
-}
-
-/** « Supprimer le compte »: stays open until her last name is typed as it is on the account. */
-function DeleteDialog({
-  name,
-  lastName,
-  disabled,
-  onConfirm,
-}: {
-  name: string
-  lastName: string
-  disabled: boolean
-  onConfirm: (typed: string) => void
-}) {
-  const t = words(admin).actionsCompte
-  const c = t.confirmation
-  const id = React.useId()
-  const [typed, setTyped] = React.useState("")
-  const [error, setError] = React.useState<string | null>(null)
-
-  return (
-    <ConfirmDialog
-      trigger={
-        <Button type="button" variant="raye" disabled={disabled}>
-          {t.supprimer}
-        </Button>
-      }
-      title={fill(c.supprimerTitre, { nom: name })}
-      description={c.supprimer}
-      onOpenChange={(open) => {
-        if (!open) {
-          setError(null)
-          setTyped("")
-        }
-      }}
-      action={{
-        label: c.oui,
-        tone: "sensible",
-        onSelect: (event) => {
-          if (!confirmsLastName(typed, lastName)) {
-            event.preventDefault()
-            setError(t.erreurs.nomDifferent)
-            return
-          }
-          onConfirm(typed)
-        },
-      }}
-      cancel={{ label: c.non, tone: "confirmation" }}
-    >
-      <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-nom`} className="text-corps font-semibold text-taupe">
-          {fill(c.nom, { nom: lastName })}
-        </label>
-        <Input
-          id={`${id}-nom`}
-          value={typed}
-          autoComplete="off"
-          onChange={(event) => setTyped(event.target.value)}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? `${id}-erreur` : undefined}
-        />
-        {error ? (
-          <FieldError id={`${id}-erreur`} role="alert">
-            {error}
-          </FieldError>
-        ) : null}
-      </div>
-    </ConfirmDialog>
   )
 }
 
