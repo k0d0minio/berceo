@@ -367,7 +367,7 @@ export const comptes = catalogue({
       navDisponibilites: "Mes disponibilités",
       professionnelle: {
         enAttente:
-          "Votre compte est en attente de validation. Nous vous contacterons dès que votre profil sera activé.",
+          "Votre dossier est en cours de vérification. Nous le vérifions dans les 24 heures ouvrables et vous écrivons dès que votre profil est activé.",
       },
       admin: {
         title: "Vue d'ensemble",

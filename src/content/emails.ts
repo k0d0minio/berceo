@@ -41,6 +41,17 @@ export const emails = catalogue({
       cta: "Voir les demandes disponibles",
     },
 
+    /** La réception du dossier, juste après son envoi. */
+    dossierRecu: {
+      /** @relecture Surya — objet de l'e-mail de réception du dossier. */
+      objet: "Votre dossier Berceo est bien reçu",
+      /** @relecture Surya — corps de l'e-mail de réception du dossier. */
+      corps:
+        "Nous avons bien reçu votre dossier. Nous le vérifions dans les 24 heures ouvrables et vous écrivons dès que votre profil est activé.",
+      /** @relecture Surya — bouton vers l'espace. */
+      cta: "Voir mon espace",
+    },
+
     /**
      * La demande de complément. Le corps est celui du guide, sans l'adresse de
      * contact que Berceo n'a pas encore (D-51). {motif} est le motif des fondatrices.
