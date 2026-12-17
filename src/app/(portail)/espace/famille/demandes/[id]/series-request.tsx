@@ -1,15 +1,12 @@
 import Link from "next/link";
 
 import { SubscriptionRequired } from "@/components/abonnements/subscription-required";
-import { NoteDisplay } from "@/components/avis/stars";
 import { MobileIcon } from "@/components/berceo-icons";
+import { AnswerCardHead } from "@/components/demandes/answer-card-head";
 import { CancelRequest } from "@/components/demandes/cancel-request";
 import { RequestReason } from "@/components/demandes/request-reason";
-import { EuroIcon } from "@/components/icons";
 import { SeriesCard } from "@/components/demandes/series-card";
 import { AcceptAnswer } from "@/components/reservations/accept-answer";
-import { AdaptedTimes } from "@/components/reservations/adapted-times";
-import { ProfessionalPhoto } from "@/components/reservations/professional-photo";
 import { RepublishRequest } from "@/components/reservations/republish-request";
 import { Button } from "@/components/ui/button";
 import { CardField } from "@/components/ui/card-field";
@@ -159,24 +156,15 @@ export async function SeriesRequest({
                     return (
                       <li key={answer.profileId}>
                         <article className="flex h-full flex-col gap-4 rounded-carte bg-blanc px-6 py-8 md:px-10">
-                          <div className="flex items-center gap-4">
-                            <ProfessionalPhoto photoId={answer.photoId} prenom={answer.firstName} className="size-16" />
-                            <div className="flex flex-col gap-1">
-                              <h3 className="text-h3 font-bold text-taupe">{answer.firstName}</h3>
-                              <p className="text-corps text-taupe">{professionLabel(answer.profession)}</p>
-                            </div>
-                          </div>
-                          <NoteDisplay note={answer.note} />
-                          <div className="flex items-start gap-3 text-corps">
-                            <EuroIcon aria-hidden className="mt-0.5 size-6 shrink-0 text-taupe" />
-                            <div className="flex min-w-0 flex-col">
-                              <p className="font-semibold text-taupe">{rateLine(answer.nightRateEur)}</p>
-                              {answer.extraHourRateEur ? (
-                                <p className="font-semibold text-taupe">{extraHourLine(answer.extraHourRateEur)}</p>
-                              ) : null}
-                            </div>
-                          </div>
-                          <AdaptedTimes prenom={answer.firstName} lignes={adaptedTimes} />
+                          <AnswerCardHead
+                            photoId={answer.photoId}
+                            firstName={answer.firstName}
+                            profession={answer.profession}
+                            note={answer.note}
+                            nightRateEur={answer.nightRateEur}
+                            extraHourRateEur={answer.extraHourRateEur}
+                            lignes={adaptedTimes}
+                          />
                           <div className="flex flex-wrap items-center gap-3">
                             {conversationId ? (
                               <Link
