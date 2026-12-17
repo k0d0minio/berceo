@@ -62,6 +62,7 @@ function PromoCodeForm() {
             <label key={option} className="flex items-center gap-2 text-corps text-taupe">
               <input
                 type="radio"
+                className="accent-sauge"
                 name="type"
                 value={option}
                 checked={kind === option}
