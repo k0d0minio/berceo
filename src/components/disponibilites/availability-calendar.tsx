@@ -67,6 +67,27 @@ function AvailabilityCalendar({
     >
       <p className="text-corps text-taupe">{p.legende}</p>
 
+      <div className="flex flex-col gap-2">
+        <ul className="flex flex-wrap gap-x-4 gap-y-2 text-legende text-taupe">
+          <li className="flex items-center gap-2">
+            <span aria-hidden="true" className="size-5 rounded-md bg-sauge" />
+            {p.aspects.disponible}
+          </li>
+          <li className="flex items-center gap-2">
+            <span aria-hidden="true" className="size-5 rounded-md bg-perle" />
+            {p.aspects.nonIndiquee}
+          </li>
+          <li className="flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="size-5 rounded-md bg-beurre outline-[3px] outline-offset-[-3px] outline-taupe outline-solid"
+            />
+            {p.aspects.selectionnee}
+          </li>
+        </ul>
+        <p className="text-legende text-taupe">{p.aspects.indisponible}</p>
+      </div>
+
       <div role="group" aria-label={p.calendrier} className="flex flex-col gap-4">
         {months.map((month) => (
           <div key={month.month} className="flex flex-col gap-0.5">

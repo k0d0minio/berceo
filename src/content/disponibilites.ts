@@ -27,6 +27,13 @@ export const disponibilites = catalogue({
       aide: "Vos disponibilités ne sont pas contractuelles. Vous pouvez les modifier à tout moment et rester libre de refuser une demande même si vous avez indiqué être disponible.",
       /** @relecture Surya — légende du calendrier. */
       legende: "Touchez les nuits à modifier, puis choisissez Disponible ou Indisponible.",
+      /** @relecture Surya — la légende des aspects d'une nuit, près du calendrier. */
+      aspects: {
+        disponible: "Disponible",
+        nonIndiquee: "Non indiquée",
+        selectionnee: "Sélectionnée",
+        indisponible: "Une nuit enregistrée Indisponible s'affiche comme une nuit non indiquée.",
+      },
       /** @relecture Surya — nom accessible du calendrier. */
       calendrier: "Vos nuits, de ce soir à huit semaines",
       /** @relecture Surya — titre de l'aperçu du bloc vu par les familles (D-69). */
