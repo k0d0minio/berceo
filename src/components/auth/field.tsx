@@ -20,12 +20,15 @@ function Field({
   help,
   error,
   type,
+  suffix,
   ...input
 }: React.ComponentProps<typeof Input> & {
   name: string
   label: string
   help?: string
   error?: string
+  /** A unit shown at the end of the input, such as « % » or « € ». */
+  suffix?: string
 }) {
   const id = `champ-${name}`
   const helpId = help ? `${id}-aide` : undefined
@@ -42,6 +45,13 @@ function Field({
       </label>
       {type === "password" ? (
         <PasswordInput id={id} name={name} {...a11y} {...input} />
+      ) : suffix ? (
+        <div className="relative">
+          <Input id={id} name={name} type={type} {...a11y} {...input} className="pr-14" />
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 right-6 flex items-center text-champ text-taupe">
+            {suffix}
+          </span>
+        </div>
       ) : (
         <Input id={id} name={name} type={type} {...a11y} {...input} />
       )}

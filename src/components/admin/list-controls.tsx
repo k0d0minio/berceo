@@ -53,13 +53,13 @@ function Pager({ page, pages, href }: { page: number; pages: number; href: (page
   const t = words(admin).pages
   if (pages <= 1) return null
   return (
-    <nav className="flex flex-wrap items-center gap-6 text-corps text-taupe">
+    <nav aria-label={t.libelle} className="flex flex-wrap items-center gap-6 text-corps text-taupe">
       {page > 1 ? (
         <Link href={href(page - 1)} className={link}>
           {t.precedente}
         </Link>
       ) : null}
-      <span>{fill(t.position, { n: String(page) })}</span>
+      <span>{fill(t.position, { n: String(page), total: String(pages) })}</span>
       {page < pages ? (
         <Link href={href(page + 1)} className={link}>
           {t.suivante}

@@ -1,3 +1,4 @@
+import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,6 +19,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { admin } from "@/content/admin";
 import { fill, words } from "@/content/locale";
 import { professionnelle } from "@/content/professionnelle";
+import { db, users } from "@/db";
 import { planWords } from "@/lib/abonnements/format";
 import { familySubscriptionLine } from "@/lib/abonnements/subscriptions";
 import { accountView } from "@/lib/admin/accounts";
@@ -36,10 +38,18 @@ import { KeepWords } from "@/components/ui/keep-words";
 const a = words(admin);
 const p = words(professionnelle);
 
-export const metadata: Metadata = {
-  title: a.utilisateurs.titre,
-  robots: { index: false, follow: false },
-};
+/** The tab's title is the person's name. */
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const robots = { index: false, follow: false };
+  if (!UUID.test(id)) return { title: a.utilisateurs.titre, robots };
+  const [person] = await db
+    .select({ firstName: users.firstName, lastName: users.lastName })
+    .from(users)
+    .where(eq(users.id, id))
+    .limit(1);
+  return { title: person ? fill(a.compte.titre, { nom: fullName(person) }) : a.utilisateurs.titre, robots };
+}
 
 export const dynamic = "force-dynamic";
 

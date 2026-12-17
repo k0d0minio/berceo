@@ -81,7 +81,16 @@ export default async function DemandesPage({
         ]}
       />
       {rows.length === 0 ? (
-        <EmptyState icon={LuneIcon} text={t.vide} />
+        <EmptyState icon={LuneIcon} text={etat ? t.videFiltre[etat] : t.vide}>
+          {etat ? (
+            <Link
+              href={listHref(ADMIN_REQUESTS_PATH, { famille })}
+              className="text-corps font-semibold text-blanc underline underline-offset-4"
+            >
+              {t.toutesLesDemandes}
+            </Link>
+          ) : null}
+        </EmptyState>
       ) : (
         <RequestsTable rows={rows} now={now} />
       )}

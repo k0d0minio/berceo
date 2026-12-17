@@ -196,6 +196,14 @@ export function bookingFilter(raw: string | undefined): BookingFilter | null {
   return (BOOKING_FILTERS as readonly string[]).includes(raw ?? "") ? (raw as BookingFilter) : null;
 }
 
+/** The users list's role filter: the families or the professionals; no value lists everyone. */
+export const ROLE_FILTERS = ["parent", "professionnel"] as const;
+export type RoleFilter = (typeof ROLE_FILTERS)[number];
+
+export function roleFilter(raw: string | undefined): RoleFilter | null {
+  return (ROLE_FILTERS as readonly string[]).includes(raw ?? "") ? (raw as RoleFilter) : null;
+}
+
 /** The requests list's filters: the state each space shows (`displayStatus`). */
 export const REQUEST_FILTERS = ["ouverte", "passee", "attribuee", "annulee"] as const;
 export type RequestFilter = (typeof REQUEST_FILTERS)[number];

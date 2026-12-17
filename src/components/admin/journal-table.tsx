@@ -1,8 +1,12 @@
+import Link from "next/link"
+
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { admin } from "@/content/admin"
 import { fill, words } from "@/content/locale"
 import type { AdminJournalEntry } from "@/db/schema"
+import { adminUserPath } from "@/lib/admin/paths"
 import { formatDate } from "@/lib/demandes/format"
+import { NO_VALUE } from "@/lib/admin/format"
 
 const day = new Intl.DateTimeFormat("fr-BE", { dateStyle: "short", timeZone: "Europe/Brussels" })
 const time = new Intl.DateTimeFormat("fr-BE", { timeStyle: "short", timeZone: "Europe/Brussels" })
@@ -15,6 +19,16 @@ const time = new Intl.DateTimeFormat("fr-BE", { timeStyle: "short", timeZone: "E
  */
 function JournalTable({ entries }: { entries: AdminJournalEntry[] }) {
   const t = words(admin).journal
+
+  /** A name that opens the account's page; the name alone when the account is gone. */
+  const person = (id: string | null, name: string | null) =>
+    id && name ? (
+      <Link href={adminUserPath(id)} className="text-taupe underline underline-offset-4">
+        {name}
+      </Link>
+    ) : (
+      (name ?? NO_VALUE)
+    )
 
   const detail = (entry: AdminJournalEntry): string | null => {
     if (entry.action === "reglage_etudiantes") {
@@ -54,8 +68,8 @@ function JournalTable({ entries }: { entries: AdminJournalEntry[] }) {
                   <span className="font-semibold">{t.actions[entry.action]}</span>
                   {more ? <span className="block max-w-md text-legende break-words">{more}</span> : null}
                 </TableCell>
-                <TableCell>{entry.subjectName ?? ""}</TableCell>
-                <TableCell>{entry.adminUserId ? entry.adminName : t.automatique}</TableCell>
+                <TableCell>{person(entry.subjectUserId, entry.subjectName)}</TableCell>
+                <TableCell>{entry.adminUserId ? person(entry.adminUserId, entry.adminName) : t.automatique}</TableCell>
               </TableRow>
             )
           })}

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { AdminShell } from "@/components/admin/admin-shell";
 import { JournalTable } from "@/components/admin/journal-table";
+import { listHref, Pager } from "@/components/admin/list-controls";
 import { DocumentIcon } from "@/components/berceo-icons";
 import { EmptyState } from "@/components/ui/empty-state";
 import { admin } from "@/content/admin";
-import { fill, words } from "@/content/locale";
+import { words } from "@/content/locale";
 import { readJournal } from "@/lib/admin/journal";
 import { journalPage } from "@/lib/admin/rules";
 import { requireAccess } from "@/lib/auth/guard";
@@ -22,7 +22,6 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const JOURNAL = ADMIN_JOURNAL_PATH;
-const link = "text-corps font-semibold text-taupe underline underline-offset-4";
 
 /*
  * "Journal des actions administratives" (verification-back-office): every
@@ -45,21 +44,7 @@ export default async function JournalPage({
       ) : (
         <JournalTable entries={entries} />
       )}
-      {pages > 1 ? (
-        <nav className="flex flex-wrap items-center gap-6 text-corps text-taupe">
-          {page > 1 ? (
-            <Link href={`${JOURNAL}?page=${page - 1}`} className={link}>
-              {a.journal.precedente}
-            </Link>
-          ) : null}
-          <span>{fill(a.journal.page, { n: String(page) })}</span>
-          {page < pages ? (
-            <Link href={`${JOURNAL}?page=${page + 1}`} className={link}>
-              {a.journal.suivante}
-            </Link>
-          ) : null}
-        </nav>
-      ) : null}
+      <Pager page={page} pages={pages} href={(n) => listHref(JOURNAL, { page: n > 1 ? String(n) : null })} />
     </AdminShell>
   );
 }
