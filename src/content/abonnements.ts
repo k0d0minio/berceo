@@ -64,6 +64,10 @@ export const abonnements = catalogue({
       duree: "Pour {duree}",
       /** @relecture Surya — le bouton qui ouvre la page de paiement. */
       choisir: "Choisir {plan}",
+      /** @relecture Surya — la formule choisie à l'inscription, pas encore payée. */
+      votreChoix: "Votre choix",
+      /** @relecture Surya — le bouton de cette formule : finir le paiement. */
+      finaliser: "Finaliser",
       /** @relecture Surya — les moyens de paiement, et la domiciliation après Bancontact. */
       paiement:
         "Vous réglez votre abonnement sur la page sécurisée de Stripe, par Bancontact, par carte, Apple Pay ou Google Pay. Si vous payez par Bancontact, les renouvellements sont prélevés par domiciliation SEPA.",
