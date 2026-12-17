@@ -18,6 +18,8 @@ import {
   type SubscriptionPlan,
   type User,
 } from "@/db";
+import { abonnements } from "@/content/abonnements";
+import { words } from "@/content/locale";
 import { isUniqueViolation, UUID } from "@/lib/demandes/requests";
 import { isSessionId } from "@/lib/paiements/rules";
 import { stripe } from "@/lib/paiements/stripe";
@@ -312,6 +314,7 @@ export async function startSubscription(input: {
         allow_promotion_codes: true,
         payment_method_types: ["card", "bancontact"],
         line_items: [{ price: priceId, quantity: 1 }],
+        custom_text: { submit: { message: words(abonnements).inscription.adresseConfirmee } },
         client_reference_id: id,
         metadata,
         subscription_data: { metadata },

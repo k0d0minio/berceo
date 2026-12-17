@@ -92,7 +92,7 @@ export default async function ProfilProfessionnellePage({
             level={2}
           />
         </div>
-        <SubscriptionRequired />
+        <SubscriptionRequired action="voir le profil complet et lui envoyer votre demande en priorité" />
       </SpaceShell>
     );
   }

@@ -28,6 +28,7 @@ function PortalShell({
   nav,
   home,
   actions,
+  pageActions = actions,
   legal,
   footer,
   children,
@@ -36,6 +37,8 @@ function PortalShell({
   /** Where the logomark leads: the portal's own home, never the public site. */
   home: string
   actions?: React.ReactNode
+  /** The same slot at the foot of the page, under xl; the header's own when absent. */
+  pageActions?: React.ReactNode
   legal?: readonly { label: string; href: string }[]
   footer?: readonly { label: string; href: string }[]
   children: React.ReactNode
@@ -81,8 +84,8 @@ function PortalShell({
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 md:px-8 md:py-16">
         {children}
       </main>
-      {actions ? (
-        <div className="border-t border-blanc px-4 py-6 xl:hidden">{actions}</div>
+      {pageActions ? (
+        <div className="border-t border-blanc px-4 py-6 xl:hidden">{pageActions}</div>
       ) : null}
       {footer && footer.length > 0 ? (
         <footer className="bg-sauge text-blanc [--ring:var(--blanc)]">

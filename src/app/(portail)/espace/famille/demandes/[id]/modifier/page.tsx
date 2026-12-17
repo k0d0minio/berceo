@@ -46,7 +46,7 @@ export default async function ModifierDemandePage({ params }: { params: Promise<
   if (!(await familyMayNow(user.id, "modifier", now))) {
     return (
       <SpaceShell user={user} title={t.formulaire.titreModification}>
-        <SubscriptionRequired />
+        <SubscriptionRequired action="modifier votre demande" />
       </SpaceShell>
     );
   }

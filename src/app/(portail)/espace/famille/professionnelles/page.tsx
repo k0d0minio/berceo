@@ -106,7 +106,7 @@ export default async function MesProfessionnellesPage() {
   return (
     <SpaceShell user={user} title={t.nav}>
       <p className="max-w-2xl text-intro text-taupe">{t.liste.intro}</p>
-      {open ? null : <SubscriptionRequired />}
+      {open ? null : <SubscriptionRequired action="ajouter une professionnelle à votre liste" />}
       {marked.length === 0 && past.length === 0 ? (
         <EmptyState icon={CoeursIcon} text={t.liste.vide}>
           <Button asChild variant="taupe">
