@@ -1,7 +1,5 @@
-# The blueprint owns this file. An update of the blueprint replaces it: do not edit it.
-# The steps of the job code are in .icm/_system/ci/code.sh. The contract of the database is
-# .icm/_system/features/database.md.
-# CI is the source of truth: these checks do not run on a computer of a person.
+# The secrets scan, the workflow lint, and the release pull request. The code checks (install,
+# typecheck, lint, test) run in BAXTER's ticket run, not here; no job starts a database.
 name: ci
 on:
   push:
@@ -60,88 +58,10 @@ jobs:
       - name: actionlint
         run: ./actionlint -color
 
-  icm-only:
-    # A push to a pull request that changes only the records of a run (the close-out
-    # commit of release.sh) does not run the job code again, when the check
-    # code is green on an earlier commit of the branch (rc25, JAM-570). Each doubt gives the
-    # full CI. The rules are in .icm/_system/ci/icm-only.sh. A push to the default branch
-    # always runs the full CI.
-    if: github.event_name == 'pull_request' && github.event.action == 'synchronize' && !github.event.pull_request.draft
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      checks: read
-    outputs:
-      skip: ${{ steps.records.outputs.skip }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          sparse-checkout: .icm/_system/ci
-          persist-credentials: false
-      - id: records
-        env:
-          EVENT: ${{ github.event_name }}
-          ACTION: ${{ github.event.action }}
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.event.pull_request.head.sha }}
-          GH_REPO: ${{ github.repository }}
-          GH_TOKEN: ${{ github.token }}
-        run: bash .icm/_system/ci/icm-only.sh
-
-  code:
-    # "!cancelled()": the job runs when the job icm-only is skipped (a push to the default
-    # branch, a new pull request) or fails.
-    needs: icm-only
-    if: ${{ !cancelled() && (github.event_name != 'pull_request' || !github.event.pull_request.draft) && needs.icm-only.outputs.skip != 'true' }}
-    runs-on: ubuntu-latest
-    concurrency:
-      group: code-${{ github.ref }}
-      cancel-in-progress: true
-
-    # A new, empty database for each run. Each migration applies from zero on it. Postgres
-    # 18, as Neon.
-    services:
-      postgres:
-        image: postgres:18
-        env:
-          POSTGRES_PASSWORD: ci
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      BASE_REF: ${{ github.base_ref }}
-      # The remote cache of turbo (rc40): the Actions secret TURBO_TOKEN and the Actions
-      # variable TURBO_TEAM of the repo. With no value, turbo runs with no remote cache.
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
-      # The step build of code.sh: the copier answer code_build (rc40). all: each package.
-      # none: no build. Else only the packages of the list.
-      CODE_BUILD: "all"
-      DATABASE_URL: postgres://postgres:ci@localhost:5432/postgres
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        if: hashFiles('package.json') != ''
-        with:
-          node-version-file: ${{ hashFiles('.nvmrc') != '' && '.nvmrc' || '' }}
-          node-version: ${{ hashFiles('.nvmrc') == '' && env.NODE_DEFAULT || '' }}
-      - run: bash .icm/_system/ci/code.sh
-
-
-  # No job database (Postgres 1.0.0-rc35, MongoDB 1.0.0-rc37): the Vercel build of each
-  # deployment migrates its database before it serves (.icm/_system/scripts/db.sh build).
-  # The job code checks that each script vercel-build calls db.sh build.
-  # The job code also proves each migration from zero.
-
   release:
     # release-please keeps one release pull request open: the batch since the last release.
     # Its merge makes the tag v* and the changelog. It moves nothing to production.
-    # The condition names the job code: the job icm-only is skipped on a push.
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.code.result == 'success' }}
-    needs: code
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: write

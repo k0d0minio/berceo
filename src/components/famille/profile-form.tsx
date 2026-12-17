@@ -14,6 +14,7 @@ import { fill, words } from "@/content/locale"
 import { parseLocalityValue, type Locality } from "@/lib/communes"
 import { ACCESS_NOTES_MAX, CONTEXT_MAX } from "@/lib/famille/limits"
 import { characterCount, type ProfileError } from "@/lib/famille/validation"
+import { Textarea } from "@/components/ui/textarea"
 
 /*
  * The family's profile form: her details (the e-mail shown, not editable), her
@@ -167,7 +168,7 @@ function ProfileForm({
           <label htmlFor="champ-acces" className="text-corps font-semibold text-taupe">
             {t.champs.acces}
           </label>
-          <textarea
+          <Textarea
             id="champ-acces"
             name="acces"
             rows={2}
@@ -177,7 +178,7 @@ function ProfileForm({
             aria-describedby={["champ-acces-aide", e.acces ? "champ-acces-erreur" : ""]
               .filter(Boolean)
               .join(" ")}
-            className="w-full min-w-0 rounded-carte border border-solid border-input bg-blanc px-6 py-4 font-sans text-champ text-taupe transition-[border-color] duration-200 ease-out focus-visible:border-sauge focus-visible:outline-none aria-invalid:border-destructive"
+            className="min-w-0 focus-visible:outline-none"
           />
           <p id="champ-acces-aide" className="px-6 text-legende text-taupe">
             {t.aides.acces}{" "}
@@ -199,7 +200,7 @@ function ProfileForm({
           <label htmlFor="champ-contexte" className="text-corps font-semibold text-taupe">
             {t.champs.contexte}
           </label>
-          <textarea
+          <Textarea
             id="champ-contexte"
             name="contexte"
             rows={4}
@@ -209,7 +210,7 @@ function ProfileForm({
             aria-describedby={["champ-contexte-aide", e.contexte ? "champ-contexte-erreur" : ""]
               .filter(Boolean)
               .join(" ")}
-            className="w-full min-w-0 rounded-carte border border-solid border-input bg-blanc px-6 py-4 font-sans text-champ text-taupe transition-[border-color] duration-200 ease-out focus-visible:border-sauge focus-visible:outline-none aria-invalid:border-destructive"
+            className="min-w-0 focus-visible:outline-none"
           />
           <p id="champ-contexte-aide" className="px-6 text-legende text-taupe">
             {t.aides.contexte}{" "}

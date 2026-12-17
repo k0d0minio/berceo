@@ -46,6 +46,8 @@ never over stripes), `espace-blanc` (signed-in spaces: a white panel gets a pear
 | `CardField` | `src/components/ui/card-field.tsx` | none | the sage zone under a list of white cards | text placed straight on sage |
 | `Input` | `src/components/ui/input.tsx` | none | a one-line field | a field with label and error: use `Field` |
 | `Field`, `FieldError`, `FormMessage`, `BlockingCount`, `useFocusFirstBlocking` | `src/components/auth/field.tsx` | none | a labelled field; the red line under a blocking field; a message for the whole form; the count of blocking fields | success lines (a `role="status"` line) |
+| `Textarea` | `src/components/ui/textarea.tsx` | none | long text, in `rounded-carte` | a one-line field (`Input`) |
+| `Select` | `src/components/ui/select.tsx` | none | a choice in a native `<select>`, in a capsule | |
 | `PasswordInput` | `src/components/auth/password-input.tsx` | none | a password, with show/hide | |
 | `ConfirmDialog` | `src/components/ui/confirm-dialog.tsx` | answer tone `sensible` (red), `confirmation` (green) | any confirmation before an act; a reason field as children | information that needs no answer |
 | `AlertDialog` | `src/components/ui/alert-dialog.tsx` | none | only through `ConfirmDialog` | direct use |
@@ -66,9 +68,9 @@ never over stripes), `espace-blanc` (signed-in spaces: a white panel gets a pear
 | `GardeStateMark` | `src/components/gardes/garde-state.tsx` | by state | a garde's state | other statuses (today a local `Mark`) |
 
 ## Patterns
-- **Forms and errors**: `Field` for each field; long text is a `<textarea>` with Input's classes
-  and `rounded-carte px-6 py-4`, often with a live counter (`aria-live="polite"`); choices are a
-  native `<select>` in a capsule. A blocking field turns its border `destructive` and shows
+- **Forms and errors**: `Field` for each field; long text is a `Textarea`,
+  often with a live counter (`aria-live="polite"`); choices are a
+  `Select`. A blocking field turns its border `destructive` and shows
   `FieldError` under it; `BlockingCount` above the buttons; a refused submit focuses the first
   blocking field. A message for the whole form is `FormMessage`.
 - **Empty states**: `EmptyState`, with one illustrative icon and the way out as a `taupe` Button.

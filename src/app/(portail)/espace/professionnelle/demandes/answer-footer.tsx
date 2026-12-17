@@ -24,6 +24,7 @@ import {
   withdrawAnswerAction,
   withdrawSeriesAction,
 } from "./actions";
+import { Select } from "@/components/ui/select";
 
 /*
  * What her list and a request's page share (demande-motif-facultatif): the
@@ -43,10 +44,6 @@ const c = words(comptes);
 const m = words(messagerie);
 
 const h = r.horaires;
-
-/* The request form's select (`src/components/demandes/request-form.tsx`). */
-const selectClasses =
-  "flex min-h-12 w-full max-w-sm min-w-0 appearance-none rounded-capsule border border-solid border-input bg-blanc px-6 font-sans text-champ text-taupe transition-[border-color] duration-200 ease-out focus-visible:border-sauge focus-visible:outline-none";
 
 /**
  * The line of her own waiting proposal on a request of one night (JAM-306),
@@ -114,11 +111,11 @@ function ProposalFields({
                   ? fill(h.champNuit, { date: formatDate(night.nightDate), heure: formatTime(night.startTime) })
                   : h.champ}
               </label>
-              <select
+              <Select
                 id={id}
                 name={proposalField(night.id)}
                 defaultValue={savedValue(night, saved)}
-                className={selectClasses}
+                className="max-w-sm"
               >
                 <option value="">{fill(h.demandee, { heure: formatTime(night.startTime) })}</option>
                 {proposalOptions(night.startTime, night.extraHours).map((option) => (
@@ -126,7 +123,7 @@ function ProposalFields({
                     {option.label}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
           );
         })}

@@ -20,6 +20,7 @@ import {
   zoneChoice,
   type Zone,
 } from "@/lib/professionnelle/rules"
+import { Textarea } from "@/components/ui/textarea"
 
 /*
  * Step 2, "Complétez votre profil", with the guide's labels, and the same form
@@ -131,7 +132,7 @@ function ProfileForm({
         <label htmlFor="champ-formations" className={legend}>
           {t.champs.formations}
         </label>
-        <textarea
+        <Textarea
           id="champ-formations"
           name="formations"
           rows={3}
@@ -145,7 +146,6 @@ function ProfileForm({
           ]
             .filter(Boolean)
             .join(" ")}
-          className="w-full rounded-carte border border-solid border-input bg-blanc px-6 py-4 font-sans text-champ text-taupe transition-[border-color] duration-200 ease-out focus-visible:border-sauge aria-invalid:border-destructive"
         />
         <p id="champ-formations-aide" className="px-6 text-legende text-taupe">
           {t.aides.formations}
@@ -235,7 +235,7 @@ function ProfileForm({
         <label htmlFor="champ-bio" className={legend}>
           {t.champs.bio}
         </label>
-        <textarea
+        <Textarea
           id="champ-bio"
           name="bio"
           rows={6}
@@ -245,7 +245,6 @@ function ProfileForm({
           aria-describedby={["champ-bio-aide", "champ-bio-compteur", e.bio ? "champ-bio-erreur" : ""]
             .filter(Boolean)
             .join(" ")}
-          className="w-full rounded-carte border border-solid border-input bg-blanc px-6 py-4 font-sans text-champ text-taupe transition-[border-color] duration-200 ease-out focus-visible:border-sauge aria-invalid:border-destructive"
         />
         <p id="champ-bio-aide" className="px-6 text-legende text-taupe">
           {t.aides.bio}

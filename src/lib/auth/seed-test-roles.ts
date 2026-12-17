@@ -5,7 +5,7 @@ import { normalizeEmail } from "./validation";
 /**
  * `npm run seed:test-roles -- --email <address> --role <role> --target local|uat`.
  *
- * The seed script of the BAXTER checktest (`.icm/setup/checktest-accounts.md`).
+ * The seed script of the BAXTER checktest.
  * The checktest signs a test account up. This script gives that account its
  * role. Only `admin` is given here: `parent` and `professionnel` come from the
  * sign-up form, and a change of persona would leave the account without its

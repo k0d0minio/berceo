@@ -12,7 +12,7 @@
  * controls and outlines use the charter's sage and taupe as the DA shows
  * them. The client accepts that they are below WCAG AA until after launch
  * (Jamie, 2026-11-18): JAM-300 replaces finition-accueil D-1, D-2 and D-24,
- * and src/app/contrast.test.ts is skipped (.icm/intake/README.md).
+ * and src/app/contrast.test.ts is skipped.
  *
  * Text colour follows the block's background (JAM-641, signed off by the
  * client, Jamie 2026-12-01). Text is never sage. On white, pearl and butter
@@ -177,7 +177,7 @@
 
   /*
    * The BAXTER request button (UAT and dev server only): the DA's tokens for
-   * its CSS variables (.icm/setup/request-button.md, JAM-614). No shadow.
+   * its CSS variables (JAM-614). No shadow.
    */
   --baxter-accent: var(--sauge);
   --baxter-accent-text: var(--blanc);

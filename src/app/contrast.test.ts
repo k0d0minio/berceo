@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
  * finition-accueil D-1, D-2 and D-24 until after launch: text uses the
  * charter's sage and taupe as Surya's DA shows them, below AA, and the two
  * inks no longer exist. Accessibility is reviewed after launch. The decision
- * note is in .icm/intake/README.md. Do not delete this test: un-skip it and
+ * note is JAM-300. Do not delete this test: un-skip it and
  * update its pairs when the review comes.
  */
 

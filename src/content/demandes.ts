@@ -352,7 +352,7 @@ export const demandes = catalogue({
     /**
      * Les conditions d'annulation, en petits caractères sur la page de la
      * demande (retour 2, JAM-301). Reprises du questionnaire des fondatrices
-     * (`.icm/docs/berceo-answers.pdf`, section 9, question 2), côté famille,
+     * (the client's answers PDF in BAXTER's berceo brief, section 9, question 2), côté famille,
      * sans les frais de service ni le crédit Berceo (JAM-623).
      * @relecture Surya — résumé des conditions d'annulation.
      */
