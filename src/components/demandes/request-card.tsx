@@ -4,6 +4,7 @@ import Link from "next/link"
 import { BebeIcon, BiberonIcon, CalendrierIcon, LieuIcon, type IconComponent } from "@/components/berceo-icons"
 import { EuroIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
+import { Mark } from "@/components/ui/mark"
 import { demandes } from "@/content/demandes"
 import { fill, words } from "@/content/locale"
 import { reservations } from "@/content/reservations"
@@ -11,7 +12,6 @@ import { cardTitle, childrenLine, feedingLine, nightLine, placeLine } from "@/li
 import type { RequestCard as Request } from "@/lib/demandes/requests"
 import type { DisplayStatus } from "@/lib/demandes/rules"
 import { agreedStartLine, extraHourLine, rateLine } from "@/lib/reservations/format"
-import { cn } from "@/lib/utils"
 import { KeepWords } from "@/components/ui/keep-words"
 
 /*
@@ -33,19 +33,6 @@ import { KeepWords } from "@/components/ui/keep-words"
 
 const t = words(demandes)
 const r = words(reservations)
-
-function Mark({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex w-fit items-center rounded-capsule px-3 py-1 text-legende font-semibold text-taupe",
-        className
-      )}
-    >
-      {children}
-    </span>
-  )
-}
 
 function RequestCard({
   request,
@@ -185,4 +172,4 @@ function RateFact({
   )
 }
 
-export { Fact, Mark, RateFact, RequestCard }
+export { Fact, RateFact, RequestCard }

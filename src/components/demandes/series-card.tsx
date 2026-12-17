@@ -10,7 +10,8 @@ import type { RequestCard } from "@/lib/demandes/requests"
 import type { DisplayStatus } from "@/lib/demandes/rules"
 import { agreedStartLine } from "@/lib/reservations/format"
 
-import { Fact, Mark, RateFact } from "./request-card"
+import { Mark } from "@/components/ui/mark"
+import { Fact, RateFact } from "./request-card"
 import { KeepWords } from "@/components/ui/keep-words"
 
 /*
@@ -99,9 +100,7 @@ function SeriesCard({
                 {nightLine(request.nightDate, request.startTime, request.extraHours)}
               </span>
               {status ? (
-                <span className="inline-flex w-fit items-center rounded-capsule border border-solid border-taupe bg-blanc px-3 py-1 text-legende font-semibold text-taupe">
-                  {t.statuts[status]}
-                </span>
+                <Mark className="border border-solid border-taupe bg-blanc">{t.statuts[status]}</Mark>
               ) : null}
             </div>
             {/* A night booked at a start the professional proposed (JAM-306): the start the family asked for. */}
