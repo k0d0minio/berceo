@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useEffect, useMemo, useRef, useState } from "react"
 
 import type { RequestState } from "@/app/(portail)/espace/famille/demandes/actions"
-import { Field, FormMessage, useFocusFirstBlocking } from "@/components/auth/field"
+import { Field, FieldError, FormMessage, useFocusFirstBlocking } from "@/components/auth/field"
 import { NightPicker } from "@/components/demandes/night-picker"
 import { CommuneCombobox } from "@/components/famille/commune-combobox"
 import { Button } from "@/components/ui/button"
@@ -72,7 +72,6 @@ const f = words(famille).profil
 
 const legend = "text-corps font-semibold text-taupe"
 const helpText = "px-6 text-legende text-taupe"
-const errorClasses = "px-6 text-legende font-semibold text-destructive"
 
 /** The start times, as the options of one select. */
 function StartOptions() {
@@ -151,11 +150,11 @@ function ReasonField({ defaultValue, error }: { defaultValue: string; error?: st
         <span aria-live="polite">{fill(t.formulaire.aides.compteur, { n: String(count) })}</span>
       </p>
       {error ? (
-        <p id="champ-motif-erreur" className={errorClasses}>
+        <FieldError id="champ-motif-erreur">
           {error}
-        </p>
+        </FieldError>
       ) : count > REASON_MAX ? (
-        <p className={errorClasses}>{t.erreurs.motifLong}</p>
+        <FieldError>{t.erreurs.motifLong}</FieldError>
       ) : null}
     </div>
   )
@@ -361,9 +360,9 @@ function RequestForm({
             {fill(t.formulaire.aides.nuits, { ...seriesBounds, n: String(MAX_SERIES_NIGHTS) })}
           </p>
           {e.nuits ? (
-            <p id="champ-nuits-erreur" className={errorClasses}>
+            <FieldError id="champ-nuits-erreur">
               {errorOf("nuits")}
-            </p>
+            </FieldError>
           ) : null}
         </div>
       ) : (
@@ -386,9 +385,9 @@ function RequestForm({
             {mode === "urgente" ? t.formulaire.aides.dateUrgente : fill(t.formulaire.aides.date, bounds)}
           </p>
           {e.date ? (
-            <p id="champ-date-erreur" className={errorClasses}>
+            <FieldError id="champ-date-erreur">
               {errorOf("date")}
-            </p>
+            </FieldError>
           ) : null}
         </div>
       )}
@@ -454,9 +453,9 @@ function RequestForm({
             })}
           </ul>
           {e.horaires ? (
-            <p id="champ-horaires-erreur" className={errorClasses}>
+            <FieldError id="champ-horaires-erreur">
               {errorOf("horaires")}
-            </p>
+            </FieldError>
           ) : null}
         </fieldset>
       ) : (
@@ -478,9 +477,9 @@ function RequestForm({
               <StartOptions />
             </Select>
             {e.heure ? (
-              <p id="champ-heure-erreur" className={errorClasses}>
+              <FieldError id="champ-heure-erreur">
                 {errorOf("heure")}
-              </p>
+              </FieldError>
             ) : null}
           </div>
 
@@ -509,9 +508,9 @@ function RequestForm({
               {t.formulaire.aides.heuresSupplementaires}
             </p>
             {e.heuresSupplementaires ? (
-              <p id="champ-heures-supplementaires-erreur" className={errorClasses}>
+              <FieldError id="champ-heures-supplementaires-erreur">
                 {errorOf("heuresSupplementaires")}
-              </p>
+              </FieldError>
             ) : null}
             <EndTime start={start} extra={extra} />
           </div>
@@ -591,9 +590,9 @@ function RequestForm({
           </Button>
         ) : null}
         {e.enfants ? (
-          <p id="champ-enfants-erreur" className={errorClasses}>
+          <FieldError id="champ-enfants-erreur">
             {errorOf("enfants")}
-          </p>
+          </FieldError>
         ) : null}
       </fieldset>
 
@@ -622,9 +621,9 @@ function RequestForm({
           ))}
         </div>
         {e.alimentation ? (
-          <p id="champ-alimentation-erreur" className={errorClasses}>
+          <FieldError id="champ-alimentation-erreur">
             {errorOf("alimentation")}
-          </p>
+          </FieldError>
         ) : null}
       </fieldset>
 
@@ -713,9 +712,9 @@ function RequestForm({
             <span>{t.formulaire.confirmation}</span>
           </label>
           {e.confirmation ? (
-            <p id="champ-confirmation-erreur" className={errorClasses}>
+            <FieldError id="champ-confirmation-erreur">
               {errorOf("confirmation")}
-            </p>
+            </FieldError>
           ) : null}
         </div>
       )}

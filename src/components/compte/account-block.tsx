@@ -5,7 +5,7 @@ import { useTransition } from "react"
 
 import { signOut } from "@/app/(auth)/actions"
 import { deleteOwnAction, pauseOwnAction, type OwnActState } from "@/app/(portail)/espace/compte/actions"
-import { FormMessage } from "@/components/auth/field"
+import { FieldError, FormMessage } from "@/components/auth/field"
 import { SignOutDialog } from "@/components/shell/sign-out-dialog"
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
@@ -127,9 +127,9 @@ function DeleteDialog({
           aria-describedby={error ? `${id}-erreur` : undefined}
         />
         {error ? (
-          <p id={`${id}-erreur`} role="alert" className="px-6 text-legende font-semibold text-destructive">
+          <FieldError id={`${id}-erreur`} role="alert">
             {error}
-          </p>
+          </FieldError>
         ) : null}
       </div>
     </ConfirmDialog>

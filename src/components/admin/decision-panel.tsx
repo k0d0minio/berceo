@@ -4,7 +4,7 @@ import * as React from "react"
 import { useTransition } from "react"
 
 import { decideFile } from "@/app/(portail)/admin/actions"
-import { FormMessage } from "@/components/auth/field"
+import { FieldError, FormMessage } from "@/components/auth/field"
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 import { admin } from "@/content/admin"
@@ -173,9 +173,9 @@ function ReasonDialog({
           {l.motifAide}
         </p>
         {error ? (
-          <p id={`${id}-erreur`} role="alert" className="px-6 text-legende font-semibold text-destructive">
+          <FieldError id={`${id}-erreur`} role="alert">
             {error}
-          </p>
+          </FieldError>
         ) : null}
       </div>
     </ConfirmDialog>

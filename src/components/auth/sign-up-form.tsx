@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useActionState } from "react"
 
 import type { SignUpState } from "@/app/(auth)/actions"
-import { Field, FormMessage } from "@/components/auth/field"
+import { Field, FieldError, FormMessage } from "@/components/auth/field"
 import { fieldError, formMessage } from "@/components/auth/messages"
 import { Button } from "@/components/ui/button"
 import { common } from "@/content/common"
@@ -87,9 +87,9 @@ function SignUpForm({
             ))}
           </div>
           {e.formule ? (
-            <p id="champ-formule-erreur" className="px-2 text-legende font-semibold text-destructive">
+            <FieldError id="champ-formule-erreur" className="px-2">
               {fieldError(e.formule)}
-            </p>
+            </FieldError>
           ) : null}
         </fieldset>
       ) : null}
@@ -173,9 +173,9 @@ function SignUpForm({
           </span>
         </label>
         {e.consentement ? (
-          <p id="champ-consentement-erreur" className="px-8 text-legende font-semibold text-destructive">
+          <FieldError id="champ-consentement-erreur" className="px-8">
             {fieldError(e.consentement)}
-          </p>
+          </FieldError>
         ) : null}
       </div>
 
