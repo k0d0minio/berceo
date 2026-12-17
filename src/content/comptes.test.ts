@@ -42,7 +42,7 @@ describe("the guide's lines, verbatim", () => {
       "Si un compte existe avec cette adresse, vous recevrez un e-mail dans quelques minutes.",
     );
     expect(comptes.fr.espaces.professionnelle.enAttente).toBe(
-      "Votre compte est en attente de validation. Nous vous contacterons dès que votre profil sera activé.",
+      "Votre dossier est en cours de vérification. Nous le vérifions dans les 24 heures ouvrables et vous écrivons dès que votre profil est activé.",
     );
   });
 

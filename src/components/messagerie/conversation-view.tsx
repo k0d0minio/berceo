@@ -81,7 +81,7 @@ function ConversationView({ side, thread, locked = false }: { side: Side; thread
       />
       <div className="max-w-3xl">
         {open && locked ? (
-          <SubscriptionRequired className="rounded-carte bg-blanc px-6 py-4" />
+          <SubscriptionRequired action="envoyer un message" className="rounded-carte bg-blanc px-6 py-4" />
         ) : open ? (
           <Composer action={sendMessageAction.bind(null, side, thread.id)} />
         ) : (

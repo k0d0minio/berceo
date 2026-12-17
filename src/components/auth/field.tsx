@@ -20,9 +20,14 @@ function Field({
   help,
   error,
   type,
+  showLabel,
+  hideLabel,
   suffix,
   ...input
 }: React.ComponentProps<typeof Input> & {
+  /** The names of a password field's button, when the default does not tell it from another field's. */
+  showLabel?: string
+  hideLabel?: string
   name: string
   label: string
   help?: string
@@ -44,7 +49,7 @@ function Field({
         {label}
       </label>
       {type === "password" ? (
-        <PasswordInput id={id} name={name} {...a11y} {...input} />
+        <PasswordInput id={id} name={name} showLabel={showLabel} hideLabel={hideLabel} {...a11y} {...input} />
       ) : suffix ? (
         <div className="relative">
           <Input id={id} name={name} type={type} {...a11y} {...input} className="pr-14" />

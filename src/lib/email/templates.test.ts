@@ -22,6 +22,7 @@ import {
   profileRefusedEmail,
   proposalChangedEmail,
   profileValidatedEmail,
+  fileReceivedEmail,
   ratingFamilyEmail,
   ratingProfessionalEmail,
   refundFamilyEmail,
@@ -72,6 +73,7 @@ const all: [string, RenderedEmail][] = [
   ["sign-in code", signInCodeEmail({ siteUrl: SITE, prenom: "Julie", code: "123456" })],
   ["welcome", welcomeFamilyEmail({ siteUrl: SITE, prenom: "Julie", url: `${SITE}/espace/famille` })],
   ["validation", profileValidatedEmail({ siteUrl: SITE, prenom: "Julie", url: `${SITE}/espace/professionnelle` })],
+  ["file received", fileReceivedEmail({ siteUrl: SITE, prenom: "Julie", url: `${SITE}/espace/professionnelle` })],
   [
     "complément",
     complementRequestedEmail({ siteUrl: SITE, prenom: "Julie", reason: "Le verso", url: `${SITE}/espace/professionnelle/profil` }),
@@ -268,6 +270,14 @@ describe("the founders' decisions (verification-back-office)", () => {
     );
     expect(email.text).toContain(`Voir les demandes disponibles : ${SITE}/espace/professionnelle`);
     expect(email.text.toLowerCase()).not.toMatch(/assur|couvert/);
+  });
+
+  it("confirms the receipt of the file, with the delay and the way to her space", () => {
+    const email = fileReceivedEmail({ siteUrl: SITE, prenom: "Julie", url: `${SITE}/espace/professionnelle` });
+    expect(email.subject).toBe("Votre dossier Berceo est bien reçu");
+    expect(email.text).toContain("24 heures ouvrables");
+    expect(email.text).toContain(`Voir mon espace : ${SITE}/espace/professionnelle`);
+    expect(email.html).toContain(`href="${SITE}/espace/professionnelle"`);
   });
 
   it("carries the reason of a complément and of a refusal", () => {

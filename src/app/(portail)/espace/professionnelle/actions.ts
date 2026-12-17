@@ -15,8 +15,12 @@ import {
   type User,
 } from "@/db";
 import { currentUser } from "@/lib/auth/current-user";
+import { SPACES } from "@/lib/auth/routing";
 import { isKnownCommune } from "@/lib/communes";
 import { deleteObject, inspectUpload, newStorageKey, presignUpload } from "@/lib/documents/storage";
+import { sendEmail } from "@/lib/email/send";
+import { fileReceivedEmail } from "@/lib/email/templates";
+import { siteOrigin } from "@/lib/site-origin";
 import { loadFile, type ProfessionalFile } from "@/lib/professionnelle/file";
 import { reachOf } from "@/lib/professionnelle/reach";
 import { removeFiles, type RemovableFile, type RemovalReport } from "@/lib/professionnelle/removals";
@@ -471,8 +475,9 @@ export async function submitFile(
     DECLARATIONS.map((d) => sql`(${d}::declaration)`),
     sql`, `,
   );
+  let moved = false;
   try {
-    await db.execute(sql`
+    const result = await db.execute(sql`
       with submitted as (
         update ${professionalProfiles}
         set status = 'en_attente', submitted_at = ${now}::timestamptz, updated_at = ${now}::timestamptz
@@ -482,10 +487,26 @@ export async function submitFile(
       insert into ${professionalDeclarations} (profile_id, declaration, version, accepted_at)
       select submitted.id, d.declaration, ${DECLARATIONS_VERSION}::text, ${now}::timestamptz
       from submitted cross join (values ${rows}) as d(declaration)
+      returning profile_id
     `);
+    moved = result.rows.length > 0;
   } catch (error) {
     console.error("[onboarding] file not submitted", { profileId: file.profile.id, error });
     return { message: "generique", ticked };
+  }
+
+  // The receipt leaves only for the request that moved the file; a failure is logged and never blocks.
+  if (moved) {
+    try {
+      const siteUrl = await siteOrigin();
+      await sendEmail(
+        user.email,
+        fileReceivedEmail({ siteUrl, prenom: user.firstName, url: `${siteUrl}${SPACES.professionnel}` }),
+        `dossier-recu-${file.profile.id}`,
+      );
+    } catch (error) {
+      console.error("[onboarding] receipt e-mail not sent", { profileId: file.profile.id, error });
+    }
   }
 
   redirect(`${SPACE}?envoye=1`);

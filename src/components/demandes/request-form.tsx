@@ -537,8 +537,12 @@ function RequestForm({
               // The rows hold no state of their own: the index is a stable key.
               <li key={index} className="flex flex-col gap-2">
                 <p className="px-2 text-corps font-semibold text-taupe">{name}</p>
+                <label htmlFor={`champ-age-${index}`} className="px-2 text-corps text-taupe">
+                  {t.formulaire.champs.ageValeur}
+                </label>
                 <div className="grid grid-cols-[6rem_1fr] items-center gap-3 sm:grid-cols-[6rem_1fr_auto]">
                   <Input
+                    id={`champ-age-${index}`}
                     name="ageValeur"
                     type="number"
                     inputMode="numeric"

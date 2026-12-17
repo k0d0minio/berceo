@@ -197,6 +197,24 @@ export function profileValidatedEmail(input: {
   };
 }
 
+/** The file's receipt, sent when she submits it: the delay and the way back to her space. */
+export function fileReceivedEmail(input: {
+  siteUrl: string;
+  prenom: string;
+  url: string;
+}): RenderedEmail {
+  const d = t.dossierRecu;
+  return {
+    subject: d.objet,
+    ...layout({
+      siteUrl: input.siteUrl,
+      prenom: input.prenom,
+      paragraphs: [d.corps],
+      cta: { label: d.cta, href: input.url },
+    }),
+  };
+}
+
 /** The complément asked, with the founders' reason and no contact address (D-51). */
 export function complementRequestedEmail(input: {
   siteUrl: string;

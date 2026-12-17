@@ -40,6 +40,7 @@ function FileSlot({
   files,
   error,
   disabled,
+  required,
 }: {
   kind: DocumentKind
   label: string
@@ -48,6 +49,7 @@ function FileSlot({
   /** A step-level error on this slot (e.g. a missing document). */
   error?: string
   disabled?: boolean
+  required?: boolean
 }) {
   const t = words(professionnelle)
   const router = useRouter()
@@ -164,6 +166,7 @@ function FileSlot({
         disabled={busy || disabled || full}
         aria-describedby={[`${id}-aide`, message ? `${id}-erreur` : ""].filter(Boolean).join(" ")}
         aria-invalid={message ? true : undefined}
+        aria-required={required ? true : undefined}
         onChange={(event) => {
           const file = event.target.files?.[0]
           if (file) void upload(file)

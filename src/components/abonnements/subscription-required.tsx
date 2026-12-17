@@ -1,4 +1,5 @@
 import Link from "next/link"
+import type { ReactNode } from "react"
 
 import { abonnements } from "@/content/abonnements"
 import { words } from "@/content/locale"
@@ -23,7 +24,11 @@ const t = words(abonnements).requis
  */
 type PublishPlan = { toFinish: SignupChoice | null }
 
-function SubscriptionRequired({ className, publier }: { className?: string; publier?: PublishPlan }) {
+function SubscriptionRequired(
+  props: { className?: string } & ({ publier: PublishPlan; action?: never } | { action: ReactNode; publier?: never }),
+) {
+  const { className, publier, action } = props
+  const [avant, apres] = t.texte.split("{action}")
   if (publier) {
     const { toFinish } = publier
     const a = words(abonnements).accueil
@@ -48,7 +53,9 @@ function SubscriptionRequired({ className, publier }: { className?: string; publ
   }
   return (
     <p className={cn("max-w-2xl text-corps text-taupe", className)}>
-      {t.texte}{" "}
+      {avant}
+      {action}
+      {apres}{" "}
       <Link href={SUBSCRIPTION_PATH} className="font-semibold text-taupe underline underline-offset-4">
         {t.lien}
       </Link>

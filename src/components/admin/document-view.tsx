@@ -25,7 +25,7 @@ function DocumentView({
   return (
     <figure className="flex flex-col gap-3 rounded-carte bg-blanc p-4">
       {contentType === "application/pdf" ? (
-        <object data={src} type="application/pdf" className="h-[36rem] w-full rounded-carte bg-perle">
+        <object data={src} type="application/pdf" aria-label={`${label} : ${fileName}`} className="h-[36rem] w-full rounded-carte bg-perle">
           <p className="p-4 text-corps text-taupe">{t.pdfIndisponible}</p>
         </object>
       ) : (

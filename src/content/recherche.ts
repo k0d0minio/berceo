@@ -77,8 +77,10 @@ export const recherche = catalogue({
       voirComplet: "Voir le profil complet",
       /** The visitor's card button: the profile opens, the full one needs a plan. */
       voirSon: "Voir son profil",
-      /** @relecture Surya — nom accessible d'une carte, qui mène au profil. */
-      voirProfil: "Voir le profil de {prenom}",
+      /** @relecture Surya — nom accessible du lien d'une carte, qui commence par le texte visible ; {deprenom} : « d'Emma », « de Julie ». */
+      voirCompletNom: "Voir le profil complet {deprenom}",
+      /** @relecture Surya — nom accessible du lien d'une carte publique, qui commence par le texte visible. */
+      voirSonNom: "Voir son profil, {prenom}",
       /** @relecture Surya — la zone sur une carte. */
       zone: "Se déplace à {communes}",
       /** @relecture Surya — la zone quand elle compte plus de trois communes. */

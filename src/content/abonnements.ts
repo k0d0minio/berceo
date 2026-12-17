@@ -154,6 +154,8 @@ export const abonnements = catalogue({
       /** @relecture Surya — ce que donne une formule, repris de la page Tarifs. */
       donne:
         "Chaque formule vous donne accès aux profils complets des professionnelles et à leur contact. Vous publiez autant de demandes que nécessaire.",
+      /** @relecture Surya — la ligne sur la page de paiement de Stripe : l'adresse est confirmée. */
+      adresseConfirmee: "Votre adresse e-mail est confirmée.",
       /** @relecture Surya — quand le paiement arrive ; la formule Une nuit est aussi au choix (JAM-581). */
       suite:
         "Vous réglez votre formule sur la page sécurisée de Stripe, après la confirmation de votre adresse e-mail. Un abonnement se renouvelle automatiquement à la fin de chaque période. La formule Une nuit est un paiement unique.",
@@ -188,8 +190,8 @@ export const abonnements = catalogue({
 
     /** La ligne à la place d'une action réservée aux familles abonnées. */
     requis: {
-      /** @relecture Surya — l'action est réservée aux familles abonnées. */
-      texte: "Cette action est réservée aux familles abonnées.",
+      /** @relecture Surya — l'action fermée est nommée par la page ({action}) ; réservée aux familles abonnées. */
+      texte: "Pour {action}, il faut être une famille abonnée.",
       /** @relecture Surya — le lien vers les formules. */
       lien: "Choisir mon abonnement",
       /** @relecture Surya — la mention sous « Publier » sur Mon espace, tant que la formule n'est pas réglée. */
