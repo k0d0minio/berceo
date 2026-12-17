@@ -13,7 +13,7 @@
 export const DEMO_KEY_PREFIX = "demo/";
 
 /** The charter's tokens that a portrait uses. */
-export const PORTRAIT_TOKENS = ["perle", "beurre", "sauge", "blanc", "taupe"] as const;
+const PORTRAIT_TOKENS = ["perle", "beurre", "sauge", "blanc", "taupe"] as const;
 export type PortraitToken = (typeof PORTRAIT_TOKENS)[number];
 export type Tones = Record<PortraitToken, string>;
 
@@ -47,7 +47,7 @@ export function tonesFrom(css: string): Tones | null {
 }
 
 /** Portrait `n`: a head and shoulders on a plain background. */
-export function demoPortrait(n: number, tones: Tones): string {
+function demoPortrait(n: number, tones: Tones): string {
   const bg = tones[BACKGROUNDS[n % BACKGROUNDS.length]];
   const fg = tones[FIGURES[n % FIGURES.length]];
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">

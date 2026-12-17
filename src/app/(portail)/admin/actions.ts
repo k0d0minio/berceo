@@ -29,7 +29,7 @@ async function admin() {
   return who.user;
 }
 
-export type SettingResult = { ok: true } | { ok: false };
+type SettingResult = { ok: true } | { ok: false };
 
 export async function setStudents(value: boolean): Promise<SettingResult> {
   const user = await admin();
@@ -46,7 +46,7 @@ export async function setStudents(value: boolean): Promise<SettingResult> {
   return { ok: true };
 }
 
-export type DelayResult = { ok: true } | { ok: false; error: "invalide" | "generique" };
+type DelayResult = { ok: true } | { ok: false; error: "invalide" | "generique" };
 
 /** « Délai d'annulation » (annulations-delai-et-motif): a whole number of hours from 1 to 168. */
 export async function setCancellationDelay(hours: number): Promise<DelayResult> {
@@ -66,7 +66,7 @@ export async function setCancellationDelay(hours: number): Promise<DelayResult> 
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export type DecisionRequest = {
+type DecisionRequest = {
   profileId: string;
   decision: string;
   reason?: string;

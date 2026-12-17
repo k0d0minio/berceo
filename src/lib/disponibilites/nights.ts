@@ -15,7 +15,7 @@ import { SHOWN_TO_FAMILIES, availabilityWindow, type NightWindow } from "./rules
  * nothing.
  */
 
-export type OwnProfile = { id: string; status: ProfileStatus };
+type OwnProfile = { id: string; status: ProfileStatus };
 
 /** Her profile's id and status, or null before she has one. Never creates it. */
 export async function ownProfile(userId: string): Promise<OwnProfile | null> {

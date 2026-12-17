@@ -90,7 +90,7 @@ export type Note = { note: number | null; gardes: number };
 export const NO_NOTE: Note = { note: null, gardes: 0 };
 
 /** Each user's note and gardes count; a user with neither reads `NO_NOTE`. */
-export async function notesOfUsers(userIds: readonly string[]): Promise<Map<string, Note>> {
+async function notesOfUsers(userIds: readonly string[]): Promise<Map<string, Note>> {
   const ids = [...new Set(userIds)].filter((id) => UUID.test(id));
   const notes = new Map<string, Note>(ids.map((id) => [id, { ...NO_NOTE }]));
   if (ids.length === 0) return notes;
@@ -231,7 +231,7 @@ export async function ratingTarget(side: RatingSide, userId: string, bookingId: 
   return { ...row, given };
 }
 
-export type SubmitResult = { ok: true } | { ok: false; reason: RateRefusal | "introuvable" };
+type SubmitResult = { ok: true } | { ok: false; reason: RateRefusal | "introuvable" };
 
 /**
  * Stores this side's rating of one of its gardes (D-117). One statement holds
@@ -273,7 +273,7 @@ export async function submitRating(
 // The invitation (D-120)
 // ---------------------------------------------------------------------------
 
-export type DueInvitation = { bookingId: string; side: RatingSide };
+type DueInvitation = { bookingId: string; side: RatingSide };
 
 /**
  * The rater of this side is not suspended (back-office-admin, D-134): a

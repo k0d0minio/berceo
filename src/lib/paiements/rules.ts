@@ -66,7 +66,7 @@ export const APP_REFUND = { source: "berceo" } as const;
  * `remboursement_echoue`; anything else changes nothing. The app's own
  * refunds are recorded by `refundFee`, which knows their reason.
  */
-export type RefundSync =
+type RefundSync =
   | { kind: "dashboard" }
   | { kind: "echec" }
   | { kind: "rien" };

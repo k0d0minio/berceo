@@ -7,7 +7,7 @@ import RequestButtonClient from "./RequestButtonClient";
 import { buttonEnv } from "./core";
 import type { CaptureUser } from "./core";
 
-export type RequestButtonUser = { signedIn: boolean; role?: string | null; id?: string | null };
+type RequestButtonUser = { signedIn: boolean; role?: string | null; id?: string | null };
 
 type Props = {
   /** The signed-in person, when the layout knows it. The id leaves the server only as a hash. */

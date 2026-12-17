@@ -4,7 +4,7 @@
  * of the e-mail or the password was wrong reaches the user.
  */
 
-export type AuthOutcome =
+type AuthOutcome =
   | "identifiants"
   | "nonVerifie"
   | "existe"

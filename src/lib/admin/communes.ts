@@ -50,7 +50,7 @@ export function professionalsServing(counts: ServingCounts, ins: string): number
 }
 
 /** The slug of a commune's public page, or null for an unknown code. */
-export function communeSlug(ins: string): string | null {
+function communeSlug(ins: string): string | null {
   const path = communePath(ins);
   return path ? path.slice(COMMUNE_PAGES_PATH.length + 1) : null;
 }

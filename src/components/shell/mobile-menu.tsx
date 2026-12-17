@@ -186,4 +186,4 @@ function MobileMenu({
   )
 }
 
-export { Badge, MobileMenu, NavLinks, type MenuLink }
+export { MobileMenu, NavLinks, type MenuLink }

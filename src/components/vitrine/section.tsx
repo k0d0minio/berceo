@@ -43,4 +43,4 @@ function VitrineSection({
   )
 }
 
-export { VitrineSection, type Tone }
+export { VitrineSection }

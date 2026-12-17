@@ -14,7 +14,7 @@ export const TRAP_FIELD = "site_web";
 /** The brand's name, at most this long: it goes into the subject of the e-mail. */
 export const BRAND_MAX = 120;
 
-export type ContactInput = { nom: string; email: string; message: string };
+type ContactInput = { nom: string; email: string; message: string };
 export type PartnerInput = ContactInput & { marque: string };
 export type ContactField = keyof PartnerInput;
 export type ContactError = "nom" | "marque" | "email" | "message" | "messageLong";

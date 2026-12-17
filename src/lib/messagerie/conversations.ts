@@ -186,7 +186,7 @@ export const conversationStart = sql<string>`coalesce(case when ${careRequestApp
 /** The last message of a conversation, as the list previews it. */
 export type LastMessage = { author: Author; body: string | null; berceoKey: BerceoMessage | null };
 
-export type ConversationRow = {
+type ConversationRow = {
   id: string;
   /** The other person's first name; her profession when the viewer is the family. */
   firstName: string;
@@ -371,7 +371,7 @@ export async function conversationOfBooking(userId: string, side: Side, bookingI
 // Sending
 // ---------------------------------------------------------------------------
 
-export type SendResult =
+type SendResult =
   | { ok: true; inserted: boolean }
   | { ok: false; reason: "introuvable" | "fermee" | "abonnement" };
 
@@ -463,7 +463,7 @@ export async function sendMessage(
 const familyUser = alias(users, "family_user");
 const professionalUser = alias(users, "professional_user");
 
-export type MessageNotice = {
+type MessageNotice = {
   conversationId: string;
   nightDate: string;
   /** Who receives the e-mail, and on which side. */

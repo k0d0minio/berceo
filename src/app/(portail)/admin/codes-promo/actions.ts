@@ -24,7 +24,7 @@ async function admin() {
   return who.user;
 }
 
-export type CreatePromoCodeActionResult =
+type CreatePromoCodeActionResult =
   | { ok: true; code: string }
   | { ok: false; error: PromoCodeError | "pris" | "generique" };
 

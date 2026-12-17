@@ -12,7 +12,7 @@ import { NORMAL_LAST_DAY, addDays, brusselsNow, isIsoDate } from "@/lib/demandes
  */
 
 /** The last night she may mark: the last day of a normal care request (D-79). */
-export const LAST_DAY = NORMAL_LAST_DAY;
+const LAST_DAY = NORMAL_LAST_DAY;
 
 /** Tonight to today + 56 days: 57 nights, and the most a save may carry. */
 export const NIGHTS_IN_WINDOW = LAST_DAY + 1;
@@ -80,7 +80,7 @@ export function calendarMonths(range: NightWindow): CalendarMonth[] {
   return months;
 }
 
-export type NightsCheck =
+type NightsCheck =
   | { ok: true; dates: string[] }
   | { ok: false; reason: "vide" | "horsFenetre" };
 

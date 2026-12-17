@@ -10,12 +10,12 @@ import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 
 import { config } from "dotenv";
 
-export const LOCAL_ENV_FILE = ".env.local";
-export const BACKUP_ENV_FILE = ".env.local.before-demo";
+const LOCAL_ENV_FILE = ".env.local";
+const BACKUP_ENV_FILE = ".env.local.before-demo";
 
 /** The keys of `.env.local` that `demo:db` writes. */
-export const DEMO_KEYS = ["DATABASE_URL", "DATABASE_URL_UNPOOLED", "NEON_AUTH_BASE_URL"] as const;
-export type DemoKey = (typeof DEMO_KEYS)[number];
+const DEMO_KEYS = ["DATABASE_URL", "DATABASE_URL_UNPOOLED", "NEON_AUTH_BASE_URL"] as const;
+type DemoKey = (typeof DEMO_KEYS)[number];
 
 /** Writes the demo keys into `.env.local` and keeps the other lines. */
 export function writeLocalEnv(values: Record<DemoKey, string>): void {

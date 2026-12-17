@@ -29,7 +29,7 @@ export type PurgeDeps = {
   forget: (profile: DueProfile, at: Date) => Promise<void>;
 };
 
-export type PurgeReport = { profiles: number; files: number; failed: number };
+type PurgeReport = { profiles: number; files: number; failed: number };
 
 export async function purgeRefusedFiles(deps: PurgeDeps): Promise<PurgeReport> {
   const now = deps.now();

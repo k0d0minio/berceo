@@ -13,7 +13,7 @@ import { SPACES } from "@/lib/auth/routing";
  */
 
 export const SEARCH_PATH = `${SPACES.parent}/recherche`;
-export const PUBLIC_PROFESSIONALS_PATH = "/professionnelles";
+const PUBLIC_PROFESSIONALS_PATH = "/professionnelles";
 export const COMMUNE_PAGES_PATH = "/garde-de-nuit";
 
 /** Lower case, no accents, every run of non-letters one hyphen: « Marie-Hélène » → « marie-helene ». */
@@ -29,7 +29,7 @@ export function slugify(value: string): string {
 const SHORT_ID = /^[0-9a-f]{8}$/;
 
 /** The first eight hexadecimal characters of a profile id. */
-export function shortId(profileId: string): string {
+function shortId(profileId: string): string {
   return profileId.slice(0, 8).toLowerCase();
 }
 

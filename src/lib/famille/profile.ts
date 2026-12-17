@@ -32,7 +32,7 @@ import type { ProfileValues } from "./validation";
  * A request's own address is `request-address.ts`'s.
  */
 
-export type OwnFamilyProfile = {
+type OwnFamilyProfile = {
   locality: Locality | null;
   street: string | null;
   houseNumber: string | null;
@@ -41,7 +41,7 @@ export type OwnFamilyProfile = {
   context: string | null;
 };
 
-export type FamilyCommune = { ins: string; postcode: string; locality: string };
+type FamilyCommune = { ins: string; postcode: string; locality: string };
 
 /** The columns `familyCommune` selects. No address column, ever: the tests hold it. */
 export const communeColumns = {
@@ -104,7 +104,7 @@ export const bookingAddressColumns = {
 export const bookingAccessNotesColumn = familyProfiles.accessNotes;
 
 /** The request's columns `bookingAddress` selects: the night's address and its place. */
-export type AdminFamilyProfile = {
+type AdminFamilyProfile = {
   street: string | null;
   houseNumber: string | null;
   box: string | null;

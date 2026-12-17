@@ -12,7 +12,7 @@ import { cancelGardeForBerceo, logError } from "@/lib/gardes/gardes";
 import { notifyCancellation } from "@/lib/gardes/notify";
 import { siteOrigin } from "@/lib/site-origin";
 
-export type BerceoCancelResult = { ok: true } | { ok: false; error: ReasonError | "refuse" | "generique" };
+type BerceoCancelResult = { ok: true } | { ok: false; error: ReasonError | "refuse" | "generique" };
 
 /*
  * « Annuler la garde » for Berceo (annulations-back-office), from « Réservations »

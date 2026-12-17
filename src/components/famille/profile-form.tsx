@@ -26,7 +26,7 @@ import { Textarea } from "@/components/ui/textarea"
  * a white card of 32 px on the pearl page (JAM-327).
  */
 
-export type ProfileDefaults = {
+type ProfileDefaults = {
   prenom: string
   nom: string
   email: string

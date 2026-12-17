@@ -5,7 +5,7 @@
 export const CAPTURE_SCHEMA = "baxter.capture/1";
 export const MAX_ENTRIES = 50;
 export const MAX_MESSAGE = 500;
-export const MAX_DOM = 300_000;
+const MAX_DOM = 300_000;
 
 export type CaptureEntry = { at: string; level: string; message: string };
 export type FailedRequest = { at: string; method: string; url: string; status: number; error: string | null };
@@ -38,7 +38,7 @@ export type RequestForm = {
 };
 /** The status that the client sees in "My requests". */
 export type ClientStatus = "received" | "started" | "done" | "closed";
-export type Env = Record<string, string | undefined>;
+type Env = Record<string, string | undefined>;
 
 // The environment where the button shows, or null. Local: `next dev`, or
 // BAXTER_REQUEST_ENV=local. UAT: BAXTER_REQUEST_ENV=uat. Production only with
@@ -100,7 +100,7 @@ function decodeSafe(part: string): string {
 }
 
 // The DOM snapshot with no script, no form value and nothing that redactText hides.
-export function redactDom(html: string): string {
+function redactDom(html: string): string {
   return redactText(
     html
       .replace(/<script[\s\S]*?<\/script>/gi, "")
@@ -172,7 +172,7 @@ const URGENCY: Urgency[] = ["low", "normal", "high"];
 const KIND: Kind[] = ["problem", "change", "idea"];
 
 // The picked element, with each text redacted, or null.
-export function parseElement(input: unknown): PickedElement | null {
+function parseElement(input: unknown): PickedElement | null {
   const e = obj(input);
   const box = obj(e.box);
   const selector = redactText(str(e.selector, 300)).trim();
@@ -204,7 +204,7 @@ export function parseForm(input: unknown): { form: RequestForm } | { faults: str
   return faults.length ? { faults } : { form };
 }
 
-export type LinearTarget = { team: string; project: string; labels: string[] };
+type LinearTarget = { team: string; project: string; labels: string[] };
 type RequestsConfig = { linear_team?: string; linear_project?: string; linear_label?: string };
 
 // Where a Linear request goes. The env values of the deployment come first:
@@ -250,7 +250,7 @@ export function oneLine(text: string): string {
 }
 
 // The first AC line of a button request. The repo session makes it exact at `specified`.
-export function acLine(route: string, where: string, what: string): string {
+function acLine(route: string, where: string, what: string): string {
   return `AC-1: WHEN a person opens ${oneLine(route) || "/"} THE ${oneLine(where) || "page"} SHALL ${oneLine(what)}`;
 }
 
@@ -268,7 +268,7 @@ function quote(words: string): string {
     .join("\n");
 }
 
-export type RecordInput = {
+type RecordInput = {
   id: string | null;
   date: string;
   form: RequestForm;

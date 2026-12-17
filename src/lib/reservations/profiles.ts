@@ -36,7 +36,7 @@ export const profileColumns = {
   photoId,
 };
 
-export type PublicProfile = {
+type PublicProfile = {
   id: string;
   firstName: string;
   profession: Profession | null;

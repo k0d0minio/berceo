@@ -72,7 +72,7 @@ export async function deleteOwnAction(lastName: string): Promise<OwnActState> {
   redirect(`${SIGN_IN_PATH}?erreur=supprime`);
 }
 
-export type ResumeState = { failed?: boolean };
+type ResumeState = { failed?: boolean };
 
 /** « Réactiver mon compte », only while her own pause stands. */
 export async function resumeOwnAction(_previous: ResumeState, _form: FormData): Promise<ResumeState> {

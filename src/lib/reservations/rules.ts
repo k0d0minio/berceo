@@ -56,7 +56,7 @@ export type AnswerFacts = {
 };
 
 /** Whether the request was sent to this professional « en priorité » (D-71). */
-export function isPriorityFor(request: Pick<RequestFacts, "priorityProfileId">, profileId: string): boolean {
+function isPriorityFor(request: Pick<RequestFacts, "priorityProfileId">, profileId: string): boolean {
   return request.priorityProfileId === profileId;
 }
 
@@ -92,7 +92,7 @@ export function canWithdraw(
 /** Why « Accepter et réserver » is refused, or null. */
 export type AcceptRefusal = "adresse" | "nonModifiable" | "indisponible" | "horaires";
 
-export type AcceptFacts = {
+type AcceptFacts = {
   request: RequestFacts;
   /** The answer chosen, and whether its professional is still validated. */
   answer: { status: ApplicationStatus; profileStatus: string; proposedStartTime?: string | null };
@@ -213,7 +213,7 @@ export function proposalField(requestId: string): string {
   return `heure-${requestId}`;
 }
 
-export type ProposalRead = { ok: true; proposed: string | null } | { ok: false };
+type ProposalRead = { ok: true; proposed: string | null } | { ok: false };
 
 /**
  * Her proposal for a night, read from a form value: a half hour from 18:00 to
@@ -265,7 +265,7 @@ export type AdaptedNight = {
 };
 
 /** A night as an answer reads it: the request's night and her proposal for it. */
-export type AnsweredNight = {
+type AnsweredNight = {
   requestId: string;
   nightDate: string;
   startTime: string;

@@ -27,19 +27,19 @@ export const MAX_AGE_MS = 5 * 60 * 1000;
 
 export type Jwk = JsonWebKey & { kid?: string };
 
-export class WebhookRejected extends Error {}
+class WebhookRejected extends Error {}
 
 function b64url(value: string): string {
   return Buffer.from(value, "utf8").toString("base64url");
 }
 
-export type SignatureHeaders = {
+type SignatureHeaders = {
   signature: string | null;
   kid: string | null;
   timestamp: string | null;
 };
 
-export function signatureHeaders(headers: Headers): SignatureHeaders {
+function signatureHeaders(headers: Headers): SignatureHeaders {
   return {
     signature: headers.get("x-neon-signature"),
     kid: headers.get("x-neon-signature-kid"),
@@ -48,7 +48,7 @@ export function signatureHeaders(headers: Headers): SignatureHeaders {
 }
 
 /** Throws `WebhookRejected` unless the body was signed by `jwk` less than five minutes ago. */
-export function verifySignature(
+function verifySignature(
   rawBody: string,
   { signature, timestamp }: SignatureHeaders,
   jwk: Jwk,
@@ -95,7 +95,7 @@ export type WebhookDeps = {
   seen: Set<string>;
 };
 
-export type WebhookResult = { status: 200 | 401 | 400; sent: boolean };
+type WebhookResult = { status: 200 | 401 | 400; sent: boolean };
 
 /**
  * The sign-up's `users` row is written after Neon Auth answers, and Neon calls

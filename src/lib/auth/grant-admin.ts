@@ -17,7 +17,7 @@ export type GrantStore = {
   makeAdmin: (email: string) => Promise<void>;
 };
 
-export type GrantResult =
+type GrantResult =
   | { ok: true; email: string; before: UserRole; changed: boolean }
   | { ok: false; reason: "usage" | "unknown" };
 

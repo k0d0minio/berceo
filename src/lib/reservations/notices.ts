@@ -27,7 +27,7 @@ import { cardColumns, type RequestCard } from "@/lib/demandes/requests";
 const familyUser = alias(users, "family_user");
 const professionalUser = alias(users, "professional_user");
 
-export type AnswerNotice = {
+type AnswerNotice = {
   requestId: string;
   nightDate: string;
   /** Her answer proposes a different start (JAM-306), on this night or on a night of the same regular request. */
@@ -114,7 +114,7 @@ export async function bookingNotice(bookingId: string): Promise<BookingNotice | 
   return row ?? null;
 }
 
-export type ProfessionalNotice = {
+type ProfessionalNotice = {
   /** The answer's id, or the request's for a priority e-mail: the e-mail's key. */
   key: string;
   email: string;

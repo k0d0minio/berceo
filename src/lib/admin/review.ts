@@ -101,7 +101,7 @@ export async function loadQueue(): Promise<QueueRow[]> {
 // The decisions
 // ---------------------------------------------------------------------------
 
-export type DecisionInput = {
+type DecisionInput = {
   profileId: string;
   decision: Decision;
   reason: unknown;

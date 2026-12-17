@@ -53,7 +53,7 @@ export type ProfileValues = {
   context: string | null;
 };
 
-export type ValidatedProfile =
+type ValidatedProfile =
   | { ok: true; values: ProfileValues }
   | { ok: false; errors: ProfileErrors };
 
@@ -83,9 +83,9 @@ export function characterCount(value: string): number {
 
 const orNull = (value: string) => (value === "" ? null : value);
 
-export type AddressField = "commune" | "rue" | "numero" | "boite";
-export type AddressError = "requis" | "commune" | "adresseIncomplete" | "boiteSeule" | "long";
-export type AddressErrors = Partial<Record<AddressField, AddressError>>;
+type AddressField = "commune" | "rue" | "numero" | "boite";
+type AddressError = "requis" | "commune" | "adresseIncomplete" | "boiteSeule" | "long";
+type AddressErrors = Partial<Record<AddressField, AddressError>>;
 
 /** A street and its number, with the boîte when there is one. */
 export type Address = { street: string; houseNumber: string; box: string | null };

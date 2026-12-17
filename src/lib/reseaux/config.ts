@@ -15,7 +15,7 @@ export const SOCIAL_ACCOUNTS: Readonly<Record<SocialNetwork, string>> = {
   facebook: "https://www.facebook.com/share/1YU3zGArKq/",
 }
 
-export type SocialLink = { network: SocialNetwork; href: string }
+type SocialLink = { network: SocialNetwork; href: string }
 
 /** The links the footer shows: each network with an https address, in order. */
 export function socialLinks(

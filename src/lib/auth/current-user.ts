@@ -27,7 +27,7 @@ import { userByAuthId } from "./users";
  *   page: the guard sends it there, and every action refuses it as it refuses
  *   any status but `ok`. One read of `trusted_devices`, for these two roles only.
  */
-export type CurrentUser =
+type CurrentUser =
   | { status: "signed-out" }
   | { status: "unverified"; email: string }
   | { status: "no-row"; authUserId: string }

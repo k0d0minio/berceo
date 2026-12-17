@@ -2,7 +2,7 @@ import { sql, type SQL, type SQLWrapper } from "drizzle-orm";
 
 import { NIGHT_HOURS } from "./rules";
 
-export type NightColumns = { nightDate: SQLWrapper; startTime: SQLWrapper; extraHours: SQLWrapper };
+type NightColumns = { nightDate: SQLWrapper; startTime: SQLWrapper; extraHours: SQLWrapper };
 
 /**
  * The night's end in SQL, the twin of `endTime` and `hasNightEnded` in

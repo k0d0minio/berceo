@@ -322,7 +322,7 @@ export function adminNightPassState(
 // ---------------------------------------------------------------------------
 
 /** What a family types on Stripe's Checkout: 3 to 30 capital letters and digits. */
-export const PROMO_CODE_PATTERN = /^[A-Z0-9]{3,30}$/;
+const PROMO_CODE_PATTERN = /^[A-Z0-9]{3,30}$/;
 
 export const PROMO_KINDS = ["pourcentage", "montant"] as const;
 export type PromoKind = (typeof PROMO_KINDS)[number];

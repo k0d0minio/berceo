@@ -21,7 +21,7 @@ import { ADMIN_PAYMENTS_PATH } from "@/lib/paiements/paths"
 import { cn } from "@/lib/utils"
 
 /** The back-office's entries, in the order the navigation shows them (D-132). */
-export type AdminSection =
+type AdminSection =
   | "vueEnsemble"
   | "dossiers"
   | "utilisateurs"

@@ -19,7 +19,7 @@ import { professionInSentence, professionLabel } from "@/lib/reservations/format
 const t = words(recherche);
 
 /** What the family's query names: communes by REFNIS code, nothing typed, or nothing we know. */
-export type Resolved =
+type Resolved =
   | { kind: "communes"; ins: string[] }
   | { kind: "vide" }
   | { kind: "inconnue" };
@@ -57,7 +57,7 @@ export function searchQuery(ins: readonly string[]): string {
 }
 
 /** What the order needs of a professional. */
-export type Orderable = { id: string; firstName: string; nextNight: string | null };
+type Orderable = { id: string; firstName: string; nextNight: string | null };
 
 /**
  * D-123: the soonest indicative night first, then those with none; ties by

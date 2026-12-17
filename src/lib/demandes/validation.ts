@@ -101,7 +101,7 @@ export type RequestValues = {
 };
 
 /** Where the night takes place. The locality is null on an edit: the stored one stands. */
-export type RequestPlace = { locality: Locality | null; address: Address };
+type RequestPlace = { locality: Locality | null; address: Address };
 
 export type RequestField =
   | "date"
@@ -138,7 +138,7 @@ export type RequestError =
   | "doublon";
 export type RequestErrors = Partial<Record<RequestField, RequestError>>;
 
-export type Checked =
+type Checked =
   /**
    * `nights` only on regular nights: every night with its own start and extra
    * hours, in order. `values` then holds the first night's.

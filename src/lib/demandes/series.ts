@@ -7,7 +7,7 @@ import type { ChildAge } from "./rules";
  */
 
 /** One entry of « Mes demandes »: a one-off night, or the nights of one series. */
-export type ListEntry<T> = { kind: "nuit"; request: T } | { kind: "serie"; seriesId: string; requests: T[] };
+type ListEntry<T> = { kind: "nuit"; request: T } | { kind: "serie"; seriesId: string; requests: T[] };
 
 /**
  * Groups `rows` as « Mes demandes » shows them: a series takes the place of
@@ -69,7 +69,7 @@ export function groupForDigest<T extends DigestRow>(rows: readonly T[]): T[][] {
 }
 
 /** One entry of her list (JAM-302): a night, or the nights of a regular request answered as one. */
-export type ProfessionalEntry<T> =
+type ProfessionalEntry<T> =
   | { kind: "nuit"; request: T }
   | { kind: "serie"; seriesId: string; requests: T[] };
 

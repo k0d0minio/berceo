@@ -23,7 +23,7 @@ export type Locality = {
 type Indexed = Locality & { keys: string[] };
 
 /** Lower-case, no accents, no punctuation: « Saint-Josse » and « saint josse » meet. */
-export function normalize(value: string): string {
+function normalize(value: string): string {
   return value
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -116,7 +116,7 @@ export function parseLocalityValue(value: string): Locality | null {
 // ---------------------------------------------------------------------------
 
 /** A commune as a professional's zone lists it: its code, its name, its postcodes. */
-export type Commune = { ins: string; name: string; postcodes: string[] };
+type Commune = { ins: string; name: string; postcodes: string[] };
 
 /** Whether a REFNIS code names a current commune. */
 export function isKnownCommune(ins: string): boolean {

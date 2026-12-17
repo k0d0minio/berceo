@@ -32,7 +32,7 @@ import { Textarea } from "@/components/ui/textarea"
  * first one (onboarding-retour-1).
  */
 
-export type ProfileValues = {
+type ProfileValues = {
   profession: Profession | null
   formationsComplementaires: string | null
   communes: string[]

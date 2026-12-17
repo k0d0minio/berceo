@@ -245,7 +245,7 @@ export async function saveProfile(_previous: ProfileState, form: FormData): Prom
 
 const KINDS: readonly DocumentKind[] = ["diplome", "attestation_inscription", "photo"];
 
-export type UploadTicket =
+type UploadTicket =
   | { ok: true; url: string; key: string }
   | { ok: false; error: UploadError | "verrouille" | "ferme" | "echec" };
 
@@ -284,7 +284,7 @@ export async function requestUpload(request: {
   }
 }
 
-export type UploadResult =
+type UploadResult =
   | { ok: true }
   | { ok: false; error: UploadError | "contenu" | "verrouille" | "ferme" | "echec" | "dernier" };
 

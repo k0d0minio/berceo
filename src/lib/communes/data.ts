@@ -10,7 +10,7 @@
  * - the 2025 mergers' REFNIS codes, per Statbel (https://statbel.fgov.be/fr/open-data/code-refnis), listed in the script
  */
 
-export type CommuneRecord = { name: string; aliases?: string[] };
+type CommuneRecord = { name: string; aliases?: string[] };
 
 /** REFNIS code → the commune's name (French where one exists) and its other names. */
 export const COMMUNES: Record<string, CommuneRecord> = {

@@ -29,7 +29,7 @@ export type ProfessionalFile = {
 };
 
 /** Her profile row, created in `brouillon` the first time she needs one. */
-export async function ensureProfile(userId: string): Promise<ProfessionalProfile> {
+async function ensureProfile(userId: string): Promise<ProfessionalProfile> {
   const [existing] = await db
     .select()
     .from(professionalProfiles)

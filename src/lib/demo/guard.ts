@@ -24,7 +24,7 @@ export const DEMO_MARKER_SCHEMA = "berceo_demo";
 export const DEMO_MARKER_TABLE = "marker";
 
 /** The variables that name a shared database. The seed refuses each of them. */
-export const SHARED_DATABASE_VARIABLES = [
+const SHARED_DATABASE_VARIABLES = [
   "UAT_DATABASE_URL",
   "PREVIEW_DATABASE_URL",
   "PRODUCTION_DATABASE_URL",
@@ -44,7 +44,7 @@ export type SeedFacts = {
   markers: Marker[] | null;
 };
 
-export type SeedRefusal =
+type SeedRefusal =
   | "vercel"
   | "production"
   | "no-url"
