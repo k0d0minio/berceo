@@ -33,9 +33,10 @@ import { KeepWords } from "@/components/ui/keep-words";
 const a = words(admin);
 const p = words(professionnelle);
 
-/** The tab's title carries her name: « Dossier de Prénom Nom ». */
+/** The tab's title carries her name: « Dossier de Prénom Nom », for an admin only (the same gate as the page). */
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
+  await requireAccess(`${SPACES.admin}/dossiers/${id}`);
   const robots = { index: false, follow: false };
   if (!UUID.test(id)) return { title: a.file.titre, robots };
   const file = await loadFileById(id);

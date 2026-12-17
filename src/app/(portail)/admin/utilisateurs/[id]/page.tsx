@@ -38,9 +38,10 @@ import { KeepWords } from "@/components/ui/keep-words";
 const a = words(admin);
 const p = words(professionnelle);
 
-/** The tab's title is the person's name. */
+/** The tab's title is the person's name, for an admin only (the same gate as the page). */
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
+  await requireAccess(adminUserPath(id));
   const robots = { index: false, follow: false };
   if (!UUID.test(id)) return { title: a.utilisateurs.titre, robots };
   const [person] = await db
