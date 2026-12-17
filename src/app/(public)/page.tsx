@@ -15,6 +15,7 @@ import { TranslucentBlock } from "@/components/ui/translucent-block";
 import { Photo } from "@/components/vitrine/photo";
 import { ReasonGrid } from "@/components/vitrine/reason-grid";
 import { VitrineSection } from "@/components/vitrine/section";
+import { CommuneFinder } from "@/components/vitrine/commune-finder";
 import { StepList } from "@/components/vitrine/step-list";
 import { accueil } from "@/content/accueil";
 import { common } from "@/content/common";
@@ -153,6 +154,10 @@ export default function AccueilPage() {
             </Link>
           </li>
         </ul>
+      </VitrineSection>
+
+      <VitrineSection>
+        <CommuneFinder />
       </VitrineSection>
 
       <VitrineSection title={t.pourquoi.title} tone="sauge">
