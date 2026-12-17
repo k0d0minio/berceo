@@ -201,6 +201,7 @@ export default async function ReservationPage({
           labels={criteriaLabels("famille")}
           scores={myRating.scores}
           date={formatDate(brusselsNow(myRating.createdAt).date)}
+          publication={fill(words(avis).formulaire.publication, { prenom: professional.firstName })}
           className="max-w-2xl rounded-carte bg-blanc px-6 py-8 md:px-10"
         />
       ) : null}
