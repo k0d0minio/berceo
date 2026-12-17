@@ -4,7 +4,7 @@ import * as React from "react"
 import { useTransition } from "react"
 
 import { setCancellationDelay } from "@/app/(portail)/admin/actions"
-import { FormMessage } from "@/components/auth/field"
+import { FieldError, FormMessage } from "@/components/auth/field"
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 import { Input } from "@/components/ui/input"
@@ -84,9 +84,9 @@ function CancellationDelay({
           aria-describedby={error ? `${id}-erreur` : undefined}
         />
         {error ? (
-          <p id={`${id}-erreur`} role="alert" className="px-6 text-legende font-semibold text-destructive">
+          <FieldError id={`${id}-erreur`} role="alert">
             {error}
-          </p>
+          </FieldError>
         ) : null}
       </div>
       <Button type="button" disabled={pending} className="self-start" onClick={ask}>

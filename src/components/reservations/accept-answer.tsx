@@ -2,6 +2,7 @@
 
 import { useId, useState, useTransition } from "react"
 
+import { FieldError } from "@/components/auth/field"
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 import { fill, words } from "@/content/locale"
@@ -113,9 +114,9 @@ function AcceptAnswer({ recap, onAccept }: { recap: Recap; onAccept: () => Promi
             <span>{fill(t.famille.horaires.accepter, { prenom: recap.prenom })}</span>
           </label>
           {missing ? (
-            <p id={`${consentId}-erreur`} role="alert" className="text-legende font-semibold text-destructive">
+            <FieldError id={`${consentId}-erreur`} role="alert" className="px-0">
               {t.famille.horaires.accepterRequis}
-            </p>
+            </FieldError>
           ) : null}
         </div>
       ) : null}

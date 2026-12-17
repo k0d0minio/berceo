@@ -3,6 +3,7 @@
 import * as React from "react"
 import { useTransition } from "react"
 
+import { FieldError } from "@/components/auth/field"
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 import { gardes } from "@/content/gardes"
@@ -90,9 +91,9 @@ function CancelGarde({
           </label>
         ))}
         {missing ? (
-          <p id={`${id}-erreur`} role="alert" className="px-2 text-legende font-semibold text-destructive">
+          <FieldError id={`${id}-erreur`} role="alert" className="px-2">
             {t.motifRequis}
-          </p>
+          </FieldError>
         ) : null}
       </fieldset>
     </ConfirmDialog>

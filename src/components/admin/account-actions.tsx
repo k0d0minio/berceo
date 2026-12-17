@@ -9,7 +9,7 @@ import {
   reactivateAction,
   suspendAction,
 } from "@/app/(portail)/admin/utilisateurs/actions"
-import { FormMessage } from "@/components/auth/field"
+import { FieldError, FormMessage } from "@/components/auth/field"
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 import { Input } from "@/components/ui/input"
@@ -200,9 +200,9 @@ function DeleteDialog({
           aria-describedby={error ? `${id}-erreur` : undefined}
         />
         {error ? (
-          <p id={`${id}-erreur`} role="alert" className="px-6 text-legende font-semibold text-destructive">
+          <FieldError id={`${id}-erreur`} role="alert">
             {error}
-          </p>
+          </FieldError>
         ) : null}
       </div>
     </ConfirmDialog>
@@ -294,9 +294,9 @@ function ContactDialog({
             aria-describedby={errors.subject ? `${id}-objet-erreur` : undefined}
           />
           {errors.subject ? (
-            <p id={`${id}-objet-erreur`} role="alert" className="px-6 text-legende font-semibold text-destructive">
+            <FieldError id={`${id}-objet-erreur`} role="alert">
               {k.erreurs[errors.subject]}
-            </p>
+            </FieldError>
           ) : null}
         </div>
         <div className="flex flex-col gap-2">
@@ -316,9 +316,9 @@ function ContactDialog({
             {k.messageAide}
           </p>
           {errors.message ? (
-            <p id={`${id}-message-erreur`} role="alert" className="px-6 text-legende font-semibold text-destructive">
+            <FieldError id={`${id}-message-erreur`} role="alert">
               {k.erreurs[errors.message]}
-            </p>
+            </FieldError>
           ) : null}
         </div>
       </div>
