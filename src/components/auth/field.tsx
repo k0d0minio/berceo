@@ -76,12 +76,12 @@ function FieldError({ className, ...props }: React.ComponentProps<"p">) {
 }
 
 /**
- * A message for the whole form, read out when it appears. White with a taupe
- * outline, so it shows on a white card and on the pearl page alike (JAM-327).
+ * A message for the whole form, read out when it appears. Plain taupe text
+ * with a thin bar on its left: it must not look like a capsule field.
  */
 function FormMessage({ children }: { children: React.ReactNode }) {
   return (
-    <p role="alert" className="rounded-carte border border-solid border-taupe bg-blanc px-6 py-4 text-corps text-taupe">
+    <p role="alert" className="border-l-4 border-solid border-taupe py-1 pl-4 text-corps text-taupe">
       {children}
     </p>
   )

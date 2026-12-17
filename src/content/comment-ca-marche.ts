@@ -137,6 +137,24 @@ export const commentCaMarche = catalogue({
           text: "Elle fixe son tarif de nuit et vous la rémunérez directement. Berceo vous met en relation.",
         },
       ],
+      /**
+       * The professional's side: each guarantee speaks to her. A draft, to be written by the founders.
+       * @relecture Fondatrices — brouillon des garanties côté professionnelle, à écrire et à valider.
+       */
+      itemsProfessionnelles: [
+        {
+          title: "Des familles vérifiées",
+          text: "Les familles qui vous écrivent ont un compte sur Berceo.",
+        },
+        {
+          title: "Un paiement direct de la famille",
+          text: "Vous êtes rémunérée directement par la famille.",
+        },
+        {
+          title: "Vos tarifs, vos zones",
+          text: "Vous fixez votre tarif de nuit et choisissez les communes où vous travaillez.",
+        },
+      ],
     },
   },
 });

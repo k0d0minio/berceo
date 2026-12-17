@@ -1,11 +1,11 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useState } from "react"
 
 import { Field, FieldError, FormMessage } from "@/components/auth/field"
 import { Button } from "@/components/ui/button"
 import { contact } from "@/content/contact"
-import { words } from "@/content/locale"
+import { fill, words } from "@/content/locale"
 import { BRAND_MAX, MESSAGE_MAX, TRAP_FIELD } from "@/lib/contact/rules"
 import type { ContactState } from "@/lib/contact/send"
 import { Textarea } from "@/components/ui/textarea"
@@ -21,6 +21,15 @@ import { Textarea } from "@/components/ui/textarea"
  * The partners' form of « Nos partenaires » (JAM-628) is this form with its
  * own words and one more field, the brand.
  */
+/**
+ * Whether the note that a paste was cut stays shown after the field changes. The browser cuts the
+ * paste at the maximum and then fires the change, so a change keeps the note; only a shorter text
+ * clears it.
+ */
+function keepsCut(cut: boolean, before: number, after: number) {
+  return cut && after >= before
+}
+
 type FormWords = {
   champs: { nom: string; marque?: string; email: string; message: string; messageAide: string }
   bouton: string
@@ -49,13 +58,16 @@ function ContactForm({
   brand?: boolean
 }) {
   const [state, submit, pending] = useActionState(action, {})
+  const [used, setUsed] = useState(() => [...(state.values?.message ?? "")].length)
+  const [cut, setCut] = useState(false)
+  const extra = words(contact).champs
 
   if (state.sent) return <FormMessage>{t.confirmation}</FormMessage>
 
   const messageError = state.errors?.message ? t.erreurs[state.errors.message] : undefined
 
   return (
-    <form action={submit} noValidate className="flex flex-col gap-6">
+    <form action={submit} onSubmit={() => setCut(false)} noValidate className="flex flex-col gap-6">
       {state.failed ? <FormMessage>{t.erreurs.envoi}</FormMessage> : null}
       {state.limited ? <FormMessage>{t.erreurs.limite}</FormMessage> : null}
       <Field
@@ -96,12 +108,29 @@ function ContactForm({
           rows={6}
           maxLength={MESSAGE_MAX}
           defaultValue={state.values?.message}
+          onChange={(event) => {
+            const after = [...event.currentTarget.value].length
+            setCut((cut) => keepsCut(cut, used, after))
+            setUsed(after)
+          }}
+          onPaste={(event) => {
+            // The field stops at the maximum: a paste that goes past it is cut, and the person is told.
+            const field = event.currentTarget
+            const kept = [...field.value].length - [...field.value.slice(field.selectionStart, field.selectionEnd)].length
+            setCut(kept + [...event.clipboardData.getData("text")].length > MESSAGE_MAX)
+          }}
           aria-invalid={messageError ? true : undefined}
           aria-describedby={messageError ? "champ-message-aide champ-message-erreur" : "champ-message-aide"}
           required
         />
         <p id="champ-message-aide" className="px-6 text-legende text-taupe">
           {t.champs.messageAide}
+        </p>
+        <p className="px-6 text-legende text-taupe">
+          {fill(extra.messageCompteur, { n: used.toLocaleString("fr-BE") })}
+        </p>
+        <p role="status" className="px-6 text-legende font-semibold text-taupe empty:hidden">
+          {cut ? extra.messageCoupe : null}
         </p>
         {messageError ? <FieldError id="champ-message-erreur">{messageError}</FieldError> : null}
       </div>
@@ -118,4 +147,4 @@ function ContactForm({
   )
 }
 
-export { ContactForm }
+export { ContactForm, keepsCut }

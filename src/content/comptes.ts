@@ -176,6 +176,10 @@ export const comptes = catalogue({
     },
 
     nouveauMotDePasse: {
+      /** @relecture Surya — titre de la page quand le lien n'est plus valide. */
+      lienExpire: "Ce lien a expiré",
+      /** @relecture Surya — bouton pour demander un nouveau lien. */
+      nouveauLien: "Recevoir un nouveau lien",
       /** @relecture Surya — titre de la page. */
       title: "Choisissez un nouveau mot de passe",
       /** @relecture Surya — bouton d'enregistrement. */
