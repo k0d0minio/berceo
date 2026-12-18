@@ -34,6 +34,14 @@ export async function markedProfiles(familyUserId: string): Promise<string[]> {
   return rows.map((row) => row.profileId);
 }
 
+/** Her marks with their dates, for her own « Télécharger mes données » file only (JAM-949). */
+export async function marksForExport(familyUserId: string): Promise<{ profileId: string; createdAt: Date }[]> {
+  return db
+    .select({ profileId: favourites.profileId, createdAt: favourites.createdAt })
+    .from(favourites)
+    .where(eq(favourites.familyUserId, familyUserId));
+}
+
 /** Whether the family marked this profile. */
 export async function isMarked(familyUserId: string, profileId: string): Promise<boolean> {
   return (await markedAmong(familyUserId, [profileId])).has(profileId);

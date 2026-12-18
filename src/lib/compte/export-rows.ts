@@ -8,8 +8,6 @@ import {
   careRequests,
   conversations,
   db,
-  familyProfiles,
-  favourites,
   messages,
   nightPasses,
   professionalAvailability,
@@ -23,6 +21,9 @@ import {
   userConsents,
   type User,
 } from "@/db";
+import { exportedFamilyProfile } from "@/lib/famille/profile";
+import { ownRequestAddresses } from "@/lib/famille/request-address";
+import { marksForExport } from "@/lib/favoris/favourites";
 
 import type { ExportRows } from "./export";
 
@@ -34,9 +35,9 @@ export async function loadExportRows(user: User): Promise<ExportRows> {
     : await db.select().from(professionalProfiles).where(eq(professionalProfiles.userId, user.id));
   const profileId = profile?.id;
 
-  const [consents, [family], ratingsGiven, ratingsReceived] = await Promise.all([
+  const [consents, family, ratingsGiven, ratingsReceived] = await Promise.all([
     db.select().from(userConsents).where(eq(userConsents.userId, user.id)),
-    db.select().from(familyProfiles).where(eq(familyProfiles.userId, user.id)),
+    isFamily ? exportedFamilyProfile(user.id) : null,
     db.select().from(ratings).where(eq(ratings.raterUserId, user.id)),
     db.select().from(ratings).where(eq(ratings.ratedUserId, user.id)),
   ]);
@@ -56,17 +57,18 @@ export async function loadExportRows(user: User): Promise<ExportRows> {
     : [];
 
   if (isFamily) {
-    const [requests, bookingRows, favouriteRows, subscriptionRows, passRows] = await Promise.all([
+    const [requests, requestAddresses, bookingRows, marks, subscriptionRows, passRows] = await Promise.all([
       db.select().from(careRequests).where(eq(careRequests.familyUserId, user.id)),
+      ownRequestAddresses(user.id),
       db.select().from(bookings).where(eq(bookings.familyUserId, user.id)),
-      db.select().from(favourites).where(eq(favourites.familyUserId, user.id)),
+      marksForExport(user.id),
       db.select().from(subscriptions).where(eq(subscriptions.userId, user.id)),
       db.select().from(nightPasses).where(eq(nightPasses.userId, user.id)),
     ]);
     return {
       user, consents, family: family ?? null, profile: null, communes: [], reach: [], availability: [],
-      declarations: [], documents: [], requests, applications: [], bookings: bookingRows, ratingsGiven,
-      ratingsReceived, favourites: favouriteRows, subscriptions: subscriptionRows, nightPasses: passRows,
+      declarations: [], documents: [], requests, requestAddresses, applications: [], bookings: bookingRows,
+      ratingsGiven, ratingsReceived, marks, subscriptions: subscriptionRows, nightPasses: passRows,
       messages: written,
     };
   }
@@ -74,8 +76,8 @@ export async function loadExportRows(user: User): Promise<ExportRows> {
   if (!profileId) {
     return {
       user, consents, family: null, profile: null, communes: [], reach: [], availability: [], declarations: [],
-      documents: [], requests: [], applications: [], bookings: [], ratingsGiven, ratingsReceived,
-      favourites: [], subscriptions: [], nightPasses: [], messages: written,
+      documents: [], requests: [], requestAddresses: {}, applications: [], bookings: [], ratingsGiven,
+      ratingsReceived, marks: [], subscriptions: [], nightPasses: [], messages: written,
     };
   }
 
@@ -97,8 +99,9 @@ export async function loadExportRows(user: User): Promise<ExportRows> {
   ]);
   return {
     user, consents, family: null, profile, communes: communes.map((c) => c.communeIns),
-    reach: reach.map((c) => c.communeIns), availability, declarations, documents, requests: [], applications,
-    bookings: bookingRows, ratingsGiven, ratingsReceived, favourites: [], subscriptions: [], nightPasses: [],
+    reach: reach.map((c) => c.communeIns), availability, declarations, documents, requests: [],
+    requestAddresses: {}, applications, bookings: bookingRows, ratingsGiven, ratingsReceived, marks: [],
+    subscriptions: [], nightPasses: [],
     messages: written,
   };
 }

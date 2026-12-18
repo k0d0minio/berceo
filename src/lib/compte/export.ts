@@ -2,7 +2,6 @@ import type {
   Booking,
   CareRequest,
   CareRequestApplication,
-  Favourite,
   FamilyProfile,
   NightPass,
   ProfessionalAvailability,
@@ -13,6 +12,7 @@ import type {
   User,
   UserConsent,
 } from "@/db";
+import type { StoredAddress } from "@/lib/famille/request-address";
 
 /**
  * « Télécharger mes données »: what Berceo keeps on one account, as a plain
@@ -34,11 +34,14 @@ export type ExportRows = {
   declarations: { declaration: string; version: string; acceptedAt: Date }[];
   documents: Pick<ProfessionalDocument, "kind" | "fileName" | "uploadedAt">[];
   requests: CareRequest[];
+  /** The address stored on each of her requests, by request id (`ownRequestAddresses`). */
+  requestAddresses: Record<string, StoredAddress>;
   applications: CareRequestApplication[];
   bookings: Booking[];
   ratingsGiven: Rating[];
   ratingsReceived: Rating[];
-  favourites: Favourite[];
+  /** Her marks (`marksForExport`). */
+  marks: { profileId: string; createdAt: Date }[];
   subscriptions: Subscription[];
   nightPasses: NightPass[];
   /** Only the messages she wrote. */
@@ -106,15 +109,15 @@ function buildFamily(rows: ExportRows) {
       communeIns: r.communeIns,
       codePostal: r.postcode,
       localite: r.locality,
-      rue: r.nightStreet,
-      numero: r.nightHouseNumber,
-      boite: r.nightBox,
+      rue: rows.requestAddresses[r.id]?.street ?? null,
+      numero: rows.requestAddresses[r.id]?.houseNumber ?? null,
+      boite: rows.requestAddresses[r.id]?.box ?? null,
       motif: r.reason,
       annuleeLe: r.cancelledAt,
       creeLe: r.createdAt,
     })),
     reservations: buildBookings(rows.bookings),
-    favoris: rows.favourites.map((x) => ({ profil: x.profileId, ajouteLe: x.createdAt })),
+    favoris: rows.marks.map((x) => ({ profil: x.profileId, ajouteLe: x.createdAt })),
     abonnements: rows.subscriptions.map((s) => ({
       formule: s.plan,
       statut: s.status,
