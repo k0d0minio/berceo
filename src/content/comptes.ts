@@ -307,7 +307,11 @@ export const comptes = catalogue({
       /** @relecture Surya — titre du bloc. */
       titre: "Mon compte",
       /** @relecture Surya — introduction du bloc. */
-      intro: "Vous pouvez suspendre votre compte ou le supprimer.",
+      intro: "Vous pouvez télécharger vos données, suspendre votre compte ou le supprimer.",
+      /** @relecture Surya — lien de téléchargement des données. */
+      telecharger: "Télécharger mes données",
+      /** @relecture Surya — phrase sous le lien de téléchargement. */
+      telechargerAide: "Un fichier avec les informations que Berceo garde sur votre compte.",
       /** @relecture Surya — bouton de suspension. */
       suspendre: "Suspendre mon compte",
       /** @relecture Surya — bouton de suppression. */

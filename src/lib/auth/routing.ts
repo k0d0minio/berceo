@@ -16,6 +16,8 @@ export const SPACES = {
   admin: "/admin",
 } as const satisfies Record<UserRole, string>;
 
+/** The account's own pages, shared by both spaces: open to a family and a professional, not to an admin. */
+export const ACCOUNT_PATH = "/espace/compte";
 export const SIGN_IN_PATH = "/connexion";
 export const FAMILY_SIGN_UP_PATH = "/inscription-famille";
 /** Where a family's open session lands while families are closed (JAM-709): the route that ends it. */
@@ -42,6 +44,10 @@ export function accessFor(role: UserRole | null, pathname: string): Access {
 
   if (role === null) {
     return { kind: "redirect", to: signInWithReturn(pathname) };
+  }
+
+  if (within(pathname, ACCOUNT_PATH)) {
+    return role === "admin" ? { kind: "redirect", to: homeFor(role) } : { kind: "allow" };
   }
 
   for (const [owner, base] of Object.entries(SPACES) as [UserRole, string][]) {
