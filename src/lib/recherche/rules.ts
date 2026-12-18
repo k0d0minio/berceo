@@ -143,9 +143,13 @@ export function professionalMeta(p: {
 
 /** A commune page's title and meta, unique per commune. */
 export function communeMeta(commune: string): { title: string; description: string } {
+  const fits = (text: string, max: number) => [...text].length <= max;
+  const titles = [t.meta.communeTitre, t.meta.communeTitreCourt].map((form) => fill(form, { commune }));
+  const title = titles.find((text) => fits(text, 60)) ?? fill(t.meta.communeTitreMinimal, { commune });
+  const full = fill(t.meta.communeDescription, { commune });
   return {
-    title: fill(t.meta.communeTitre, { commune }),
-    description: fill(t.meta.communeDescription, { commune }),
+    title,
+    description: fits(full, 160) ? full : fill(t.meta.communeDescriptionCourte, { commune }),
   };
 }
 

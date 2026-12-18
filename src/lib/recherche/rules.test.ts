@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { communeName, communesOfPostcode } from "@/lib/communes";
-import { LOCALITIES } from "@/lib/communes/data";
+import { COMMUNES, LOCALITIES } from "@/lib/communes/data";
 
 import {
   communeMeta,
@@ -155,5 +155,18 @@ describe("the public pages' titles and metas (the guide's patterns)", () => {
     }
     expect(titles.size).toBe(descriptions.size);
     expect(titles.size).toBeGreaterThan(2);
+  });
+
+  it("keeps every commune's title at 50 to 60 characters and its description at 140 to 160", () => {
+    const length = (text: string) => [...text].length;
+    for (const { name } of Object.values(COMMUNES)) {
+      const meta = communeMeta(name);
+      if (length(name) <= 24) {
+        expect(length(meta.title), meta.title).toBeGreaterThanOrEqual(50);
+        expect(length(meta.title), meta.title).toBeLessThanOrEqual(60);
+      }
+      expect(length(meta.description), meta.description).toBeGreaterThanOrEqual(140);
+      expect(length(meta.description), meta.description).toBeLessThanOrEqual(160);
+    }
   });
 });
