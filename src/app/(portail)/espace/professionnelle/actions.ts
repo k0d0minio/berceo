@@ -12,6 +12,7 @@ import {
   professionalProfiles,
   professionalReach,
   type DocumentKind,
+  type ProfessionalStatus,
   type User,
 } from "@/db";
 import { currentUser } from "@/lib/auth/current-user";
@@ -39,6 +40,7 @@ import {
   missingDocuments,
   missingProfile,
   normalizeInami,
+  parseProfessionalStatus,
   recordAnswer,
   reopenedStatus,
   uploadMatches,
@@ -63,7 +65,8 @@ export type FormMessage =
   | "autresJustificatifs"
   | "ferme"
   | "generique"
-  | "declarations";
+  | "declarations"
+  | "statut";
 
 const ONBOARDING = "/espace/professionnelle/inscription";
 const SPACE = "/espace/professionnelle";
@@ -456,7 +459,17 @@ export async function saveDocuments(_previous: DocumentsState, form: FormData): 
 // Step 4 — the declarations and the submission
 // ---------------------------------------------------------------------------
 
-export type DeclarationsState = { message?: FormMessage; ticked?: string[] };
+export type DeclarationsState = { message?: FormMessage; ticked?: string[]; statut?: string };
+
+/**
+ * What a refused step-4 form answers: the boxes left empty and the missing
+ * status, or null when both are there. A missing status alone is `statut`.
+ */
+function refusal(statut: ProfessionalStatus | null, ticked: string[]): DeclarationsState | null {
+  const boxes = DECLARATIONS.every((d) => ticked.includes(d));
+  if (boxes && statut) return null;
+  return { message: boxes ? "statut" : "declarations", ticked, statut: statut ?? undefined };
+}
 
 export async function submitFile(
   _previous: DeclarationsState,
@@ -466,11 +479,13 @@ export async function submitFile(
   if (!user) return { message: "generique" };
 
   const ticked = form.getAll("declarations").map(String);
+  const statut = parseProfessionalStatus(form.get("statut"));
   const file = await loadFile(user.id);
-  if (!DECLARATIONS.every((d) => ticked.includes(d))) return { message: "declarations", ticked };
-  if (!canSubmit(file.state, ticked)) return { message: "generique", ticked };
+  const refused = refusal(statut, ticked);
+  if (refused) return refused;
+  if (!canSubmit({ ...file.state, professionalStatus: statut }, ticked)) return { message: "generique", ticked, statut: statut ?? undefined };
 
-  // One statement: the status moves only from `brouillon`, and the seven declarations are
+  // One statement: the status moves only from `brouillon`, and the nine declarations are
   // inserted only for the row that moved. A second submit (a double click, another tab)
   // waits on the row lock, finds it no longer a draft, and inserts nothing.
   const now = new Date().toISOString();
@@ -483,7 +498,7 @@ export async function submitFile(
     const result = await db.execute(sql`
       with submitted as (
         update ${professionalProfiles}
-        set status = 'en_attente', submitted_at = ${now}::timestamptz, updated_at = ${now}::timestamptz
+        set status = 'en_attente', status_professionnel = ${statut}::professional_status, submitted_at = ${now}::timestamptz, updated_at = ${now}::timestamptz
         where id = ${file.profile.id}::uuid and status = 'brouillon'
         returning id
       )
@@ -495,7 +510,7 @@ export async function submitFile(
     moved = result.rows.length > 0;
   } catch (error) {
     console.error("[onboarding] file not submitted", { profileId: file.profile.id, error });
-    return { message: "generique", ticked };
+    return { message: "generique", ticked, statut: statut ?? undefined };
   }
 
   // The receipt leaves only for the request that moved the file; a failure is logged and never blocks.
@@ -520,8 +535,8 @@ export async function submitFile(
 // ---------------------------------------------------------------------------
 
 /**
- * She accepts the seven checkboxes of the current version again. Her status,
- * her `submitted_at` and her place in the queue stay as they are: only a fresh
+ * She chooses her status and accepts the nine checkboxes of the current version
+ * again. The status of her file, her `submitted_at` and her place in the queue stay as they are: only a fresh
  * set of rows is appended to the ledger.
  */
 export async function renewDeclarations(
@@ -532,9 +547,11 @@ export async function renewDeclarations(
   if (!user) return { message: "generique" };
 
   const ticked = form.getAll("declarations").map(String);
-  if (!DECLARATIONS.every((d) => ticked.includes(d))) return { message: "declarations", ticked };
+  const statut = parseProfessionalStatus(form.get("statut"));
+  const refused = refusal(statut, ticked);
+  if (refused) return refused;
 
-  // One statement: the rows go in only for a submitted file that holds no set of the
+  // One statement: her status and the rows go in only for a submitted file that holds no set of the
   // current version yet. A second submit (a double click, another tab) inserts nothing.
   const now = new Date().toISOString();
   const rows = sql.join(
@@ -547,19 +564,24 @@ export async function renewDeclarations(
   );
   try {
     await db.execute(sql`
+      with renewed as (
+        update ${professionalProfiles} as p
+        set status_professionnel = ${statut}::professional_status, updated_at = ${now}::timestamptz
+        where p.user_id = ${user.id}::uuid
+          and p.status in (${renewing})
+          and not exists (
+            select 1 from ${professionalDeclarations} as prev
+            where prev.profile_id = p.id and prev.version = ${DECLARATIONS_VERSION}::text
+          )
+        returning p.id
+      )
       insert into ${professionalDeclarations} (profile_id, declaration, version, accepted_at)
-      select p.id, d.declaration, ${DECLARATIONS_VERSION}::text, ${now}::timestamptz
-      from ${professionalProfiles} as p cross join (values ${rows}) as d(declaration)
-      where p.user_id = ${user.id}::uuid
-        and p.status in (${renewing})
-        and not exists (
-          select 1 from ${professionalDeclarations} as prev
-          where prev.profile_id = p.id and prev.version = ${DECLARATIONS_VERSION}::text
-        )
+      select renewed.id, d.declaration, ${DECLARATIONS_VERSION}::text, ${now}::timestamptz
+      from renewed cross join (values ${rows}) as d(declaration)
     `);
   } catch (error) {
     console.error("[onboarding] declarations not renewed", { userId: user.id, error });
-    return { message: "generique", ticked };
+    return { message: "generique", ticked, statut: statut ?? undefined };
   }
 
   redirect(SPACE);

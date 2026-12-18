@@ -4,6 +4,7 @@ import { emails } from "@/content/emails";
 
 import {
   absenceReportedEmail,
+  accountSuspendedEmail,
   bookingFamilyEmail,
   bookingProfessionalEmail,
   complementRequestedEmail,
@@ -79,6 +80,7 @@ const all: [string, RenderedEmail][] = [
     complementRequestedEmail({ siteUrl: SITE, prenom: "Julie", reason: "Le verso", url: `${SITE}/espace/professionnelle/profil` }),
   ],
   ["refusal", profileRefusedEmail({ siteUrl: SITE, prenom: "Julie", reason: "Le diplôme", url: `${SITE}/espace/professionnelle` })],
+  ["suspension", accountSuspendedEmail({ siteUrl: SITE, prenom: "Julie", reason: "Document falsifié" })],
   ["urgent request", urgentRequestEmail({ siteUrl: SITE, prenom: "Julie", url: LIST, request: IXELLES })],
   ["digest", requestDigestEmail({ siteUrl: SITE, prenom: "Julie", url: LIST, requests: [IXELLES, UCCLE] })],
   [
@@ -216,6 +218,23 @@ describe.each(all)("%s e-mail", (_name, email) => {
       expect(part).not.toMatch(/!|—|…|\.\.\./);
       expect(part.toLowerCase()).not.toContain("assurance");
     }
+  });
+});
+
+describe("the length of every e-mail (guide: 2 to 4 sentences)", () => {
+  // One line per request or per night, or the founders' own words: not counted.
+  const lists = ["digest", "digest with a series"];
+  const sentences = (text: string) =>
+    text
+      .split("\n")
+      .slice(1, text.split("\n").lastIndexOf("L'équipe Berceo"))
+      .filter((line) => !/ : https?:\/\//.test(line))
+      .join(" ")
+      .split(/[.!?](?:\s|$)/)
+      .filter((part) => part.trim() !== "");
+
+  it.each(all.filter(([name]) => !lists.includes(name)))("%s has 4 sentences at most", (_name, email) => {
+    expect(sentences(email.text).length).toBeLessThanOrEqual(4);
   });
 });
 
@@ -648,6 +667,24 @@ describe("the founders' message (back-office-admin, D-138)", () => {
   });
 });
 
+describe("the suspension e-mail (JAM-942)", () => {
+  const email = accountSuspendedEmail({ siteUrl: SITE, prenom: "Julie", reason: "Document falsifié. " });
+
+  it("gives the reason once closed by one full stop, and how to contest", () => {
+    expect(email.subject).toBe("Votre compte Berceo est suspendu");
+    expect(email.text).toContain("pour la raison suivante : Document falsifié. Votre profil");
+    expect(email.text).not.toContain("..");
+    expect(email.text).toContain("répondez simplement à cet e-mail.");
+  });
+
+  it("has no button to the space and signs as the team", () => {
+    expect(email.html).not.toContain("border-radius:999px;background");
+    expect(email.text).not.toContain(`${SITE}/espace`);
+    expect(email.text).toContain("L'équipe Berceo");
+    expect(email.text).not.toContain("Cordialement");
+  });
+});
+
 describe("the failed renewal (abonnements-espace-echec-paiement)", () => {
   const input = {
     siteUrl: SITE,
@@ -662,7 +699,7 @@ describe("the failed renewal (abonnements-espace-echec-paiement)", () => {
     const email = gracePeriodEmail({ ...input, invoiceUrl: invoice });
     expect(email.subject).toBe("Le renouvellement de votre abonnement n'a pas abouti");
     expect(email.text).toContain("Le paiement du renouvellement de votre formule Parenthèse n'a pas abouti.");
-    expect(email.text).toContain("Votre abonnement reste actif jusqu'au 17/11/2026.");
+    expect(email.text).toContain("Votre abonnement reste actif jusqu'au 17/11/2026 :");
     expect(email.text).toContain("la publication de demandes et l'accès aux profils complets seront suspendus");
     expect(email.text).toContain("Vos gardes confirmées sont maintenues.");
   });

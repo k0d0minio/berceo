@@ -108,6 +108,7 @@ async function loadFileOf(profile: ProfessionalProfile): Promise<ProfessionalFil
         bio: profile.bio,
       },
       inamiNumber: profile.inamiNumber,
+      professionalStatus: profile.professionalStatus,
       files,
     },
   };

@@ -77,6 +77,17 @@ export const emails = catalogue({
       cta: "Voir mon espace",
     },
 
+    /** La suspension par l'équipe, avec son motif. Pas de bouton : la personne ne peut plus se connecter. */
+    compteSuspendu: {
+      /** @relecture Surya — objet de l'e-mail de suspension. */
+      objet: "Votre compte Berceo est suspendu",
+      /** @relecture Surya — le motif donné par l'équipe. */
+      corps:
+        "Nous avons suspendu votre compte Berceo pour la raison suivante : {motif}. Votre profil n'est plus visible et vous ne pouvez plus vous connecter.",
+      /** @relecture Surya — comment contester. */
+      contester: "Si vous pensez qu'il s'agit d'une erreur, répondez simplement à cet e-mail.",
+    },
+
     demandeUrgente: {
       /** @relecture Surya — objet de l'e-mail d'une demande urgente, envoyé tout de suite (D-61). */
       objet: "Demande urgente à {commune} pour le {date}",
@@ -163,12 +174,12 @@ export const emails = catalogue({
     abonnementImpaye: {
       objet: "Le renouvellement de votre abonnement n'a pas abouti",
       corps:
-        "Le paiement du renouvellement de votre formule {formule} n'a pas abouti. Stripe tentera à nouveau le paiement dans les prochains jours.",
+        "Le paiement du renouvellement de votre formule {formule} n'a pas abouti.",
       delai:
-        "Votre abonnement reste actif jusqu'au {date}. Sans paiement d'ici là, la publication de demandes et l'accès aux profils complets seront suspendus. Vos gardes confirmées sont maintenues.",
+        "Votre abonnement reste actif jusqu'au {date} : sans paiement d'ici là, la publication de demandes et l'accès aux profils complets seront suspendus. Vos gardes confirmées sont maintenues.",
       regler: "Régler maintenant",
       voir: "Voir mon abonnement",
-      carte: "Vous pouvez aussi changer de moyen de paiement depuis la page « Votre abonnement » de votre espace.",
+      carte: "Vous pouvez aussi changer de moyen de paiement depuis « Votre abonnement ».",
     },
 
     /** La fin d'un abonnement ou de la formule Une nuit (JAM-631) : un e-mail, une fois, pour inviter à reprendre une formule. */

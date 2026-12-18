@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-/* Step 4, "Validez vos déclarations": the six declarations, the charter and its checkbox. */
+/* Step 4, "Validez vos déclarations": her status, the eight declarations, the charter and its checkbox. */
 export default async function DeclarationsStepPage() {
   const { user, done } = await openStep("declarations");
 

@@ -8,11 +8,11 @@ import { describe, expect, it } from "vitest";
  * values. Additive only: the migration rewrites and removes nothing.
  */
 const sql = readFileSync(
-  fileURLToPath(new URL("../../drizzle/0044_professional-langues.sql", import.meta.url)),
+  fileURLToPath(new URL("../../drizzle/0045_professional-langues.sql", import.meta.url)),
   "utf8",
 );
 
-describe("migration 0044_professional-langues", () => {
+describe("migration 0045_professional-langues", () => {
   it("adds a list of languages, empty by default", () => {
     expect(sql).toContain(
       `ALTER TABLE "professional_profiles" ADD COLUMN "langues" text[] DEFAULT '{}' NOT NULL`,

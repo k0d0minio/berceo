@@ -1,5 +1,5 @@
 {
-  "id": "d4b3941a-6382-42f8-ae33-45d5200ce67d",
+  "id": "4f46730b-b98d-4c79-b481-85a6aca41f83",
   "prevId": "45e1ed84-60bd-4f9e-87ef-aa479d820697",
   "version": "7",
   "dialect": "postgresql",
@@ -2727,13 +2727,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "langues": {
-          "name": "langues",
-          "type": "text[]",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'{}'"
-        },
         "night_rate_eur": {
           "name": "night_rate_eur",
           "type": "integer",
@@ -2769,6 +2762,13 @@
         "inami_number": {
           "name": "inami_number",
           "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status_professionnel": {
+          "name": "status_professionnel",
+          "type": "professional_status",
+          "typeSchema": "public",
           "primaryKey": false,
           "notNull": false
         },
@@ -2860,10 +2860,6 @@
         "professional_profiles_zone_whole_belgium": {
           "name": "professional_profiles_zone_whole_belgium",
           "value": "NOT \"professional_profiles\".\"zone_whole_belgium\" OR \"professional_profiles\".\"zone_radius_km\" = 0"
-        },
-        "professional_profiles_langues_known": {
-          "name": "professional_profiles_langues_known",
-          "value": "\"professional_profiles\".\"langues\" <@ ARRAY['Français', 'Néerlandais', 'Anglais', 'Allemand', 'Autre']::text[]"
         }
       },
       "isRLSEnabled": false
@@ -4039,7 +4035,9 @@
         "verifications",
         "casier_judiciaire",
         "changement_de_situation",
-        "charte"
+        "charte",
+        "statut_honneur",
+        "mise_en_relation"
       ]
     },
     "public.document_kind": {
@@ -4168,6 +4166,16 @@
         "parent",
         "professionnel",
         "admin"
+      ]
+    },
+    "public.professional_status": {
+      "name": "professional_status",
+      "schema": "public",
+      "values": [
+        "independante",
+        "independante_complementaire",
+        "etudiante",
+        "autre"
       ]
     }
   },
