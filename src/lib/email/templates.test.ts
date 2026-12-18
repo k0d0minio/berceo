@@ -4,6 +4,7 @@ import { emails } from "@/content/emails";
 
 import {
   absenceReportedEmail,
+  accountSuspendedEmail,
   bookingFamilyEmail,
   bookingProfessionalEmail,
   complementRequestedEmail,
@@ -79,6 +80,7 @@ const all: [string, RenderedEmail][] = [
     complementRequestedEmail({ siteUrl: SITE, prenom: "Julie", reason: "Le verso", url: `${SITE}/espace/professionnelle/profil` }),
   ],
   ["refusal", profileRefusedEmail({ siteUrl: SITE, prenom: "Julie", reason: "Le diplôme", url: `${SITE}/espace/professionnelle` })],
+  ["suspension", accountSuspendedEmail({ siteUrl: SITE, prenom: "Julie", reason: "Document falsifié" })],
   ["urgent request", urgentRequestEmail({ siteUrl: SITE, prenom: "Julie", url: LIST, request: IXELLES })],
   ["digest", requestDigestEmail({ siteUrl: SITE, prenom: "Julie", url: LIST, requests: [IXELLES, UCCLE] })],
   [
@@ -645,6 +647,24 @@ describe("the founders' message (back-office-admin, D-138)", () => {
   it("says an answer reaches the team, and signs as the team", () => {
     expect(email.text).toContain("Pour nous répondre, répondez simplement à cet e-mail.");
     expect(email.text).toContain("L'équipe Berceo");
+  });
+});
+
+describe("the suspension e-mail (JAM-942)", () => {
+  const email = accountSuspendedEmail({ siteUrl: SITE, prenom: "Julie", reason: "Document falsifié. " });
+
+  it("gives the reason once closed by one full stop, and how to contest", () => {
+    expect(email.subject).toBe("Votre compte Berceo est suspendu");
+    expect(email.text).toContain("pour la raison suivante : Document falsifié. Votre profil");
+    expect(email.text).not.toContain("..");
+    expect(email.text).toContain("répondez simplement à cet e-mail.");
+  });
+
+  it("has no button to the space and signs as the team", () => {
+    expect(email.html).not.toContain("border-radius:999px;background");
+    expect(email.text).not.toContain(`${SITE}/espace`);
+    expect(email.text).toContain("L'équipe Berceo");
+    expect(email.text).not.toContain("Cordialement");
   });
 });
 

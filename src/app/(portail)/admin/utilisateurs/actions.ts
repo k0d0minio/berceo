@@ -6,6 +6,7 @@ import { after } from "next/server";
 import {
   contactAccount,
   deleteAccount,
+  notifySuspension,
   reactivateAccount,
   suspendAccount,
   type ActResult,
@@ -14,7 +15,7 @@ import {
 } from "@/lib/admin/accounts";
 import { fullName } from "@/lib/admin/journal";
 import { ADMIN_USERS_PATH, adminUserPath } from "@/lib/admin/paths";
-import { UUID } from "@/lib/admin/rules";
+import { UUID, checkReason, type ReasonError } from "@/lib/admin/rules";
 import { currentUser } from "@/lib/auth/current-user";
 import { SPACES } from "@/lib/auth/routing";
 import { notifyDeclined } from "@/lib/reservations/notify";
@@ -43,15 +44,25 @@ function refresh(userId: string) {
   revalidatePath(adminUserPath(userId));
 }
 
-/** « Suspendre le compte »; the professionals whose answers it declined are told after the response. */
-export async function suspendAction(userId: string): Promise<ActResult> {
+/**
+ * « Suspendre le compte », with the reason she is told; the professionals whose
+ * answers it declined, and the suspended account, are told after the response.
+ */
+export async function suspendAction(
+  userId: string,
+  reason: string,
+): Promise<ActResult | { ok: false; error: ReasonError }> {
   const user = await admin();
   if (!user || typeof userId !== "string" || !UUID.test(userId)) return { ok: false, error: "generique" };
+  const checked = checkReason(reason);
+  if (!checked.ok) return checked;
 
-  const result = await suspendAccount(userId, { id: user.id, name: fullName(user) }, new Date());
+  const now = new Date();
+  const result = await suspendAccount(userId, { id: user.id, name: fullName(user) }, now, { reason: checked.value });
   if (!result.ok) return result;
+  const origin = await siteOrigin();
+  after(() => notifySuspension(userId, checked.value, user, origin, now));
   if (result.declined.length > 0) {
-    const origin = await siteOrigin();
     const declined = result.declined;
     after(() => notifyDeclined(declined, origin));
   }

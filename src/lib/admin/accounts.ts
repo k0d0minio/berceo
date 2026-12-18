@@ -26,7 +26,7 @@ import { suspensionCancelsRequests, suspensionDeclinesAnswers } from "@/lib/dema
 import { deletionForgetsAvailability } from "@/lib/disponibilites/nights";
 import { deleteObject } from "@/lib/documents/storage";
 import { sendEmail } from "@/lib/email/send";
-import { contactEmail } from "@/lib/email/templates";
+import { accountSuspendedEmail, contactEmail } from "@/lib/email/templates";
 import { deletionForgetsFamilyProfile, familyCommune } from "@/lib/famille/profile";
 import { deletionForgetsRequestAddresses } from "@/lib/famille/request-address";
 import { deletionForgetsFavourites } from "@/lib/favoris/favourites";
@@ -341,7 +341,7 @@ export async function suspendAccount(
   userId: string,
   admin: Person,
   now: Date,
-  options: { refuseUpcoming?: boolean } = {},
+  options: { refuseUpcoming?: boolean; reason?: string } = {},
 ): Promise<SuspendResult> {
   const account = await facts(userId);
   if (!account) return { ok: false, error: "introuvable" };
@@ -375,7 +375,7 @@ export async function suspendAccount(
       suspensionCancelsRequests(userId, now),
       suspensionDeclinesAnswers(userId, now),
       journalInsertIf(
-        { action: "compte_suspendu", subject: { id: userId, name: fullName(account) }, admin, at: now },
+        { action: "compte_suspendu", subject: { id: userId, name: fullName(account) }, admin, at: now, detail: options.reason ?? null },
         suspendedAtExactly(userId, now),
       ),
     ]);
@@ -395,6 +395,28 @@ export async function suspendAccount(
 
   await endSessions(account.authUserId);
   return { ok: true, declined };
+}
+
+/**
+ * The e-mail that tells a suspended account why (JAM-942): from Berceo's
+ * sender, an answer to the founder's own address. The suspension stands
+ * whatever happens here; a refused send is logged, as for the decisions' e-mails.
+ */
+export async function notifySuspension(
+  userId: string,
+  reason: string,
+  admin: { email: string },
+  siteUrl: string,
+  at: Date,
+): Promise<void> {
+  try {
+    const account = await facts(userId);
+    if (!account) throw new Error("account not found");
+    const email = accountSuspendedEmail({ siteUrl, prenom: account.firstName, reason });
+    await sendEmail(account.email, email, `suspension-${userId}-${at.toISOString()}`, { replyTo: admin.email });
+  } catch (error) {
+    console.error("[admin] suspension e-mail not sent", { userId, error });
+  }
 }
 
 /**

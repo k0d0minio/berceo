@@ -719,6 +719,9 @@ export const admin = catalogue({
         suspendreTitre: "Suspendre le compte de {nom} ?",
         suspendre:
           "{nom} ne pourra plus se connecter et n'apparaîtra plus sur Berceo. Ses réponses en attente sont retirées et ses demandes ouvertes annulées.",
+        /** @relecture Surya — le motif de la suspension, envoyé par e-mail à la personne. */
+        suspendreMotif: "Motif",
+        suspendreMotifAide: "1 000 caractères au plus. Il sera envoyé par e-mail à la personne.",
         suspendreGardes:
           "Ces gardes ne sont pas annulées. Prévenez vous-même les personnes concernées :",
         reactiverTitre: "Réactiver le compte de {nom} ?",
@@ -753,6 +756,8 @@ export const admin = catalogue({
         nomDifferent: "Le nom saisi ne correspond pas.",
         introuvable: "Ce compte n'existe pas.",
         envoi: "Le message n'a pas pu partir. Réessayez dans un instant.",
+        motifRequis: "Indiquez un motif.",
+        motifLong: "Le motif dépasse 1 000 caractères.",
         generique: "Une erreur est survenue. Réessayez dans un instant.",
       },
       /** @relecture Surya — le message envoyé depuis l'administration (D-138). */
