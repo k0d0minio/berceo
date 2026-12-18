@@ -1504,6 +1504,8 @@ export const adminActionEnum = pgEnum("admin_action", [
   // JAM-304: the promotion codes
   "code_promo_cree",
   "code_promo_desactive",
+  // JAM-943: a validated file asked for a new verification
+  "nouvelle_verification_demandee",
 ]);
 
 /**

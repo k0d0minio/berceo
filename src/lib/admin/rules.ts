@@ -346,6 +346,14 @@ export function suspendRefusal(account: AccountFacts): AccountRefusal | null {
   return untouchable(account) ?? (account.suspendedAt ? "dejaSuspendu" : null);
 }
 
+/**
+ * « Demander une nouvelle vérification » is offered only for a professional
+ * whose file is `valide`, on an account neither suspended nor deleted (JAM-943).
+ */
+export function canRequestReverification(account: AccountFacts, profileStatus: ProfileStatus | null): boolean {
+  return account.role === "professionnel" && profileStatus === "valide" && !account.suspendedAt && !account.deletedAt;
+}
+
 export function reactivateRefusal(account: AccountFacts): AccountRefusal | null {
   return untouchable(account) ?? (account.suspendedAt ? null : "nonSuspendu");
 }
