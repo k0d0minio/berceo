@@ -27,6 +27,8 @@ function DecisionPanel({
   status,
   reviewedAt,
   held,
+  student,
+  inami,
 }: {
   profileId: string
   /** "Prénom Nom", for the dialogs. */
@@ -36,9 +38,23 @@ function DecisionPanel({
   reviewedAt: string | null
   /** A student file while students are not admitted (D-52): no validation. */
   held: boolean
+  /** A student file: the attestation de scolarité line shows. */
+  student: boolean
+  /** Her profession has an INAMI number in the rules: the INAMI line shows. */
+  inami: boolean
 }) {
   const t = words(admin)
   const d = t.decisions
+  const steps = t.dossier.procedure
+  const checks = [
+    steps.diplomeRecu,
+    steps.diplomeLisible,
+    steps.nomIdentique,
+    steps.professionCoherente,
+    ...(inami ? [steps.inami] : []),
+    ...(student ? [steps.scolarite] : []),
+    steps.casier,
+  ]
   const [pending, start] = useTransition()
   const [message, setMessage] = React.useState<string | null>(null)
 
@@ -57,6 +73,15 @@ function DecisionPanel({
       ) : (
         <>
           {held ? <p className="max-w-2xl text-corps text-taupe">{t.dossier.etudiantesRetenue}</p> : null}
+          <fieldset className="flex flex-col gap-2">
+            <legend className="mb-2 text-corps font-semibold text-taupe">{steps.titre}</legend>
+            {checks.map((label) => (
+              <label key={label} className="flex min-h-6 items-start gap-3 text-corps text-taupe">
+                <input type="checkbox" className="mt-1 size-5 shrink-0 accent-sauge" />
+                <span>{label}</span>
+              </label>
+            ))}
+          </fieldset>
           <div className="flex flex-wrap gap-4">
             <ConfirmDialog
               trigger={
