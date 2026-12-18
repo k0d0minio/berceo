@@ -12,7 +12,7 @@ const ROUTE = "https://uat.berceo.be/api/cron/relance-inscription";
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.stubEnv("CRON_SECRET", "le-secret-de-uat-1234");
+  vi.stubEnv("CRON_SECRET", "le-secret-de-uat");
 });
 
 afterEach(() => {
@@ -23,7 +23,7 @@ describe("the sign-up reminder route", () => {
   it("answers 404 without the secret, and reads nothing", async () => {
     expect((await GET(new Request(ROUTE))).status).toBe(404);
     expect((await GET(new Request(ROUTE, { headers: { authorization: "Bearer mauvais" } }))).status).toBe(404);
-    expect((await GET(new Request(ROUTE, { headers: { authorization: "le-secret-de-uat-1234" } }))).status).toBe(404);
+    expect((await GET(new Request(ROUTE, { headers: { authorization: "le-secret-de-uat" } }))).status).toBe(404);
     expect(select).not.toHaveBeenCalled();
   });
 });
