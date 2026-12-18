@@ -394,6 +394,9 @@ export const professionalProfiles = pgTable(
      */
     reviewReason: text("review_reason"),
     reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+    /** Reminders sent for an unfinished sign-up, at most two, and when the last left (JAM-941). */
+    relanceCount: integer("relance_count").notNull().default(0),
+    relanceSentAt: timestamp("relance_sent_at", { withTimezone: true }),
 
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
