@@ -21,23 +21,26 @@ import {
   type User,
   type UserRole,
 } from "@/db";
-import { deletedAtExactly, suspendedAtExactly } from "@/lib/auth/suspension";
+import { deletedAtExactly, notSuspended, suspendedAtExactly } from "@/lib/auth/suspension";
 import { noteOfUser, type Note } from "@/lib/avis/ratings";
 import { communeName } from "@/lib/communes";
 import { suspensionCancelsRequests, suspensionDeclinesAnswers } from "@/lib/demandes/requests";
 import { deletionForgetsAvailability } from "@/lib/disponibilites/nights";
+import { SPACES } from "@/lib/auth/routing";
 import { deleteObject } from "@/lib/documents/storage";
 import { sendEmail } from "@/lib/email/send";
-import { accountSuspendedEmail, contactEmail } from "@/lib/email/templates";
+import { accountSuspendedEmail, complementRequestedEmail, contactEmail } from "@/lib/email/templates";
 import { deletionForgetsFamilyProfile, familyCommune } from "@/lib/famille/profile";
 import { deletionForgetsRequestAddresses } from "@/lib/famille/request-address";
 import { deletionForgetsFavourites } from "@/lib/favoris/favourites";
-import { suspensionWithdrawsAnswers } from "@/lib/reservations/answers";
+import { reopeningWithdrawsAnswers, suspensionWithdrawsAnswers } from "@/lib/reservations/answers";
 
 import { fullName, journalFor, journalInsert, journalInsertAfter, journalInsertIf, type Person } from "./journal";
 import { bookingCondition, nightColumns } from "./lists";
 import {
   ANONYMISED,
+  canRequestReverification,
+  checkReason,
   FOLD_FROM,
   FOLD_TO,
   LIST_PAGE_SIZE,
@@ -54,6 +57,7 @@ import {
   suspendRefusal,
   type AccountRefusal,
   type ContactError,
+  type ReasonError,
 } from "./rules";
 
 /**
@@ -237,6 +241,8 @@ type AccountView = {
   professional: {
     profileId: string;
     status: ProfileStatus;
+    /** Her file's last decision, for the guard of « Demander une nouvelle vérification » (JAM-943). */
+    reviewedAt: Date | null;
     profession: Profession | null;
     nightRateEur: number | null;
     /** Her radius around her communes (profil-zone-rayon-saisie). */
@@ -276,6 +282,7 @@ export async function accountView(userId: string): Promise<AccountView | null> {
           .select({
             profileId: professionalProfiles.id,
             status: professionalProfiles.status,
+            reviewedAt: professionalProfiles.reviewedAt,
             profession: professionalProfiles.profession,
             nightRateEur: professionalProfiles.nightRateEur,
             zoneRadiusKm: professionalProfiles.zoneRadiusKm,
@@ -498,6 +505,97 @@ export async function reactivateAccount(
     console.error("[admin] account not reactivated", { userId, error });
     return { ok: false, error: "generique" };
   }
+}
+
+export type ReverificationResult =
+  | { ok: true; email: "envoye" | "echec" }
+  | { ok: false; error: AccountRefusal | ReasonError | "introuvable" | "traite" | "generique" };
+
+/**
+ * « Demander une nouvelle vérification » (JAM-943): a validated file back to
+ * `complement_demande` with the reason, the journal entry in the same
+ * statement, her waiting answers withdrawn in the same batch (her confirmed
+ * gardes are not touched), then the complément e-mail, once per entry. The
+ * file must still be as the page showed it (`expected`, as `decide` holds it),
+ * in the SQL too; else `traite`, no entry and no e-mail. The caller has
+ * checked the role.
+ */
+export async function requestReverification(
+  userId: string,
+  reason: unknown,
+  expected: { status: ProfileStatus; reviewedAt: string | null },
+  admin: Person,
+  siteUrl: string,
+): Promise<ReverificationResult> {
+  const checked = checkReason(reason);
+  if (!checked.ok) return { ok: false, error: checked.error };
+  const account = await facts(userId);
+  if (!account) return { ok: false, error: "introuvable" };
+  const refused = suspendRefusal(account);
+  if (refused) return { ok: false, error: refused };
+
+  const [file] = await db
+    .select({ id: professionalProfiles.id, status: professionalProfiles.status, reviewedAt: professionalProfiles.reviewedAt })
+    .from(professionalProfiles)
+    .where(eq(professionalProfiles.userId, userId))
+    .limit(1);
+  if (
+    !file ||
+    !canRequestReverification(account, file.status) ||
+    expected.status !== "valide" ||
+    file.status !== expected.status ||
+    (file.reviewedAt?.toISOString() ?? null) !== expected.reviewedAt
+  ) {
+    return { ok: false, error: "traite" };
+  }
+
+  const at = new Date();
+  const now = at.toISOString();
+  let journalId: string | undefined;
+  try {
+    const [entry] = await db.batch([
+      journalInsertAfter(
+        sql`reopened as (
+          update ${professionalProfiles}
+          set status = 'complement_demande'::profile_status, review_reason = ${checked.value}::text,
+              reviewed_at = ${now}::timestamptz, updated_at = ${now}::timestamptz
+          where id = ${file.id}::uuid
+            and status = 'valide'::profile_status
+            and reviewed_at is not distinct from ${expected.reviewedAt}::timestamptz
+            and ${notSuspended(professionalProfiles.userId)}
+          returning user_id
+        )`,
+        "reopened",
+        {
+          action: "nouvelle_verification_demandee",
+          subject: { id: sql`reopened.user_id`, name: fullName(account) },
+          admin,
+          detail: checked.value,
+          at,
+        },
+      ),
+      reopeningWithdrawsAnswers(file.id, at),
+    ]);
+    journalId = entry.rows[0]?.id;
+  } catch (error) {
+    console.error("[admin] new verification not recorded", { userId, error });
+    return { ok: false, error: "generique" };
+  }
+  if (!journalId) return { ok: false, error: "traite" };
+
+  const email = complementRequestedEmail({
+    siteUrl,
+    prenom: account.firstName,
+    reason: checked.value,
+    url: `${siteUrl}${SPACES.professionnel}/profil`,
+  });
+  try {
+    await sendEmail(account.email, email, `reverification-${journalId}`);
+  } catch (error) {
+    console.error("[admin] new verification e-mail not sent", { userId, journalId, error });
+    return { ok: true, email: "echec" };
+  }
+  return { ok: true, email: "envoye" };
 }
 
 export type DeleteResult = ActResult | { ok: false; error: "nomDifferent" };

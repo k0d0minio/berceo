@@ -7,6 +7,7 @@ import {
   contactAction,
   deleteAction,
   reactivateAction,
+  reverificationAction,
   suspendAction,
 } from "@/app/(portail)/admin/utilisateurs/actions"
 import { FieldError, FormMessage } from "@/components/auth/field"
@@ -45,6 +46,7 @@ function AccountActions({
   suspended,
   deleteBlocked,
   upcoming,
+  reverification,
 }: {
   userId: string
   /** « Prénom Nom », for every dialog. */
@@ -55,9 +57,12 @@ function AccountActions({
   deleteBlocked: "nonSuspendu" | "gardesAVenir" | null
   /** Her gardes still standing, one line each with the record line of an adapted schedule (JAM-350), for the suspension dialog. */
   upcoming: GardeLine[]
+  /** Her file's last decision when « Demander une nouvelle vérification » is offered (a validated professional), else null (JAM-943). */
+  reverification: { reviewedAt: string | null } | null
 }) {
   const t = words(admin).actionsCompte
   const c = t.confirmation
+  const d = words(admin).decisions
   const [pending, start] = useTransition()
   const [message, setMessage] = React.useState<string | null>(null)
 
@@ -72,6 +77,26 @@ function AccountActions({
       {message ? <FormMessage>{message}</FormMessage> : null}
       <div className="flex flex-wrap gap-4">
         <ContactDialog userId={userId} name={name} disabled={pending} onSent={() => setMessage(t.resultats.contacte)} />
+
+        {reverification ? (
+          <ReverificationDialog
+            name={name}
+            disabled={pending}
+            onConfirm={(reason) =>
+              start(async () => {
+                const result = await reverificationAction(userId, reason, {
+                  status: "valide",
+                  reviewedAt: reverification.reviewedAt,
+                })
+                if (!result.ok) {
+                  setMessage(result.error === "traite" ? d.erreurs.traite : t.erreurs[result.error])
+                } else {
+                  setMessage(result.email === "echec" ? d.resultats.emailEchec : t.resultats.nouvelleVerification)
+                }
+              })
+            }
+          />
+        ) : null}
 
         {suspended ? (
           <ConfirmDialog
@@ -123,6 +148,69 @@ function AccountActions({
         )}
       </div>
     </div>
+  )
+}
+
+/** « Demander une nouvelle vérification »: a reason first, since she is told it; « Oui, confirmer » waits for one (JAM-943). */
+function ReverificationDialog({
+  name,
+  disabled,
+  onConfirm,
+}: {
+  name: string
+  disabled: boolean
+  onConfirm: (reason: string) => void
+}) {
+  const t = words(admin).actionsCompte
+  const c = t.confirmation
+  const id = React.useId()
+  const [reason, setReason] = React.useState("")
+  const empty = !checkReason(reason, REASON_MAX).ok
+
+  return (
+    <ConfirmDialog
+      trigger={
+        <Button type="button" variant="raye" disabled={disabled}>
+          {t.nouvelleVerification}
+        </Button>
+      }
+      onOpenChange={(open) => {
+        if (!open) setReason("")
+      }}
+      title={fill(c.nouvelleVerificationTitre, { nom: name })}
+      description={fill(c.nouvelleVerification, { nom: name })}
+      action={{
+        label: c.oui,
+        tone: "sensible",
+        disabled: empty,
+        onSelect: (event) => {
+          if (empty) {
+            event.preventDefault()
+            return
+          }
+          onConfirm(reason)
+          setReason("")
+        },
+      }}
+      cancel={{ label: c.non, tone: "confirmation" }}
+    >
+      <div className="flex flex-col gap-2">
+        <label htmlFor={`${id}-motif`} className="text-corps font-semibold text-taupe">
+          {c.suspendreMotif}
+        </label>
+        <Textarea
+          id={`${id}-motif`}
+          rows={4}
+          maxLength={REASON_MAX}
+          value={reason}
+          onChange={(event) => setReason(event.target.value)}
+          aria-describedby={`${id}-aide`}
+        />
+        <p id={`${id}-aide`} className="px-6 text-legende text-taupe">
+          {c.suspendreMotifAide}
+        </p>
+      </div>
+    </ConfirmDialog>
   )
 }
 

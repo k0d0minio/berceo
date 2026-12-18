@@ -8,14 +8,17 @@ import {
   deleteAccount,
   notifySuspension,
   reactivateAccount,
+  requestReverification,
   suspendAccount,
   type ActResult,
   type ContactResult,
   type DeleteResult,
+  type ReverificationResult,
 } from "@/lib/admin/accounts";
 import { fullName } from "@/lib/admin/journal";
-import { ADMIN_USERS_PATH, adminUserPath } from "@/lib/admin/paths";
+import { ADMIN_FILES_PATH, ADMIN_USERS_PATH, adminUserPath } from "@/lib/admin/paths";
 import { UUID, checkReason, type ReasonError } from "@/lib/admin/rules";
+import type { ProfileStatus } from "@/db";
 import { currentUser } from "@/lib/auth/current-user";
 import { SPACES } from "@/lib/auth/routing";
 import { notifyDeclined } from "@/lib/reservations/notify";
@@ -42,6 +45,7 @@ function refresh(userId: string) {
   revalidatePath(SPACES.admin, "layout");
   revalidatePath(ADMIN_USERS_PATH);
   revalidatePath(adminUserPath(userId));
+  revalidatePath(ADMIN_FILES_PATH);
 }
 
 /**
@@ -121,6 +125,37 @@ export async function contactAction(
     { id: user.id, name: fullName(user), email: user.email },
     await siteOrigin(),
     sendId,
+  );
+  if (result.ok) refresh(userId);
+  return result;
+}
+
+/** « Demander une nouvelle vérification »: the reason she is told, on the file as the page showed it (JAM-943). */
+export async function reverificationAction(
+  userId: string,
+  reason: string,
+  expected: { status: ProfileStatus; reviewedAt: string | null },
+): Promise<ReverificationResult> {
+  const user = await admin();
+  if (
+    !user ||
+    typeof userId !== "string" ||
+    !UUID.test(userId) ||
+    typeof reason !== "string" ||
+    !expected ||
+    typeof expected !== "object" ||
+    typeof expected.status !== "string" ||
+    (expected.reviewedAt !== null && typeof expected.reviewedAt !== "string")
+  ) {
+    return { ok: false, error: "generique" };
+  }
+
+  const result = await requestReverification(
+    userId,
+    reason,
+    { status: expected.status, reviewedAt: expected.reviewedAt },
+    { id: user.id, name: fullName(user) },
+    await siteOrigin(),
   );
   if (result.ok) refresh(userId);
   return result;

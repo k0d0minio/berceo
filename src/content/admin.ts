@@ -210,6 +210,8 @@ export const admin = catalogue({
         /** @relecture Surya — les codes promo (JAM-304). */
         code_promo_cree: "Code promo créé",
         code_promo_desactive: "Code promo désactivé",
+        /** @relecture Surya — JAM-943. */
+        nouvelle_verification_demandee: "Nouvelle vérification demandée",
       },
       /** @relecture Surya — détail du réglage, de la purge, du message et du signalement. */
       details: {
@@ -737,6 +739,7 @@ export const admin = catalogue({
       suspendre: "Suspendre le compte",
       reactiver: "Réactiver le compte",
       supprimer: "Supprimer le compte",
+      nouvelleVerification: "Demander une nouvelle vérification",
       /** @relecture Surya — chaque confirmation affiche le nom de la personne (le guide). */
       confirmation: {
         suspendreTitre: "Suspendre le compte de {nom} ?",
@@ -747,6 +750,10 @@ export const admin = catalogue({
         suspendreMotifAide: "1 000 caractères au plus. Il sera envoyé par e-mail à la personne.",
         suspendreGardes:
           "Ces gardes ne sont pas annulées. Prévenez vous-même les personnes concernées :",
+        /** @relecture Surya — JAM-943: le profil est caché, le motif part par e-mail, les gardes confirmées restent. */
+        nouvelleVerificationTitre: "Demander une nouvelle vérification à {nom}",
+        nouvelleVerification:
+          "Le profil de {nom} n'apparaîtra plus sur Berceo tant qu'elle n'aura pas renvoyé son dossier et qu'il n'aura pas été validé. Le motif lui est envoyé par e-mail. Ses gardes déjà confirmées ne sont pas annulées.",
         reactiverTitre: "Réactiver le compte de {nom} ?",
         reactiver:
           "{nom} pourra de nouveau se connecter. Ce qui a été retiré ou annulé pendant la suspension n'est pas rétabli.",
@@ -766,6 +773,8 @@ export const admin = catalogue({
       resultats: {
         suspendu: "Le compte est suspendu.",
         reactive: "Le compte est réactivé.",
+        /** @relecture Surya — JAM-943. */
+        nouvelleVerification: "La nouvelle vérification est demandée. L'e-mail est envoyé.",
         supprime: "Le compte est supprimé.",
         contacte: "Votre message est envoyé.",
       },
