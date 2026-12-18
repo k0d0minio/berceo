@@ -10,9 +10,7 @@ import { comptes } from "@/content/comptes";
 import { consultationSommeil } from "@/content/consultation-sommeil";
 import { demandes } from "@/content/demandes";
 import { famille } from "@/content/famille";
-import { favoris } from "@/content/favoris";
 import { fill, words } from "@/content/locale";
-import { recherche } from "@/content/recherche";
 import { planWords, renewalDate } from "@/lib/abonnements/format";
 import { SUBSCRIPTION_PATH } from "@/lib/abonnements/paths";
 import { NIGHT_PASS_CHOICE, planToFinish, signupChoiceOf, subscriptionState } from "@/lib/abonnements/rules";
@@ -26,13 +24,11 @@ import { canRate } from "@/lib/avis/rules";
 import { sleepConsultationEnabled } from "@/lib/consultation-sommeil/config";
 import { formatDate } from "@/lib/demandes/format";
 import { familyRequests } from "@/lib/demandes/requests";
-import { FAMILY_REQUESTS_PATH, familyRequestPath, NEW_REQUEST_PATH, NEW_URGENT_REQUEST_PATH } from "@/lib/demandes/paths";
+import { familyRequestPath, NEW_REQUEST_PATH, NEW_URGENT_REQUEST_PATH } from "@/lib/demandes/paths";
 import { FAMILY_CHARTER_PATH, FAMILY_SLEEP_CONSULTATION_PATH, PROFILE_PATH } from "@/lib/famille/paths";
 import { familyCommune } from "@/lib/famille/profile";
-import { SEARCH_PATH } from "@/lib/recherche/slugs";
 import { familyAnswers, pendingCounts } from "@/lib/reservations/answers";
 import { familyBookings } from "@/lib/reservations/bookings";
-import { FAMILY_PROFESSIONALS_PATH } from "@/lib/reservations/paths";
 import { siteOrigin } from "@/lib/site-origin";
 
 import { startNightPassAction, startSubscriptionAction } from "./abonnement/actions";
@@ -239,24 +235,6 @@ export default async function EspaceFamillePage() {
           {needsPlan ? <span className="text-corps text-taupe">{a.requis.mention}</span> : null}
         </div>
       </div>
-      <Link
-        href={SEARCH_PATH}
-        className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
-      >
-        {words(recherche).nav}
-      </Link>
-      <Link
-        href={FAMILY_PROFESSIONALS_PATH}
-        className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
-      >
-        {words(favoris).nav}
-      </Link>
-      <Link
-        href={FAMILY_REQUESTS_PATH}
-        className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
-      >
-        {d.famille.titre}
-      </Link>
       {sleepConsultationEnabled() ? (
         <Link
           href={FAMILY_SLEEP_CONSULTATION_PATH}
