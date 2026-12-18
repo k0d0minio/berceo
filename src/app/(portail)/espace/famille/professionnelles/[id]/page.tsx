@@ -31,7 +31,7 @@ import { adaptedLines, extraHourLine, professionLabel, rateLine, recapNight } fr
 import { adaptedNights, effectiveStart, proposalsSignature } from "@/lib/reservations/rules";
 import { priorityPath, professionalProfilePath } from "@/lib/reservations/paths";
 import { reachLine, zoneNames } from "@/lib/recherche/rules";
-import { publicProfile } from "@/lib/reservations/profiles";
+import { languesOf, publicProfile } from "@/lib/reservations/profiles";
 
 import { acceptAnswerAction } from "../../demandes/actions";
 import { markAction } from "../actions";
@@ -74,6 +74,7 @@ export default async function ProfilProfessionnellePage({
   const user = await requireAccess(withQuery(professionalProfilePath(id), query));
   const profile = await publicProfile(id);
   if (!profile) notFound();
+  const langues = await languesOf(profile.id);
 
   const now = new Date();
   const subscribed = await isSubscribed(user.id, now);
@@ -148,6 +149,14 @@ export default async function ProfilProfessionnellePage({
               <dt className="text-legende font-semibold text-taupe">{r.profil.formations}</dt>
               <dd className="text-corps break-words whitespace-pre-line text-taupe">
                 {profile.formationsComplementaires}
+              </dd>
+            </div>
+          ) : null}
+          {langues.length > 0 ? (
+            <div className="flex flex-col gap-1">
+              <dt className="text-legende font-semibold text-taupe">{r.profil.langues}</dt>
+              <dd className="text-corps text-taupe">
+                {langues.join(", ")}
               </dd>
             </div>
           ) : null}

@@ -357,6 +357,8 @@ export const professionalProfiles = pgTable(
     profession: professionEnum("profession"),
     /** « Formations complémentaires », in her own words (onboarding-retour-1). */
     formationsComplementaires: text("formations_complementaires"),
+    /** The languages she speaks, from LANGUES in the professional rules; empty by default. */
+    langues: text("langues").array().notNull().default(sql`'{}'`),
     nightRateEur: integer("night_rate_eur"),
     /**
      * Her rate for each hour past the night's 11 (onboarding-retour-1). Null on
@@ -403,6 +405,10 @@ export const professionalProfiles = pgTable(
     check(
       "professional_profiles_formations_length",
       sql`${table.formationsComplementaires} IS NULL OR char_length(${table.formationsComplementaires}) <= 300`,
+    ),
+    check(
+      "professional_profiles_langues_known",
+      sql`${table.langues} <@ ARRAY['Français', 'Néerlandais', 'Anglais', 'Allemand', 'Autre']::text[]`,
     ),
     check(
       "professional_profiles_inami_format",

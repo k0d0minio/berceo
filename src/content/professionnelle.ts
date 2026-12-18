@@ -39,6 +39,8 @@ export const professionnelle = catalogue({
       profession: "Ma profession",
       /** Le mot des fondatrices (retour 1, onboarding-retour-1). */
       formations: "Formations complémentaires",
+      /** @relecture Surya — les langues qu'elle parle, à cocher (profil-langues). */
+      langues: "Les langues que je parle",
       zone: "Ma zone d'intervention",
       /** @relecture Surya — le rayon autour de ses communes (profil-zone-rayon-saisie). */
       rayon: "Jusqu'où vous déplacez-vous autour de vos communes ?",
@@ -316,6 +318,8 @@ export const professionnelle = catalogue({
       tarifHeure: "Indiquez un montant entier à partir de 1 €.",
       bioLongue: "Votre présentation dépasse 500 caractères.",
       formationsLongues: "Vos formations dépassent 300 caractères.",
+      /** @relecture Surya — une langue hors de la liste (profil-langues). */
+      langue: "Choisissez les langues dans la liste proposée.",
       /** @relecture Surya — un rayon hors des sept choix (profil-zone-rayon-saisie). */
       rayon: "Choisissez une distance dans la liste.",
       photo: "Ajoutez une photo de vous.",

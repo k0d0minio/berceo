@@ -309,6 +309,13 @@
       "when": 1796301226002,
       "tag": "0043_family-access-notes",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1796380000000,
+      "tag": "0044_professional-langues",
+      "breakpoints": true
     }
   ]
 }

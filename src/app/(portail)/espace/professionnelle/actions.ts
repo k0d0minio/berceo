@@ -116,6 +116,7 @@ export type ProfileState = {
   values?: {
     profession: string;
     formations: string;
+    langues: string[];
     communes: string[];
     rayon: string;
     tarif: string;
@@ -138,6 +139,7 @@ export async function saveProfile(_previous: ProfileState, form: FormData): Prom
   const input = {
     profession: String(form.get("profession") ?? ""),
     formations: String(form.get("formations") ?? ""),
+    langues: form.getAll("langues").map(String),
     communes: form.getAll("communes").map(String),
     rayon: String(form.get("rayon") ?? ""),
     tarif: String(form.get("tarif") ?? ""),
@@ -184,6 +186,7 @@ export async function saveProfile(_previous: ProfileState, form: FormData): Prom
     formationsComplementaires: errors.formations
       ? profile.formationsComplementaires
       : values.formationsComplementaires,
+    langues: errors.langues ? profile.langues : values.langues,
     nightRateEur: errors.tarif ? profile.nightRateEur : values.nightRateEur,
     extraHourRateEur: errors.tarifHeure ? profile.extraHourRateEur : values.extraHourRateEur,
     bio: errors.bio ? profile.bio : values.bio,
