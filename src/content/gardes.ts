@@ -22,27 +22,29 @@ export const gardes = catalogue({
       terminee: "Terminée",
       /** @relecture Surya — annulée, ou une absence signalée. */
       annulee: "Annulée",
+      /** @relecture Surya — une absence signalée que l'autre côté a contestée. */
+      litige: "Litige",
     },
 
     annulation: {
       /** @relecture Surya — bouton, jusqu'à l'heure de début (D-105). */
-      bouton: "Annuler la garde",
+      bouton: "Annuler la réservation",
       /** @relecture Surya — titre de la confirmation. */
-      titre: "Annuler cette garde",
+      titre: "Annuler cette réservation",
       /** @relecture Surya — conséquence pour la famille (JAM-623 : aucuns frais). */
       descriptionFamille: "{prenom} sera prévenue par e-mail.",
       /** @relecture Surya — conséquence pour la professionnelle (JAM-623 : aucuns frais). */
       descriptionProfessionnelle: "La famille sera prévenue par e-mail.",
       /** @relecture Surya — réponse qui annule (rouge, D-24). */
-      oui: "Oui, annuler la garde",
+      oui: "Oui, annuler la réservation",
       /** @relecture Surya — réponse qui garde la garde (vert, D-24). */
-      non: "Non, maintenir la garde",
+      non: "Non, maintenir la réservation",
       /** @relecture Surya — après l'annulation. */
-      faite: "La garde est annulée. L'autre partie a été prévenue par e-mail.",
+      faite: "La réservation est annulée. L'autre partie a été prévenue par e-mail.",
       /** @relecture Surya — titre de la liste des motifs dans la confirmation (annulations-delai-et-motif). */
       motif: "Motif de l'annulation",
       /** @relecture Surya — aucun motif choisi : la confirmation reste ouverte. */
-      motifRequis: "Choisissez un motif pour annuler la garde.",
+      motifRequis: "Choisissez un motif pour annuler la réservation.",
     },
 
     /**

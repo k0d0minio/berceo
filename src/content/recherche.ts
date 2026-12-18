@@ -23,11 +23,18 @@ export const recherche = catalogue({
       zoneEtEnvirons: "{commune} et environs",
       /** @relecture Surya — la zone du meta quand aucune commune n'est déclarée. */
       zoneBelgique: "Belgique",
-      /** @relecture Surya — titre d'une page commune, sur le mot-clé longue traîne du guide. */
-      communeTitre: "Garde de nuit à domicile à {commune} | Berceo",
+      /** @relecture Surya — titre d'une page commune, première forme, sur le mot-clé « garde de nuit nourrisson ». */
+      communeTitre: "Garde de nuit nourrisson à {commune}, à domicile | Berceo",
+      /** @relecture Surya — titre d'une page commune quand la première forme dépasse 60 caractères. */
+      communeTitreCourt: "Garde de nuit bébé à domicile à {commune} | Berceo",
+      /** @relecture Surya — titre d'une page commune quand la deuxième forme dépasse 60 caractères. */
+      communeTitreMinimal: "Garde de nuit nourrisson à {commune} | Berceo",
       /** @relecture Surya — meta d'une page commune. */
       communeDescription:
         "Sage-femme disponible pour une garde de nuit à {commune} : trouvez une professionnelle de santé vérifiée par Berceo pour les nuits avec votre nourrisson.",
+      /** @relecture Surya — meta d'une page commune quand la première forme dépasse 160 caractères. */
+      communeDescriptionCourte:
+        "Sage-femme disponible pour une garde de nuit à {commune} : trouvez une professionnelle de santé vérifiée par Berceo pour votre nourrisson.",
     },
 
     /** Navigation of the family's space (D-25: the label, not the storytelling). */
@@ -51,7 +58,7 @@ export const recherche = catalogue({
       /** @relecture Surya — au-dessus des résultats. */
       resultatsPour: "Professionnelles pour {communes}",
       /** @relecture Surya — nombre de résultats. */
-      uneProfessionnelle: "1 professionnelle",
+      uneProfessionnelle: "une professionnelle",
       /** @relecture Surya — nombre de résultats. */
       professionnelles: "{n} professionnelles",
     },
@@ -86,7 +93,7 @@ export const recherche = catalogue({
       /** @relecture Surya — la zone quand elle compte plus de trois communes. */
       zoneEtAutres: "Se déplace à {communes} et {n} autres communes",
       /** @relecture Surya — la zone quand elle compte exactement une commune de plus. */
-      zoneEtUneAutre: "Se déplace à {communes} et 1 autre commune",
+      zoneEtUneAutre: "Se déplace à {communes} et une autre commune",
       /** @relecture Surya — son rayon autour de ses communes (zone-rayon-lecture), sur une carte et un profil. */
       rayon: "Se déplace jusqu'à {km} km autour de ses communes",
       /** @relecture Surya — « Toute la Belgique » (zone-rayon-lecture), sur une carte et un profil. */
@@ -109,7 +116,7 @@ export const recherche = catalogue({
       ctaTexte:
         "Avec un abonnement, vous voyez son profil complet et ses prochaines disponibilités, et vous pouvez lui envoyer votre demande en priorité.",
       /** @relecture Surya — le bouton de l'appel. */
-      ctaBouton: "M'abonner pour voir son profil complet",
+      ctaBouton: "Voir le profil complet",
     },
 
     commune: {

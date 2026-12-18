@@ -74,7 +74,7 @@ export const professionnelle = catalogue({
       /** @relecture Surya — compteur sous le champ. */
       bioRestant: "{n} caractères restants",
       /** @relecture Surya — formats de la photo. */
-      photo: "Une photo de vous, au format JPEG, PNG ou WebP, de 5 Mo au plus.",
+      photo: "Une photo de vous, au format JPEG, PNG ou WebP, de cinq Mo au plus.",
       /** @relecture Surya — formats des justificatifs. */
       documents: "PDF, JPEG, PNG ou WebP, 10 Mo au plus par fichier, trois fichiers au plus.",
       /** @relecture Surya — le numéro INAMI n'est pas montré aux familles. */
@@ -132,6 +132,8 @@ export const professionnelle = catalogue({
       /** @relecture Surya — boutons des fichiers. */
       ajouter: "Ajouter un fichier",
       remplacer: "Remplacer la photo",
+      /** @relecture Surya — le texte alternatif de l'aperçu de la photo. */
+      photoAlt: "Votre photo de profil",
       envoiEnCours: "Envoi en cours",
       voir: "Voir",
       retirer: "Retirer",

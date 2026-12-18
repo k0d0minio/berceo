@@ -21,6 +21,7 @@ const BY_CODE: Record<string, AuthOutcome> = {
   USER_NOT_FOUND: "identifiants",
   CREDENTIAL_ACCOUNT_NOT_FOUND: "identifiants",
   EMAIL_NOT_VERIFIED: "nonVerifie",
+  EMAIL_NOT_CONFIRMED: "nonVerifie",
   USER_ALREADY_EXISTS: "existe",
   USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: "existe",
   INVALID_TOKEN: "lienInvalide",
@@ -33,5 +34,5 @@ const BY_CODE: Record<string, AuthOutcome> = {
 
 export function authOutcome(error: { code?: string | null } | null | undefined): AuthOutcome {
   const code = error?.code;
-  return (code && BY_CODE[code]) || "generique";
+  return (code && BY_CODE[code.toUpperCase()]) || "generique";
 }

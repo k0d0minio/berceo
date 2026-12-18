@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { POST } from "./route";
+import { GET, POST } from "./route";
 
 /**
  * Spec (avis-etoiles, D-120): the invitation route answers 401 and sends
@@ -58,5 +58,26 @@ describe("the invitation route", () => {
   it("answers 500 when the invitations fail", async () => {
     sendInvitations.mockRejectedValue(new Error("database"));
     expect((await call("Bearer le-secret-de-uat")).status).toBe(500);
+  });
+});
+
+describe("the same route called by Vercel Cron with GET", () => {
+  const get = (authorization?: string) =>
+    GET(
+      new NextRequest(ROUTE, {
+        method: "GET",
+        headers: authorization ? { authorization } : {},
+      }),
+    );
+
+  it("answers 401 without the right bearer", async () => {
+    expect((await get()).status).toBe(401);
+    expect((await get("Bearer mauvais")).status).toBe(401);
+    expect(sendInvitations).not.toHaveBeenCalled();
+  });
+
+  it("does the same send as POST when the secret matches", async () => {
+    expect((await get("Bearer le-secret-de-uat")).status).toBe(200);
+    expect(sendInvitations).toHaveBeenCalledWith(expect.any(Date), "https://uat.berceo.be");
   });
 });

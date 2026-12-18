@@ -11,6 +11,8 @@ import { catalogue } from "./locale";
 export const common = catalogue({
   fr: {
     name: "Berceo",
+    /** @relecture Surya — le texte alternatif de l'image de partage. */
+    ogImageAlt: "La main d'un nourrisson serre le doigt d'un adulte, à côté du logo Berceo",
 
     /** @relecture Surya — le nom accessible de l'indicateur de chargement entre deux pages. */
     chargement: "Chargement",

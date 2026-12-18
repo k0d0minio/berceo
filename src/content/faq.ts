@@ -20,7 +20,8 @@ export const faq = catalogue({
         "Vérification des professionnelles, déroulement d'une garde de nuit, tarifs, annulation : les réponses aux questions des familles et des professionnelles.",
     },
 
-    title: "Questions fréquentes",
+    /** @relecture Surya — H1, sur le mot-clé de la page. */
+    title: "Questions fréquentes sur la garde de nuit bébé",
     /** @relecture Surya — titre de la liste des sections, en haut de la page. */
     sommaire: "Dans cette page",
     intro:
@@ -42,6 +43,11 @@ export const faq = catalogue({
             link: { label: "Comment fonctionne Berceo", page: "commentCaMarche" },
           },
           {
+            question: "Que garantit la vérification de Berceo ?",
+            answer:
+              "Berceo effectue des contrôles documentaires et des vérifications raisonnables avant de valider un profil, mais ne peut garantir l'authenticité absolue de chaque document fourni. La validation d'un profil par Berceo ne constitue pas une certification officielle de la professionnelle ni une garantie quant à la qualité des prestations qu'elle réalisera.",
+          },
+          {
             question: "Quand mon adresse est-elle partagée ?",
             answer:
               "Pour publier une demande, seule votre commune est nécessaire. Votre adresse exacte n'est communiquée à la professionnelle qu'une fois la réservation confirmée.",
@@ -51,6 +57,16 @@ export const faq = catalogue({
               "Une professionnelle peut-elle garder un bébé qui a besoin de soins particuliers ?",
             answer:
               "Les gardes de nuit Berceo s'adressent aux nourrissons sans condition médicale particulière nécessitant des soins spécialisés. Vous le confirmez au moment de publier votre demande. En cas de doute, parlez-en à votre médecin ou à votre sage-femme.",
+          },
+          {
+            question: "Que faire en cas d'urgence pendant la garde ?",
+            answer:
+              "En cas d'urgence ou de danger immédiat, vous devez contacter directement les services d'urgence compétents, notamment le 112. Berceo n'a pas de permanence la nuit.",
+          },
+          {
+            question: "Berceo est-il l'employeur des professionnelles ?",
+            answer:
+              "Berceo met en relation les familles et les professionnelles. Berceo n'est pas leur employeur et n'intervient pas dans la relation de travail ni dans la rémunération de la prestation.",
           },
         ],
       },
@@ -88,7 +104,7 @@ export const faq = catalogue({
           {
             question: "Combien coûte une garde de nuit ?",
             answer:
-              "Vous choisissez un abonnement de 1 à 12 mois. Chaque professionnelle fixe son tarif de nuit, à partir de 130 €.",
+              "Vous choisissez un abonnement d'un à 12 mois. Chaque professionnelle fixe son tarif de nuit, à partir de 130 €.",
             link: { label: "Consulter les tarifs", page: "tarifs" },
           },
           {

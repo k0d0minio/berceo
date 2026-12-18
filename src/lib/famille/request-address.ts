@@ -19,6 +19,8 @@ import type { Address } from "./validation";
  * - `ownRequestAddress` — the address the edit form shows her.
  * - `requestHasAddress` — whether the night has a street and a number, never
  *   what they are: accepting an answer needs one (D-77).
+ * - `ownRequestAddresses` — the address stored on each of her requests, for
+ *   her own « Télécharger mes données » file only (JAM-949).
  * - `deletionForgetsRequestAddresses` — a deletion's part.
  *
  * The reveal to the booked professional is `bookingAddress` in `profile.ts`.
@@ -81,6 +83,17 @@ export async function requestHasAddress(userId: string, requestId: string): Prom
   const row = await bothAddresses(userId, requestId);
   if (!row) return false;
   return hasAddress(row.night) || hasAddress(row.profile);
+}
+
+export type StoredAddress = { street: string | null; houseNumber: string | null; box: string | null };
+
+/** The address stored on each of her own requests, by request id, as stored (JAM-949). */
+export async function ownRequestAddresses(userId: string): Promise<Record<string, StoredAddress>> {
+  const rows = await db
+    .select({ id: careRequests.id, night: nightColumns })
+    .from(careRequests)
+    .where(eq(careRequests.familyUserId, userId));
+  return Object.fromEntries(rows.map((row) => [row.id, row.night]));
 }
 
 /**

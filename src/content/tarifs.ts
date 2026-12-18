@@ -15,14 +15,14 @@ export const tarifs = catalogue({
   fr: {
     meta: {
       /** @relecture Surya — titre réécrit d'après le retour des fondatrices. */
-      title: "Tarifs et abonnements d'une garde de nuit bébé | Berceo",
+      title: "Prix d'une garde de nuit bébé en Belgique | Berceo",
       /** @relecture Surya — meta réécrite sans les frais de service (JAM-623). */
       description:
-        "Quatre abonnements de 1 à 12 mois ou une formule Une nuit, et un tarif de nuit fixé par chaque professionnelle à partir de 130 €, payé directement.",
+        "Quatre abonnements d'un à 12 mois ou une formule Une nuit, et un tarif de nuit fixé par chaque professionnelle à partir de 130 €, payé directement.",
     },
 
     /** @relecture Surya — H1. */
-    title: "Tarifs d'une garde de nuit à domicile",
+    title: "Prix d'une garde de nuit bébé à domicile",
     /** @relecture Surya — introduction réécrite sans les frais de service (JAM-623). */
     intro:
       "Le prix d'une garde de nuit tient en deux éléments : votre abonnement et le tarif de la professionnelle.",

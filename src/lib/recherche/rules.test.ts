@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { communeName, communesOfPostcode } from "@/lib/communes";
-import { LOCALITIES } from "@/lib/communes/data";
+import { COMMUNES, LOCALITIES } from "@/lib/communes/data";
 
 import {
   communeMeta,
@@ -107,7 +107,7 @@ describe("the zone", () => {
 
   it("shows at most three communes on a card, then how many more", () => {
     expect(zoneLine(["Ixelles"])).toBe("Se déplace à Ixelles");
-    expect(zoneLine(["A", "B", "C", "D"])).toBe("Se déplace à A, B, C et 1 autre commune");
+    expect(zoneLine(["A", "B", "C", "D"])).toBe("Se déplace à A, B, C et une autre commune");
     expect(zoneLine(["A", "B", "C", "D", "E"])).toBe("Se déplace à A, B, C et 2 autres communes");
   });
 });
@@ -155,5 +155,21 @@ describe("the public pages' titles and metas (the guide's patterns)", () => {
     }
     expect(titles.size).toBe(descriptions.size);
     expect(titles.size).toBeGreaterThan(2);
+  });
+
+  it("keeps every commune's title at 50 to 60 characters and its description at 140 to 160", () => {
+    const length = (text: string) => [...text].length;
+    for (const { name } of Object.values(COMMUNES)) {
+      const meta = communeMeta(name);
+      if (length(name) <= 24) {
+        expect(length(meta.title), meta.title).toBeGreaterThanOrEqual(50);
+        expect(length(meta.title), meta.title).toBeLessThanOrEqual(60);
+      } else {
+        expect(meta.title).toBe(`Garde de nuit nourrisson à ${name} | Berceo`);
+        expect(length(meta.title), meta.title).toBeGreaterThan(60);
+      }
+      expect(length(meta.description), meta.description).toBeGreaterThanOrEqual(140);
+      expect(length(meta.description), meta.description).toBeLessThanOrEqual(160);
+    }
   });
 });

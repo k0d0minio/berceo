@@ -31,22 +31,22 @@ export default async function VerificationEmailPage({ searchParams }: PageProps<
     <AuthPage title={t.verification.title} intro={[t.verification.texte]}>
       <div className="flex flex-col gap-6">
         {email ? (
-          <p className="text-corps text-taupe">
+          <p className="text-corps text-texte">
             {t.verification.adresse} <strong>{email}</strong>
           </p>
         ) : null}
-        <p className="text-corps text-taupe">{t.verification.aide}</p>
+        <p className="text-corps text-texte">{t.verification.aide}</p>
         {email ? (
           <form action={resendVerificationFromPage}>
             <Button type="submit">{t.connexion.renvoyer}</Button>
           </form>
         ) : null}
         {resent ? (
-          <p role="status" className="text-corps text-taupe">
+          <p role="status" className="text-corps text-texte">
             {t.connexion.renvoye}
           </p>
         ) : null}
-        <Link href={SIGN_IN_PATH} className="text-corps text-taupe underline">
+        <Link href={SIGN_IN_PATH} className="text-corps text-texte underline">
           {t.verification.connexion}
         </Link>
       </div>

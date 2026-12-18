@@ -123,6 +123,18 @@ export const admin = catalogue({
       /** @relecture Surya — dossier d'étudiante retenu par le réglage (D-52). */
       etudiantesRetenue:
         "Berceo n'accueille pas les étudiantes sages-femmes pour le moment. Ce dossier peut recevoir une demande de complément ou un refus, et pourra être validé une fois le réglage activé.",
+      procedure: {
+        /** @relecture Surya — le titre de la liste de vérification avant « Valider le profil ». */
+        titre: "Procédure de vérification",
+        /** @relecture Surya — les cases, dans l'ordre de Berceo. */
+        diplomeRecu: "Diplôme reçu",
+        diplomeLisible: "Diplôme lisible",
+        nomIdentique: "Nom identique au compte",
+        professionCoherente: "Profession cohérente",
+        inami: "INAMI vérifié (si applicable)",
+        scolarite: "Attestation de scolarité (étudiantes)",
+        casier: "Casier judiciaire déclaré vierge",
+      },
     },
 
     /** Les trois actions et leurs confirmations. */

@@ -30,7 +30,7 @@ function AuthPage({
             </p>
           ))}
         </header>
-        <div className="rounded-carte bg-blanc px-6 py-8 text-taupe [--ring:var(--sauge)] md:px-10 md:py-10">{children}</div>
+        <div className="rounded-carte bg-blanc px-6 py-8 text-texte [--ring:var(--sauge)] md:px-10 md:py-10">{children}</div>
       </div>
     </div>
   )

@@ -53,7 +53,7 @@ export const abonnements = catalogue({
     choisirCetteFormule: "Choisir cette formule",
 
     /** @relecture Surya — la formule une nuit (retour des fondatrices, tour 2) : le nom est à confirmer. */
-    uneNuit: { name: "Une nuit", duree: "1 réservation", prix: "14,75 €" },
+    uneNuit: { name: "Une nuit", duree: "une réservation", prix: "14,75 €" },
 
     espace: {
       /** @relecture Surya — le titre de la page et de l'onglet. */

@@ -25,7 +25,7 @@ import { adminFeeOf } from "@/lib/frais-inscription/fees";
 import { SPACES } from "@/lib/auth/routing";
 import { communeName } from "@/lib/communes";
 import { loadFileById } from "@/lib/professionnelle/file";
-import { REQUIREMENTS, zoneChoice } from "@/lib/professionnelle/rules";
+import { REQUIREMENTS, isStudent, zoneChoice } from "@/lib/professionnelle/rules";
 import { declarationText } from "@/lib/professionnelle/wording";
 import { studentsAdmitted } from "@/lib/settings";
 import { KeepWords } from "@/components/ui/keep-words";
@@ -97,6 +97,8 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
       status={profile.status}
       reviewedAt={profile.reviewedAt?.toISOString() ?? null}
       held={isHeldStudent(profile, admitted)}
+      student={isStudent(profile.profession)}
+      inami={profile.profession ? Boolean(REQUIREMENTS[profile.profession].inami) : false}
     />
   );
 

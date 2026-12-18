@@ -26,7 +26,7 @@ function ResetRequestForm({
     return (
       <div className="flex flex-col gap-6">
         <FormMessage>{t.motDePasseOublie.confirmation}</FormMessage>
-        <Link href="/connexion" className="self-start text-corps text-taupe underline">
+        <Link href="/connexion" className="self-start text-corps text-texte underline">
           {t.motDePasseOublie.retour}
         </Link>
       </div>
@@ -44,10 +44,10 @@ function ResetRequestForm({
         error={state.invalid ? fieldError("email") : undefined}
         required
       />
-      <Button type="submit" disabled={pending} className="self-start">
+      <Button type="submit" disabled={pending} className="self-start text-texte">
         {pending ? t.motDePasseOublie.enCours : t.motDePasseOublie.bouton}
       </Button>
-      <Link href="/connexion" className="self-start text-corps text-taupe underline">
+      <Link href="/connexion" className="self-start text-corps text-texte underline">
         {t.motDePasseOublie.retour}
       </Link>
     </form>
@@ -67,7 +67,7 @@ function NewPasswordForm({
     <form action={submit} noValidate className="flex flex-col gap-6">
       {state.message ? <FormMessage>{formMessage(state.message)}</FormMessage> : null}
       {state.message === "lienInvalide" ? (
-        <Link href="/mot-de-passe-oublie" className="self-start text-corps text-taupe underline">
+        <Link href="/mot-de-passe-oublie" className="self-start text-corps text-texte underline">
           {t.connexion.oublie}
         </Link>
       ) : null}
@@ -88,7 +88,7 @@ function NewPasswordForm({
         error={fieldError(e.confirmation)}
         required
       />
-      <Button type="submit" disabled={pending} className="self-start">
+      <Button type="submit" disabled={pending} className="self-start text-texte">
         {pending ? t.nouveauMotDePasse.enCours : t.nouveauMotDePasse.bouton}
       </Button>
     </form>
