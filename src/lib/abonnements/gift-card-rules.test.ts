@@ -50,7 +50,6 @@ describe("the state and the price", () => {
     expect(giftCardState({ redeemed: true, expiresAt }, new Date("2028-01-01"))).toBe("utilisee");
     expect(giftCardState({ redeemed: false, expiresAt }, new Date("2028-01-01"))).toBe("expiree");
     expect(giftCardState({ redeemed: false, expiresAt }, new Date("2026-12-18"))).toBe("non_utilisee");
-    expect(giftCardState({ redeemed: null, expiresAt }, new Date("2026-12-18"))).toBeNull();
   });
 
   it("takes a price from 0,50 € to the plan's own, and empty for the plan's own", () => {

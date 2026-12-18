@@ -45,7 +45,7 @@ function GiftCardsTable({ cards }: { cards: AdminGiftCard[] }) {
               <TableCell>{card.planName}</TableCell>
               <TableCell>{formatCents(card.amountPaid)}</TableCell>
               <TableCell>{date.format(new Date(card.expiresAt.getTime() - 1))}</TableCell>
-              <TableCell className="font-semibold">{card.state ? t.etats[card.state] : t.etatInconnu}</TableCell>
+              <TableCell className="font-semibold">{t.etats[card.state]}</TableCell>
             </TableRow>
           ))}
         </TableBody>

@@ -75,12 +75,7 @@ export async function createGiftCardPromotion(card: {
   return promotionCode.id;
 }
 
-/** Whether the card's code was used, read from Stripe; null when Stripe cannot be read. */
-export async function giftCardRedeemed(promotionCodeId: string): Promise<boolean | null> {
-  try {
-    return (await stripe().promotionCodes.retrieve(promotionCodeId)).times_redeemed >= 1;
-  } catch (error) {
-    console.error("[abonnements] gift card use not read", { error: error instanceof Error ? error.name : typeof error });
-    return null;
-  }
+/** Whether the card's code was used, read from Stripe. */
+export async function giftCardRedeemed(promotionCodeId: string): Promise<boolean> {
+  return (await stripe().promotionCodes.retrieve(promotionCodeId)).times_redeemed >= 1;
 }

@@ -506,9 +506,9 @@ export const admin = catalogue({
     codesPromo: {
       /** @relecture Surya — titre de la page. */
       titre: "Codes promo",
-      /** @relecture Surya — l'introduction ; les abonnements seulement (JAM-629). */
+      /** @relecture Surya — l'introduction ; les abonnements et la formule Une nuit (JAM-629, JAM-961). */
       intro:
-        "Un code promo réduit le premier paiement d'un abonnement famille. Il ne s'applique ni à la formule Une nuit ni aux frais d'inscription des professionnelles. La famille le saisit sur la page de paiement de Stripe.",
+        "Un code promo réduit le premier paiement d'un abonnement famille ou le paiement de la formule Une nuit. Il ne s'applique pas aux frais d'inscription des professionnelles. La famille le saisit sur la page de paiement de Stripe.",
       /** @relecture Surya — le formulaire. */
       formulaire: {
         titre: "Créer un code",
@@ -575,8 +575,6 @@ export const admin = catalogue({
         },
         /** @relecture Surya — l'état d'une carte. */
         etats: { non_utilisee: "Non utilisée", utilisee: "Utilisée", expiree: "Expirée" },
-        /** @relecture Surya — l'état d'une carte dont Stripe ne dit pas si elle a servi. */
-        etatInconnu: "Inconnu",
         /** @relecture Surya — le prix de vente de la carte de chaque formule. */
         prixTitre: "Prix de vente des cartes",
         prixIntro:

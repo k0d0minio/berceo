@@ -49,11 +49,11 @@ export function giftCardExpiry(now: Date): Date {
 
 export type GiftCardState = "non_utilisee" | "utilisee" | "expiree";
 
-/** What the list shows: used (read from Stripe), else expired by the end date, else unused. Null when the use is unknown and the card is not expired. */
-export function giftCardState(card: { redeemed: boolean | null; expiresAt: Date }, now: Date): GiftCardState | null {
+/** What the list shows: used (read from Stripe), else expired by the end date, else unused. */
+export function giftCardState(card: { redeemed: boolean; expiresAt: Date }, now: Date): GiftCardState {
   if (card.redeemed) return "utilisee";
   if (card.expiresAt.getTime() <= now.getTime()) return "expiree";
-  return card.redeemed === null ? null : "non_utilisee";
+  return "non_utilisee";
 }
 
 export type GiftCardFormInput = { plan: string; buyerName: string; recipientEmail: string; message: string };

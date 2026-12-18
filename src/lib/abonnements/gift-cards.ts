@@ -239,13 +239,12 @@ export type AdminGiftCard = {
   /** In cents. */
   amountPaid: number;
   expiresAt: Date;
-  /** Null when Stripe could not say whether it was used. */
-  state: GiftCardState | null;
+  state: GiftCardState;
 };
 
-/** The 50 newest cards sold, each with its state; a use that Stripe cannot say is left unknown. */
+/** Every card sold, newest first, each with its state. */
 export async function readGiftCards(now: Date): Promise<AdminGiftCard[]> {
-  const rows = await db.select().from(giftCards).orderBy(desc(giftCards.createdAt)).limit(50);
+  const rows = await db.select().from(giftCards).orderBy(desc(giftCards.createdAt));
   return Promise.all(
     rows.map(async (row) => {
       const plan = choiceOf(row.plan) ?? NIGHT_PASS_CHOICE;
