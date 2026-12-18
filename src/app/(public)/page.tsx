@@ -64,7 +64,7 @@ export default function AccueilPage() {
           </h1>
           <p className="text-pretty">{t.hero.text}</p>
           <div className="flex flex-col items-center gap-2">
-            <Button asChild variant="taupe">
+            <Button asChild variant="sauge">
               <Link href={c.pages.inscriptionFamille.href}>
                 {t.premier.bouton}
               </Link>
