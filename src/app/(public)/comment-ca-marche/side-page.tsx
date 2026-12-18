@@ -109,6 +109,14 @@ export function SidePage({ side }: { side: Side }) {
           </Button>
           {sides[side].cta.suite && <p className="-mt-3 text-legende">{sides[side].cta.suite}</p>}
         </Card>
+        {side === "familles" ? (
+          <Link
+            href={sides.professionnelles.cta.href}
+            className="self-start rounded-md font-semibold underline underline-offset-4"
+          >
+            {sides.professionnelles.cta.label}
+          </Link>
+        ) : null}
       </VitrineSection>
     </>
   );
