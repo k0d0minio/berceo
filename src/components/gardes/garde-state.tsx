@@ -1,6 +1,6 @@
 import { gardes } from "@/content/gardes"
 import { words } from "@/content/locale"
-import type { GardeState } from "@/lib/gardes/rules"
+import type { GardeDisplayState } from "@/lib/gardes/rules"
 import { Mark } from "@/components/ui/mark"
 import { cn } from "@/lib/utils"
 
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
  * white; en cours on butter yellow, the DA's only accent, never red or green
  * (D-24).
  */
-function GardeStateMark({ state, className }: { state: GardeState; className?: string }) {
+function GardeStateMark({ state, className }: { state: GardeDisplayState; className?: string }) {
   const t = words(gardes).etats
   return (
     <Mark

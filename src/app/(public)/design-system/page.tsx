@@ -61,7 +61,7 @@ import { fill, words } from "@/content/locale";
 import { isIndexable } from "@/app/site";
 import { photos } from "@/content/photos";
 import { quiSommesNous } from "@/content/qui-sommes-nous";
-import type { GardeState } from "@/lib/gardes/rules";
+import type { GardeDisplayState } from "@/lib/gardes/rules";
 import { cn } from "@/lib/utils";
 
 const t = words(designSystem);
@@ -71,7 +71,7 @@ const story = words(quiSommesNous);
 const p = words(photos);
 const e = t.ecrans;
 const k = t.composants;
-const gardeStates: GardeState[] = ["a_venir", "en_cours", "terminee", "annulee"];
+const gardeStates: GardeDisplayState[] = ["a_venir", "en_cours", "terminee", "annulee", "litige"];
 
 /* The deck's sample request of slide 25: one night in Bruxelles, a baby of three months. */
 const sampleRequest = {

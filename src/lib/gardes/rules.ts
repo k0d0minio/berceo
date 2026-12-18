@@ -24,6 +24,9 @@ import { addDays, brusselsNow, endTime, hasNightEnded, hasNightStarted, toHourMi
 /** What each side sees (D-17): the stored `confirmee` split by the clock, or `annulee`. */
 export type GardeState = "a_venir" | "en_cours" | "terminee" | "annulee";
 
+/** What each side reads on the mark: `GardeState`, or « litige » for an absence the reported side contested. Display only. */
+export type GardeDisplayState = GardeState | "litige";
+
 export type GardeFacts = { status: BookingStatus; nightDate: string; startTime: string; extraHours: number };
 
 /** An absence can be reported until 24 hours after the night ends (D-106). */
@@ -65,6 +68,15 @@ export function gardeState(garde: GardeFacts, now: Date): GardeState {
   if (garde.status === "annulee") return "annulee";
   if (!hasNightStarted(garde.nightDate, garde.startTime, now)) return "a_venir";
   return hasNightEnded(garde.nightDate, garde.startTime, garde.extraHours, now) ? "terminee" : "en_cours";
+}
+
+/** The state the mark shows: « litige » when `disputed_at` is set on an absence, else `gardeState`. */
+export function gardeDisplayState(
+  garde: GardeFacts & { cancellationKind: CancellationKind | null; disputedAt: Date | null },
+  now: Date,
+): GardeDisplayState {
+  if (garde.status === "annulee" && garde.cancellationKind === "absence" && garde.disputedAt) return "litige";
+  return gardeState(garde, now);
 }
 
 /** Either side cancels a confirmed garde until its start hour (D-105). */

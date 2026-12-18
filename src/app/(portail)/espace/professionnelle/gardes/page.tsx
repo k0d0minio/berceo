@@ -16,7 +16,7 @@ import { professionalRatingPath } from "@/lib/avis/paths";
 import { ratingsGiven } from "@/lib/avis/ratings";
 import { canRate } from "@/lib/avis/rules";
 import { hasNightStarted } from "@/lib/demandes/rules";
-import { gardeState } from "@/lib/gardes/rules";
+import { gardeDisplayState } from "@/lib/gardes/rules";
 import { professionalBookings, type ProfessionalBooking } from "@/lib/reservations/bookings";
 import { PROFESSIONAL_BOOKINGS_PATH, professionalBookingPath } from "@/lib/reservations/paths";
 import { pendingFile } from "@/lib/professionnelle/pending";
@@ -58,7 +58,7 @@ function List({
                 footer={
                   <>
                     <GardeStateMark
-                      state={gardeState({ ...booking.request, status: booking.garde.status }, now)}
+                      state={gardeDisplayState({ ...booking.request, ...booking.garde }, now)}
                     />
                     <Link
                       href={professionalBookingPath(booking.id)}
