@@ -11,6 +11,7 @@ import type {
   Declaration,
   DocumentKind,
   Profession,
+  ProfessionalStatus,
   ProfileStatus,
 } from "@/db/schema";
 
@@ -36,9 +37,23 @@ export function isStudent(profession: Profession | null): boolean {
   return (STUDENTS as readonly (Profession | null)[]).includes(profession);
 }
 
+/** Her status, chosen at step 4, in the order the form shows it. */
+export const PROFESSIONAL_STATUSES = [
+  "independante",
+  "independante_complementaire",
+  "etudiante",
+  "autre",
+] as const satisfies readonly ProfessionalStatus[];
+
+/** The status a form value names, or null when it names none. */
+export function parseProfessionalStatus(value: unknown): ProfessionalStatus | null {
+  return (PROFESSIONAL_STATUSES as readonly unknown[]).includes(value) ? (value as ProfessionalStatus) : null;
+}
+
 /**
  * The step-4 checkboxes, in the order they are shown: the six declarations,
- * then the charter, which the page shows in full before its checkbox.
+ * the two of answers-2026-12-18 (the status on her honour, the mise en
+ * relation), then the charter, which the page shows in full before its checkbox.
  */
 export const DECLARATIONS = [
   "documents_authentiques",
@@ -47,16 +62,18 @@ export const DECLARATIONS = [
   "verifications",
   "casier_judiciaire",
   "changement_de_situation",
+  "statut_honneur",
+  "mise_en_relation",
   "charte",
 ] as const satisfies readonly Declaration[];
 
 /**
- * The wording the declarations are accepted under: the founders' text of
- * feedback round 1 (2026-10-23). It replaced `cdc-2026-08-02`, the cahier des
- * charges' wording. A new version sends every submitted file to the
- * re-acceptance page (`needsNewDeclarations`).
+ * The wording the declarations are accepted under: the founders' answers of
+ * 2026-12-18 (status, mise en relation, a fuller documents sentence). It
+ * replaced `feedback-2026-10-23`. A new version sends every submitted file to
+ * the re-acceptance page (`needsNewDeclarations`).
  */
-export const DECLARATIONS_VERSION = "feedback-2026-10-23";
+export const DECLARATIONS_VERSION = "answers-2026-12-18";
 
 /** The states whose declarations must carry the current version: every submitted file but a refused one. */
 export const RENEWING_STATUSES = [
@@ -352,6 +369,8 @@ export type FileState = {
   status: ProfileStatus;
   draft: ProfileDraft;
   inamiNumber: string | null;
+  /** Her status, chosen at step 4; null until she has chosen. */
+  professionalStatus: ProfessionalStatus | null;
   /** How many files of each kind she has uploaded. */
   files: Partial<Record<DocumentKind, number>>;
 };
@@ -403,6 +422,7 @@ export function canSubmit(file: FileState, ticked: readonly string[]): boolean {
     file.status === "brouillon" &&
     isProfileComplete(file) &&
     areDocumentsComplete(file) &&
+    file.professionalStatus !== null &&
     DECLARATIONS.every((d) => ticked.includes(d))
   );
 }
