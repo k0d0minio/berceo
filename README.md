@@ -30,7 +30,7 @@ Where the build runs: the Environments section of BAXTER's berceo `CLIENT.md`.
 | [src/app/(portail)/](src/app/(portail)/) | The signed-in spaces (`/espace/famille`, `/espace/professionnelle` and its onboarding, `/admin`) and `/design-system/portail`. |
 | [src/lib/professionnelle/](src/lib/professionnelle/), [src/lib/documents/](src/lib/documents/) | The professional's file: its rules, the private document bucket and `/api/fichiers/[id]`. |
 | [src/lib/admin/](src/lib/admin/), [src/components/admin/](src/components/admin/) | The founders' back-office: the review (queue and decision rules), the accounts (search, suspend, reactivate, delete, contact), the lists and their overview counts, the admin journal, the purge of refused and deleted accounts' files. See **The founders' verification** and **The back-office** below. |
-| [src/app/api/cron/](src/app/api/cron/), [vercel.json](vercel.json) | Scheduled jobs: the daily purge of refused files (`vercel.json`), the daily digest of new requests (`.github/workflows/demandes-digest.yml`), the reminder of the day before a garde (`.github/workflows/gardes-rappel.yml`) and the hourly invitation to rate a finished garde (`.github/workflows/avis-invitations.yml`), all guarded by `CRON_SECRET` through the one bearer check in [`src/lib/cron.ts`](src/lib/cron.ts), which refuses a secret under 16 characters. |
+| [src/app/api/cron/](src/app/api/cron/), [vercel.json](vercel.json) | Scheduled jobs: the daily purge of refused files (`vercel.json`), the daily digest of new requests, the reminder of the day before a garde, the hourly invitation to rate a finished garde and the hourly end e-mails of the subscriptions (all in `vercel.json`, run by Vercel Cron in production, called by hand on UAT), all guarded by `CRON_SECRET` through the one bearer check in [`src/lib/cron.ts`](src/lib/cron.ts), which refuses a secret under 16 characters. |
 | [src/lib/demandes/](src/lib/demandes/) | The care request: its rules, reads and writes, the urgent e-mail and the daily digest. See **The care request** below. |
 | [src/lib/reservations/](src/lib/reservations/), [src/components/reservations/](src/components/reservations/) | Answers and bookings: who may answer, the booking transaction, the family's view of a professional, the priority request, their e-mails. See **The answer and the booking** below. |
 | [src/lib/gardes/](src/lib/gardes/), [src/components/gardes/](src/components/gardes/) | The garde's life after its booking: its state by the clock, cancelling, reporting an absence, republishing, the reminder of the day before, the founders' list of absences. See **The garde's life** below. |
@@ -420,13 +420,11 @@ Accounts run on **Neon Auth** (Managed Better Auth, `@neondatabase/auth`), e-mai
   7h00 »). Words in `src/content/demandes.ts`; e-mails in `src/content/emails.ts`.
 - **E-mails (D-61):** an urgent request e-mails every validated professional serving its commune
   right after publication (`after()`, `notifyUrgentRequest`). Normal requests go out in one
-  digest a day: `POST /api/cron/demandes-digest`, bearer `CRON_SECRET`, sends from 18:00 in
+  digest a day: `GET` or `POST /api/cron/demandes-digest`, bearer `CRON_SECRET`, sends from 18:00 in
   Brussels only, once a day at most, and puts each request in one digest at most. **Scheduling (D-62):**
-  `.github/workflows/demandes-digest.yml` calls the route on UAT and production at 16:00 and
-  17:00 UTC (and on demand), each with its own environment's secret; Vercel Cron is not
-  used because it never runs on the `uat` environment. UAT has its own `CRON_SECRET` value
-  on Vercel, held in GitHub as `CRON_SECRET_UAT` (D-68); production's is the repository secret
-  `CRON_SECRET`. Each is at least 16 characters long, or every cron route refuses the call (`src/lib/cron.ts`, D-153).
+  Vercel Cron (`vercel.json`) calls the route in production at 16:00 and 17:00 UTC; it never
+  runs on the `uat` environment, where the route is called by hand. UAT has its own
+  `CRON_SECRET` value on Vercel (D-68), production has its own. Each is at least 16 characters long, or every cron route refuses the call (`src/lib/cron.ts`, D-153).
 
 ## The answer and the booking
 
@@ -596,9 +594,9 @@ in `src/lib/reservations/bookings.ts`.
   her live request that night if she already has one.
 - **The address (D-110):** `bookingAddress` returns it only on a confirmed garde whose night has
   not ended.
-- **The reminder of the day before (D-108, D-113):** `.github/workflows/gardes-rappel.yml` calls
-  `POST /api/cron/gardes-rappel` (bearer `CRON_SECRET`) at 08:00, 08:30, 09:00 and 09:30 UTC on
-  UAT and production; the route sends only between 10:00 and 10:59 Brussels. Each of tomorrow's
+- **The reminder of the day before (D-108, D-113):** Vercel Cron (`vercel.json`) calls
+  `GET /api/cron/gardes-rappel` (bearer `CRON_SECRET`) at 08:00, 08:30, 09:00 and 09:30 UTC in
+  production, and it is called by hand on UAT; the route sends only between 10:00 and 10:59 Brussels. Each of tomorrow's
   confirmed gardes is claimed, then both sides are e-mailed; a failed send releases the claim for
   the next call. A 404 (the route not yet promoted) is a skipped call.
 - **The platform line (D-111):** one sentence (`cadre` in `src/content/emails.ts`) under the
@@ -634,9 +632,9 @@ SQL of the statement it governs. The garde's state is `src/lib/gardes/`'s, never
 - **The form:** `/espace/famille/reservations/[id]/avis` and `/espace/professionnelle/gardes/[id]/avis`,
   reached by « Laisser un avis » on both lists and both garde pages and from the e-mail. The side
   is the route's, the user the session's; only four whole numbers are read from the form.
-- **The invitation (D-120):** `.github/workflows/avis-invitations.yml` calls
-  `POST /api/cron/avis-invitations` (bearer `CRON_SECRET`) every hour at :17 on UAT and
-  production. Each side of each terminée garde inside its window, not yet invited and not yet
+- **The invitation (D-120):** Vercel Cron (`vercel.json`) calls
+  `GET /api/cron/avis-invitations` (bearer `CRON_SECRET`) every hour at :17 in production, and
+  it is called by hand on UAT. Each side of each terminée garde inside its window, not yet invited and not yet
   rated, is claimed in `rating_invitations` just before its e-mail (the family's is the guide's
   « Demande d'avis post-garde », verbatim) and released if the send fails. No reminder.
 - **The founders' list (G-03, D-118):** `/admin/avis`, in the back-office's navigation, every
@@ -808,7 +806,7 @@ subscription mode (abonnements-catalogue-stripe). The family pays no service fee
   - The professionals' side reads none of it.
 - **Invoices:** Stripe sends each invoice and receipt by e-mail. The platform lists none.
 - **The end e-mails (JAM-631):** `src/lib/abonnements/end-emails.ts`, called every hour by
-  `/api/cron/fin-formules` (`.github/workflows/fin-formules.yml`, `CRON_SECRET`). A family gets one
+  `/api/cron/fin-formules` (Vercel Cron in production at :47, by hand on UAT, `CRON_SECRET`). A family gets one
   e-mail when a subscription that Stripe once charged ends (`terminee`), and one at 10:00 Brussels
   time on the day after the night of her one-night plan. The rating invitation of that night goes
   first. Each e-mail leads to « Votre abonnement ». Each end is claimed once

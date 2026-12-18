@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "crons": [
+    { "path": "/api/cron/avis-invitations", "schedule": "17 * * * *" },
+    { "path": "/api/cron/fin-formules", "schedule": "47 * * * *" },
+    { "path": "/api/cron/demandes-digest", "schedule": "0 16,17 * * *" },
+    { "path": "/api/cron/gardes-rappel", "schedule": "0,30 8,9 * * *" },
     {
       "path": "/api/cron/purge-dossiers-refuses",
       "schedule": "17 3 * * *"
