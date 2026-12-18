@@ -1,0 +1,2 @@
+ALTER TABLE "professional_profiles" ADD COLUMN "langues" text[] DEFAULT '{}' NOT NULL;--> statement-breakpoint
+ALTER TABLE "professional_profiles" ADD CONSTRAINT "professional_profiles_langues_known" CHECK ("professional_profiles"."langues" <@ ARRAY['Français', 'Néerlandais', 'Anglais', 'Allemand', 'Autre']::text[]);
