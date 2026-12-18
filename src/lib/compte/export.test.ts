@@ -77,8 +77,8 @@ describe("a professional's file (JAM-949)", () => {
 });
 
 describe("her ratings in the file (JAM-949)", () => {
-  const rating = (published: boolean, score: number) => ({
-    raterSide: "famille" as const, score1: score, score2: score, score3: score, score4: score, createdAt: d, published,
+  const rating = (published: boolean, score: number, bookingStatus: "confirmee" | "annulee" = "confirmee") => ({
+    raterSide: "famille" as const, score1: score, score2: score, score3: score, score4: score, createdAt: d, published, bookingStatus,
   });
   const withRatings: ExportRows = {
     ...rows("parent"),
@@ -100,6 +100,15 @@ describe("her ratings in the file (JAM-949)", () => {
 
   it("holds no garde id", () => {
     expect(JSON.stringify(file.evaluations)).not.toMatch(/garde|b1/);
+  });
+
+  it("leaves out a published rating whose garde was cancelled", () => {
+    const cancelled = buildExport(
+      { ...rows("parent"), ratingsGiven: [rating(true, 3, "annulee")], ratingsReceived: [rating(true, 4, "annulee")] },
+      now,
+    );
+    expect(cancelled.evaluations.donnees).toEqual([]);
+    expect(cancelled.evaluations.recues).toEqual([]);
   });
 });
 

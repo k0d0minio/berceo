@@ -170,11 +170,12 @@ export async function familyNotesOfRequests(requestIds: readonly string[]): Prom
 export type ExportedRating = Pick<
   typeof ratings.$inferSelect,
   "raterSide" | "score1" | "score2" | "score3" | "score4" | "createdAt"
-> & { published: boolean };
+> & { published: boolean; bookingStatus: (typeof bookings.$inferSelect)["status"] };
 
 /**
  * The ratings she gave and received, each with whether it is published now
- * (D-116); the file keeps only the published ones. The garde's id is never
+ * (D-116) and its garde's status; the file keeps only the published ones on a
+ * confirmed garde, as the in-app note counts them. The garde's id is never
  * selected.
  */
 export async function ratingsForExport(userId: string): Promise<{ given: ExportedRating[]; received: ExportedRating[] }> {
@@ -188,6 +189,7 @@ export async function ratingsForExport(userId: string): Promise<{ given: Exporte
         score4: ratings.score4,
         createdAt: ratings.createdAt,
         published: sql<boolean>`${isPublishedRating}`,
+        bookingStatus: bookings.status,
       })
       .from(ratings)
       .innerJoin(bookings, eq(bookings.id, ratings.bookingId))

@@ -38,7 +38,7 @@ export type ExportRows = {
   requestAddresses: Record<string, StoredAddress>;
   applications: CareRequestApplication[];
   bookings: Booking[];
-  /** Her ratings (`ratingsForExport`): only the published ones reach the file. */
+  /** Her ratings (`ratingsForExport`): only the published ones on a confirmed garde reach the file. */
   ratingsGiven: ExportedRating[];
   ratingsReceived: ExportedRating[];
   /** Her marks (`marksForExport`). */
@@ -72,10 +72,10 @@ function buildBookings(rows: Booking[]) {
   }));
 }
 
-/** Only ratings already published (D-116), without the garde's id. */
+/** Only ratings already published (D-116) on a confirmed garde, as the in-app note counts them; without the garde's id. */
 function buildRatings(given: ExportedRating[], received: ExportedRating[]) {
   const shown = (rows: ExportedRating[]) =>
-    rows.filter((r) => r.published).map((r) => ({ cote: r.raterSide, ...scores(r), creeLe: r.createdAt }));
+    rows.filter((r) => r.published && r.bookingStatus === "confirmee").map((r) => ({ cote: r.raterSide, ...scores(r), creeLe: r.createdAt }));
   return { donnees: shown(given), recues: shown(received) };
 }
 
