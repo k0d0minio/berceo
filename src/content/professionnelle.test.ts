@@ -125,6 +125,10 @@ describe("the declarations and the charter, in the founders' words (onboarding-r
     expect(c.engagement.valeurs.map((v) => v.name)).toEqual(["Compétence", "Confiance", "Douceur"]);
   });
 
+  it("never mentions students in the charter", () => {
+    expect(strings(charte.fr).filter((s) => /étudiant/i.test(s))).toEqual([]);
+  });
+
   it("reads each acceptance in the words of its version", () => {
     expect(declarationText("casier_judiciaire", "cdc-2026-08-02")).toBe(
       "Je déclare que mon extrait de casier judiciaire destiné aux activités avec des mineurs est vierge.",
