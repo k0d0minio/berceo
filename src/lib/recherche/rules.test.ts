@@ -164,6 +164,9 @@ describe("the public pages' titles and metas (the guide's patterns)", () => {
       if (length(name) <= 24) {
         expect(length(meta.title), meta.title).toBeGreaterThanOrEqual(50);
         expect(length(meta.title), meta.title).toBeLessThanOrEqual(60);
+      } else {
+        expect(meta.title).toBe(`Garde de nuit nourrisson à ${name} | Berceo`);
+        expect(length(meta.title), meta.title).toBeGreaterThan(60);
       }
       expect(length(meta.description), meta.description).toBeGreaterThanOrEqual(140);
       expect(length(meta.description), meta.description).toBeLessThanOrEqual(160);

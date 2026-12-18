@@ -11,7 +11,7 @@ export const comptes = catalogue({
   fr: {
     meta: {
       inscriptionFamille: {
-        /** @relecture Surya — titre de page, mot-clé du guide « inscription plateforme garde bébé nuit ». */
+        /** @relecture Surya — titre de page, avec « aide » et « nourrisson ». */
         title: "Trouver une aide de nuit pour votre nourrisson | Berceo",
         /** @relecture Surya — description de page. */
         description:
