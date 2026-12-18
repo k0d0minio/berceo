@@ -52,6 +52,17 @@ export const emails = catalogue({
       cta: "Voir mon espace",
     },
 
+    /** Le rappel d'une inscription restée en brouillon (JAM-941). {etape} est le titre de l'étape où elle s'est arrêtée. */
+    relanceInscription: {
+      /** @relecture Surya — objet du rappel d'inscription. */
+      objet: "Votre inscription Berceo vous attend",
+      /** @relecture Surya — corps du rappel d'inscription. */
+      corps:
+        "Votre inscription n'est pas terminée. Vos réponses sont enregistrées : il vous reste l'étape « {etape} ». Reprenez là où vous vous êtes arrêtée.",
+      /** @relecture Surya — bouton vers l'inscription. */
+      cta: "Reprendre mon inscription",
+    },
+
     /**
      * La demande de complément. Le corps est celui du guide, sans l'adresse de
      * contact que Berceo n'a pas encore (D-51). {motif} est le motif des fondatrices.
@@ -174,12 +185,12 @@ export const emails = catalogue({
     abonnementImpaye: {
       objet: "Le renouvellement de votre abonnement n'a pas abouti",
       corps:
-        "Le paiement du renouvellement de votre formule {formule} n'a pas abouti. Stripe tentera à nouveau le paiement dans les prochains jours.",
+        "Le paiement du renouvellement de votre formule {formule} n'a pas abouti.",
       delai:
-        "Votre abonnement reste actif jusqu'au {date}. Sans paiement d'ici là, la publication de demandes et l'accès aux profils complets seront suspendus. Vos gardes confirmées sont maintenues.",
+        "Votre abonnement reste actif jusqu'au {date} : sans paiement d'ici là, la publication de demandes et l'accès aux profils complets seront suspendus. Vos gardes confirmées sont maintenues.",
       regler: "Régler maintenant",
       voir: "Voir mon abonnement",
-      carte: "Vous pouvez aussi changer de moyen de paiement depuis la page « Votre abonnement » de votre espace.",
+      carte: "Vous pouvez aussi changer de moyen de paiement depuis « Votre abonnement ».",
     },
 
     /** La fin d'un abonnement ou de la formule Une nuit (JAM-631) : un e-mail, une fois, pour inviter à reprendre une formule. */

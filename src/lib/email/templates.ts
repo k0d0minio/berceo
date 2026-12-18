@@ -197,6 +197,25 @@ export function profileValidatedEmail(input: {
   };
 }
 
+/** The reminder of an unfinished sign-up (JAM-941): her first name, the step she stopped at, the way back. */
+export function signupReminderEmail(input: {
+  siteUrl: string;
+  prenom: string;
+  etape: string;
+  url: string;
+}): RenderedEmail {
+  const v = t.relanceInscription;
+  return {
+    subject: v.objet,
+    ...layout({
+      siteUrl: input.siteUrl,
+      prenom: input.prenom,
+      paragraphs: [fill(v.corps, { etape: input.etape })],
+      cta: { label: v.cta, href: input.url },
+    }),
+  };
+}
+
 /** The file's receipt, sent when she submits it: the delay and the way back to her space. */
 export function fileReceivedEmail(input: {
   siteUrl: string;

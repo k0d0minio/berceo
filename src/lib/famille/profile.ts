@@ -2,7 +2,7 @@ import "server-only";
 
 import { and, eq, sql } from "drizzle-orm";
 
-import { bookings, careRequests, db, familyProfiles, professionalProfiles, users } from "@/db";
+import { bookings, careRequests, db, type FamilyProfile, familyProfiles, professionalProfiles, users } from "@/db";
 import { deletedAtExactly } from "@/lib/auth/suspension";
 import { findLocality, type Locality } from "@/lib/communes";
 import { nightEnd } from "@/lib/demandes/night-end";
@@ -28,6 +28,8 @@ import type { ProfileValues } from "./validation";
  *   address, or the profile's, read live, for a request published before it
  *   had one. A booking never holds a copy. With it, the profile's access
  *   notes (JAM-652), only when the night is at the profile's address.
+ * - `exportedFamilyProfile` — her whole row, for her own « Télécharger mes
+ *   données » file only (JAM-949).
  *
  * A request's own address is `request-address.ts`'s.
  */
@@ -69,6 +71,12 @@ export async function ownFamilyProfile(userId: string): Promise<OwnFamilyProfile
     accessNotes: row.accessNotes,
     context: row.context,
   };
+}
+
+/** The family's whole row, for her own data file only (JAM-949). Null before the first save. */
+export async function exportedFamilyProfile(userId: string): Promise<FamilyProfile | null> {
+  const [row] = await db.select().from(familyProfiles).where(eq(familyProfiles.userId, userId)).limit(1);
+  return row ?? null;
 }
 
 /** The family's commune, without her address. Null while she has not saved one. */

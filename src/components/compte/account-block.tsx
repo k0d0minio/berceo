@@ -10,6 +10,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 import { comptes } from "@/content/comptes"
 import { fill, words } from "@/content/locale"
 import { DeleteDialog } from "@/components/compte/delete-dialog"
+import { ACCOUNT_PATH } from "@/lib/auth/routing"
 import { KeepWords } from "@/components/ui/keep-words"
 
 /*
@@ -20,6 +21,8 @@ import { KeepWords } from "@/components/ui/keep-words"
  * sign-in page, which says what happened; a refused one is said above the
  * buttons.
  */
+const ACCOUNT_EXPORT_PATH = `${ACCOUNT_PATH}/export`
+
 function AccountBlock({ side, lastName }: { side: "famille" | "professionnelle"; lastName: string }) {
   const t = words(comptes).monCompte
   const c = t.confirmation
@@ -40,6 +43,14 @@ function AccountBlock({ side, lastName }: { side: "famille" | "professionnelle";
       </h2>
       <p className="text-corps text-taupe">{t.intro}</p>
       {message ? <FormMessage>{message}</FormMessage> : null}
+      <div className="flex flex-col gap-1">
+        <Button asChild variant="raye" className="self-start">
+          <a href={ACCOUNT_EXPORT_PATH} download>
+            {t.telecharger}
+          </a>
+        </Button>
+        <p className="text-corps text-taupe">{t.telechargerAide}</p>
+      </div>
       <div className="flex flex-wrap gap-4">
         <ConfirmDialog
           trigger={

@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { POST } from "./route";
+import { GET, POST } from "./route";
 
 /**
  * Spec (demande-de-garde, D-61): the digest route answers 401 and sends nothing
@@ -51,6 +51,27 @@ describe("the digest route", () => {
     const response = await call("Bearer le-secret-de-uat");
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ requests: 2, professionals: 1, failed: 0 });
+    expect(sendRequestDigest).toHaveBeenCalledWith(expect.any(Date), "https://uat.berceo.be");
+  });
+});
+
+describe("the same route called by Vercel Cron with GET", () => {
+  const get = (authorization?: string) =>
+    GET(
+      new NextRequest(ROUTE, {
+        method: "GET",
+        headers: authorization ? { authorization } : {},
+      }),
+    );
+
+  it("answers 401 without the right bearer", async () => {
+    expect((await get()).status).toBe(401);
+    expect((await get("Bearer mauvais")).status).toBe(401);
+    expect(sendRequestDigest).not.toHaveBeenCalled();
+  });
+
+  it("does the same send as POST when the secret matches", async () => {
+    expect((await get("Bearer le-secret-de-uat")).status).toBe(200);
     expect(sendRequestDigest).toHaveBeenCalledWith(expect.any(Date), "https://uat.berceo.be");
   });
 });

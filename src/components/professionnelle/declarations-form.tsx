@@ -12,11 +12,11 @@ import { CHARTER_TITLE_ID } from "@/components/professionnelle/charte"
 import { Button } from "@/components/ui/button"
 import { words } from "@/content/locale"
 import { professionnelle } from "@/content/professionnelle"
-import { DECLARATIONS } from "@/lib/professionnelle/rules"
+import { DECLARATIONS, PROFESSIONAL_STATUSES } from "@/lib/professionnelle/rules"
 
 /*
- * Step 4, "Validez vos déclarations" (B-07, D-6, onboarding-retour-1): the six
- * sworn declarations, then « Charte des professionnelles Berceo » in full and
+ * Step 4, "Validez vos déclarations" (B-07, D-6, onboarding-retour-1): her
+ * status, the eight sworn declarations, then « Charte des professionnelles Berceo » in full and
  * its own checkbox, all required. Sending stores one timestamped row per
  * checkbox with its wording version and puts the file in review. With
  * `mode="renouvellement"` the same block serves a submitted file whose
@@ -40,8 +40,10 @@ function DeclarationsForm({
   // The boxes left empty, once the server refused the send for them.
   const empty =
     state.message === "declarations" ? DECLARATIONS.filter((key) => !state.ticked?.includes(key)) : []
+  // Her status, once the server refused the send for it.
+  const noStatus = (state.message === "declarations" || state.message === "statut") && !state.statut
   const form = useRef<HTMLFormElement>(null)
-  useFocusFirstBlocking(form, state, empty.length)
+  useFocusFirstBlocking(form, state, empty.length + (noStatus ? 1 : 0))
 
   const box = (key: (typeof DECLARATIONS)[number]) => {
     const blocks = empty.includes(key)
@@ -84,13 +86,34 @@ function DeclarationsForm({
       noValidate
       className="flex max-w-2xl flex-col gap-6 rounded-carte bg-blanc px-6 py-8 md:px-10"
     >
-      {state.message && state.message !== "enregistre" ? (
+      {state.message && state.message !== "enregistre" && state.message !== "statut" ? (
         <FormMessage>{t.erreurs[state.message]}</FormMessage>
       ) : null}
 
       <p className="text-corps text-taupe">
         {mode === "inscription" ? t.declarations.intro : t.declarations.nouvellesIntro}
       </p>
+
+      {/* Her status, first: one of four, required. */}
+      <fieldset className="flex flex-col gap-3" data-champ>
+        <legend className="mb-1 text-corps font-semibold text-taupe">{t.champs.statut}</legend>
+        {PROFESSIONAL_STATUSES.map((value, i) => (
+          <label key={value} className="flex items-start gap-3 text-corps text-taupe">
+            <input
+              type="radio"
+              name="statut"
+              value={value}
+              required
+              defaultChecked={state.statut === value}
+              aria-invalid={noStatus && i === 0 ? true : undefined}
+              aria-describedby={noStatus ? "statut-erreur" : undefined}
+              className="mt-1 size-5 shrink-0 accent-sauge"
+            />
+            <span>{t.statuts[value]}</span>
+          </label>
+        ))}
+        {noStatus ? <FieldError id="statut-erreur">{t.erreurs.statut}</FieldError> : null}
+      </fieldset>
 
       <fieldset className="flex flex-col gap-4">
         <legend className="sr-only">{t.etapes.titres.declarations}</legend>
@@ -108,7 +131,7 @@ function DeclarationsForm({
 
       {box("charte")}
 
-      <BlockingCount count={empty.length} />
+      <BlockingCount count={empty.length + (noStatus ? 1 : 0)} />
 
       <Button type="submit" disabled={pending} className="self-start">
         {pending ? t.boutons.enCours : mode === "inscription" ? t.declarations.envoyer : t.declarations.confirmer}

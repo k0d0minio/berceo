@@ -109,7 +109,7 @@ export const famille = catalogue({
        * founders' wording.
        * @relecture Surya — bouton vers la charte des professionnelles.
        */
-      charte: "Lire la charte des professionnelles",
+      charte: "Lire la charte",
     },
   },
 });

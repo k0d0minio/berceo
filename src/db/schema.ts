@@ -335,6 +335,16 @@ export const declarationEnum = pgEnum("declaration", [
   "casier_judiciaire",
   "changement_de_situation",
   "charte",
+  "statut_honneur",
+  "mise_en_relation",
+]);
+
+/** Her status, chosen at step 4 (answers-2026-12-18); null until she has chosen. */
+export const professionalStatusEnum = pgEnum("professional_status", [
+  "independante",
+  "independante_complementaire",
+  "etudiante",
+  "autre",
 ]);
 
 /**
@@ -373,6 +383,7 @@ export const professionalProfiles = pgTable(
     bio: text("bio"),
     /** Eleven digits, never shown to families. */
     inamiNumber: text("inami_number"),
+    professionalStatus: professionalStatusEnum("status_professionnel"),
     /** Set when she submits, and again when a change sends a validated file back to review. */
     submittedAt: timestamp("submitted_at", { withTimezone: true }),
     /**
@@ -383,6 +394,9 @@ export const professionalProfiles = pgTable(
      */
     reviewReason: text("review_reason"),
     reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+    /** Reminders sent for an unfinished sign-up, at most two, and when the last left (JAM-941). */
+    relanceCount: integer("relance_count").notNull().default(0),
+    relanceSentAt: timestamp("relance_sent_at", { withTimezone: true }),
 
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
@@ -1549,6 +1563,7 @@ export type DocumentKind = (typeof documentKindEnum.enumValues)[number];
 export type AdminAction = (typeof adminActionEnum.enumValues)[number];
 export type AdminJournalEntry = typeof adminJournal.$inferSelect;
 export type Declaration = (typeof declarationEnum.enumValues)[number];
+export type ProfessionalStatus = (typeof professionalStatusEnum.enumValues)[number];
 export type ProfessionalDocument = typeof professionalDocuments.$inferSelect;
 export type ProfessionalAvailability = typeof professionalAvailability.$inferSelect;
 export type CareRequest = typeof careRequests.$inferSelect;

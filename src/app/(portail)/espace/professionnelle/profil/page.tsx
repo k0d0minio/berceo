@@ -78,6 +78,12 @@ export default async function DossierPage() {
         saved={{ ...file.state.draft }}
       />
 
+      {profile.professionalStatus ? (
+        <p className="max-w-2xl rounded-carte bg-blanc px-6 py-4 text-corps text-taupe">
+          <span className="font-semibold">{t.champs.statut}</span> : {t.statuts[profile.professionalStatus]}
+        </p>
+      ) : null}
+
       {profile.profession ? (
         <>
           <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.etapes.titres.justificatifs} /></h2>

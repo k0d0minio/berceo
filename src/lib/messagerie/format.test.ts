@@ -60,7 +60,7 @@ describe("how a conversation reads", () => {
   });
 
   it("counts unread conversations for screen readers", () => {
-    expect(unreadLabel(1)).toBe("1 conversation non lue");
+    expect(unreadLabel(1)).toBe("une conversation non lue");
     expect(unreadLabel(3)).toBe("3 conversations non lues");
   });
 });

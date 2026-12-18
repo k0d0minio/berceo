@@ -35,7 +35,7 @@ import {
   canContest,
   canReportAbsence,
   canRepublish,
-  gardeState,
+  gardeDisplayState,
 } from "@/lib/gardes/rules";
 import { familyBooking } from "@/lib/reservations/bookings";
 import { extraHourLine, professionLabel, rateLine, recapNight } from "@/lib/reservations/format";
@@ -146,7 +146,7 @@ export default async function ReservationPage({
   const notice = noticeText(query, professional.firstName);
   const now = new Date();
   const facts = { ...request, status: booking.garde.status };
-  const state = gardeState(facts, now);
+  const state = gardeDisplayState({ ...facts, ...booking.garde }, now);
   const republishable = canRepublish(facts, now);
   const cancellable = canCancel(facts, now);
   const [liveRequest, given, subscribed] = await Promise.all([

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, count, desc, eq, inArray, isNull, or, sql, type SQL } from "drizzle-orm";
+import { and, count, desc, eq, gt, inArray, isNull, or, sql, type SQL } from "drizzle-orm";
 import { alias, type AnyPgColumn } from "drizzle-orm/pg-core";
 
 import {
@@ -8,10 +8,12 @@ import {
   careRequestApplications,
   careRequests,
   db,
+  nightPasses,
   professionalCommunes,
   professionalDocuments,
   professionalProfiles,
   professionalReach,
+  registrationFees,
   users,
   type AdminJournalEntry,
   type Profession,
@@ -50,6 +52,7 @@ import {
   contactRefusal,
   deleteRefusal,
   reactivateRefusal,
+  recentPaymentCutoff,
   searchTerms,
   suspendRefusal,
   type AccountRefusal,
@@ -135,6 +138,38 @@ export async function searchAccounts(
     db.select({ n: count() }).from(users).where(where),
   ]);
   return { rows, pages: Math.max(1, Math.ceil(total.n / LIST_PAGE_SIZE)) };
+}
+
+/** « Comptes récents » on the overview: how many accounts it lists. */
+const RECENT_ACCOUNTS = 5;
+
+/** The newest accounts, newest first; a deleted account is never listed, as in the search. */
+export async function recentAccounts(): Promise<Pick<AccountRow, "id" | "firstName" | "lastName" | "role" | "createdAt">[]> {
+  return db
+    .select({
+      id: users.id,
+      firstName: users.firstName,
+      lastName: users.lastName,
+      role: users.role,
+      createdAt: users.createdAt,
+    })
+    .from(users)
+    .where(isNull(users.deletedAt))
+    .orderBy(desc(users.createdAt), desc(users.id))
+    .limit(RECENT_ACCOUNTS);
+}
+
+/**
+ * The overview's « Paiements récents »: the night passes and the registration
+ * fees paid after the cutoff. A row with no `paid_at` (waived, unpaid) is never counted.
+ */
+export async function recentPaymentCount(now: Date): Promise<number> {
+  const since = recentPaymentCutoff(now);
+  const [[passes], [fees]] = await Promise.all([
+    db.select({ n: count() }).from(nightPasses).where(gt(nightPasses.paidAt, since)),
+    db.select({ n: count() }).from(registrationFees).where(gt(registrationFees.paidAt, since)),
+  ]);
+  return (passes?.n ?? 0) + (fees?.n ?? 0);
 }
 
 const otherUser = alias(users, "other_user");

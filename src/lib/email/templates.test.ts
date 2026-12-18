@@ -221,6 +221,23 @@ describe.each(all)("%s e-mail", (_name, email) => {
   });
 });
 
+describe("the length of every e-mail (guide: 2 to 4 sentences)", () => {
+  // One line per request or per night, or the founders' own words: not counted.
+  const lists = ["digest", "digest with a series"];
+  const sentences = (text: string) =>
+    text
+      .split("\n")
+      .slice(1, text.split("\n").lastIndexOf("L'équipe Berceo"))
+      .filter((line) => !/ : https?:\/\//.test(line))
+      .join(" ")
+      .split(/[.!?](?:\s|$)/)
+      .filter((part) => part.trim() !== "");
+
+  it.each(all.filter(([name]) => !lists.includes(name)))("%s has 4 sentences at most", (_name, email) => {
+    expect(sentences(email.text).length).toBeLessThanOrEqual(4);
+  });
+});
+
 describe("welcome e-mail", () => {
   it("uses the guide's subject, body and call to action", () => {
     const email = welcomeFamilyEmail({ siteUrl: SITE, prenom: "Julie", url: `${SITE}/espace/famille` });
@@ -682,7 +699,7 @@ describe("the failed renewal (abonnements-espace-echec-paiement)", () => {
     const email = gracePeriodEmail({ ...input, invoiceUrl: invoice });
     expect(email.subject).toBe("Le renouvellement de votre abonnement n'a pas abouti");
     expect(email.text).toContain("Le paiement du renouvellement de votre formule Parenthèse n'a pas abouti.");
-    expect(email.text).toContain("Votre abonnement reste actif jusqu'au 17/11/2026.");
+    expect(email.text).toContain("Votre abonnement reste actif jusqu'au 17/11/2026 :");
     expect(email.text).toContain("la publication de demandes et l'accès aux profils complets seront suspendus");
     expect(email.text).toContain("Vos gardes confirmées sont maintenues.");
   });

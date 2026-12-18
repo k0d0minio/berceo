@@ -56,7 +56,7 @@ describe("the garde's catalogue", () => {
   });
 
   it("names the four states of D-17", () => {
-    expect(Object.values(gardes.fr.etats)).toEqual(["À venir", "En cours", "Terminée", "Annulée"]);
+    expect(Object.values(gardes.fr.etats)).toEqual(["À venir", "En cours", "Terminée", "Annulée", "Litige"]);
   });
 
   it("marks every entry of the new surface for Surya's review", () => {
@@ -65,5 +65,9 @@ describe("the garde's catalogue", () => {
     const tags = source.match(/@relecture Surya/g) ?? [];
     expect(entries.length).toBeGreaterThan(20);
     expect(tags.length).toBeGreaterThanOrEqual(entries.length);
+  });
+
+  it("words the cancel button as a reservation", () => {
+    expect(gardes.fr.annulation.bouton).toBe("Annuler la réservation");
   });
 });

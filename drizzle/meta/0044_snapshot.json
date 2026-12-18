@@ -1,5 +1,5 @@
 {
-  "id": "82b766e9-9a30-416d-b348-c6c8f20927d7",
+  "id": "4f46730b-b98d-4c79-b481-85a6aca41f83",
   "prevId": "45e1ed84-60bd-4f9e-87ef-aa479d820697",
   "version": "7",
   "dialect": "postgresql",
@@ -2765,6 +2765,13 @@
           "primaryKey": false,
           "notNull": false
         },
+        "status_professionnel": {
+          "name": "status_professionnel",
+          "type": "professional_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
         "submitted_at": {
           "name": "submitted_at",
           "type": "timestamp with time zone",
@@ -3922,8 +3929,7 @@
         "credit_accorde",
         "garde_annulee_berceo",
         "code_promo_cree",
-        "code_promo_desactive",
-        "nouvelle_verification_demandee"
+        "code_promo_desactive"
       ]
     },
     "public.application_status": {
@@ -4029,7 +4035,9 @@
         "verifications",
         "casier_judiciaire",
         "changement_de_situation",
-        "charte"
+        "charte",
+        "statut_honneur",
+        "mise_en_relation"
       ]
     },
     "public.document_kind": {
@@ -4158,6 +4166,16 @@
         "parent",
         "professionnel",
         "admin"
+      ]
+    },
+    "public.professional_status": {
+      "name": "professional_status",
+      "schema": "public",
+      "values": [
+        "independante",
+        "independante_complementaire",
+        "etudiante",
+        "autre"
       ]
     }
   },

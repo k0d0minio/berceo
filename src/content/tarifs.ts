@@ -18,7 +18,7 @@ export const tarifs = catalogue({
       title: "Tarifs et abonnements d'une garde de nuit bébé | Berceo",
       /** @relecture Surya — meta réécrite sans les frais de service (JAM-623). */
       description:
-        "Quatre abonnements de 1 à 12 mois ou une formule Une nuit, et un tarif de nuit fixé par chaque professionnelle à partir de 130 €, payé directement.",
+        "Quatre abonnements d'un à 12 mois ou une formule Une nuit, et un tarif de nuit fixé par chaque professionnelle à partir de 130 €, payé directement.",
     },
 
     /** @relecture Surya — H1. */

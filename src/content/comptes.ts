@@ -15,7 +15,7 @@ export const comptes = catalogue({
         title: "Inscription famille : garde de nuit pour votre bébé",
         /** @relecture Surya — description de page. */
         description:
-          "Créez votre compte famille en 3 minutes et accédez aux profils des professionnelles de santé disponibles pour des gardes de nuit à domicile.",
+          "Créez votre compte famille en trois minutes et accédez aux profils des professionnelles de santé disponibles pour des gardes de nuit à domicile.",
       },
       inscriptionProfessionnelle: {
         /** @relecture Surya — titre de page, mot-clé du guide « proposer gardes de nuit nourrisson ». */
@@ -58,7 +58,7 @@ export const comptes = catalogue({
        */
       telephone: "Il ne sera jamais partagé avec des tiers.",
       /** @relecture Surya — règle du mot de passe, sous le champ. */
-      motDePasse: "8 caractères au minimum.",
+      motDePasse: "Huit caractères au minimum.",
     },
 
     /** The button beside a password field that shows or hides the typed text (JAM-583). */
@@ -103,7 +103,7 @@ export const comptes = catalogue({
          * de vérification est celui de la FAQ et de « Comment ça marche ».
          */
         message:
-          "L'inscription prend 3 minutes. L'équipe Berceo vérifie votre dossier dans les 24 heures ouvrables.",
+          "L'inscription prend trois minutes. L'équipe Berceo vérifie votre dossier dans les 24 heures ouvrables.",
         /** Le titre de l'étape 1 du guide. */
         title: "Créez votre compte",
         /** @relecture Surya — repère de progression avant l'onboarding (D-21). */
@@ -193,7 +193,7 @@ export const comptes = catalogue({
       /** @relecture Surya — titre de la page du code. */
       title: "Saisissez votre code de connexion",
       /** @relecture Surya — l'adresse où le code est parti et sa durée de vie. */
-      intro: "Nous avons envoyé un code à 6 chiffres à {email}. Il reste valable 10 minutes.",
+      intro: "Nous avons envoyé un code à six chiffres à {email}. Il reste valable 10 minutes.",
       /** @relecture Surya — pourquoi le code est demandé, une seule fois par appareil. */
       pourquoi:
         "Cette étape protège votre espace. Elle ne vous sera plus demandée sur cet appareil pendant 30 jours.",
@@ -214,13 +214,13 @@ export const comptes = catalogue({
       /** @relecture Surya — l'e-mail n'est pas parti. */
       envoiEchoue: "Nous n'avons pas pu envoyer le code. Demandez-en un nouveau dans quelques instants.",
       /** @relecture Surya — code faux. */
-      incorrect: "Ce code est incorrect. Vérifiez les 6 chiffres et réessayez.",
+      incorrect: "Ce code est incorrect. Vérifiez les six chiffres et réessayez.",
       /** @relecture Surya — cinq essais faux. */
       epuise: "Ce code n'est plus valable après cinq essais. Demandez-en un nouveau.",
       /** @relecture Surya — code de plus de 10 minutes, ou déjà utilisé. */
       expire: "Ce code n'est plus valable. Demandez-en un nouveau.",
       /** @relecture Surya — champ vide ou autre chose que 6 chiffres. */
-      invalide: "Saisissez les 6 chiffres du code reçu par e-mail.",
+      invalide: "Saisissez les six chiffres du code reçu par e-mail.",
     },
 
     verification: {
@@ -245,7 +245,7 @@ export const comptes = catalogue({
       telephone:
         "Saisissez un numéro de téléphone valide, par exemple 0470 12 34 56.",
       /** @relecture Surya — mot de passe trop court. */
-      motDePasseCourt: "Le mot de passe doit contenir au moins 8 caractères.",
+      motDePasseCourt: "Le mot de passe doit contenir au moins huit caractères.",
       /** @relecture Surya — mot de passe trop long. */
       motDePasseLong: "Le mot de passe ne peut pas dépasser 128 caractères.",
       /** @relecture Surya — confirmation différente. */
@@ -307,7 +307,11 @@ export const comptes = catalogue({
       /** @relecture Surya — titre du bloc. */
       titre: "Mon compte",
       /** @relecture Surya — introduction du bloc. */
-      intro: "Vous pouvez suspendre votre compte ou le supprimer.",
+      intro: "Vous pouvez télécharger vos données, suspendre votre compte ou le supprimer.",
+      /** @relecture Surya — lien de téléchargement des données. */
+      telecharger: "Télécharger mes données",
+      /** @relecture Surya — phrase sous le lien de téléchargement. */
+      telechargerAide: "Un fichier avec les informations que Berceo garde sur votre compte.",
       /** @relecture Surya — bouton de suspension. */
       suspendre: "Suspendre mon compte",
       /** @relecture Surya — bouton de suppression. */

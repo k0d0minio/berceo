@@ -18,7 +18,7 @@ import {
 import { gardeCredits } from "@/lib/credits/credits";
 import { nightEnd as nightEndOf } from "@/lib/demandes/night-end";
 import { TIME_ZONE } from "@/lib/demandes/rules";
-import { gardeState, hoursBeforeStart, type GardeState } from "@/lib/gardes/rules";
+import { gardeDisplayState, hoursBeforeStart, type GardeDisplayState } from "@/lib/gardes/rules";
 import { bookingFees, type BookingFee } from "@/lib/paiements/payments";
 
 import { fullName, journalInsertAfter, type Person } from "./journal";
@@ -163,7 +163,7 @@ export type AdminBookingRow = {
   /** The start the family asked for, when the booked answer proposed another (JAM-306). */
   requestedStartTime?: string | null;
   nightRateEur: number;
-  state: GardeState;
+  state: GardeDisplayState;
   family: { id: string; name: string; suspended: boolean };
   professional: { id: string; name: string; suspended: boolean };
   fee: BookingFee | null;
@@ -184,6 +184,8 @@ export const nightColumns = {
 const bookingColumns = {
   id: bookings.id,
   status: bookings.status,
+  cancellationKind: bookings.cancellationKind,
+  disputedAt: bookings.disputedAt,
   ...nightColumns,
   extraHours: careRequests.extraHours,
   nightRateEur: bookings.nightRateEur,
@@ -228,7 +230,7 @@ function bookingRow(row: BookingSelected, fees: Map<string, BookingFee>, now: Da
     startTime: row.startTime,
     requestedStartTime: row.requestedStartTime,
     nightRateEur: row.nightRateEur,
-    state: gardeState(row, now),
+    state: gardeDisplayState(row, now),
     family: {
       id: row.familyId,
       name: fullName({ firstName: row.familyFirst, lastName: row.familyLast }),
