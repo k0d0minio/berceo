@@ -1,0 +1,2 @@
+ALTER TABLE "professional_profiles" ADD COLUMN "relance_count" integer DEFAULT 0 NOT NULL;--> statement-breakpoint
+ALTER TABLE "professional_profiles" ADD COLUMN "relance_sent_at" timestamp with time zone;

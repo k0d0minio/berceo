@@ -52,6 +52,17 @@ export const emails = catalogue({
       cta: "Voir mon espace",
     },
 
+    /** Le rappel d'une inscription restée en brouillon (JAM-941). {etape} est le titre de l'étape où elle s'est arrêtée. */
+    relanceInscription: {
+      /** @relecture Surya — objet du rappel d'inscription. */
+      objet: "Votre inscription Berceo vous attend",
+      /** @relecture Surya — corps du rappel d'inscription. */
+      corps:
+        "Votre inscription n'est pas terminée. Vos réponses sont enregistrées : il vous reste l'étape « {etape} ». Reprenez là où vous vous êtes arrêtée.",
+      /** @relecture Surya — bouton vers l'inscription. */
+      cta: "Reprendre mon inscription",
+    },
+
     /**
      * La demande de complément. Le corps est celui du guide, sans l'adresse de
      * contact que Berceo n'a pas encore (D-51). {motif} est le motif des fondatrices.

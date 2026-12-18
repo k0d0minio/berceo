@@ -4,6 +4,10 @@
     {
       "path": "/api/cron/purge-dossiers-refuses",
       "schedule": "17 3 * * *"
+    },
+    {
+      "path": "/api/cron/relance-inscription",
+      "schedule": "0 9 * * *"
     }
   ]
 }
