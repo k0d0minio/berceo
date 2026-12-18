@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, count, desc, eq, inArray, isNull, or, sql, type SQL } from "drizzle-orm";
+import { and, count, desc, eq, gt, inArray, isNull, or, sql, type SQL } from "drizzle-orm";
 import { alias, type AnyPgColumn } from "drizzle-orm/pg-core";
 
 import {
@@ -8,10 +8,12 @@ import {
   careRequestApplications,
   careRequests,
   db,
+  nightPasses,
   professionalCommunes,
   professionalDocuments,
   professionalProfiles,
   professionalReach,
+  registrationFees,
   users,
   type AdminJournalEntry,
   type Profession,
@@ -26,7 +28,7 @@ import { suspensionCancelsRequests, suspensionDeclinesAnswers } from "@/lib/dema
 import { deletionForgetsAvailability } from "@/lib/disponibilites/nights";
 import { deleteObject } from "@/lib/documents/storage";
 import { sendEmail } from "@/lib/email/send";
-import { contactEmail } from "@/lib/email/templates";
+import { accountSuspendedEmail, contactEmail } from "@/lib/email/templates";
 import { deletionForgetsFamilyProfile, familyCommune } from "@/lib/famille/profile";
 import { deletionForgetsRequestAddresses } from "@/lib/famille/request-address";
 import { deletionForgetsFavourites } from "@/lib/favoris/favourites";
@@ -47,6 +49,7 @@ import {
   contactRefusal,
   deleteRefusal,
   reactivateRefusal,
+  recentPaymentCutoff,
   searchTerms,
   suspendRefusal,
   type AccountRefusal,
@@ -131,6 +134,38 @@ export async function searchAccounts(
     db.select({ n: count() }).from(users).where(where),
   ]);
   return { rows, pages: Math.max(1, Math.ceil(total.n / LIST_PAGE_SIZE)) };
+}
+
+/** « Comptes récents » on the overview: how many accounts it lists. */
+const RECENT_ACCOUNTS = 5;
+
+/** The newest accounts, newest first; a deleted account is never listed, as in the search. */
+export async function recentAccounts(): Promise<Pick<AccountRow, "id" | "firstName" | "lastName" | "role" | "createdAt">[]> {
+  return db
+    .select({
+      id: users.id,
+      firstName: users.firstName,
+      lastName: users.lastName,
+      role: users.role,
+      createdAt: users.createdAt,
+    })
+    .from(users)
+    .where(isNull(users.deletedAt))
+    .orderBy(desc(users.createdAt), desc(users.id))
+    .limit(RECENT_ACCOUNTS);
+}
+
+/**
+ * The overview's « Paiements récents »: the night passes and the registration
+ * fees paid after the cutoff. A row with no `paid_at` (waived, unpaid) is never counted.
+ */
+export async function recentPaymentCount(now: Date): Promise<number> {
+  const since = recentPaymentCutoff(now);
+  const [[passes], [fees]] = await Promise.all([
+    db.select({ n: count() }).from(nightPasses).where(gt(nightPasses.paidAt, since)),
+    db.select({ n: count() }).from(registrationFees).where(gt(registrationFees.paidAt, since)),
+  ]);
+  return (passes?.n ?? 0) + (fees?.n ?? 0);
 }
 
 const otherUser = alias(users, "other_user");
@@ -341,7 +376,7 @@ export async function suspendAccount(
   userId: string,
   admin: Person,
   now: Date,
-  options: { refuseUpcoming?: boolean } = {},
+  options: { refuseUpcoming?: boolean; reason?: string } = {},
 ): Promise<SuspendResult> {
   const account = await facts(userId);
   if (!account) return { ok: false, error: "introuvable" };
@@ -375,7 +410,7 @@ export async function suspendAccount(
       suspensionCancelsRequests(userId, now),
       suspensionDeclinesAnswers(userId, now),
       journalInsertIf(
-        { action: "compte_suspendu", subject: { id: userId, name: fullName(account) }, admin, at: now },
+        { action: "compte_suspendu", subject: { id: userId, name: fullName(account) }, admin, at: now, detail: options.reason ?? null },
         suspendedAtExactly(userId, now),
       ),
     ]);
@@ -395,6 +430,28 @@ export async function suspendAccount(
 
   await endSessions(account.authUserId);
   return { ok: true, declined };
+}
+
+/**
+ * The e-mail that tells a suspended account why (JAM-942): from Berceo's
+ * sender, an answer to the founder's own address. The suspension stands
+ * whatever happens here; a refused send is logged, as for the decisions' e-mails.
+ */
+export async function notifySuspension(
+  userId: string,
+  reason: string,
+  admin: { email: string },
+  siteUrl: string,
+  at: Date,
+): Promise<void> {
+  try {
+    const account = await facts(userId);
+    if (!account) throw new Error("account not found");
+    const email = accountSuspendedEmail({ siteUrl, prenom: account.firstName, reason });
+    await sendEmail(account.email, email, `suspension-${userId}-${at.toISOString()}`, { replyTo: admin.email });
+  } catch (error) {
+    console.error("[admin] suspension e-mail not sent", { userId, error });
+  }
 }
 
 /**

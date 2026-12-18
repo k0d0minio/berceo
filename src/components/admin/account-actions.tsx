@@ -21,8 +21,11 @@ import {
   CONTACT_MESSAGE_MAX,
   CONTACT_SUBJECT_MAX,
   checkContact,
+  checkReason,
+  REASON_MAX,
   type AccountRefusal,
   type ContactError,
+  type ReasonError,
 } from "@/lib/admin/rules"
 import { Textarea } from "@/components/ui/textarea"
 
@@ -58,7 +61,7 @@ function AccountActions({
   const [pending, start] = useTransition()
   const [message, setMessage] = React.useState<string | null>(null)
 
-  const run = (act: () => Promise<{ ok: true } | { ok: false; error: AccountRefusal | "introuvable" | "generique" | "nomDifferent" }>, done: string) =>
+  const run = (act: () => Promise<{ ok: true } | { ok: false; error: AccountRefusal | ReasonError | "introuvable" | "generique" | "nomDifferent" }>, done: string) =>
     start(async () => {
       const result = await act()
       setMessage(result.ok ? done : t.erreurs[result.error])
@@ -87,35 +90,12 @@ function AccountActions({
             cancel={{ label: c.non, tone: "sensible" }}
           />
         ) : (
-          <ConfirmDialog
-            trigger={
-              <Button type="button" variant="raye" disabled={pending}>
-                {t.suspendre}
-              </Button>
-            }
-            title={fill(c.suspendreTitre, { nom: name })}
-            description={fill(c.suspendre, { nom: name })}
-            action={{
-              label: c.oui,
-              tone: "sensible",
-              onSelect: () => run(() => suspendAction(userId), t.resultats.suspendu),
-            }}
-            cancel={{ label: c.non, tone: "confirmation" }}
-          >
-            {upcoming.length > 0 ? (
-              <div className="flex flex-col gap-2 text-corps text-taupe">
-                <p className="font-semibold">{c.suspendreGardes}</p>
-                <ul className="flex list-disc flex-col gap-1 pl-6">
-                  {upcoming.map(({ line, record }) => (
-                    <li key={line}>
-                      {line}
-                      {record ? <span className="block text-legende">{record}</span> : null}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </ConfirmDialog>
+          <SuspendDialog
+            name={name}
+            disabled={pending}
+            upcoming={upcoming}
+            onConfirm={(reason) => run(() => suspendAction(userId, reason), t.resultats.suspendu)}
+          />
         )}
 
         {deleteBlocked ? (
@@ -143,6 +123,84 @@ function AccountActions({
         )}
       </div>
     </div>
+  )
+}
+
+/** « Suspendre le compte »: a reason first, since she is told it; « Oui, confirmer » waits for one (JAM-942). */
+function SuspendDialog({
+  name,
+  disabled,
+  upcoming,
+  onConfirm,
+}: {
+  name: string
+  disabled: boolean
+  upcoming: GardeLine[]
+  onConfirm: (reason: string) => void
+}) {
+  const t = words(admin).actionsCompte
+  const c = t.confirmation
+  const id = React.useId()
+  const [reason, setReason] = React.useState("")
+  const empty = !checkReason(reason, REASON_MAX).ok
+
+  return (
+    <ConfirmDialog
+      trigger={
+        <Button type="button" variant="raye" disabled={disabled}>
+          {t.suspendre}
+        </Button>
+      }
+      onOpenChange={(open) => {
+        if (!open) setReason("")
+      }}
+      title={fill(c.suspendreTitre, { nom: name })}
+      description={fill(c.suspendre, { nom: name })}
+      action={{
+        label: c.oui,
+        tone: "sensible",
+        disabled: empty,
+        onSelect: (event) => {
+          if (empty) {
+            event.preventDefault()
+            return
+          }
+          onConfirm(reason)
+          setReason("")
+        },
+      }}
+      cancel={{ label: c.non, tone: "confirmation" }}
+    >
+      <div className="flex flex-col gap-2">
+        <label htmlFor={`${id}-motif`} className="text-corps font-semibold text-taupe">
+          {c.suspendreMotif}
+        </label>
+        <Textarea
+          id={`${id}-motif`}
+          rows={4}
+          maxLength={REASON_MAX}
+          value={reason}
+          onChange={(event) => setReason(event.target.value)}
+          aria-describedby={`${id}-aide`}
+        />
+        <p id={`${id}-aide`} className="px-6 text-legende text-taupe">
+          {c.suspendreMotifAide}
+        </p>
+      </div>
+      {upcoming.length > 0 ? (
+        <div className="flex flex-col gap-2 text-corps text-taupe">
+          <p className="font-semibold">{c.suspendreGardes}</p>
+          <ul className="flex list-disc flex-col gap-1 pl-6">
+            {upcoming.map(({ line, record }) => (
+              <li key={line}>
+                {line}
+                {record ? <span className="block text-legende">{record}</span> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </ConfirmDialog>
   )
 }
 

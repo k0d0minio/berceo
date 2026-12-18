@@ -125,10 +125,37 @@ describe("the declarations and the charter, in the founders' words (onboarding-r
     expect(c.engagement.valeurs.map((v) => v.name)).toEqual(["Compétence", "Confiance", "Douceur"]);
   });
 
+  it("keeps the three sentences of the founders of answers-2026-12-18 and the four status labels", () => {
+    expect(t.textes.statut_honneur).toBe(
+      "Je déclare exercer mon activité conformément à la législation applicable et être seule responsable du respect de mes obligations légales, fiscales et sociales.",
+    );
+    expect(t.textes.mise_en_relation).toBe(
+      "Je reconnais que Berceo est une plateforme de mise en relation et que je reste seule responsable de l'exécution des gardes que j'accepte, dans le respect de mes compétences professionnelles et de la réglementation applicable.",
+    );
+    expect(t.textes.documents_authentiques).toBe(
+      "Je certifie que les informations et les documents transmis sont exacts, authentiques, complets et m'appartiennent.",
+    );
+    expect(professionnelle.fr.statuts).toEqual({
+      independante: "Indépendante",
+      independante_complementaire: "Indépendante complémentaire",
+      etudiante: "Étudiante",
+      autre: "Autre",
+    });
+    expect(professionnelle.fr.champs.statut).toBe("Mon statut");
+  });
+
+  it("never mentions students in the charter", () => {
+    expect(strings(charte.fr).filter((s) => /étudiant/i.test(s))).toEqual([]);
+  });
+
   it("reads each acceptance in the words of its version", () => {
     expect(declarationText("casier_judiciaire", "cdc-2026-08-02")).toBe(
       "Je déclare que mon extrait de casier judiciaire destiné aux activités avec des mineurs est vierge.",
     );
+    expect(declarationText("documents_authentiques", "feedback-2026-10-23")).toBe(
+      "Je certifie que les documents transmis sont authentiques, complets et m'appartiennent.",
+    );
+    expect(declarationText("documents_authentiques", DECLARATIONS_VERSION)).toBe(t.textes.documents_authentiques);
     expect(declarationText("casier_judiciaire", DECLARATIONS_VERSION)).toBe(t.textes.casier_judiciaire);
     // A sentence that did not change reads the same under both versions.
     expect(declarationText("verifications", "cdc-2026-08-02")).toBe(t.textes.verifications);

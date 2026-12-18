@@ -272,6 +272,19 @@ export function profileRefusedEmail(input: {
   };
 }
 
+/** The team's suspension of an account, with its reason; no button, she can no longer sign in. */
+export function accountSuspendedEmail(input: { siteUrl: string; prenom: string; reason: string }): RenderedEmail {
+  const s = t.compteSuspendu;
+  return {
+    subject: s.objet,
+    ...layout({
+      siteUrl: input.siteUrl,
+      prenom: input.prenom,
+      paragraphs: [fill(s.corps, { motif: motif(input.reason) }), s.contester],
+    }),
+  };
+}
+
 /** One request as the e-mails name it: its commune, its night, its children. */
 export type RequestSummary = { commune: string; nuit: string; enfants: string; date: string };
 

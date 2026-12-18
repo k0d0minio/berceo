@@ -23,7 +23,7 @@ export const dynamic = "force-dynamic";
 /*
  * The declarations of a new version, on a submitted file (onboarding-retour-1).
  * The guard sends her here before any other page of her space opens. She ticks
- * the six declarations and the charter again, and her file keeps its status.
+ * her status, the eight declarations and the charter again, and her file keeps its status.
  * A file with nothing to renew goes to her space.
  */
 export default async function NewDeclarationsPage() {

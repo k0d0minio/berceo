@@ -237,7 +237,6 @@ export const charte = catalogue({
           "ne jamais me présenter comme titulaire d'un diplôme que je ne possède pas ;",
           "ne pas exagérer ou falsifier mon expérience ;",
           "informer Berceo de toute modification importante de mon statut ou de mes qualifications ;",
-          "respecter les limites liées à mon statut d'étudiante lorsque je suis en formation ;",
           "ne pas utiliser mon statut ou mon diplôme pour proposer aux familles des prestations qui ne font pas partie du cadre Berceo.",
         ],
         apres: [

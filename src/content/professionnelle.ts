@@ -37,6 +37,8 @@ export const professionnelle = catalogue({
       /** @relecture Surya — le mot qui suit le libellé d'un champ facultatif, entre parenthèses. */
       facultatif: "Facultatif",
       profession: "Ma profession",
+      /** @relecture Surya — le statut de l'étape 4 (answers-2026-12-18). */
+      statut: "Mon statut",
       /** Le mot des fondatrices (retour 1, onboarding-retour-1). */
       formations: "Formations complémentaires",
       zone: "Ma zone d'intervention",
@@ -90,6 +92,14 @@ export const professionnelle = catalogue({
       puericultrice: "Puéricultrice",
       etudiante_sage_femme_3e: "Étudiante sage-femme, 3e année",
       etudiante_sage_femme_4e: "Étudiante sage-femme, 4e année",
+    },
+
+    /** Les quatre statuts des fondatrices (berceo-answers, point 9). @relecture Surya */
+    statuts: {
+      independante: "Indépendante",
+      independante_complementaire: "Indépendante complémentaire",
+      etudiante: "Étudiante",
+      autre: "Autre",
     },
 
     /** @relecture Surya — les sept choix du rayon, dans l'ordre du formulaire (profil-zone-rayon-saisie). */
@@ -148,7 +158,7 @@ export const professionnelle = catalogue({
        */
       textes: {
         documents_authentiques:
-          "Je certifie que les documents transmis sont authentiques, complets et m'appartiennent.",
+          "Je certifie que les informations et les documents transmis sont exacts, authentiques, complets et m'appartiennent.",
         autorisee_a_exercer:
           "Je déclare être légalement autorisée à exercer les activités proposées sur la plateforme.",
         fausse_declaration:
@@ -161,6 +171,12 @@ export const professionnelle = catalogue({
         /** La phrase des fondatrices. */
         changement_de_situation:
           "Je m'engage à avertir directement Berceo de tout changement de ma situation qui m'empêcherait de travailler sur la plateforme.",
+        /** La déclaration sur l'honneur du statut, la phrase des fondatrices (berceo-answers, point 9). */
+        statut_honneur:
+          "Je déclare exercer mon activité conformément à la législation applicable et être seule responsable du respect de mes obligations légales, fiscales et sociales.",
+        /** La mise en relation, la phrase des fondatrices (berceo-answers, inscription, étape 3). */
+        mise_en_relation:
+          "Je reconnais que Berceo est une plateforme de mise en relation et que je reste seule responsable de l'exécution des gardes que j'accepte, dans le respect de mes compétences professionnelles et de la réglementation applicable.",
         /** La case de la charte, dans les mots des fondatrices (src/content/charte.ts). */
         charte:
           "J'ai lu et compris la Charte des professionnelles Berceo et je m'engage à la respecter.",
@@ -171,7 +187,13 @@ export const professionnelle = catalogue({
        * ici se lit dans `textes`.
        */
       anciens: {
+        "feedback-2026-10-23": {
+          documents_authentiques:
+            "Je certifie que les documents transmis sont authentiques, complets et m'appartiennent.",
+        },
         "cdc-2026-08-02": {
+          documents_authentiques:
+            "Je certifie que les documents transmis sont authentiques, complets et m'appartiennent.",
           casier_judiciaire:
             "Je déclare que mon extrait de casier judiciaire destiné aux activités avec des mineurs est vierge.",
         },
@@ -182,7 +204,7 @@ export const professionnelle = catalogue({
       nouvelles: "Vos déclarations ont changé",
       /** @relecture Surya — introduction de cette page. */
       nouvellesIntro:
-        "Berceo a mis à jour les déclarations et ajouté la Charte des professionnelles Berceo. Pour continuer, confirmez chacune des déclarations suivantes, puis lisez et acceptez la charte. Votre profil reste tel qu'il est.",
+        "Berceo a mis à jour les déclarations. Pour continuer, indiquez votre statut, confirmez chacune des déclarations suivantes, puis lisez et acceptez la charte. Votre profil reste tel qu'il est.",
       /** @relecture Surya — bouton de cette page. */
       confirmer: "Confirmer mes déclarations",
       /** @relecture Surya — titre de la liste des déclarations sur la page du dossier. */
@@ -322,7 +344,9 @@ export const professionnelle = catalogue({
       /** @relecture Surya — le numéro est facultatif, l'erreur ne vient que d'un numéro mal saisi. */
       inami: "Le numéro INAMI compte onze chiffres.",
       document: "Ajoutez ce justificatif.",
-      /** @relecture Surya — les sept cases de l'étape 4 et de la page des nouvelles déclarations. */
+      /** @relecture Surya — sous le statut de l'étape 4 resté vide. */
+      statut: "Choisissez votre statut pour continuer.",
+      /** @relecture Surya — les neuf cases de l'étape 4 et de la page des nouvelles déclarations. */
       declarations: "Cochez chacune des déclarations et la case de la charte pour continuer.",
       /** @relecture Surya — sous chaque case de l'étape 4 restée vide. */
       caseRequise: "Cochez cette case pour continuer.",

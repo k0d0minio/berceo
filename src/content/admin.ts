@@ -577,15 +577,26 @@ export const admin = catalogue({
         dossiers: "Dossiers en attente de validation",
         reservations: "Réservations en cours",
         signalements: "Signalements à traiter",
+        /** @relecture Surya — le bloc des paiements récents (JAM-945). */
+        paiements: "Paiements récents",
         /** @relecture Surya — le bloc des abonnements (abonnements-back-office). */
         abonnements: "Abonnements actifs",
+        /** @relecture Surya — le bloc des comptes récents (JAM-945). */
+        comptes: "Comptes récents",
       },
       /** @relecture Surya — ce que chaque chiffre compte (D-133). */
       precisions: {
         dossiers: "Dossiers envoyés ou en attente d'un complément",
         reservations: "Gardes confirmées à venir ou en cours",
         signalements: "Gardes annulées et absences signalées, pas encore traitées",
+        paiements: "Pass Une nuit et frais d'inscription payés ces 7 derniers jours",
         abonnements: "Abonnements en cours, période de grâce comprise",
+        comptes: "Les cinq derniers comptes créés",
+      },
+      /** @relecture Surya — le type d'un compte dans « Comptes récents » (JAM-945). */
+      types: {
+        parent: "Famille",
+        professionnel: "Professionnelle",
       },
       /** @relecture Surya — le lien de chaque bloc. */
       voir: "Voir la liste complète",
@@ -719,6 +730,9 @@ export const admin = catalogue({
         suspendreTitre: "Suspendre le compte de {nom} ?",
         suspendre:
           "{nom} ne pourra plus se connecter et n'apparaîtra plus sur Berceo. Ses réponses en attente sont retirées et ses demandes ouvertes annulées.",
+        /** @relecture Surya — le motif de la suspension, envoyé par e-mail à la personne. */
+        suspendreMotif: "Motif",
+        suspendreMotifAide: "1 000 caractères au plus. Il sera envoyé par e-mail à la personne.",
         suspendreGardes:
           "Ces gardes ne sont pas annulées. Prévenez vous-même les personnes concernées :",
         reactiverTitre: "Réactiver le compte de {nom} ?",
@@ -753,6 +767,8 @@ export const admin = catalogue({
         nomDifferent: "Le nom saisi ne correspond pas.",
         introuvable: "Ce compte n'existe pas.",
         envoi: "Le message n'a pas pu partir. Réessayez dans un instant.",
+        motifRequis: "Indiquez un motif.",
+        motifLong: "Le motif dépasse 1 000 caractères.",
         generique: "Une erreur est survenue. Réessayez dans un instant.",
       },
       /** @relecture Surya — le message envoyé depuis l'administration (D-138). */
