@@ -77,6 +77,17 @@ export const emails = catalogue({
       cta: "Voir mon espace",
     },
 
+    /** La suspension par l'équipe, avec son motif. Pas de bouton : la personne ne peut plus se connecter. */
+    compteSuspendu: {
+      /** @relecture Surya — objet de l'e-mail de suspension. */
+      objet: "Votre compte Berceo est suspendu",
+      /** @relecture Surya — le motif donné par l'équipe. */
+      corps:
+        "Nous avons suspendu votre compte Berceo pour la raison suivante : {motif}. Votre profil n'est plus visible et vous ne pouvez plus vous connecter.",
+      /** @relecture Surya — comment contester. */
+      contester: "Si vous pensez qu'il s'agit d'une erreur, répondez simplement à cet e-mail.",
+    },
+
     demandeUrgente: {
       /** @relecture Surya — objet de l'e-mail d'une demande urgente, envoyé tout de suite (D-61). */
       objet: "Demande urgente à {commune} pour le {date}",
