@@ -130,6 +130,8 @@ export const professionnelle = catalogue({
       /** @relecture Surya — boutons des fichiers. */
       ajouter: "Ajouter un fichier",
       remplacer: "Remplacer la photo",
+      /** @relecture Surya — le texte alternatif de l'aperçu de la photo. */
+      photoAlt: "Votre photo de profil",
       envoiEnCours: "Envoi en cours",
       voir: "Voir",
       retirer: "Retirer",
