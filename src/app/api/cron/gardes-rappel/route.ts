@@ -6,9 +6,8 @@ import { sendReminders } from "@/lib/gardes/notify";
 
 /*
  * The reminder of the day before (cycle-de-garde-et-annulation, D-108). Called
- * by .github/workflows/gardes-rappel.yml at 08:00, 08:30, 09:00 and 09:30 UTC
- * on UAT and on production (Vercel Cron never runs on the `uat` environment);
- * it sends only between 10:00 and 10:59 in Brussels, where two of the calls
+ * by Vercel Cron in production at 08:00, 08:30, 09:00 and 09:30 UTC (it never
+ * runs on the `uat` environment, where it is called by hand); it sends only between 10:00 and 10:59 in Brussels, where two of the calls
  * land, summer or winter, and each garde is claimed once, so a second call
  * sends nothing more.
  * Refused without `CRON_SECRET` as a bearer token (the digest's secret, D-68),
@@ -16,7 +15,7 @@ import { sendReminders } from "@/lib/gardes/notify";
  */
 export const dynamic = "force-dynamic";
 
-export async function POST(request: NextRequest) {
+async function handle(request: NextRequest) {
   const headers = { "Cache-Control": "no-store" };
   if (!isCronRequest(request.headers.get("authorization"), process.env.CRON_SECRET)) {
     return Response.json({ error: "unauthorised" }, { status: 401, headers });
@@ -35,3 +34,6 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: "reminders failed" }, { status: 500, headers });
   }
 }
+
+// Vercel Cron calls with GET; POST stays for the by-hand call on UAT.
+export { handle as GET, handle as POST };

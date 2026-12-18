@@ -4,8 +4,8 @@ import { timingSafeEqual } from "node:crypto";
 
 /**
  * The one bearer check of every route under `src/app/api/cron/` (D-153): the
- * digest, the reminder and the invitations, called by GitHub Actions, and the
- * purge, called by Vercel's cron. Each call carries
+ * digest, the reminder, the invitations and the end e-mails, and the purge, all
+ * called by Vercel Cron in production and by hand on UAT. Each call carries
  * `Authorization: Bearer <CRON_SECRET>`, one value shared by UAT and
  * production (D-68). No secret configured, or one under 16 characters, means
  * no call is accepted. Each route answers a refusal its own way.
