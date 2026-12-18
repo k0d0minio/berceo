@@ -97,7 +97,7 @@ export const demandes = catalogue({
         /** @relecture Surya — avant qu'une nuit régulière soit cochée (JAM-303). */
         horairesVide: "Cochez d'abord vos nuits dans le calendrier.",
         /** @relecture Surya — plusieurs enfants, jusqu'à 24 mois (retour 2, JAM-303). */
-        enfants: "Indiquez chaque enfant à garder cette nuit, 4 au maximum, chacun âgé de 24 mois au plus.",
+        enfants: "Indiquez chaque enfant à garder cette nuit, quatre au maximum, chacun âgé de 24 mois au plus.",
         /** @relecture Surya — plusieurs réponses possibles (retour 2, JAM-303). */
         alimentation: "Vous pouvez cocher plusieurs réponses.",
         commune:
@@ -191,7 +191,7 @@ export const demandes = catalogue({
         /** @relecture Surya — bouton du calendrier de la date, pour les lecteurs d'écran. */
         suivant: "Mois suivant",
         /** @relecture Surya — compte des nuits régulières cochées, une seule. */
-        uneNuitChoisie: "1 nuit choisie",
+        uneNuitChoisie: "une nuit choisie",
         /** @relecture Surya — compte des nuits régulières cochées. */
         nuitsChoisies: "{n} nuits choisies",
       },
@@ -215,15 +215,15 @@ export const demandes = catalogue({
       /** @relecture Surya — heure hors de la liste. */
       heure: "Choisissez une heure dans la liste.",
       /** @relecture Surya — heures supplémentaires hors de la liste (JAM-303 : par demi-heure). */
-      heuresSupplementaires: "Choisissez les heures supplémentaires dans la liste, de 0 à 6 heures.",
+      heuresSupplementaires: "Choisissez les heures supplémentaires dans la liste, de zéro à six heures.",
       /** @relecture Surya — une nuit régulière sans heure de début valable (JAM-303). */
       horaires: "Choisissez l'heure de début et les heures supplémentaires de chaque nuit.",
       /** @relecture Surya — plus de quatre enfants (JAM-303). */
-      enfantsTrop: "Une demande concerne 4 enfants au maximum.",
+      enfantsTrop: "Une demande concerne quatre enfants au maximum.",
       /** @relecture Surya — l'âge d'un enfant manque (JAM-303). */
       ageRequis: "Indiquez l'âge de chaque enfant.",
       /** @relecture Surya — âge hors des bornes (D-64). */
-      age: "Indiquez un âge entre 0 et 12 semaines, ou entre 1 et 24 mois.",
+      age: "Indiquez un âge entre zéro et 12 semaines, ou entre un et 24 mois.",
       /** @relecture Surya — un enfant de plus de 24 mois est refusé (retour 2, JAM-303). */
       ageTrop:
         "Berceo accompagne les enfants jusqu'à 24 mois. Retirez de votre demande l'enfant de plus de 24 mois.",
@@ -385,7 +385,7 @@ export const demandes = catalogue({
       /** @relecture Surya — nombre de nuits de la série. */
       nombre: "{n} nuits",
       /** @relecture Surya — une seule nuit dans la série. */
-      uneNuit: "1 nuit",
+      uneNuit: "une nuit",
       /** @relecture Surya — titre de la liste des nuits, pour les lecteurs d'écran. */
       nuits: "Les nuits de cette demande",
       /** @relecture Surya — lien vers une nuit. */

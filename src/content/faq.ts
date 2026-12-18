@@ -88,7 +88,7 @@ export const faq = catalogue({
           {
             question: "Combien coûte une garde de nuit ?",
             answer:
-              "Vous choisissez un abonnement de 1 à 12 mois. Chaque professionnelle fixe son tarif de nuit, à partir de 130 €.",
+              "Vous choisissez un abonnement d'un à 12 mois. Chaque professionnelle fixe son tarif de nuit, à partir de 130 €.",
             link: { label: "Consulter les tarifs", page: "tarifs" },
           },
           {

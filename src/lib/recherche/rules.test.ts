@@ -107,7 +107,7 @@ describe("the zone", () => {
 
   it("shows at most three communes on a card, then how many more", () => {
     expect(zoneLine(["Ixelles"])).toBe("Se déplace à Ixelles");
-    expect(zoneLine(["A", "B", "C", "D"])).toBe("Se déplace à A, B, C et 1 autre commune");
+    expect(zoneLine(["A", "B", "C", "D"])).toBe("Se déplace à A, B, C et une autre commune");
     expect(zoneLine(["A", "B", "C", "D", "E"])).toBe("Se déplace à A, B, C et 2 autres communes");
   });
 });
