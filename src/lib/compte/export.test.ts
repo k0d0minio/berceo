@@ -27,7 +27,7 @@ const rows = (role: User["role"]): ExportRows =>
     requests: [{ id: "r1", status: "ouverte", nightDate: "2026-12-20", familyUserId: "me", priorityProfileId: OTHER }],
     requestAddresses: { r1: { street: "Rue", houseNumber: "1", box: null } },
     applications: [{ requestId: "r1", profileId: OTHER, status: "en_attente", nightRateEur: 150, answeredAt: d }],
-    bookings: [{ id: "b1", requestId: "r1", nightDate: "2026-12-20", profileId: OTHER, familyUserId: "me", cancelledByUserId: OTHER, reportHandledBy: OTHER, disputedByUserId: OTHER, confirmedAt: d, status: "confirmee" }],
+    bookings: [{ id: "b1", requestId: "r1", nightDate: "2026-12-20", profileId: OTHER, familyUserId: "me", cancelledByUserId: OTHER, reportHandledBy: OTHER, disputedByUserId: OTHER, cancellationNote: "NOTEFONDATEURS", confirmedAt: d, status: "confirmee" }],
     ratingsGiven: [{ bookingId: "b1", raterSide: "famille", raterUserId: "me", ratedUserId: OTHER, score1: 5, score2: 5, score3: 5, score4: 5, createdAt: d }],
     ratingsReceived: [{ bookingId: "b2", raterSide: "professionnelle", raterUserId: OTHER, ratedUserId: "me", score1: 4, score2: 4, score3: 4, score4: 4, createdAt: d }],
     marks: [{ profileId: "p1", createdAt: d }],
@@ -52,6 +52,10 @@ describe("a family's file (JAM-949)", () => {
     expect(text).not.toMatch(/SECRET/i);
     expect(text).not.toMatch(/stripe/i);
     expect(text).not.toContain(OTHER);
+  });
+
+  it("holds no note written by the founders", () => {
+    expect(text).not.toContain("NOTEFONDATEURS");
   });
 });
 

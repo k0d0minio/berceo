@@ -44,9 +44,11 @@ function AccountBlock({ side, lastName }: { side: "famille" | "professionnelle";
       <p className="text-corps text-taupe">{t.intro}</p>
       {message ? <FormMessage>{message}</FormMessage> : null}
       <div className="flex flex-col gap-1">
-        <a href={ACCOUNT_EXPORT_PATH} download className="text-corps font-bold text-taupe underline">
-          {t.telecharger}
-        </a>
+        <Button asChild variant="raye" className="self-start">
+          <a href={ACCOUNT_EXPORT_PATH} download>
+            {t.telecharger}
+          </a>
+        </Button>
         <p className="text-corps text-taupe">{t.telechargerAide}</p>
       </div>
       <div className="flex flex-wrap gap-4">

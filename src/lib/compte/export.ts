@@ -68,7 +68,6 @@ function buildBookings(rows: Booking[]) {
     annuleePar: b.cancelledBy,
     typeAnnulation: b.cancellationKind,
     motifAnnulation: b.cancellationReason,
-    noteAnnulation: b.cancellationNote,
   }));
 }
 
