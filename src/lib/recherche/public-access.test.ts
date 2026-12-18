@@ -16,7 +16,7 @@ function matches(pattern: string, path: string): boolean {
 
 describe("the public pages are outside the session proxy", () => {
   it("matches the spaces and neither public page", () => {
-    expect(config.matcher).toEqual(["/espace/:path*"]);
+    expect(config.matcher).toEqual(["/espace/:path*", "/connexion", "/connexion/code", "/connexion/pause"]);
     for (const path of ["/professionnelles/emma-3f0c9a52", "/garde-de-nuit/ixelles"]) {
       expect(config.matcher.some((pattern) => matches(pattern, path))).toBe(false);
     }
