@@ -139,6 +139,9 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         <DetailRow label={a.dossier.champs.profession}>
           {profile.profession ? p.professions[profile.profession] : unset}
         </DetailRow>
+        <DetailRow label={p.champs.statut}>
+          {profile.professionalStatus ? p.statuts[profile.professionalStatus] : unset}
+        </DetailRow>
         <DetailRow label={a.dossier.champs.formations}>
           <span className="break-words whitespace-pre-line">{profile.formationsComplementaires ?? none}</span>
         </DetailRow>
