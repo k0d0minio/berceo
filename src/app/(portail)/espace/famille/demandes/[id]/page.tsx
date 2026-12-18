@@ -36,7 +36,7 @@ import { conversationPath } from "@/lib/messagerie/paths";
 import { PAYMENT_RETURN_PATH } from "@/lib/paiements/paths";
 import { isSessionId } from "@/lib/paiements/rules";
 import { answersEver, familyAnswers } from "@/lib/reservations/answers";
-import { gardeState } from "@/lib/gardes/rules";
+import { gardeDisplayState } from "@/lib/gardes/rules";
 import { bookingOfRequest } from "@/lib/reservations/bookings";
 import { adaptedLines, extraHourLine, professionLabel, rateLine, recapNight } from "@/lib/reservations/format";
 import { familyBookingPath, professionalProfilePath } from "@/lib/reservations/paths";
@@ -210,9 +210,7 @@ export default async function DemandePage({
 
       {booking ? (
         <div className="flex flex-wrap items-center gap-3">
-          <GardeStateMark
-            state={gardeState({ ...request, status: booking.status }, now)}
-          />
+          <GardeStateMark state={gardeDisplayState({ ...request, ...booking }, now)} />
           <Button asChild>
             <Link href={familyBookingPath(booking.id)}>{r.famille.voirReservation}</Link>
           </Button>

@@ -255,3 +255,18 @@ describe("the way back keeps the page's query (comptes-auth-cleanups, D-150)", (
     expect(accessFor("professionnel", pathnameOf("/espace/professionnelle?envoye=1"))).toEqual({ kind: "allow" });
   });
 });
+
+describe("the account's own pages, /espace/compte (JAM-949)", () => {
+  it("open to a family and a professional", () => {
+    expect(accessFor("parent", "/espace/compte/export")).toEqual({ kind: "allow" });
+    expect(accessFor("professionnel", "/espace/compte/export")).toEqual({ kind: "allow" });
+  });
+
+  it("send an admin to /admin and a signed-out visitor to sign-in with the way back", () => {
+    expect(accessFor("admin", "/espace/compte/export")).toEqual({ kind: "redirect", to: "/admin" });
+    expect(accessFor(null, "/espace/compte/export")).toEqual({
+      kind: "redirect",
+      to: "/connexion?retour=%2Fespace%2Fcompte%2Fexport",
+    });
+  });
+});

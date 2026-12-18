@@ -26,7 +26,7 @@ import { accountView } from "@/lib/admin/accounts";
 import { upcomingGardeLine } from "@/lib/admin/format";
 import { fullName } from "@/lib/admin/journal";
 import { ADMIN_BOOKINGS_PATH, ADMIN_REQUESTS_PATH, adminFilePath, adminUserPath } from "@/lib/admin/paths";
-import { deleteRefusal, UUID } from "@/lib/admin/rules";
+import { canRequestReverification, deleteRefusal, UUID } from "@/lib/admin/rules";
 import { requireAccess } from "@/lib/auth/guard";
 import { adminFamilyProfile } from "@/lib/famille/profile";
 import { adminFeeOf } from "@/lib/frais-inscription/fees";
@@ -298,6 +298,11 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
             suspended={account.suspendedAt !== null}
             deleteBlocked={blocked === "nonSuspendu" || blocked === "gardesAVenir" ? blocked : null}
             upcoming={upcoming}
+            reverification={
+              canRequestReverification(account, view.professional?.status ?? null)
+                ? { reviewedAt: view.professional?.reviewedAt?.toISOString() ?? null }
+                : null
+            }
           />
         )}
       </Section>

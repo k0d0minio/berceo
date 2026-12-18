@@ -45,23 +45,23 @@ function Field({
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-corps font-semibold text-taupe">
+      <label htmlFor={id} className="text-corps font-semibold text-texte">
         {label}
       </label>
       {type === "password" ? (
         <PasswordInput id={id} name={name} showLabel={showLabel} hideLabel={hideLabel} {...a11y} {...input} />
       ) : suffix ? (
         <div className="relative">
-          <Input id={id} name={name} type={type} {...a11y} {...input} className="pr-14" />
-          <span aria-hidden className="pointer-events-none absolute inset-y-0 right-6 flex items-center text-champ text-taupe">
+          <Input id={id} name={name} type={type} {...a11y} {...input} className="pr-14 text-texte placeholder:text-texte/80" />
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 right-6 flex items-center text-champ text-texte">
             {suffix}
           </span>
         </div>
       ) : (
-        <Input id={id} name={name} type={type} {...a11y} {...input} />
+        <Input id={id} name={name} type={type} {...a11y} {...input} className="text-texte placeholder:text-texte/80" />
       )}
       {help ? (
-        <p id={helpId} className="px-6 text-legende text-taupe">
+        <p id={helpId} className="px-6 text-legende text-texte">
           {help}
         </p>
       ) : null}
@@ -81,7 +81,7 @@ function FieldError({ className, ...props }: React.ComponentProps<"p">) {
  */
 function FormMessage({ children }: { children: React.ReactNode }) {
   return (
-    <p role="alert" className="border-l-4 border-solid border-taupe py-1 pl-4 text-corps text-taupe">
+    <p role="alert" className="border-l-4 border-solid border-taupe py-1 pl-4 text-corps text-texte">
       {children}
     </p>
   )

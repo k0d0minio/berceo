@@ -1,5 +1,5 @@
-# The secrets scan, the workflow lint, and the release pull request. The code checks (install,
-# typecheck, lint, test) run in BAXTER's ticket run, not here; no job starts a database.
+# The secrets scan, the workflow lint, the code checks (install, typecheck, lint, test) and the
+# release pull request. No job starts a database.
 name: ci
 on:
   push:
@@ -57,6 +57,26 @@ jobs:
           tar -xzf "${f}" actionlint
       - name: actionlint
         run: ./actionlint -color
+
+  code:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_DEFAULT }}
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm test
 
   release:
     # release-please keeps one release pull request open: the batch since the last release.

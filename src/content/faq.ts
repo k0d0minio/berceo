@@ -20,7 +20,8 @@ export const faq = catalogue({
         "Vérification des professionnelles, déroulement d'une garde de nuit, tarifs, annulation : les réponses aux questions des familles et des professionnelles.",
     },
 
-    title: "Questions fréquentes",
+    /** @relecture Surya — H1, sur le mot-clé de la page. */
+    title: "Questions fréquentes sur la garde de nuit bébé",
     /** @relecture Surya — titre de la liste des sections, en haut de la page. */
     sommaire: "Dans cette page",
     intro:

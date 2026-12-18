@@ -17,9 +17,10 @@ import { contactEnabled } from "@/lib/contact/config"
  * home's photograph and on the sage band of every other page (HeaderFrame).
  * The account icon opens the sign-in page, which sends a signed-in person to
  * their own space. « Contact » exists only where the environment has a
- * contact address (src/lib/contact/config.ts). Below lg the links move into
- * the menu panel; the account icon stays. Five links overflow a 768 px screen
- * by 15 px, so the row starts at lg since JAM-581.
+ * contact address (src/lib/contact/config.ts), as does « Nos partenaires »
+ * (JAM-677), placed after « Tarifs ». Below xl the links move into the menu
+ * panel; the account icon stays. Five links overflow a 768 px screen by 15 px
+ * (row from lg, JAM-581); six start the row at xl (1280 px) since JAM-677.
  */
 function PublicHeader({ fullLogo }: { fullLogo?: boolean } = {}) {
   const t = words(common)
@@ -28,7 +29,7 @@ function PublicHeader({ fullLogo }: { fullLogo?: boolean } = {}) {
     t.nav.histoire,
     t.nav.gardesDeNuit,
     t.pages.tarifs,
-    ...(contactEnabled() ? [t.nav.contact] : []),
+    ...(contactEnabled() ? [t.pages.partenaires, t.nav.contact] : []),
   ]
 
   return (
@@ -38,7 +39,7 @@ function PublicHeader({ fullLogo }: { fullLogo?: boolean } = {}) {
           <HeaderLogo full={fullLogo} />
         </Link>
 
-        <nav aria-label={t.header.navLabel} className="hidden lg:block">
+        <nav aria-label={t.header.navLabel} className="hidden xl:block">
           <ul className="flex items-center gap-10">
             <NavLinks links={links} variant="public" />
           </ul>
@@ -52,7 +53,7 @@ function PublicHeader({ fullLogo }: { fullLogo?: boolean } = {}) {
           >
             <UserIcon aria-hidden className="size-7" />
           </Link>
-          <div className="lg:hidden">
+          <div className="xl:hidden">
             <MobileMenu
               variant="sauge"
               links={links}

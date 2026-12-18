@@ -46,10 +46,10 @@ function SignInForm({
           autoComplete="current-password"
           required
         />
-        <Link href="/mot-de-passe-oublie" className="self-start text-corps text-taupe underline">
+        <Link href="/mot-de-passe-oublie" className="self-start text-corps text-texte underline">
           {t.connexion.oublie}
         </Link>
-        <Button type="submit" disabled={pending} className="self-start">
+        <Button type="submit" disabled={pending} className="self-start text-texte">
           {pending ? t.connexion.enCours : t.connexion.bouton}
         </Button>
       </form>
@@ -57,7 +57,7 @@ function SignInForm({
       {state.message === "nonVerifie" ? (
         <form action={resendVerification}>
           <input type="hidden" name="email" value={state.email ?? ""} />
-          <Button type="submit" variant="blanc">
+          <Button type="submit" variant="blanc" className="text-texte">
             {t.connexion.renvoyer}
           </Button>
         </form>

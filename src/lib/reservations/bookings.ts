@@ -409,10 +409,20 @@ export function acceptWithdrawsHersThatNight(requestId: string, at: string): SQL
 export async function bookingOfRequest(
   userId: string,
   requestId: string,
-): Promise<{ id: string; status: BookingStatus } | null> {
+): Promise<{
+  id: string;
+  status: BookingStatus;
+  cancellationKind: CancellationKind | null;
+  disputedAt: Date | null;
+} | null> {
   if (!UUID.test(requestId)) return null;
   const [row] = await db
-    .select({ id: bookings.id, status: bookings.status })
+    .select({
+      id: bookings.id,
+      status: bookings.status,
+      cancellationKind: bookings.cancellationKind,
+      disputedAt: bookings.disputedAt,
+    })
     .from(bookings)
     .where(and(eq(bookings.requestId, requestId), eq(bookings.familyUserId, userId)))
     .limit(1);

@@ -11,6 +11,7 @@ import {
   canReportAbsence,
   canRepublish,
   CONTEST_HOURS,
+  gardeDisplayState,
   gardeState,
   hoursBeforeStart,
   isAddressVisible,
@@ -59,6 +60,15 @@ describe("gardeState", () => {
 
   it("reads annulée at any hour", () => {
     for (const now of [BEFORE_START, AT_START, AT_END]) expect(gardeState(cancelled, now)).toBe("annulee");
+  });
+
+  it("reads litige on an absence the reported side contested, display only", () => {
+    const absent = { ...cancelled, cancellationKind: "absence" as const, disputedAt: null };
+    const contested = { ...absent, disputedAt: new Date("2026-11-30T12:00:00Z") };
+    expect(gardeDisplayState(contested, AT_END)).toBe("litige");
+    expect(gardeDisplayState(absent, AT_END)).toBe("annulee");
+    expect(gardeDisplayState({ ...confirmed, cancellationKind: null, disputedAt: null }, BEFORE_START)).toBe("a_venir");
+    expect(gardeState(contested, AT_END)).toBe("annulee");
   });
 
   it("keeps Brussels time across the change to winter time", () => {

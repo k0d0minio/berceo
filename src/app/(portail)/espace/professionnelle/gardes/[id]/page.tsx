@@ -26,7 +26,7 @@ import { brusselsNow } from "@/lib/demandes/rules";
 import { conversationOfBooking } from "@/lib/messagerie/conversations";
 import { conversationPath } from "@/lib/messagerie/paths";
 import { cancelledLine, disputeLine, reasonLine } from "@/lib/gardes/format";
-import { canCancel, canContest, canReportAbsence, gardeState, isAddressVisible } from "@/lib/gardes/rules";
+import { canCancel, canContest, canReportAbsence, gardeDisplayState, isAddressVisible } from "@/lib/gardes/rules";
 import { professionalBooking } from "@/lib/reservations/bookings";
 import { recapNight } from "@/lib/reservations/format";
 import { PROFESSIONAL_BOOKINGS_PATH, professionalBookingPath } from "@/lib/reservations/paths";
@@ -125,7 +125,7 @@ export default async function GardePage({
     <SpaceShell user={user} title={t.meta.garde}>
       {notice ? <FormMessage>{notice}</FormMessage> : null}
       <div className="flex max-w-2xl flex-col gap-3">
-        <GardeStateMark state={gardeState(facts, now)} />
+        <GardeStateMark state={gardeDisplayState({ ...facts, ...booking.garde }, now)} />
         <RequestCard
           request={booking.request}
           rate={booking.nightRateEur}

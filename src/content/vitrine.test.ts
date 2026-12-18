@@ -5,6 +5,7 @@ import { PLAN_MONTHS, POPULAR_PLAN } from "@/lib/abonnements/rules";
 import { abonnements } from "./abonnements";
 import { accueil } from "./accueil";
 import { charte } from "./charte";
+import { comptes } from "./comptes";
 import { commentCaMarche } from "./comment-ca-marche";
 import { common } from "./common";
 import { consultationSommeil } from "./consultation-sommeil";
@@ -43,6 +44,8 @@ const surfaces = {
   quiSommesNous: words(quiSommesNous),
   tarifs: words(tarifs),
 };
+
+const comptesWords = words(comptes);
 
 /** Every string in a surface, with the path it sits at. */
 function strings(value: unknown, path: string): [string, string][] {
@@ -184,6 +187,8 @@ describe("the vitrine's titles and meta descriptions", () => {
     surfaces.charte.meta,
     surfaces.legal.conditionsGenerales.meta,
     surfaces.legal.confidentialite.meta,
+    comptesWords.meta.inscriptionFamille,
+    comptesWords.meta.inscriptionProfessionnelle,
   ];
   const length = (text: string) => [...text].length;
 

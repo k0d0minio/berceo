@@ -41,17 +41,17 @@ function SignInCodeForm({
           required
         />
         <div className="flex flex-wrap gap-4">
-          <Button type="submit" name="intention" value="valider" disabled={pending}>
+          <Button type="submit" name="intention" value="valider" disabled={pending} className="text-texte">
             {pending ? t.code.enCours : t.code.bouton}
           </Button>
-          <Button type="submit" name="intention" value="renvoyer" variant="blanc" disabled={pending} formNoValidate>
+          <Button type="submit" name="intention" value="renvoyer" variant="blanc" disabled={pending} formNoValidate className="text-texte">
             {t.code.renvoyer}
           </Button>
         </div>
       </form>
 
       <form action={signOut}>
-        <button type="submit" className="text-corps text-taupe underline">
+        <button type="submit" className="text-corps text-texte underline">
           {t.code.deconnexion}
         </button>
       </form>

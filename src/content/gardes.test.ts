@@ -56,7 +56,7 @@ describe("the garde's catalogue", () => {
   });
 
   it("names the four states of D-17", () => {
-    expect(Object.values(gardes.fr.etats)).toEqual(["À venir", "En cours", "Terminée", "Annulée"]);
+    expect(Object.values(gardes.fr.etats)).toEqual(["À venir", "En cours", "Terminée", "Annulée", "Litige"]);
   });
 
   it("marks every entry of the new surface for Surya's review", () => {
