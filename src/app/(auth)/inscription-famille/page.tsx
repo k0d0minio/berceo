@@ -75,8 +75,8 @@ export default async function InscriptionFamillePage({ searchParams }: PageProps
     return (
       <AuthPage title={t.inscription.famille.fermee.title}>
         <div className="flex flex-col gap-4">
-          <p className="text-corps text-taupe">{t.inscription.famille.fermee.texte}</p>
-          <Link href={pages.inscriptionProfessionnelle.href} className="text-corps text-taupe underline">
+          <p className="text-corps text-texte">{t.inscription.famille.fermee.texte}</p>
+          <Link href={pages.inscriptionProfessionnelle.href} className="text-corps text-texte underline">
             {t.inscription.famille.fermee.lien}
           </Link>
         </div>

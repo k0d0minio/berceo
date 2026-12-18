@@ -64,13 +64,13 @@ export default async function ConnexionPage({ searchParams }: PageProps<"/connex
     <AuthPage title={t.connexion.title}>
       <div className="flex flex-col gap-8">
         <SignInForm action={signIn.bind(null, retour)} notice={notice} />
-        <p className="text-corps text-taupe">
+        <p className="text-corps text-texte">
           {t.connexion.pasDeCompte}{" "}
-          <Link href={withReturn(pages.inscriptionFamille.href, retour)} className="text-taupe underline">
+          <Link href={withReturn(pages.inscriptionFamille.href, retour)} className="text-texte underline">
             {pages.inscriptionFamille.label}
           </Link>
           {" · "}
-          <Link href={pages.inscriptionProfessionnelle.href} className="text-taupe underline">
+          <Link href={pages.inscriptionProfessionnelle.href} className="text-texte underline">
             {pages.inscriptionProfessionnelle.label}
           </Link>
         </p>
