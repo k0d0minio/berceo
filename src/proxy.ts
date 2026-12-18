@@ -38,5 +38,6 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/espace/:path*", ...SIGN_IN_PAGES],
+  // Literal strings: Next reads this object statically, so no spread or constant.
+  matcher: ["/espace/:path*", "/connexion", "/connexion/code", "/connexion/pause"],
 };
