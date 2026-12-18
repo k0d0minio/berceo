@@ -647,11 +647,14 @@ function RequestForm({
               value={commune ?? ""}
               readOnly
               aria-readonly
-              aria-describedby="champ-commune-aide"
+              aria-describedby="champ-commune-aide champ-commune-confidentialite"
               className="bg-perle"
             />
             <p id="champ-commune-aide" className={helpText}>
               {t.formulaire.aides.nonModifiable}
+            </p>
+            <p id="champ-commune-confidentialite" className={helpText}>
+              {t.formulaire.aides.commune}
             </p>
           </div>
         ) : (
@@ -690,7 +693,6 @@ function RequestForm({
           />
           <Field name="boite" label={f.champs.boite} defaultValue={v?.boite ?? ""} error={errorOf("boite")} />
         </div>
-        <p className={helpText}>{t.formulaire.aides.commune}</p>
       </fieldset>
 
       <ReasonField
