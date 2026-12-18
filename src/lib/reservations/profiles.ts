@@ -12,6 +12,7 @@ import {
 import { notSuspended } from "@/lib/auth/suspension";
 import { notesOfProfiles, NO_NOTE, type Note } from "@/lib/avis/ratings";
 import { UUID } from "@/lib/demandes/requests";
+import { LANGUES } from "@/lib/professionnelle/rules";
 
 import { photoId } from "./answers";
 
@@ -81,6 +82,16 @@ export async function publicProfile(profileId: string): Promise<PublicProfile | 
     notesOfProfiles([profileId]),
   ]);
   return { ...row, communes: communes.map((c) => c.ins), note: notes.get(profileId) ?? NO_NOTE };
+}
+
+/** The languages a professional speaks, in the form's order (profil-langues). */
+export async function languesOf(profileId: string): Promise<string[]> {
+  const [row] = await db
+    .select({ langues: professionalProfiles.langues })
+    .from(professionalProfiles)
+    .where(eq(professionalProfiles.id, profileId))
+    .limit(1);
+  return LANGUES.filter((l) => row?.langues.includes(l));
 }
 
 /** What « Mes professionnelles » reads of each card (favoris-liste): a subset of `profileColumns`, the test holds it. */
