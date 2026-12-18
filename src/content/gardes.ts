@@ -22,6 +22,8 @@ export const gardes = catalogue({
       terminee: "Terminée",
       /** @relecture Surya — annulée, ou une absence signalée. */
       annulee: "Annulée",
+      /** @relecture Surya — une absence signalée que l'autre côté a contestée. */
+      litige: "Litige",
     },
 
     annulation: {
