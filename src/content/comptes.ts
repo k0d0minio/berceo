@@ -11,8 +11,8 @@ export const comptes = catalogue({
   fr: {
     meta: {
       inscriptionFamille: {
-        /** @relecture Surya — titre de page, mot-clé du guide « inscription plateforme garde bébé nuit ». */
-        title: "Inscription famille : garde de nuit pour votre bébé",
+        /** @relecture Surya — titre de page, avec « aide » et « nourrisson ». */
+        title: "Trouver une aide de nuit pour votre nourrisson | Berceo",
         /** @relecture Surya — description de page. */
         description:
           "Créez votre compte famille en trois minutes et accédez aux profils des professionnelles de santé disponibles pour des gardes de nuit à domicile.",
@@ -22,7 +22,7 @@ export const comptes = catalogue({
         title: "Inscription professionnelle : proposer des gardes de nuit",
         /** @relecture Surya — description de page. */
         description:
-          "Sage-femme, infirmière ou puéricultrice : créez votre compte Berceo et proposez des gardes de nuit auprès des jeunes familles.",
+          "Sage-femme, infirmière ou puéricultrice : créez votre compte Berceo et proposez des gardes de nuit à domicile auprès des familles et de leur nourrisson.",
       },
       /** @relecture Surya — titre de page. */
       connexion: "Connexion",
@@ -82,8 +82,8 @@ export const comptes = catalogue({
       message:
         "L'inscription prend 3 minutes. Votre première nuit de repos est plus proche que vous ne le pensez.",
       famille: {
-        /** @relecture Surya — titre de la page d'inscription famille. */
-        title: "Créez votre compte famille",
+        /** @relecture Surya — H1 de la page d'inscription famille. */
+        title: "Trouvez une aide la nuit pour votre nourrisson",
         accroche:
           "Accédez aux profils des professionnelles de santé disponibles pour des gardes de nuit à domicile.",
         /** The page while families are closed (`families-open` off, JAM-709). */

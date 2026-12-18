@@ -23,11 +23,18 @@ export const recherche = catalogue({
       zoneEtEnvirons: "{commune} et environs",
       /** @relecture Surya — la zone du meta quand aucune commune n'est déclarée. */
       zoneBelgique: "Belgique",
-      /** @relecture Surya — titre d'une page commune, sur le mot-clé longue traîne du guide. */
-      communeTitre: "Garde de nuit à domicile à {commune} | Berceo",
+      /** @relecture Surya — titre d'une page commune, première forme, sur le mot-clé « garde de nuit nourrisson ». */
+      communeTitre: "Garde de nuit nourrisson à {commune}, à domicile | Berceo",
+      /** @relecture Surya — titre d'une page commune quand la première forme dépasse 60 caractères. */
+      communeTitreCourt: "Garde de nuit bébé à domicile à {commune} | Berceo",
+      /** @relecture Surya — titre d'une page commune quand la deuxième forme dépasse 60 caractères. */
+      communeTitreMinimal: "Garde de nuit nourrisson à {commune} | Berceo",
       /** @relecture Surya — meta d'une page commune. */
       communeDescription:
         "Sage-femme disponible pour une garde de nuit à {commune} : trouvez une professionnelle de santé vérifiée par Berceo pour les nuits avec votre nourrisson.",
+      /** @relecture Surya — meta d'une page commune quand la première forme dépasse 160 caractères. */
+      communeDescriptionCourte:
+        "Sage-femme disponible pour une garde de nuit à {commune} : trouvez une professionnelle de santé vérifiée par Berceo pour votre nourrisson.",
     },
 
     /** Navigation of the family's space (D-25: the label, not the storytelling). */
