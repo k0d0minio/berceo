@@ -166,6 +166,41 @@ export async function familyNotesOfRequests(requestIds: readonly string[]): Prom
   return new Map(owners.map((owner) => [owner.requestId, notes.get(owner.userId) ?? { ...NO_NOTE }]));
 }
 
+/** One of her ratings, given or received, for her own « Télécharger mes données » file (JAM-949): no garde id. */
+export type ExportedRating = Pick<
+  typeof ratings.$inferSelect,
+  "raterSide" | "score1" | "score2" | "score3" | "score4" | "createdAt"
+> & { published: boolean };
+
+/**
+ * The ratings she gave and received, each with whether it is published now
+ * (D-116); the file keeps only the published ones. The garde's id is never
+ * selected.
+ */
+export async function ratingsForExport(userId: string): Promise<{ given: ExportedRating[]; received: ExportedRating[] }> {
+  const read = (who: SQL) =>
+    db
+      .select({
+        raterSide: ratings.raterSide,
+        score1: ratings.score1,
+        score2: ratings.score2,
+        score3: ratings.score3,
+        score4: ratings.score4,
+        createdAt: ratings.createdAt,
+        published: sql<boolean>`${isPublishedRating}`,
+      })
+      .from(ratings)
+      .innerJoin(bookings, eq(bookings.id, ratings.bookingId))
+      .innerJoin(careRequests, eq(careRequests.id, bookings.requestId))
+      .where(who);
+  const [given, received] = await Promise.all([
+    read(eq(ratings.raterUserId, userId)),
+    read(eq(ratings.ratedUserId, userId)),
+  ]);
+  const flag = (rows: ExportedRating[]) => rows.map((row) => ({ ...row, published: row.published === true }));
+  return { given: flag(given), received: flag(received) };
+}
+
 // ---------------------------------------------------------------------------
 // Rating a garde
 // ---------------------------------------------------------------------------

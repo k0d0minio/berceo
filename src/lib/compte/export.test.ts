@@ -76,6 +76,33 @@ describe("a professional's file (JAM-949)", () => {
   });
 });
 
+describe("her ratings in the file (JAM-949)", () => {
+  const rating = (published: boolean, score: number) => ({
+    raterSide: "famille" as const, score1: score, score2: score, score3: score, score4: score, createdAt: d, published,
+  });
+  const withRatings: ExportRows = {
+    ...rows("parent"),
+    ratingsGiven: [rating(true, 5), rating(false, 2)],
+    ratingsReceived: [rating(false, 1)],
+  };
+  const file = buildExport(withRatings, now);
+
+  it("holds only the published ones", () => {
+    expect(file.evaluations.donnees).toEqual([{ cote: "famille", note1: 5, note2: 5, note3: 5, note4: 5, creeLe: d }]);
+    expect(file.evaluations.recues).toEqual([]);
+  });
+
+  it("leaves an unpublished rating out", () => {
+    const text = JSON.stringify(file.evaluations);
+    expect(text).not.toContain('"note1":2');
+    expect(text).not.toContain('"note1":1');
+  });
+
+  it("holds no garde id", () => {
+    expect(JSON.stringify(file.evaluations)).not.toMatch(/garde|b1/);
+  });
+});
+
 describe("the file's name", () => {
   it("carries the server's date", () => {
     expect(exportFileName(now)).toBe("berceo-mes-donnees-2026-12-18.json");

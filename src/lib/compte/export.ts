@@ -7,11 +7,11 @@ import type {
   ProfessionalAvailability,
   ProfessionalDocument,
   ProfessionalProfile,
-  Rating,
   Subscription,
   User,
   UserConsent,
 } from "@/db";
+import type { ExportedRating } from "@/lib/avis/ratings";
 import type { StoredAddress } from "@/lib/famille/request-address";
 
 /**
@@ -38,8 +38,9 @@ export type ExportRows = {
   requestAddresses: Record<string, StoredAddress>;
   applications: CareRequestApplication[];
   bookings: Booking[];
-  ratingsGiven: Rating[];
-  ratingsReceived: Rating[];
+  /** Her ratings (`ratingsForExport`): only the published ones reach the file. */
+  ratingsGiven: ExportedRating[];
+  ratingsReceived: ExportedRating[];
   /** Her marks (`marksForExport`). */
   marks: { profileId: string; createdAt: Date }[];
   subscriptions: Subscription[];
@@ -48,7 +49,7 @@ export type ExportRows = {
   messages: { conversationId: string; body: string | null; createdAt: Date }[];
 };
 
-const scores = (r: Rating) => ({
+const scores = (r: ExportedRating) => ({
   note1: r.score1,
   note2: r.score2,
   note3: r.score3,
@@ -71,9 +72,11 @@ function buildBookings(rows: Booking[]) {
   }));
 }
 
-function buildRatings(given: Rating[], received: Rating[]) {
-  const one = (r: Rating) => ({ garde: r.bookingId, cote: r.raterSide, ...scores(r), creeLe: r.createdAt });
-  return { donnees: given.map(one), recues: received.map(one) };
+/** Only ratings already published (D-116), without the garde's id. */
+function buildRatings(given: ExportedRating[], received: ExportedRating[]) {
+  const shown = (rows: ExportedRating[]) =>
+    rows.filter((r) => r.published).map((r) => ({ cote: r.raterSide, ...scores(r), creeLe: r.createdAt }));
+  return { donnees: shown(given), recues: shown(received) };
 }
 
 function buildMessages(rows: ExportRows["messages"]) {

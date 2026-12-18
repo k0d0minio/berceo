@@ -16,11 +16,11 @@ import {
   professionalDocuments,
   professionalProfiles,
   professionalReach,
-  ratings,
   subscriptions,
   userConsents,
   type User,
 } from "@/db";
+import { ratingsForExport } from "@/lib/avis/ratings";
 import { exportedFamilyProfile } from "@/lib/famille/profile";
 import { ownRequestAddresses } from "@/lib/famille/request-address";
 import { marksForExport } from "@/lib/favoris/favourites";
@@ -35,12 +35,13 @@ export async function loadExportRows(user: User): Promise<ExportRows> {
     : await db.select().from(professionalProfiles).where(eq(professionalProfiles.userId, user.id));
   const profileId = profile?.id;
 
-  const [consents, family, ratingsGiven, ratingsReceived] = await Promise.all([
+  const [consents, family, ownRatings] = await Promise.all([
     db.select().from(userConsents).where(eq(userConsents.userId, user.id)),
     isFamily ? exportedFamilyProfile(user.id) : null,
-    db.select().from(ratings).where(eq(ratings.raterUserId, user.id)),
-    db.select().from(ratings).where(eq(ratings.ratedUserId, user.id)),
+    ratingsForExport(user.id),
   ]);
+  const ratingsGiven = ownRatings.given;
+  const ratingsReceived = ownRatings.received;
 
   const conversationFilter = isFamily
     ? eq(conversations.familyUserId, user.id)
