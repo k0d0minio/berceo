@@ -163,12 +163,12 @@ export const emails = catalogue({
     abonnementImpaye: {
       objet: "Le renouvellement de votre abonnement n'a pas abouti",
       corps:
-        "Le paiement du renouvellement de votre formule {formule} n'a pas abouti. Stripe tentera à nouveau le paiement dans les prochains jours.",
+        "Le paiement du renouvellement de votre formule {formule} n'a pas abouti.",
       delai:
-        "Votre abonnement reste actif jusqu'au {date}. Sans paiement d'ici là, la publication de demandes et l'accès aux profils complets seront suspendus. Vos gardes confirmées sont maintenues.",
+        "Votre abonnement reste actif jusqu'au {date} : sans paiement d'ici là, la publication de demandes et l'accès aux profils complets seront suspendus. Vos gardes confirmées sont maintenues.",
       regler: "Régler maintenant",
       voir: "Voir mon abonnement",
-      carte: "Vous pouvez aussi changer de moyen de paiement depuis la page « Votre abonnement » de votre espace.",
+      carte: "Vous pouvez aussi changer de moyen de paiement depuis « Votre abonnement ».",
     },
 
     /** La fin d'un abonnement ou de la formule Une nuit (JAM-631) : un e-mail, une fois, pour inviter à reprendre une formule. */
