@@ -178,7 +178,9 @@ npm run db:studio                      # browse the database
 
 The Vercel build of a preview or of UAT migrates its own database first
 (`vercel-build`: `scripts/vercel-build.sh`, with `DATABASE_URL_UNPOOLED` of the Vercel
-environment), so no deployment serves before its migration. BAXTER's deploy-uat-to-production
+environment), so no deployment serves before its migration. A preview (and development) uses
+the Neon branch `preview` of uat-berceo and UAT uses its `main`, so a preview build never
+migrates UAT's database. BAXTER's deploy-uat-to-production
 migrates production before the staged build is promoted; a production build does not migrate.
 `db:migrate` and `db:verify` connect with `pg`, so they need a direct (unpooled) connection
 string; the app itself reads through Neon's HTTP driver.
