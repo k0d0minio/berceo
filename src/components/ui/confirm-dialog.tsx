@@ -44,6 +44,8 @@ const toneVariant = { sensible: "rouge", confirmation: "vert" } as const
 type Answer = {
   label: string
   tone: Tone
+  /** Greys the answer out, e.g. while a field it needs is empty. */
+  disabled?: boolean
   onSelect?: (event: React.MouseEvent<HTMLButtonElement>) => void
 }
 
@@ -79,6 +81,7 @@ function ConfirmDialog({
         <AlertDialogFooter>
           <AlertDialogAction
             className={buttonVariants({ variant: toneVariant[action.tone], className: "w-full" })}
+            disabled={action.disabled}
             onClick={action.onSelect}
           >
             {action.label}

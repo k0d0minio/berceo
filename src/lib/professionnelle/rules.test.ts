@@ -69,6 +69,7 @@ const complete: FileState = {
     bio: "Sage-femme en maternité depuis trois ans.",
   },
   inamiNumber: "12345678901",
+  professionalStatus: "independante",
   files: { photo: 1, diplome: 1 },
 };
 
@@ -367,6 +368,7 @@ describe("the steps", () => {
       status: "brouillon",
       draft: { ...complete.draft, profession: null },
       inamiNumber: null,
+      professionalStatus: null,
       files: {},
     };
     expect(firstIncompleteStep(empty)).toBe("profil");
@@ -385,14 +387,18 @@ describe("the steps", () => {
 });
 
 describe("step 4 and the states", () => {
-  it("submits only with the six declarations and the charter ticked", () => {
-    expect(DECLARATIONS).toHaveLength(7);
+  it("submits only with a status and the nine declarations ticked", () => {
+    expect(DECLARATIONS).toHaveLength(9);
     expect(DECLARATIONS).toContain("changement_de_situation");
+    expect(DECLARATIONS.slice(6)).toEqual(["statut_honneur", "mise_en_relation", "charte"]);
     expect(DECLARATIONS.at(-1)).toBe("charte");
-    expect(DECLARATIONS_VERSION).toBe("feedback-2026-10-23");
+    expect(DECLARATIONS_VERSION).toBe("answers-2026-12-18");
+    expect(DECLARATIONS_VERSION).not.toBe("feedback-2026-10-23");
     expect(canSubmit(complete, DECLARATIONS)).toBe(true);
-    expect(canSubmit(complete, DECLARATIONS.slice(0, 6))).toBe(false);
-    expect(canSubmit(complete, DECLARATIONS.filter((d) => d !== "changement_de_situation"))).toBe(false);
+    expect(canSubmit({ ...complete, professionalStatus: null }, DECLARATIONS)).toBe(false);
+    for (const missing of DECLARATIONS) {
+      expect(canSubmit(complete, DECLARATIONS.filter((d) => d !== missing))).toBe(false);
+    }
     expect(canSubmit({ ...complete, files: { photo: 1 } }, DECLARATIONS)).toBe(false);
     expect(canSubmit({ ...complete, status: "en_attente" }, DECLARATIONS)).toBe(false);
   });

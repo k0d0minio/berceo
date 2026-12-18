@@ -400,7 +400,8 @@ export async function setNewPassword(
 
   const { error } = await getAuth().resetPassword({ newPassword: password, token });
   if (error) {
-    const outcome = authOutcome(error);
+    // A used reset link comes back from Neon Auth as 401 bad_jwt, not INVALID_TOKEN (JAM-935).
+    const outcome = error.code === "bad_jwt" ? "lienInvalide" : authOutcome(error);
     if (outcome === "motDePasseCourt" || outcome === "motDePasseLong") {
       return { errors: { motDePasse: outcome } };
     }

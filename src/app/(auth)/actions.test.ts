@@ -49,6 +49,7 @@ const m = vi.hoisted(() => {
     sendSignInCode: vi.fn(async (_user: unknown): Promise<"sent" | "too-soon" | "failed"> => "sent"),
     familiesOpen: vi.fn(async () => true),
     requestPasswordReset: vi.fn(),
+    resetPassword: vi.fn(),
   };
 });
 
@@ -67,7 +68,7 @@ vi.mock("@/lib/auth/second-factor-store", () => ({
 }));
 vi.mock("@/lib/auth/second-factor-send", () => ({ sendSignInCode: m.sendSignInCode }));
 vi.mock("@/lib/auth/server", () => ({
-  getAuth: () => ({ signUp: { email: m.signUpEmail }, signIn: { email: m.signInEmail }, signOut: m.signOut, requestPasswordReset: m.requestPasswordReset }),
+  getAuth: () => ({ signUp: { email: m.signUpEmail }, signIn: { email: m.signInEmail }, signOut: m.signOut, requestPasswordReset: m.requestPasswordReset, resetPassword: m.resetPassword }),
 }));
 vi.mock("@/lib/auth/users", async () => ({
   // The pure predicate is the real one: the 23505 tests read it through the action.
@@ -89,7 +90,7 @@ vi.mock("@/db", async () => {
   };
 });
 
-const { requestPasswordReset, signIn, signInCode, signUp } = await import("./actions");
+const { requestPasswordReset, setNewPassword, signIn, signInCode, signUp } = await import("./actions");
 
 const EMAIL = "julie.dupont@exemple.be";
 
@@ -597,5 +598,28 @@ describe("a password reset request", () => {
       email: "pas-une-adresse",
     });
     expect(m.requestPasswordReset).not.toHaveBeenCalled();
+  });
+});
+
+describe("a password reset", () => {
+  const TOKEN = "tok/en+1";
+  const newPasswordForm = () => {
+    const form = new FormData();
+    form.set("motDePasse", "nuit-calme");
+    form.set("confirmation", "nuit-calme");
+    return form;
+  };
+
+  it("passes the link's token unchanged to Neon Auth and goes to sign-in", async () => {
+    m.resetPassword.mockResolvedValue({ data: {}, error: null });
+    expect(await outcome(setNewPassword(TOKEN, {}, newPasswordForm()))).toEqual({ redirect: "/connexion?mdp=1" });
+    expect(m.resetPassword).toHaveBeenCalledWith({ newPassword: "nuit-calme", token: TOKEN });
+  });
+
+  it("says the link is no longer valid when Neon Auth answers 401 bad_jwt (a used link)", async () => {
+    m.resetPassword.mockResolvedValue({ data: null, error: { code: "bad_jwt", status: 401 } });
+    expect(await outcome(setNewPassword(TOKEN, {}, newPasswordForm()))).toEqual({
+      state: { message: "lienInvalide" },
+    });
   });
 });

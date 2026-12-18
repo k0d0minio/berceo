@@ -24,6 +24,7 @@ function CommuneCombobox({
   name,
   label,
   help,
+  note,
   error,
   placeholder,
   emptyText,
@@ -34,6 +35,8 @@ function CommuneCombobox({
   name: string
   label: string
   help: string
+  /** A second help line under the first, also tied to the field. */
+  note?: string
   error?: string
   placeholder: string
   emptyText: string
@@ -45,6 +48,7 @@ function CommuneCombobox({
   const id = `champ-${name}`
   const listId = `${id}-liste`
   const helpId = `${id}-aide`
+  const noteId = note ? `${id}-note` : undefined
   const errorId = error ? `${id}-erreur` : undefined
 
   const [selected, setSelected] = React.useState<Locality | null>(defaultValue)
@@ -97,7 +101,7 @@ function CommuneCombobox({
           aria-controls={listId}
           aria-activedescendant={showList && results[active] ? `${listId}-${active}` : undefined}
           aria-invalid={error ? true : undefined}
-          aria-describedby={[helpId, errorId].filter(Boolean).join(" ")}
+          aria-describedby={[helpId, noteId, errorId].filter(Boolean).join(" ")}
           placeholder={placeholder}
           value={query}
           onChange={(event) => {
@@ -148,6 +152,11 @@ function CommuneCombobox({
       <p id={helpId} className="px-6 text-legende text-taupe">
         {help}
       </p>
+      {note ? (
+        <p id={noteId} className="px-6 text-legende text-taupe">
+          {note}
+        </p>
+      ) : null}
       {error ? (
         <FieldError id={errorId}>{error}</FieldError>
       ) : null}

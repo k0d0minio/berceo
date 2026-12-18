@@ -23,7 +23,7 @@ export const messagerie = catalogue({
       /** @relecture Surya — l'entrée de la navigation de l'espace. */
       libelle: "Messages",
       /** @relecture Surya — le compteur, lu par les lecteurs d'écran (une conversation). */
-      nonLue: "1 conversation non lue",
+      nonLue: "une conversation non lue",
       /** @relecture Surya — le compteur, lu par les lecteurs d'écran (plusieurs). */
       nonLues: "{n} conversations non lues",
     },

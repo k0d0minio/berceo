@@ -215,3 +215,13 @@ describe("the FAQ's links", () => {
     expect(linked.filter((page) => !pages.includes(page))).toEqual([]);
   });
 });
+
+describe("the FAQ's limits", () => {
+  it("says the emergency number and the limit of the verification", () => {
+    const answers = surfaces.faq.groups
+      .flatMap((group) => group.items.map((item) => item.answer))
+      .join("\n");
+    expect(answers).toContain("112");
+    expect(answers).toContain("ne peut garantir l'authenticité absolue");
+  });
+});

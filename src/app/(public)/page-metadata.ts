@@ -6,7 +6,7 @@ import { words } from "@/content/locale";
 const c = words(common);
 
 /** The one shared card (public/og.png, 1200 × 630, the DA's light look). */
-const ogImage = { url: "/og.png", width: 1200, height: 630, alt: c.name };
+const ogImage = { url: "/og.png", width: 1200, height: 630, alt: c.ogImageAlt };
 
 /**
  * A vitrine page's metadata from its catalogue entry: its own title and
