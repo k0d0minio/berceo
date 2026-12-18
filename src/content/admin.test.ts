@@ -64,17 +64,19 @@ describe("the guide's lines, verbatim", () => {
 });
 
 describe("the back-office's lines, verbatim (back-office-admin, D-19)", () => {
-  it("keeps the overview's title and its three blocks, and adds the subscriptions' after them", () => {
+  it("keeps the overview's title and its four blocks, and adds the subscriptions' and the accounts' after them", () => {
     expect(a.vueEnsemble.titre).toBe("Vue d'ensemble");
-    const { abonnements, ...guide } = a.vueEnsemble.blocs;
+    const { abonnements, comptes, ...guide } = a.vueEnsemble.blocs;
     expect(Object.values(guide)).toEqual([
       "Dossiers en attente de validation",
       "Réservations en cours",
       "Signalements à traiter",
+      "Paiements récents",
     ]);
     // Ours (abonnements-back-office), not the guide's.
     expect(abonnements).toBe("Abonnements actifs");
-    expect(Object.keys(a.vueEnsemble.blocs).at(-1)).toBe("abonnements");
+    expect(Object.keys(a.vueEnsemble.blocs).at(-1)).toBe("comptes");
+    expect(comptes).toBe("Comptes récents");
   });
 
   it("keeps the search box and the actions on an account", () => {

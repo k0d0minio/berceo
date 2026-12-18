@@ -577,15 +577,26 @@ export const admin = catalogue({
         dossiers: "Dossiers en attente de validation",
         reservations: "Réservations en cours",
         signalements: "Signalements à traiter",
+        /** @relecture Surya — le bloc des paiements récents (JAM-945). */
+        paiements: "Paiements récents",
         /** @relecture Surya — le bloc des abonnements (abonnements-back-office). */
         abonnements: "Abonnements actifs",
+        /** @relecture Surya — le bloc des comptes récents (JAM-945). */
+        comptes: "Comptes récents",
       },
       /** @relecture Surya — ce que chaque chiffre compte (D-133). */
       precisions: {
         dossiers: "Dossiers envoyés ou en attente d'un complément",
         reservations: "Gardes confirmées à venir ou en cours",
         signalements: "Gardes annulées et absences signalées, pas encore traitées",
+        paiements: "Pass Une nuit et frais d'inscription payés ces 7 derniers jours",
         abonnements: "Abonnements en cours, période de grâce comprise",
+        comptes: "Les cinq derniers comptes créés",
+      },
+      /** @relecture Surya — le type d'un compte dans « Comptes récents » (JAM-945). */
+      types: {
+        parent: "Famille",
+        professionnel: "Professionnelle",
       },
       /** @relecture Surya — le lien de chaque bloc. */
       voir: "Voir la liste complète",
