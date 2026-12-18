@@ -664,6 +664,7 @@ function RequestForm({
             name="commune"
             label={t.formulaire.champs.commune}
             help={f.aides.commune}
+            note={t.formulaire.aides.commune}
             error={errorOf("commune")}
             placeholder={f.commune.exemple}
             emptyText={f.commune.aucunResultat}
