@@ -111,7 +111,7 @@ export const commentCaMarche = catalogue({
        * (onboarding-retour-1, charte-cote-parents). The founders' wording.
        * @relecture Surya — bouton vers la charte des professionnelles.
        */
-      charte: "Lire la charte des professionnelles",
+      charte: "Lire la charte",
       /**
        * @relecture Surya — éléments de réassurance du guide, sans l'assurance (D-8), avec l'adresse (D-15) et le paiement direct (D-1).
        */
@@ -122,7 +122,7 @@ export const commentCaMarche = catalogue({
         },
         {
           title: "Des professionnelles de santé",
-          text: "Des sages-femmes, des infirmières en néonatologie et des puéricultrices, pas des baby-sitters.",
+          text: "Des sages-femmes, des infirmières en néonatologie et des puéricultrices, formées aux soins du nourrisson.",
         },
         {
           title: "Des profils transparents",

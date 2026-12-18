@@ -125,7 +125,7 @@ function FileSlot({
         // eslint-disable-next-line @next/next/no-img-element -- a private file behind a session, not an optimisable asset
         <img
           src={`/api/fichiers/${files[0].id}`}
-          alt=""
+          alt={t.justificatifs.photoAlt}
           className="size-32 rounded-capsule border border-solid border-perle object-cover"
         />
       ) : null}
