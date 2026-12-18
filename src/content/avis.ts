@@ -49,7 +49,7 @@ export const avis = catalogue({
       /** @relecture Surya — la nuit, sous le titre. */
       nuit: "Nuit du {date}",
       /** @relecture Surya — la consigne. */
-      consigne: "Choisissez de 1 à 5 étoiles pour chacun des quatre critères.",
+      consigne: "Choisissez d'une à cinq étoiles pour chacun des quatre critères.",
       /** @relecture Surya — nom accessible d'une étoile, au singulier. */
       etoile: "{n} étoile sur 5",
       /** @relecture Surya — nom accessible d'une étoile, au pluriel. */
@@ -85,7 +85,7 @@ export const avis = catalogue({
 
     /** @relecture Surya — un envoi refusé. */
     erreurs: {
-      incomplet: "Choisissez de 1 à 5 étoiles pour chacun des quatre critères.",
+      incomplet: "Choisissez d'une à cinq étoiles pour chacun des quatre critères.",
       /** @relecture Surya — avant l'envoi : les critères sans étoile, séparés par des virgules. */
       manque: "Choisissez des étoiles pour les quatre critères. Il manque : {criteres}.",
       generique: "Votre avis n'a pas pu être enregistré. Réessayez dans un instant.",
@@ -98,7 +98,7 @@ export const avis = catalogue({
       /** @relecture Surya — aucune note publiée : jamais un zéro. */
       aucune: "Pas encore de note",
       /** @relecture Surya — le nombre de gardes faites avec Berceo, au singulier. */
-      garde: "1 garde avec Berceo",
+      garde: "une garde avec Berceo",
       /** @relecture Surya — le nombre de gardes, au pluriel. */
       gardes: "{n} gardes avec Berceo",
       /** @relecture Surya — la note de la famille sur la carte d'une demande (D-118). */
