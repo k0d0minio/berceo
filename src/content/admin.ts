@@ -561,6 +561,35 @@ export const admin = catalogue({
       /** @relecture Surya — liste vide, ou Stripe illisible. */
       vide: "Aucun code promo.",
       illisible: "La liste des codes n'a pas pu être lue dans Stripe. Réessayez dans un instant.",
+      /** Les cartes cadeaux (JAM-961) : les cartes vendues et le prix de la carte de chaque formule. */
+      cartes: {
+        /** @relecture Surya — titre de la liste des cartes vendues. */
+        titre: "Cartes cadeaux vendues",
+        vide: "Aucune carte cadeau vendue.",
+        colonnes: {
+          acheteur: "Acheteur",
+          formule: "Formule",
+          prix: "Prix payé",
+          fin: "Fin de validité",
+          etat: "État",
+        },
+        /** @relecture Surya — l'état d'une carte. */
+        etats: { non_utilisee: "Non utilisée", utilisee: "Utilisée", expiree: "Expirée" },
+        /** @relecture Surya — l'état d'une carte dont Stripe ne dit pas si elle a servi. */
+        etatInconnu: "Inconnu",
+        /** @relecture Surya — le prix de vente de la carte de chaque formule. */
+        prixTitre: "Prix de vente des cartes",
+        prixIntro:
+          "Par défaut, une carte coûte le prix de sa formule. Saisissez un prix plus bas pour la vendre moins cher, ou videz le champ pour revenir au prix de la formule.",
+        prixColonnes: { formule: "Formule", valeur: "Prix de la formule", prix: "Prix de la carte" },
+        /** @relecture Surya — le champ de prix, en euros, sans le symbole. */
+        prixChamp: "Prix de la carte {formule}, en euros",
+        enregistrer: "Enregistrer",
+        enregistre: "Prix enregistré.",
+        erreurPrix: "Saisissez un prix en euros, d'au moins 0,50 €, qui ne dépasse pas le prix de la formule.",
+        erreurGenerique: "Le prix n'a pas pu être enregistré. Réessayez dans un instant.",
+        illisible: "Les cartes cadeaux n'ont pas pu être lues. Réessayez dans un instant.",
+      },
     },
 
     nav: {
