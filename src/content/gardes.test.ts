@@ -66,4 +66,8 @@ describe("the garde's catalogue", () => {
     expect(entries.length).toBeGreaterThan(20);
     expect(tags.length).toBeGreaterThanOrEqual(entries.length);
   });
+
+  it("words the cancel button as a reservation", () => {
+    expect(gardes.fr.annulation.bouton).toBe("Annuler la réservation");
+  });
 });
