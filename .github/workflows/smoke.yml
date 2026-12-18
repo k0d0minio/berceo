@@ -1,0 +1,31 @@
+# The smoke tests: Playwright against https://uat.berceo.be once a UAT deploy has succeeded.
+# No database: the job only drives the deployed site.
+name: smoke
+on:
+  deployment_status:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  smoke:
+    if: github.event.deployment_status.state == 'success' && contains(github.event.deployment_status.environment, 'uat')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+      PLAYWRIGHT_STORAGE_STATE: ${{ runner.temp }}/famille.json
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install packages
+        run: npm ci
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+      - name: Write the family's saved session
+        env:
+          FAMILLE_STORAGE_STATE: ${{ secrets.SMOKE_FAMILLE_STORAGE_STATE }}
+        run: printf '%s' "$FAMILLE_STORAGE_STATE" > "$PLAYWRIGHT_STORAGE_STATE"
+      - name: Run the smoke tests
+        run: npm run test:smoke
