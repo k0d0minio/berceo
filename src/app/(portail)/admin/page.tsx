@@ -9,13 +9,23 @@ import { words } from "@/content/locale";
 import { ADMIN_SUBSCRIPTIONS_PATH } from "@/lib/abonnements/paths";
 import { ACTIVE_FILTER } from "@/lib/abonnements/rules";
 import { activeSubscriptionCount } from "@/lib/abonnements/subscriptions";
+import { recentAccounts, recentPaymentCount } from "@/lib/admin/accounts";
 import { bookingCount, reportCount } from "@/lib/admin/lists";
-import { ADMIN_BOOKINGS_PATH, ADMIN_FILES_PATH, ADMIN_REPORTS_PATH } from "@/lib/admin/paths";
+import {
+  ADMIN_BOOKINGS_PATH,
+  ADMIN_FILES_PATH,
+  ADMIN_REPORTS_PATH,
+  ADMIN_USERS_PATH,
+  adminUserPath,
+} from "@/lib/admin/paths";
 import { loadQueue } from "@/lib/admin/review";
+import { ADMIN_PAYMENTS_PATH } from "@/lib/paiements/paths";
 import { requireAccess } from "@/lib/auth/guard";
 import { SPACES } from "@/lib/auth/routing";
 
 const a = words(admin);
+
+const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "short", timeZone: "Europe/Brussels" });
 
 export const metadata: Metadata = {
   title: words(comptes).espaces.admin.title,
@@ -26,8 +36,9 @@ export const dynamic = "force-dynamic";
 
 /*
  * « Vue d'ensemble » (the guide, « Le backoffice »; back-office-admin, D-133):
- * three blocks, each a number and a link to the full list, and a fourth, the
- * active subscriptions (abonnements-back-office). Each number is
+ * three blocks, each a number and a link to the full list, the recent
+ * payments (JAM-945), the active subscriptions (abonnements-back-office), and
+ * the five newest accounts. Each number is
  * counted by the same condition its list filters on, so the two never
  * disagree. Anyone but an admin, signed in or not, gets a 404 (D-33).
  */
@@ -35,17 +46,20 @@ export default async function AdminPage() {
   const user = await requireAccess(SPACES.admin);
   const now = new Date();
 
-  const [queue, bookings, reports, subscriptions] = await Promise.all([
+  const [queue, bookings, reports, payments, subscriptions, accounts] = await Promise.all([
     loadQueue(),
     bookingCount("en-cours"),
     reportCount(),
+    recentPaymentCount(now),
     activeSubscriptionCount(now),
+    recentAccounts(),
   ]);
 
   const blocks = [
     { key: "dossiers", n: queue.length, href: ADMIN_FILES_PATH },
     { key: "reservations", n: bookings, href: listHref(ADMIN_BOOKINGS_PATH, { etat: "en-cours" }) },
     { key: "signalements", n: reports, href: ADMIN_REPORTS_PATH },
+    { key: "paiements", n: payments, href: ADMIN_PAYMENTS_PATH },
     { key: "abonnements", n: subscriptions, href: listHref(ADMIN_SUBSCRIPTIONS_PATH, { statut: ACTIVE_FILTER }) },
   ] as const;
 
@@ -69,6 +83,28 @@ export default async function AdminPage() {
             </Link>
           </li>
         ))}
+        <li className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8">
+          <h2 className="text-h3 font-bold text-taupe">{a.vueEnsemble.blocs.comptes}</h2>
+          <p className="text-corps text-taupe">{a.vueEnsemble.precisions.comptes}</p>
+          <ul className="flex flex-col gap-2">
+            {accounts.map((account) => (
+              <li key={account.id} className="flex flex-wrap items-baseline gap-x-3 text-corps text-taupe">
+                <Link href={adminUserPath(account.id)} className="font-semibold underline underline-offset-4">
+                  {`${account.firstName} ${account.lastName}`.trim()}
+                </Link>
+                <span>{account.role === "admin" ? a.utilisateurs.roles.admin : a.vueEnsemble.types[account.role]}</span>
+                <span>{date.format(account.createdAt)}</span>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={ADMIN_USERS_PATH}
+            className="self-start text-corps font-semibold text-taupe underline underline-offset-4"
+          >
+            {a.vueEnsemble.voir}
+            <span className="sr-only">{` : ${a.vueEnsemble.blocs.comptes}`}</span>
+          </Link>
+        </li>
       </ul>
     </AdminShell>
   );
