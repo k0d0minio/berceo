@@ -152,18 +152,6 @@ export default function AccueilPage() {
         <ReasonGrid items={t.pourquoi.reasons} />
       </VitrineSection>
 
-      {/* The family's call to action, its own block (JAM-822). Not striped: the professionals' band after it is, and two striped blocks never follow each other. Its words come in JAM-823. */}
-      <VitrineSection>
-        <Card tone="taupe" className="items-start gap-5 px-6 md:px-16 md:py-12">
-          <Button asChild variant="taupe">
-            <Link href={c.pages.inscriptionFamille.href}>
-              {c.cta.creerCompteFamille}
-            </Link>
-          </Button>
-          <p className="text-legende">{c.cta.creerCompteFamilleSuite}</p>
-        </Card>
-      </VitrineSection>
-
       <StripedSection>
         {/* « PROFESSIONNELLES » is wider than a phone's block at 30 px: this title shrinks to keep it whole (JAM-642). */}
         <h2 className="font-display text-h2-long text-balance">
