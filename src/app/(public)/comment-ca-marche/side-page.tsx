@@ -16,11 +16,13 @@ import { PersonaSwitch } from "@/components/vitrine/persona-switch";
 import { ReasonGrid } from "@/components/vitrine/reason-grid";
 import { VitrineSection } from "@/components/vitrine/section";
 import { StepList } from "@/components/vitrine/step-list";
+import { accueil } from "@/content/accueil";
 import { commentCaMarche } from "@/content/comment-ca-marche";
 import { common } from "@/content/common";
 import { words } from "@/content/locale";
 
 const t = words(commentCaMarche);
+const home = words(accueil);
 const c = words(common);
 
 /**
@@ -81,13 +83,15 @@ export function SidePage({ side }: { side: Side }) {
 
       <VitrineSection title={page.stepsTitle}>
         <StepList steps={page.steps} icons={stepIcons[side]} />
+        {side === "familles" ? (
+          <>
+            <h3 id="recherche-commune" className="font-display text-h3 text-balance">
+              <KeepWords text={home.etapes.recherche.title} />
+            </h3>
+            <CommuneFinder aria-labelledby="recherche-commune" />
+          </>
+        ) : null}
       </VitrineSection>
-
-      {side === "familles" ? (
-        <VitrineSection>
-          <CommuneFinder />
-        </VitrineSection>
-      ) : null}
 
       <VitrineSection title={t.garanties.title} tone="sauge">
         <ReasonGrid items={side === "familles" ? t.garanties.items : t.garanties.itemsProfessionnelles} />

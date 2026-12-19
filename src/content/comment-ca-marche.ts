@@ -19,7 +19,7 @@ export const commentCaMarche = catalogue({
       label: "Votre profil",
       parents: "Je suis parent",
       /** @relecture Surya — écriture inclusive du guide. */
-      professionnelles: "Je suis professionnel/le",
+      professionnelles: "Je suis professionnelle",
     },
 
     familles: {
