@@ -144,7 +144,7 @@ function VerifiedPhoto({ photoId, firstName }: { photoId: string | null; firstNa
         aria-hidden
         className="absolute -top-1 -right-1 inline-flex size-7 items-center justify-center rounded-full bg-sauge text-blanc"
       >
-        <CheckIcon className="size-4" />
+        <CheckIcon className="size-5" />
       </span>
     </div>
   )

@@ -86,7 +86,7 @@ function CommunePicker({
                   aria-label={fill(t.retirerCommune, { commune: name })}
                 >
                   {name}
-                  <XIcon aria-hidden className="size-4" />
+                  <XIcon aria-hidden className="size-5" />
                 </button>
               </li>
             )
