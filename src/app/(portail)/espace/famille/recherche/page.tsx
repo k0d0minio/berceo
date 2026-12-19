@@ -11,6 +11,7 @@ import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
+import { abonnements } from "@/content/abonnements";
 import { fill, words } from "@/content/locale";
 import { recherche } from "@/content/recherche";
 import { familyMay } from "@/lib/abonnements/rules";
@@ -29,6 +30,7 @@ import { professionalProfilePath } from "@/lib/reservations/paths";
 import { markAction } from "../professionnelles/actions";
 import { familyTab } from "@/lib/famille/tab-title";
 
+const requis = words(abonnements).requis.actions;
 const t = words(recherche);
 
 export const metadata: Metadata = {
@@ -163,7 +165,7 @@ export default async function RecherchePage({
             </CardField>
           ) : (
             <>
-              <SubscriptionRequired action="voir le profil complet des professionnelles" />
+              <SubscriptionRequired action={requis.voirProfils} />
               <CardField>
                 <ul className="grid gap-6 md:grid-cols-2">
                   {cards.map((card) => (

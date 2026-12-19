@@ -5,6 +5,7 @@ import { SubscriptionRequired } from "@/components/abonnements/subscription-requ
 import { RequestForm } from "@/components/demandes/request-form";
 import { SpaceHeading } from "@/components/shell/space-shell";
 import { demandes } from "@/content/demandes";
+import { abonnements } from "@/content/abonnements";
 import { words } from "@/content/locale";
 import { familyMayNow } from "@/lib/abonnements/subscriptions";
 import { requireAccess } from "@/lib/auth/guard";
@@ -18,6 +19,7 @@ import { answersEver } from "@/lib/reservations/answers";
 import { updateRequestAction } from "../../actions";
 import { familyTab } from "@/lib/famille/tab-title";
 
+const requis = words(abonnements).requis.actions;
 const t = words(demandes);
 
 export const metadata: Metadata = {
@@ -48,7 +50,7 @@ export default async function ModifierDemandePage({ params }: { params: Promise<
     return (
       <>
         <SpaceHeading user={user} title={t.formulaire.titreModification} />
-        <SubscriptionRequired action="modifier votre demande" />
+        <SubscriptionRequired action={requis.modifier} />
       </>
     );
   }

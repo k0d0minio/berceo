@@ -12,6 +12,7 @@ import { ProfessionalPhoto } from "@/components/reservations/professional-photo"
 import { ProfessionalTeaser } from "@/components/recherche/public-professional";
 import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
+import { abonnements } from "@/content/abonnements";
 import { words } from "@/content/locale";
 import { reservations } from "@/content/reservations";
 import { familyMay } from "@/lib/abonnements/rules";
@@ -38,6 +39,7 @@ import { markAction } from "../actions";
 import { KeepWords } from "@/components/ui/keep-words";
 import { familyTab } from "@/lib/famille/tab-title";
 
+const requis = words(abonnements).requis.actions;
 const r = words(reservations);
 
 export const metadata: Metadata = {
@@ -94,7 +96,7 @@ export default async function ProfilProfessionnellePage({
             level={2}
           />
         </div>
-        <SubscriptionRequired action="voir le profil complet et lui envoyer votre demande en priorité" />
+        <SubscriptionRequired action={requis.profilPriorite} />
       </>
     );
   }

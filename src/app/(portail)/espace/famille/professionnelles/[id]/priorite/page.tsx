@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
 import { demandes } from "@/content/demandes";
+import { abonnements } from "@/content/abonnements";
 import { fill, words } from "@/content/locale";
 import { reservations } from "@/content/reservations";
 import { familyMayNow } from "@/lib/abonnements/subscriptions";
@@ -27,6 +28,7 @@ import { sendInPriorityAction } from "../../../demandes/actions";
 import { KeepWords } from "@/components/ui/keep-words";
 import { familyTab } from "@/lib/famille/tab-title";
 
+const requis = words(abonnements).requis.actions;
 const r = words(reservations);
 const d = words(demandes);
 
@@ -66,7 +68,7 @@ export default async function PrioritePage({
         <SubscriptionRequired
           action={
             <>
-              envoyer votre demande en priorité à{" "}
+              {requis.prioriteA}{" "}
               <Link href={professionalProfilePath(profile.id)} className="font-semibold text-taupe underline underline-offset-4">
                 {profile.firstName}
               </Link>

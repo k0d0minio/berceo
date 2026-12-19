@@ -13,6 +13,7 @@ import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { avis } from "@/content/avis";
 import { gardes } from "@/content/gardes";
+import { abonnements } from "@/content/abonnements";
 import { fill, words } from "@/content/locale";
 import { messagerie } from "@/content/messagerie";
 import { reservations } from "@/content/reservations";
@@ -50,6 +51,7 @@ import {
 import { cancelGardeAction, contestAbsenceAction, reportAbsenceAction, republishGardeAction } from "../actions";
 import { familyTab } from "@/lib/famille/tab-title";
 
+const requis = words(abonnements).requis.actions;
 const t = words(reservations);
 const m = words(messagerie);
 const g = words(gardes);
@@ -209,7 +211,7 @@ export default async function ReservationPage({
           className="max-w-2xl rounded-carte bg-blanc px-6 py-8 md:px-10"
         />
       ) : null}
-      {republishable && !liveRequest && !mayRepublish ? <SubscriptionRequired action="republier cette demande" /> : null}
+      {republishable && !liveRequest && !mayRepublish ? <SubscriptionRequired action={requis.republier} /> : null}
       <div className="flex flex-wrap gap-3">
         {canRate(facts, myRating !== null, now) ? (
           <Button asChild>

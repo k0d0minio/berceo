@@ -18,6 +18,7 @@ import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
 import { comptes } from "@/content/comptes";
 import { demandes } from "@/content/demandes";
+import { abonnements } from "@/content/abonnements";
 import { fill, words } from "@/content/locale";
 import { messagerie } from "@/content/messagerie";
 import { paiement } from "@/content/paiement";
@@ -48,6 +49,7 @@ import { SeriesRequest } from "./series-request";
 import { KeepWords } from "@/components/ui/keep-words";
 import { familyTab } from "@/lib/famille/tab-title";
 
+const requis = words(abonnements).requis.actions;
 const t = words(demandes);
 const r = words(reservations);
 const c = words(comptes);
@@ -226,7 +228,7 @@ export default async function DemandePage({
             <EmptyState icon={MobileIcon} text={r.famille.aucuneReponse} />
           ) : (
             <>
-              {!mayBook ? <SubscriptionRequired action="accepter une réponse et réserver" /> : null}
+              {!mayBook ? <SubscriptionRequired action={requis.accepter} /> : null}
               {mayBook && !hasAddress ? (
                 <div className="flex max-w-2xl flex-col gap-3">
                   <p className="text-corps text-taupe">{r.famille.adresseRequise}</p>
@@ -301,7 +303,7 @@ export default async function DemandePage({
 
       {open && answered > 0 ? <p className="max-w-2xl text-corps text-taupe">{r.famille.verrou}</p> : null}
 
-      {editable && !familyMay("modifier", { subscribed }) ? <SubscriptionRequired action="modifier votre demande" /> : null}
+      {editable && !familyMay("modifier", { subscribed }) ? <SubscriptionRequired action={requis.modifier} /> : null}
       <div className="flex flex-wrap gap-3">
         {editable && familyMay("modifier", { subscribed }) ? (
           <Button asChild>

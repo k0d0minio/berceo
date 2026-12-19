@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
 import { demandes } from "@/content/demandes";
+import { abonnements } from "@/content/abonnements";
 import { fill, words } from "@/content/locale";
 import { messagerie } from "@/content/messagerie";
 import { reservations } from "@/content/reservations";
@@ -34,6 +35,7 @@ import { canRepublishSeries } from "@/lib/reservations/republish-series-rules";
 import { acceptSeriesAction, cancelSeriesAction, republishSeriesAction } from "../actions";
 import { KeepWords } from "@/components/ui/keep-words";
 
+const requis = words(abonnements).requis.actions;
 const t = words(demandes);
 const r = words(reservations);
 const m = words(messagerie);
@@ -137,7 +139,7 @@ export async function SeriesRequest({
           ) : (
             <>
               <p className="max-w-2xl text-corps text-taupe">{r.famille.reponsesSerie}</p>
-              {!mayBook ? <SubscriptionRequired action="accepter une réponse et réserver" /> : null}
+              {!mayBook ? <SubscriptionRequired action={requis.accepter} /> : null}
               {mayBook && !hasAddress ? (
                 <div className="flex max-w-2xl flex-col gap-3">
                   <p className="text-corps text-taupe">{r.famille.adresseRequise}</p>
@@ -218,9 +220,9 @@ export async function SeriesRequest({
         </p>
       ) : null}
 
-      {editable && !familyMay("modifier", { subscribed }) ? <SubscriptionRequired action="modifier votre demande" /> : null}
+      {editable && !familyMay("modifier", { subscribed }) ? <SubscriptionRequired action={requis.modifier} /> : null}
       {/* The invitation line of the answers stands for the republication too. With no answer in the list, it is here. */}
-      {republishable && !mayRepublish && answers.length === 0 ? <SubscriptionRequired action="republier cette demande" /> : null}
+      {republishable && !mayRepublish && answers.length === 0 ? <SubscriptionRequired action={requis.republier} /> : null}
       <div className="flex flex-wrap gap-3">
         {editable && familyMay("modifier", { subscribed }) ? (
           <Button asChild>
