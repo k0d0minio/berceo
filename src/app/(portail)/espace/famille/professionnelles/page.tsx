@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
 import { favoris } from "@/content/favoris";
+import { abonnements } from "@/content/abonnements";
 import { words } from "@/content/locale";
 import { recherche } from "@/content/recherche";
 import { familyMay } from "@/lib/abonnements/rules";
@@ -26,6 +27,7 @@ import { markAction } from "./actions";
 import { KeepWords } from "@/components/ui/keep-words";
 import { familyTab } from "@/lib/famille/tab-title";
 
+const requis = words(abonnements).requis.actions;
 const t = words(favoris);
 
 export const metadata: Metadata = {
@@ -107,7 +109,7 @@ export default async function MesProfessionnellesPage() {
   return (
     <SpaceShell user={user} title={t.nav}>
       <p className="max-w-2xl text-intro text-taupe">{t.liste.intro}</p>
-      {open ? null : <SubscriptionRequired action="ajouter une professionnelle à votre liste" />}
+      {open ? null : <SubscriptionRequired action={requis.ajouterListe} />}
       {marked.length === 0 && past.length === 0 ? (
         <EmptyState icon={CoeursIcon} text={t.liste.vide}>
           <Button asChild variant="taupe">

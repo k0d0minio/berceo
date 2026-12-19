@@ -5,6 +5,7 @@ import { SubscriptionRequired } from "@/components/abonnements/subscription-requ
 import { Composer } from "@/components/messagerie/composer"
 import { Thread } from "@/components/messagerie/thread"
 import { Button } from "@/components/ui/button"
+import { abonnements } from "@/content/abonnements"
 import { words } from "@/content/locale"
 import { messagerie } from "@/content/messagerie"
 import { familyRequestPath, PROFESSIONAL_REQUESTS_PATH } from "@/lib/demandes/paths"
@@ -28,6 +29,7 @@ import { familyBookingPath, professionalBookingPath } from "@/lib/reservations/p
  * page (JAM-327).
  */
 
+const requis = words(abonnements).requis.actions
 const t = words(messagerie)
 
 /** Where the header leads back to: the booking once booked, else the request (or her list). */
@@ -81,7 +83,7 @@ function ConversationView({ side, thread, locked = false }: { side: Side; thread
       />
       <div className="max-w-3xl">
         {open && locked ? (
-          <SubscriptionRequired action="envoyer un message" className="rounded-carte bg-blanc px-6 py-4" />
+          <SubscriptionRequired action={requis.message} className="rounded-carte bg-blanc px-6 py-4" />
         ) : open ? (
           <Composer action={sendMessageAction.bind(null, side, thread.id)} />
         ) : (

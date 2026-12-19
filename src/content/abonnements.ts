@@ -206,6 +206,25 @@ export const abonnements = catalogue({
       /** @relecture Surya — ce que la formule ouvre, sur les deux pages « Publier ». */
       ouvre:
         "Une formule réglée vous permet de publier des demandes de garde, urgentes ou non, et de les adresser aux professionnelles.",
+      /** Les huit actions que `texte` nomme ({action}), chacune réservée aux familles abonnées. */
+      actions: {
+        /** @relecture Surya — l'action fermée sur une demande qui a des réponses. */
+        accepter: "accepter une réponse et réserver",
+        /** @relecture Surya — l'action fermée sur une demande encore modifiable. */
+        modifier: "modifier votre demande",
+        /** @relecture Surya — l'action fermée sur une demande à republier. */
+        republier: "republier cette demande",
+        /** @relecture Surya — l'action fermée dans une conversation. */
+        message: "envoyer un message",
+        /** @relecture Surya — l'action fermée sur le profil d'une professionnelle. */
+        profilPriorite: "voir le profil complet et lui envoyer votre demande en priorité",
+        /** @relecture Surya — le début de l'action fermée sur la page de priorité ; le prénom en lien suit. */
+        prioriteA: "envoyer votre demande en priorité à",
+        /** @relecture Surya — l'action fermée sur la liste des professionnelles. */
+        ajouterListe: "ajouter une professionnelle à votre liste",
+        /** @relecture Surya — l'action fermée sur la recherche. */
+        voirProfils: "voir le profil complet des professionnelles",
+      },
     },
 
     /** « Ne plus recevoir ces mails », le lien au pied des e-mails de fin de formule (JAM-631). */
