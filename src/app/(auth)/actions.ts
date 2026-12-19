@@ -362,9 +362,13 @@ export async function resendVerification(form: FormData): Promise<void> {
   redirect(`${SIGN_IN_PATH}?renvoye=1`);
 }
 
-/** The resend from /verification-email: the address comes from the cookie, never the URL. */
-export async function resendVerificationFromPage(): Promise<void> {
-  const email = (await cookies()).get(VERIFICATION_COOKIE)?.value ?? "";
+/**
+ * The resend from /verification-email: the address comes from the cookie, never the URL;
+ * without the cookie, from the field. The answer is the same neutral one either way.
+ */
+export async function resendVerificationFromPage(form: FormData): Promise<void> {
+  const email =
+    (await cookies()).get(VERIFICATION_COOKIE)?.value ?? normalizeEmail(String(form.get("email") ?? ""));
   if (isValidEmail(email)) {
     const { error } = await getAuth().sendVerificationEmail({ email });
     if (error) console.error("[comptes] resend verification failed", { code: error.code });
