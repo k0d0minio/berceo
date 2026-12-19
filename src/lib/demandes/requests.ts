@@ -2,7 +2,7 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 
-import { and, desc, eq, exists, inArray, isNull, ne, notExists, or, sql } from "drizzle-orm";
+import { and, desc, eq, exists, gte, inArray, isNull, ne, notExists, or, sql } from "drizzle-orm";
 
 import {
   bookings,
@@ -572,6 +572,21 @@ export async function liveRequestOn(userId: string, nightDate: string): Promise<
     )
     .limit(1);
   return row?.id ?? null;
+}
+
+/** Her open or booked requests from `from` on, by night: `{ "2026-12-29": id }`, for the form to mark them. */
+export async function liveRequestsFrom(userId: string, from: string): Promise<Record<string, string>> {
+  const rows = await db
+    .select({ id: careRequests.id, nightDate: careRequests.nightDate })
+    .from(careRequests)
+    .where(
+      and(
+        eq(careRequests.familyUserId, userId),
+        gte(careRequests.nightDate, from),
+        inArray(careRequests.status, ["ouverte", "attribuee"]),
+      ),
+    );
+  return Object.fromEntries(rows.map((row) => [row.nightDate, row.id]));
 }
 
 type PriorityResult = "ok" | "nonModifiable";

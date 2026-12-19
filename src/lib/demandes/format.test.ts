@@ -4,6 +4,7 @@ import {
   cardTitle,
   childrenLine,
   endLine,
+  existingRequestId,
   extraHoursLabel,
   feedingLine,
   formatDate,
@@ -144,5 +145,27 @@ describe("the place", () => {
     expect(cardTitle("21009", "Ixelles")).toBe("Garde de nuit à Ixelles");
     expect(cardTitle("00000", "Ailleurs")).toBe("Garde de nuit à Ailleurs");
     expect(placeLine("1050", "Ixelles")).toBe("1050 Ixelles");
+  });
+});
+
+/**
+ * Spec (demande-doublon): the form names the request she already holds for the
+ * night she chose, from the page's nights or from the server's refusal.
+ */
+describe("existingRequestId", () => {
+  const requested = { "2026-12-29": "a" };
+
+  it("finds the request of a night the page listed", () => {
+    expect(existingRequestId(requested, undefined, "2026-12-29")).toBe("a");
+  });
+
+  it("finds the request a refusal named, for that night only", () => {
+    expect(existingRequestId({}, { date: "2026-12-30", id: "b" }, "2026-12-30")).toBe("b");
+    expect(existingRequestId({}, { date: "2026-12-30", id: "b" }, "2026-12-31")).toBeNull();
+  });
+
+  it("is null for a free night or none chosen", () => {
+    expect(existingRequestId(requested, undefined, "2026-12-28")).toBeNull();
+    expect(existingRequestId(requested, undefined, "")).toBeNull();
   });
 });

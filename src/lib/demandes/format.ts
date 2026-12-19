@@ -19,6 +19,19 @@ export function formatDate(date: string): string {
   return `${d}/${m}/${y}`;
 }
 
+/**
+ * The request she already holds for `date`: the page's nights, else the one the server's refusal named.
+ * Null when none, so the form says nothing.
+ */
+export function existingRequestId(
+  requested: Readonly<Record<string, string>>,
+  refused: { date: string; id: string } | undefined,
+  date: string,
+): string | null {
+  if (!date) return null;
+  return requested[date] ?? (refused?.date === date ? refused.id : null);
+}
+
 /** « 20h00 », « 7h00 » from `20:00` or `07:00:00`. */
 export function formatTime(time: string): string {
   const [h, m] = toHourMinute(time).split(":");

@@ -13,6 +13,7 @@ import { requireAccess } from "@/lib/auth/guard";
 import { withQuery } from "@/lib/auth/routing";
 import { localityValue } from "@/lib/communes";
 import { NEW_REQUEST_PATH } from "@/lib/demandes/paths";
+import { liveRequestsFrom } from "@/lib/demandes/requests";
 import { dateWindow, seriesWindow } from "@/lib/demandes/rules";
 import { profileReturningTo } from "@/lib/famille/paths";
 import { ownFamilyProfile } from "@/lib/famille/profile";
@@ -66,6 +67,8 @@ export default async function NouvelleDemandePage({
 
   const priority = query.pour ? await publicProfile(query.pour) : null;
   const now = new Date();
+  const dates = dateWindow(urgent, now);
+  const requested = await liveRequestsFrom(user.id, dates.min);
 
   return (
     <SpaceShell user={user} title={urgent ? t.formulaire.titreUrgent : t.formulaire.titre}>
@@ -75,7 +78,8 @@ export default async function NouvelleDemandePage({
       <RequestForm
         action={publishRequestAction}
         mode={urgent ? "urgente" : "normale"}
-        dates={dateWindow(urgent, now)}
+        dates={dates}
+        requested={requested}
         seriesDates={urgent ? undefined : seriesWindow(now)}
         defaults={{
           commune: profile.locality ? localityValue(profile.locality) : "",

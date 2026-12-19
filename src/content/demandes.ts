@@ -58,6 +58,9 @@ export const demandes = catalogue({
       /** @relecture Surya — titre du formulaire de modification. */
       titreModification: "Modifier votre demande",
 
+      /** @relecture Surya — le mot qui suit le nom d'un champ obligatoire du formulaire. */
+      requis: "requis",
+
       champs: {
         /** @relecture Surya — le choix des fondatrices, retour 1 (demande-nuits-regulieres). */
         nature: "Type de demande",
@@ -188,6 +191,8 @@ export const demandes = catalogue({
       calendrier: {
         /** @relecture Surya — bouton du calendrier de la date, pour les lecteurs d'écran. */
         precedent: "Mois précédent",
+        /** @relecture Surya — ajouté au nom du bouton d'une nuit où elle a déjà une demande. */
+        dejaDemandee: "déjà demandée",
         /** @relecture Surya — bouton du calendrier de la date, pour les lecteurs d'écran. */
         suivant: "Mois suivant",
         /** @relecture Surya — compte des nuits régulières cochées, une seule. */
@@ -231,6 +236,10 @@ export const demandes = catalogue({
       alimentation: "Cochez au moins une réponse.",
       /** @relecture Surya — motif trop long, comme le texte du profil. */
       motifLong: "Ce texte ne peut pas dépasser 300 caractères.",
+      /** @relecture Surya — la nuit choisie a déjà une demande, dite avant l'envoi ou au refus (D-65, D-156, D-157). */
+      doublonDate: "Vous avez déjà une demande pour le {date}.",
+      /** @relecture Surya — le lien vers cette demande. */
+      voirDemande: "Voir ma demande du {date}",
       /** @relecture Surya — case non cochée (D-20). */
       confirmation: "Cochez cette case pour publier votre demande.",
       /** @relecture Surya — une seule demande ouverte ou réservée par nuit (D-65, D-156, D-157). */
