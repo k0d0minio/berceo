@@ -62,10 +62,12 @@ export const accueil = catalogue({
      * « Les moonies »: the brand's name for the professionals (JAM-625). The
      * text is the client's own words from the ticket, with the spelling of
      * « infirmières en néonatologie » and the capital of « Elles » corrected.
+     *
+     * @relecture Surya — texte ramené à deux phrases (JAM-966).
      */
     moonies: {
       title: "Les moonies",
-      text: "Les moonies sont les professionnelles qui assurent les gardes de nuit au sein de Berceo. Sages-femmes, infirmières en néonatologie et puéricultrices, elles sont toutes diplômées et vérifiées lors de leur inscription avant d'être validées. Elles mettent leurs compétences et leur expérience au service des familles pour prendre soin de leur bébé durant la nuit, dans un cadre rassurant et bienveillant.",
+      text: "Les moonies sont les professionnelles qui veillent la nuit chez Berceo. Sages-femmes, infirmières en néonatologie ou puéricultrices, toutes diplômées.",
       bouton: "Découvrir comment ça marche",
     },
 
