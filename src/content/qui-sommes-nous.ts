@@ -30,6 +30,8 @@ export const quiSommesNous = catalogue({
     boutons: {
       rejoindre: "Rejoindre le réseau de professionnelles",
       trouver: "Créer mon compte famille",
+      /** @relecture Surya — la phrase au-dessus du lien qui clôt la page. */
+      fin: "Vous aussi, faites confiance à Berceo.",
     },
     sections: [
       {

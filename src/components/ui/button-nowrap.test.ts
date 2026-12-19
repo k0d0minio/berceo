@@ -13,10 +13,9 @@ import { describe, expect, it } from "vitest"
 const src = fileURLToPath(new URL("../../", import.meta.url))
 const OPENING = /<Button\b[^>]*>/g
 
-// Pages allowed to keep it. qui-sommes-nous goes in 27-qui-sommes-nous-cta-fin.
+// Pages allowed to keep it.
 const EXCEPTIONS = [
   "app/(public)/design-system/page.tsx",
-  "app/(public)/qui-sommes-nous/page.tsx",
 ]
 
 function tsxFiles(): string[] {
