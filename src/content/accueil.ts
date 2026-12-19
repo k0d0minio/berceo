@@ -71,10 +71,13 @@ export const accueil = catalogue({
       bouton: "Découvrir comment ça marche",
     },
 
-    /** The translucent card on a photograph: the deck's slide 20, word for word. */
+    /** The translucent card on a photograph: text and captions written for the page, not the deck's slide 20. */
     dormir: {
       title: "Des nuits douces pour toute la famille.",
-      text: "Les premières nuits avec un nourrisson sont intenses. Berceo est là pour vous permettre de souffler.",
+      /** @relecture Surya */
+      text: "Pendant que vous dormez, elle s'occupe des réveils, des pleurs et des biberons. Au matin, elle vous raconte la nuit de votre bébé.",
+      /** @relecture Surya: légendes des trois icônes, dans l'ordre maison, lune, biberon. */
+      icones: ["Chez vous", "Toute la nuit", "Réveils et biberons"],
     },
 
     etapes: {

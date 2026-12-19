@@ -97,11 +97,17 @@ export default function AccueilPage() {
               <KeepWords text={t.dormir.title} />
             </h2>
             <p>{t.dormir.text}</p>
-            <div className="flex justify-around pt-2">
-              <MaisonIcon className="size-10" />
-              <LuneIcon className="size-10" />
-              <BiberonIcon className="size-10" />
-            </div>
+            <ul className="flex justify-around gap-2 pt-2 text-center text-sm">
+              {[MaisonIcon, LuneIcon, BiberonIcon].map((Icon, i) => (
+                <li
+                  key={t.dormir.icones[i]}
+                  className="flex flex-1 flex-col items-center gap-2"
+                >
+                  <Icon className="size-10" />
+                  <span>{t.dormir.icones[i]}</span>
+                </li>
+              ))}
+            </ul>
           </TranslucentBlock>
         </div>
       </section>
