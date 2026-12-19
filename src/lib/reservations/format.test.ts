@@ -62,8 +62,8 @@ describe("the answer and the booking, as they read", () => {
   });
 
   it("counts the answers", () => {
-    expect(answersCount(1)).toBe("une réponse");
-    expect(answersCount(2)).toBe("2 réponses");
+    expect(answersCount(1)).toBe("Une professionnelle a répondu");
+    expect(answersCount(2)).toBe("2 professionnelles ont répondu");
   });
 });
 

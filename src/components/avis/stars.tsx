@@ -91,20 +91,29 @@ function NoteDisplay({
   const t = words(avis).note
   const gardes = gardesLine(note.gardes)
   return (
-    <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-corps text-taupe", className)}>
-      {label ? <span className="font-semibold">{label}</span> : null}
+    <ul className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-corps text-taupe", className)}>
+      {label ? <li className="font-semibold">{label}</li> : null}
       {note.note === null ? (
-        <span>{t.aucune}</span>
+        <li>{t.aucune}</li>
       ) : (
-        <span role="img" aria-label={fill(t.accessible, { note: formatNote(note.note) })} className="inline-flex items-center gap-2">
-          <StarRow value={note.note} tone={tone} />
-          <span aria-hidden="true" className="font-semibold">
-            {formatNote(note.note)}
+        <li>
+          <span role="img" aria-label={fill(t.accessible, { note: formatNote(note.note) })} className="inline-flex items-center gap-2">
+            <StarRow value={note.note} tone={tone} />
+            <span aria-hidden="true" className="font-semibold">
+              {formatNote(note.note)}
+            </span>
           </span>
-        </span>
+        </li>
       )}
-      {gardes ? <span>{gardes}</span> : null}
-    </div>
+      {gardes ? (
+        <li className="basis-full sm:basis-auto">
+          <span aria-hidden="true" className="mr-3 hidden sm:inline">
+            ·
+          </span>
+          {gardes}
+        </li>
+      ) : null}
+    </ul>
   )
 }
 

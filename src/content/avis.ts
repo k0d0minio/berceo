@@ -98,9 +98,9 @@ export const avis = catalogue({
       /** @relecture Surya — aucune note publiée : jamais un zéro. */
       aucune: "Pas encore de note",
       /** @relecture Surya — le nombre de gardes faites avec Berceo, au singulier. */
-      garde: "une garde avec Berceo",
+      garde: "Une garde faite avec Berceo",
       /** @relecture Surya — le nombre de gardes, au pluriel. */
-      gardes: "{n} gardes avec Berceo",
+      gardes: "{n} gardes faites avec Berceo",
       /** @relecture Surya — la note de la famille sur la carte d'une demande (D-118). */
       famille: "La famille",
       /** @relecture Surya — la note de la famille sur la page d'une garde de la professionnelle. */

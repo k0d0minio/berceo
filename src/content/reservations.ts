@@ -136,9 +136,9 @@ export const reservations = catalogue({
       aucuneReponse:
         "Aucune professionnelle n'a encore répondu à votre demande. Vous recevrez un e-mail à chaque réponse.",
       /** @relecture Surya — une réponse, sur la carte de « Mes demandes ». */
-      uneReponse: "une réponse",
+      uneReponse: "Une professionnelle a répondu",
       /** @relecture Surya — plusieurs réponses. */
-      reponses: "{n} réponses",
+      reponses: "{n} professionnelles ont répondu",
       /** @relecture Surya — adresse manquante pour réserver (D-77). */
       adresseRequise:
         "Pour réserver, indiquez d'abord votre adresse dans votre profil. Elle ne sera communiquée qu'à la professionnelle choisie, une fois la réservation confirmée.",
