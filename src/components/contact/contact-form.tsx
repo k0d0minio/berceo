@@ -60,6 +60,8 @@ function ContactForm({
   const [state, submit, pending] = useActionState(action, {})
   const [used, setUsed] = useState(() => [...(state.values?.message ?? "")].length)
   const [cut, setCut] = useState(false)
+  // The answer whose e-mail error the visitor has corrected: a new answer is a new object, so it shows again.
+  const [emailCleared, setEmailCleared] = useState<ContactState>()
   const extra = words(contact).champs
 
   if (state.sent) return <FormMessage>{t.confirmation}</FormMessage>
@@ -95,7 +97,8 @@ function ContactForm({
         label={t.champs.email}
         autoComplete="email"
         defaultValue={state.values?.email}
-        error={state.errors?.email ? t.erreurs.email : undefined}
+        onChange={() => setEmailCleared(state)}
+        error={state.errors?.email && emailCleared !== state ? t.erreurs.email : undefined}
         required
       />
       <div className="flex flex-col gap-2">
