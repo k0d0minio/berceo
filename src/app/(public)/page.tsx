@@ -104,7 +104,7 @@ export default function AccueilPage() {
           className="absolute inset-0 -z-10 h-full rounded-none"
         />
         <div className="mx-auto flex max-w-6xl justify-end px-4 py-16 md:px-8 md:py-28">
-          <TranslucentBlock className="max-w-md gap-5">
+          <TranslucentBlock className="max-w-md gap-5 text-texte">
             <h2 className="font-sans text-h3 font-bold tracking-wide text-balance uppercase">
               <KeepWords text={t.dormir.title} />
             </h2>
