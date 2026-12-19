@@ -360,7 +360,7 @@ function RequestForm({
       {kind === "reguliere" && seriesDates ? (
         <div className="flex flex-col gap-2">
           <p id="champ-nuits-libelle" className={legend}>
-            {required(t.formulaire.champs.nuits)}
+            {t.formulaire.champs.nuits}
           </p>
           <NightPicker
             // A refused form remounts the calendar with the nights ticked.
@@ -445,7 +445,7 @@ function RequestForm({
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="flex flex-col gap-2">
                       <label htmlFor={`champ-${nightStartField(date)}`} className={helpText}>
-                        {required(t.formulaire.champs.heure)}
+                        {t.formulaire.champs.heure}
                       </label>
                       <Select
                         key={round}

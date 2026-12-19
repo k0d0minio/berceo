@@ -74,15 +74,10 @@ export type RequestState = {
   values?: RequestInput;
 };
 
-/** The request she already holds for `date`, for the refusal's link; none when it cannot be read. */
+/** The request she already holds for `date`, for the refusal's link. */
 async function existingOn(userId: string, date: string): Promise<RequestState["existing"]> {
-  try {
-    const id = await liveRequestOn(userId, date);
-    return id ? { date, id } : undefined;
-  } catch (error) {
-    logWriteError("existing request not read", { userId }, error);
-    return undefined;
-  }
+  const id = await liveRequestOn(userId, date);
+  return id ? { date, id } : undefined;
 }
 
 export async function publishRequestAction(
