@@ -54,7 +54,7 @@ export default async function CommunePage({ params }: { params: Promise<{ commun
       <PageHeader title={fill(t.titre, { commune: name })} intro={fill(t.intro, { deCommune: deCommune(name) })} />
 
       <VitrineSection tone="sauge" title={fill(t.liste, { commune: name })}>
-        <p className="max-w-2xl text-corps text-blanc">{t.verification}</p>
+        <p className="max-w-(--mesure) text-corps text-blanc">{t.verification}</p>
         {teasers.length === 0 ? (
           <NoResult text={a.texteCommune} className="bg-blanc">
             <Button asChild variant="sauge">
@@ -85,7 +85,7 @@ export default async function CommunePage({ params }: { params: Promise<{ commun
       </VitrineSection>
 
       <VitrineSection title={fill(t.ctaTitre, { commune: name })}>
-        <p className="max-w-2xl text-corps text-taupe">{t.ctaTexte}</p>
+        <p className="max-w-(--mesure) text-corps text-taupe">{t.ctaTexte}</p>
         <Button asChild variant="sauge" className="self-start">
           <Link href={signUp}>{t.ctaBouton}</Link>
         </Button>

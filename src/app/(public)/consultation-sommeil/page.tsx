@@ -41,7 +41,7 @@ export default function ConsultationSommeilPage() {
       <PageHeader title={t.title} intro={t.intro} ornaments={[LuneIcon, CoeursIcon]} />
 
       <VitrineSection title={t.rendezVous.title}>
-        <div className="flex max-w-3xl flex-col gap-4 text-taupe">
+        <div className="flex max-w-(--mesure) flex-col gap-4 text-taupe">
           {t.rendezVous.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

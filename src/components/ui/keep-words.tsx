@@ -39,6 +39,14 @@ export function KeepWords({ text }: { text: string }) {
   ))
 }
 
+/*
+ * An H2 with a word longer than 12 letters may be wider than a phone's block
+ * at 30 px: it takes the shrinking size, `text-h2-long` (JAM-642, JAM-958).
+ */
+export function hasLongWord(text: string): boolean {
+  return text.split(/\s+/).some((word) => (word.match(/\p{L}/gu)?.length ?? 0) > 12)
+}
+
 /* The same for a title that may be a string or other content: only a string changes. */
 export function keepWordsIn(node: ReactNode): ReactNode {
   return typeof node === "string" ? <KeepWords text={node} /> : node

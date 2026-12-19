@@ -29,7 +29,7 @@ export default function ConfidentialitePage() {
       <PlaceholderPage title={t.title} text={t.placeholder} />
       {sleepConsultationEnabled() ? (
         <VitrineSection title={t.consultationSommeil.title}>
-          <div className="flex max-w-3xl flex-col gap-4 text-taupe">
+          <div className="flex max-w-(--mesure) flex-col gap-4 text-taupe">
             {t.consultationSommeil.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

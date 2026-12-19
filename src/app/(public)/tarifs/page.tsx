@@ -49,7 +49,7 @@ export default function TarifsPage() {
       />
 
       <VitrineSection title={t.abonnements.title}>
-        <div className="flex max-w-3xl flex-col gap-4 text-taupe">
+        <div className="flex max-w-(--mesure) flex-col gap-4 text-taupe">
           {t.abonnements.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -85,7 +85,7 @@ export default function TarifsPage() {
           ))}
         </ul>
 
-        <div className="grid max-w-3xl gap-6">
+        <div className="grid max-w-(--mesure) gap-6">
           {blocks.map((block) => (
             <Card key={block.title} tone="sauge">
               <CardHeader>

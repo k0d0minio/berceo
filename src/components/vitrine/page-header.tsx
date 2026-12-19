@@ -6,6 +6,9 @@ import { KeepWords } from "@/components/ui/keep-words"
 
 type Ornament = IconComponent
 
+/** An introduction longer than this runs past three lines on a phone: it is left-aligned there. */
+const LONG_INTRO = 115
+
 /*
  * The top of an inner public page: the DA's section banner (slide 10;
  * JAM-327). A full-width sage band that continues the header above it, the
@@ -48,7 +51,7 @@ function PageHeader({
             className="pointer-events-none absolute -bottom-8 left-0 size-10 text-beurre md:-bottom-10 md:size-14"
           />
         </div>
-        {intro ? <p className="max-w-2xl pt-4 text-intro">{intro}</p> : null}
+        {intro ? <p className={cn("max-w-2xl pt-4 text-intro", intro.length > LONG_INTRO && "max-md:text-left")}>{intro}</p> : null}
         {nav ? <div className="pt-2">{nav}</div> : null}
       </div>
     </div>

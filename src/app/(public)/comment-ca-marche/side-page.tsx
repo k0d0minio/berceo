@@ -100,7 +100,7 @@ export function SidePage({ side }: { side: Side }) {
 
       <VitrineSection className="pt-6 md:pt-8">
         <Card tone="taupe" className="items-start gap-5 px-6 md:px-16 md:py-12">
-          <h2 className="font-display text-h2 text-balance max-md:text-[1.625rem]">
+          <h2 className="font-display text-h2 text-balance">
             <KeepWords text={page.appel.title} />
           </h2>
           <p className="max-w-4xl">{page.appel.text}</p>

@@ -62,7 +62,7 @@ export default function AccueilPage() {
           <h1 className="font-display text-h3 text-balance">
             <KeepWords text={t.premier.title} />
           </h1>
-          <p className="text-pretty">{t.hero.text}</p>
+          <p className="text-pretty max-md:self-stretch max-md:text-left">{t.hero.text}</p>
           <div className="flex flex-col items-center gap-2">
             <Button asChild variant="sauge">
               <Link href={c.pages.inscriptionFamille.href}>
@@ -121,7 +121,7 @@ export default function AccueilPage() {
       {/* Slide 15: the wide taupe block. */}
       <VitrineSection>
         <Card tone="taupe" className="items-start gap-5 px-6 md:px-16 md:py-12">
-          <h2 className="font-display text-h2 text-balance max-md:text-[1.625rem]">
+          <h2 className="font-display text-h2 text-balance">
             <KeepWords text={t.moonies.title} />
           </h2>
           <p className="max-w-4xl">{t.moonies.text}</p>
@@ -177,11 +177,11 @@ export default function AccueilPage() {
       </VitrineSection>
 
       <StripedSection>
-        {/* Below md this heading sets at 26 px: at 32 px its shortest two-line split needs 380 px, and a 390 px phone's block gives 310 (blocs-accueil D-20, JAM-639). */}
-        <h2 className="font-display text-h2 text-balance max-md:text-[1.625rem]">
+        {/* « PROFESSIONNELLES » is wider than a phone's block at 30 px: this title shrinks to keep it whole (JAM-642). */}
+        <h2 className="font-display text-h2-long text-balance">
           <KeepWords text={t.professionnelles.title} />
         </h2>
-        <p className="max-w-2xl">{t.professionnelles.text}</p>
+        <p className="max-w-(--mesure)">{t.professionnelles.text}</p>
         <Button asChild variant="taupe">
           <Link href={c.pages.inscriptionProfessionnelle.href}>
             {c.cta.rejoindreReseau}

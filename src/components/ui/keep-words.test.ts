@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { wordRuns } from "./keep-words"
+import { hasLongWord, wordRuns } from "./keep-words"
 
 describe("wordRuns (JAM-642)", () => {
   it("keeps a word with a hyphen on one line", () => {
@@ -36,5 +36,14 @@ describe("wordRuns (JAM-642)", () => {
 
   it("gives nothing for an empty title", () => {
     expect(wordRuns("  ")).toEqual([])
+  })
+})
+
+describe("hasLongWord (JAM-958)", () => {
+  it("finds a word longer than 12 letters", () => {
+    expect(hasLongWord("Pour les professionnelles")).toBe(true)
+    expect(hasLongWord("Trouvez votre garde de nuit à Watermael-Boitsfort")).toBe(true)
+    expect(hasLongWord("Son profil complet vous attend")).toBe(false)
+    expect(hasLongWord("Pourquoi Berceo ?")).toBe(false)
   })
 })
