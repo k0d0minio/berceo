@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { deName } from "@/lib/recherche/rules";
+
+import { fill } from "./locale";
 import { reservations } from "./reservations";
 
 /**
@@ -118,5 +121,10 @@ describe("the adapted schedule's words (JAM-306)", () => {
   it("keeps the start the family asked for readable after the booking", () => {
     expect(t.horaireConvenu.ligne).toContain("{demande}");
     expect(t.horaireConvenu.ligne).toContain("{convenu}");
+  });
+
+  it("names the photo with the elided first name", () => {
+    expect(fill(t.famille.photo, { deprenom: deName("alix") })).toBe("Photo d'Alix");
+    expect(fill(t.famille.photo, { deprenom: deName("julie") })).toBe("Photo de Julie");
   });
 });

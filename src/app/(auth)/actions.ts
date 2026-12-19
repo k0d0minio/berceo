@@ -1,6 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
+import * as Sentry from "@sentry/nextjs";
 import { redirect } from "next/navigation";
 
 import { db, userConsents, users } from "@/db";
@@ -173,6 +174,7 @@ export async function signUp(
       return { errors: { motDePasse: outcome }, values };
     }
     console.error("[comptes] sign-up refused by Neon Auth", { code: error.code, status: error.status });
+    Sentry.captureException(new Error(`sign-up refused by Neon Auth: ${error.code} ${error.status}`));
     return { message: "generique", values };
   }
 
@@ -191,6 +193,7 @@ export async function signUp(
     ]);
   } catch (writeError) {
     console.error("[comptes] users row not written after sign-up", { authUserId, writeError });
+    Sentry.captureException(writeError);
     // The identity goes too, so the address is free again (D-159); should this
     // fail as well, the next sign-up with the address replaces it (D-160).
     try {
@@ -258,6 +261,7 @@ export async function signIn(
     if (outcome === "identifiants") return { message: "identifiants", email };
     if (outcome === "suspendu") return { message: "suspendu", email };
     console.error("[comptes] sign-in failed", { code: error.code, status: error.status });
+    Sentry.captureException(new Error(`sign-in failed: ${error.code} ${error.status}`));
     return { message: "generique", email };
   }
 
@@ -358,9 +362,13 @@ export async function resendVerification(form: FormData): Promise<void> {
   redirect(`${SIGN_IN_PATH}?renvoye=1`);
 }
 
-/** The resend from /verification-email: the address comes from the cookie, never the URL. */
-export async function resendVerificationFromPage(): Promise<void> {
-  const email = (await cookies()).get(VERIFICATION_COOKIE)?.value ?? "";
+/**
+ * The resend from /verification-email: the address comes from the cookie, never the URL;
+ * without the cookie, from the field. The answer is the same neutral one either way.
+ */
+export async function resendVerificationFromPage(form: FormData): Promise<void> {
+  const email =
+    (await cookies()).get(VERIFICATION_COOKIE)?.value ?? normalizeEmail(String(form.get("email") ?? ""));
   if (isValidEmail(email)) {
     const { error } = await getAuth().sendVerificationEmail({ email });
     if (error) console.error("[comptes] resend verification failed", { code: error.code });

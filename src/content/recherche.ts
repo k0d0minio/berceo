@@ -116,7 +116,7 @@ export const recherche = catalogue({
       ctaTexte:
         "Avec un abonnement, vous voyez son profil complet et ses prochaines disponibilités, et vous pouvez lui envoyer votre demande en priorité.",
       /** @relecture Surya — le bouton de l'appel. */
-      ctaBouton: "Voir le profil complet",
+      ctaBouton: "M'abonner pour voir son profil",
     },
 
     commune: {
@@ -124,7 +124,7 @@ export const recherche = catalogue({
       titre: "Garde de nuit à domicile à {commune}",
       /** @relecture Surya — l'introduction de la page. */
       intro:
-        "Les premières semaines avec un nourrisson, les nuits sont courtes. Berceo met en relation les familles de {commune} avec des sages-femmes, des puéricultrices et des infirmières en néonatologie qui prennent une garde de nuit à domicile, pour que vous puissiez dormir.",
+        "Les premières semaines avec un nourrisson, les nuits sont courtes. Berceo met en relation les familles {deCommune} avec des sages-femmes, des puéricultrices et des infirmières en néonatologie qui prennent une garde de nuit à domicile, pour que vous puissiez dormir.",
       /** @relecture Surya — le second paragraphe de l'introduction. */
       verification:
         "Chaque professionnelle est vérifiée à la main par l'équipe Berceo avant que son profil ne soit visible. Vous publiez votre demande, elles vous répondent, vous choisissez.",

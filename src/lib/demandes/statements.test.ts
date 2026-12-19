@@ -106,12 +106,12 @@ function expectReachableUnsent(q: Query) {
   expect(bound(q, REQUEST_STATUS)).toEqual(["ouverte"]);
   expect(q.sql).toContain(NIGHT_AHEAD);
   expect(q.sql).toContain('"care_requests"."priority_sent_at" is null');
-  // Not declined on it (D-70).
+  // Not answered by her, unless withdrawn.
   expect(q.sql).toMatch(
-    /not exists \(select "id" from "care_request_applications" where \("care_request_applications"\."request_id" = "care_requests"\."id" and "care_request_applications"\."profile_id" = \$\d+ and "care_request_applications"\."status" = \$\d+\)\)/,
+    /not exists \(select "id" from "care_request_applications" where \("care_request_applications"\."request_id" = "care_requests"\."id" and "care_request_applications"\."profile_id" = \$\d+ and "care_request_applications"\."status" <> \$\d+\)\)/,
   );
   expect(bound(q, '"care_request_applications"."profile_id"')).toEqual([PROFILE]);
-  expect(bound(q, ANSWER_STATUS)).toEqual(["non_retenue"]);
+  expect(bound(q, ANSWER_STATUS, "<>")).toEqual(["retiree"]);
   // No confirmed garde of hers that night (D-73).
   expect(q.sql).toMatch(
     /not exists \(select "id" from "bookings" where \("bookings"\."profile_id" = \$\d+ and "bookings"\."night_date" = "care_requests"\."night_date" and "bookings"\."status" = \$\d+\)\)/,

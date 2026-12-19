@@ -626,8 +626,8 @@ export function setPriorityStatement(userId: string, id: string, profileId: stri
 }
 
 /**
- * A request this professional could still answer: she was not declined on it
- * and holds no confirmed garde that night (a cancelled one frees it). Sending her anything else in priority would
+ * A request this professional could still answer: she has not answered it
+ * (unless she withdrew) and holds no confirmed garde that night (a cancelled one frees it). Sending her anything else in priority would
  * e-mail her a request her list hides (D-70, D-73).
  */
 function reachableBy(profileId: string) {
@@ -640,7 +640,7 @@ function reachableBy(profileId: string) {
           and(
             eq(careRequestApplications.requestId, careRequests.id),
             eq(careRequestApplications.profileId, profileId),
-            eq(careRequestApplications.status, "non_retenue"),
+            ne(careRequestApplications.status, "retiree"),
           ),
         ),
     ),

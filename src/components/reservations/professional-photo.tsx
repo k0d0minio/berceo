@@ -1,5 +1,6 @@
 import { fill, words } from "@/content/locale"
 import { reservations } from "@/content/reservations"
+import { deName } from "@/lib/recherche/rules"
 import { cn } from "@/lib/utils"
 
 /*
@@ -28,7 +29,7 @@ function ProfessionalPhoto({
     // eslint-disable-next-line @next/next/no-img-element -- a private file behind a session, not an optimisable asset
     <img
       src={`/api/fichiers/${photoId}`}
-      alt={fill(words(reservations).famille.photo, { prenom })}
+      alt={fill(words(reservations).famille.photo, { deprenom: deName(prenom) })}
       className={base}
     />
   )

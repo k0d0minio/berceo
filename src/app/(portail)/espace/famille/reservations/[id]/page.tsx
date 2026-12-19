@@ -54,6 +54,8 @@ const t = words(reservations);
 const m = words(messagerie);
 const g = words(gardes);
 
+const link = "w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4";
+
 type Notice = { confirmee?: string; annulee?: string; absence?: string; contestation?: string; erreur?: string };
 
 /** The line a redirect back here asks for: after a payment, a cancellation, a report, a contest, or a refusal. */
@@ -232,9 +234,9 @@ export default async function ReservationPage({
         <Button asChild variant="raye">
           <Link href={professionalProfilePath(professional.profileId)}>{t.famille.voirProfil}</Link>
         </Button>
-        <Button asChild variant="raye">
-          <Link href={priorityPath(professional.profileId)}>{t.reservationsFamille.recontacter}</Link>
-        </Button>
+        <Link href={priorityPath(professional.profileId)} className={link}>
+          {t.reservationsFamille.recontacter}
+        </Link>
         <Button asChild variant="raye">
           <Link href={FAMILY_BOOKINGS_PATH}>{t.reservationsFamille.retour}</Link>
         </Button>

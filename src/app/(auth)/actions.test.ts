@@ -50,6 +50,7 @@ const m = vi.hoisted(() => {
     familiesOpen: vi.fn(async () => true),
     requestPasswordReset: vi.fn(),
     resetPassword: vi.fn(),
+    sendVerificationEmail: vi.fn(async (_input: unknown) => ({ error: null })),
   };
 });
 
@@ -68,7 +69,7 @@ vi.mock("@/lib/auth/second-factor-store", () => ({
 }));
 vi.mock("@/lib/auth/second-factor-send", () => ({ sendSignInCode: m.sendSignInCode }));
 vi.mock("@/lib/auth/server", () => ({
-  getAuth: () => ({ signUp: { email: m.signUpEmail }, signIn: { email: m.signInEmail }, signOut: m.signOut, requestPasswordReset: m.requestPasswordReset, resetPassword: m.resetPassword }),
+  getAuth: () => ({ signUp: { email: m.signUpEmail }, signIn: { email: m.signInEmail }, signOut: m.signOut, requestPasswordReset: m.requestPasswordReset, resetPassword: m.resetPassword, sendVerificationEmail: m.sendVerificationEmail }),
 }));
 vi.mock("@/lib/auth/users", async () => ({
   // The pure predicate is the real one: the 23505 tests read it through the action.
@@ -90,7 +91,7 @@ vi.mock("@/db", async () => {
   };
 });
 
-const { requestPasswordReset, setNewPassword, signIn, signInCode, signUp } = await import("./actions");
+const { resendVerificationFromPage, requestPasswordReset, setNewPassword, signIn, signInCode, signUp } = await import("./actions");
 
 const EMAIL = "julie.dupont@exemple.be";
 
@@ -621,5 +622,26 @@ describe("a password reset", () => {
     expect(await outcome(setNewPassword(TOKEN, {}, newPasswordForm()))).toEqual({
       state: { message: "lienInvalide" },
     });
+  });
+});
+
+describe("the resend from /verification-email without the cookie (JAM-982)", () => {
+  beforeEach(() => {
+    m.cookieGet.mockReset();
+    m.sendVerificationEmail.mockClear();
+  });
+
+  it("sends the link to the typed address and gives the neutral answer", async () => {
+    const form = new FormData();
+    form.set("email", " Maman@Exemple.be ");
+    expect(await outcome(resendVerificationFromPage(form))).toEqual({ redirect: "/verification-email?renvoye=1" });
+    expect(m.sendVerificationEmail).toHaveBeenCalledWith({ email: "maman@exemple.be" });
+  });
+
+  it("gives the same answer and sends nothing for a malformed address", async () => {
+    const form = new FormData();
+    form.set("email", "pas-une-adresse");
+    expect(await outcome(resendVerificationFromPage(form))).toEqual({ redirect: "/verification-email?renvoye=1" });
+    expect(m.sendVerificationEmail).not.toHaveBeenCalled();
   });
 });

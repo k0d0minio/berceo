@@ -315,7 +315,7 @@ export const professionnelle = catalogue({
 
     reouverture: {
       /** @relecture Surya — bouton qui déverrouille profession et justificatifs d'un profil validé. */
-      bouton: "Modifier ma profession ou mes justificatifs",
+      bouton: "Modifier mon dossier",
       /** @relecture Surya — la confirmation que demande le spec. */
       titre: "Votre profil sera vérifié à nouveau",
       /** @relecture Surya — la dernière phrase annonce le retrait de ses disponibilités en attente (reservations-reponse-suspendue, D-147). */

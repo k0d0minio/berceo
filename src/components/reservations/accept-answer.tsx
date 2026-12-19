@@ -62,7 +62,7 @@ function AcceptAnswer({ recap, onAccept }: { recap: Recap; onAccept: () => Promi
 
   return (
     <ConfirmDialog
-      trigger={<Button disabled={pending}>{t.famille.accepter}</Button>}
+      trigger={<Button disabled={pending}>{pending ? t.famille.enCours : t.famille.accepter}</Button>}
       title={t.recapitulatif.titre}
       description={t.recapitulatif.paiement}
       action={{

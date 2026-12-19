@@ -105,7 +105,7 @@ export default function AccueilPage() {
         />
         <div className="mx-auto flex max-w-6xl justify-end px-4 py-16 md:px-8 md:py-28">
           <TranslucentBlock className="max-w-md gap-5 text-[color-mix(in_srgb,var(--texte)_90%,black)]">
-            <h2 className="font-sans text-h3 font-bold tracking-wide text-balance uppercase">
+            <h2 className="font-display text-h2 text-balance">
               <KeepWords text={t.dormir.title} />
             </h2>
             <p>{t.dormir.text}</p>
