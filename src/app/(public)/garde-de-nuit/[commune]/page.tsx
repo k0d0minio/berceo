@@ -13,7 +13,7 @@ import { fill, words } from "@/content/locale";
 import { recherche } from "@/content/recherche";
 import { communeName } from "@/lib/communes";
 import { teasersServing } from "@/lib/recherche/professionals";
-import { communeMeta, zoneNames } from "@/lib/recherche/rules";
+import { communeMeta, deCommune, zoneNames } from "@/lib/recherche/rules";
 import { communeOfSlug, COMMUNE_PAGES_PATH, publicProfessionalPath } from "@/lib/recherche/slugs";
 
 import { pageMetadata } from "../../page-metadata";
@@ -51,7 +51,7 @@ export default async function CommunePage({ params }: { params: Promise<{ commun
 
   return (
     <>
-      <PageHeader title={fill(t.titre, { commune: name })} intro={fill(t.intro, { commune: name })} />
+      <PageHeader title={fill(t.titre, { commune: name })} intro={fill(t.intro, { deCommune: deCommune(name) })} />
 
       <VitrineSection tone="sauge" title={fill(t.liste, { commune: name })}>
         <p className="max-w-2xl text-corps text-blanc">{t.verification}</p>
