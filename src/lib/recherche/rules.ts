@@ -165,3 +165,9 @@ export function deName(name: string): string {
   const initial = capitalized.normalize("NFD").charAt(0).toLowerCase()
   return /^[aeiouyh]$/.test(initial) ? `d'${capitalized}` : `de ${capitalized}`
 }
+
+/** « d'Ixelles » before a vowel, « de Schaerbeek » before a consonant; every commune starting with h (aspirated) takes « de »; accents ignored. */
+export function deCommune(name: string): string {
+  const initial = name.normalize("NFD").charAt(0).toLowerCase()
+  return /^[aeiouy]$/.test(initial) ? `d'${name}` : `de ${name}`
+}
