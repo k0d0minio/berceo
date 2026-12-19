@@ -22,7 +22,7 @@ function Section({ section }: { section: (typeof t.sections)[number] }) {
   const paragraphs: readonly string[] = section.paragraphs;
   const values: readonly { name: string; text: string }[] = section.values;
   return (
-    <section className="flex max-w-3xl flex-col gap-4">
+    <section className="flex max-w-(--mesure) flex-col gap-4">
       <h2 className="font-sans text-h3 font-bold text-balance"><KeepWords text={section.title} /></h2>
       {paragraphs.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
@@ -48,10 +48,11 @@ function Section({ section }: { section: (typeof t.sections)[number] }) {
  * one of round 2, complete (JAM-301; Jamie's answer to question 3): its six
  * other sections follow, each in its own block, so no text sits on the
  * stripes. The blocks fill the site's column, as the home's striped blocks
- * do, and each section's text keeps its measure (max-w-3xl, JAM-639).
+ * do, and each section's text keeps its measure (--mesure).
  */
 export default function QuiSommesNousPage() {
   const [first, ...rest] = t.sections;
+  const last = rest.length - 1;
   return (
     <article className="motif-raye w-full py-16 md:py-24">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 md:px-8">
@@ -65,13 +66,13 @@ export default function QuiSommesNousPage() {
           </div>
           <Section section={first} />
           <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Button asChild variant="taupe" className="h-auto max-w-full py-3 whitespace-normal">
+            <Button asChild variant="taupe">
               <Link href={c.pages.inscriptionProfessionnelle.href}>
-                {t.boutons.rejoindre}
+                {c.cta.rejoindreReseau}
               </Link>
             </Button>
             <div className="flex max-w-full flex-col items-start gap-2">
-              <Button asChild variant="taupe" className="h-auto max-w-full py-3 whitespace-normal">
+              <Button asChild variant="taupe">
                 <Link href={c.pages.inscriptionFamille.href}>{t.boutons.trouver}</Link>
               </Button>
               <p className="text-legende">{c.cta.creerCompteFamilleSuite}</p>
@@ -79,9 +80,21 @@ export default function QuiSommesNousPage() {
             <PiedsIcon aria-hidden className="size-16 text-beurre max-md:hidden" />
           </div>
         </div>
-        {rest.map((section) => (
+        {rest.map((section, index) => (
           <div key={section.title} className={BLOCK}>
             <Section section={section} />
+            {index === last ? (
+              <div className="flex flex-col items-start gap-2">
+                <p className="font-semibold">{t.boutons.fin}</p>
+                <Link
+                  href={c.pages.inscriptionFamille.href}
+                  className="rounded-md font-semibold underline underline-offset-4"
+                >
+                  {c.cta.creerCompteFamille}
+                </Link>
+                <p className="text-legende">{c.cta.creerCompteFamilleSuite}</p>
+              </div>
+            ) : null}
           </div>
         ))}
       </div>
