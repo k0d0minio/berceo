@@ -37,9 +37,8 @@ export const accueil = catalogue({
        * @relecture Surya — écriture inclusive du guide.
        */
       text: "La première plateforme belge à mettre en relation des familles avec des professionnel/les de santé diplômées, pour des nuits de repos à domicile, avec autant de compétence que de douceur.",
-      /** @relecture Surya — les deux entrées du hero (JAM-822). */
+      /** @relecture Surya — l'entrée professionnelle du hero (JAM-822). */
       entrees: {
-        parent: "Je suis parent",
         professionnelle: "Je suis professionnelle",
       },
       /** @relecture Surya — preuve de confiance du hero, sans « Gardes assurées » jusqu'à JAM-711 (D-8). */
