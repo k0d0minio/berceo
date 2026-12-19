@@ -76,7 +76,11 @@ function gardesLine(gardes: number): string | null {
   return gardes === 1 ? t.garde : fill(t.gardes, { n: String(gardes) })
 }
 
-/** A person's note (D-119): the stars and the value, or « Pas encore de note »; the gardes count, hidden at zero. */
+/**
+ * A person's note (D-119): the stars and the value, or « Pas encore de note »; the gardes count, hidden at zero.
+ * The « · » before the count sits in the gap left of its item; when the count wraps to a line of its own, the
+ * dot falls left of the list and the list's horizontal clip hides it, at any container width.
+ */
 function NoteDisplay({
   note,
   label,
@@ -91,29 +95,31 @@ function NoteDisplay({
   const t = words(avis).note
   const gardes = gardesLine(note.gardes)
   return (
-    <ul className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-corps text-taupe", className)}>
-      {label ? <li className="font-semibold">{label}</li> : null}
-      {note.note === null ? (
-        <li>{t.aucune}</li>
-      ) : (
-        <li>
-          <span role="img" aria-label={fill(t.accessible, { note: formatNote(note.note) })} className="inline-flex items-center gap-2">
-            <StarRow value={note.note} tone={tone} />
-            <span aria-hidden="true" className="font-semibold">
-              {formatNote(note.note)}
+    <div className={className}>
+      <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 overflow-x-clip text-corps text-taupe">
+        {label ? <li className="font-semibold">{label}</li> : null}
+        {note.note === null ? (
+          <li>{t.aucune}</li>
+        ) : (
+          <li>
+            <span role="img" aria-label={fill(t.accessible, { note: formatNote(note.note) })} className="inline-flex items-center gap-2">
+              <StarRow value={note.note} tone={tone} />
+              <span aria-hidden="true" className="font-semibold">
+                {formatNote(note.note)}
+              </span>
             </span>
-          </span>
-        </li>
-      )}
-      {gardes ? (
-        <li className="basis-full sm:basis-auto">
-          <span aria-hidden="true" className="mr-3 hidden sm:inline">
-            ·
-          </span>
-          {gardes}
-        </li>
-      ) : null}
-    </ul>
+          </li>
+        )}
+        {gardes ? (
+          <li className="relative basis-full sm:basis-auto">
+            <span aria-hidden="true" className="absolute top-0 -left-3 w-3 text-center">
+              ·
+            </span>
+            {gardes}
+          </li>
+        ) : null}
+      </ul>
+    </div>
   )
 }
 
