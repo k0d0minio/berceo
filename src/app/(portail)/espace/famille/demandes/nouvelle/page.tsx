@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 import { SubscriptionRequired } from "@/components/abonnements/subscription-required";
 import { RequestForm } from "@/components/demandes/request-form";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { demandes } from "@/content/demandes";
 import { fill, words } from "@/content/locale";
 import { reservations } from "@/content/reservations";
@@ -13,6 +13,7 @@ import { requireAccess } from "@/lib/auth/guard";
 import { withQuery } from "@/lib/auth/routing";
 import { localityValue } from "@/lib/communes";
 import { NEW_REQUEST_PATH } from "@/lib/demandes/paths";
+import { liveRequestsFrom } from "@/lib/demandes/requests";
 import { dateWindow, seriesWindow } from "@/lib/demandes/rules";
 import { profileReturningTo } from "@/lib/famille/paths";
 import { ownFamilyProfile } from "@/lib/famille/profile";
@@ -55,9 +56,10 @@ export default async function NouvelleDemandePage({
   if (!(await familyMayNow(user.id, "publier", new Date()))) {
     const toFinish = planToFinish(signupChoiceOf(user), await hasCompletedCheckout(user.id));
     return (
-      <SpaceShell user={user} title={urgent ? t.formulaire.titreUrgent : t.formulaire.titre}>
+      <>
+        <SpaceHeading user={user} title={urgent ? t.formulaire.titreUrgent : t.formulaire.titre} />
         <SubscriptionRequired publier={{ toFinish }} />
-      </SpaceShell>
+      </>
     );
   }
 
@@ -66,16 +68,20 @@ export default async function NouvelleDemandePage({
 
   const priority = query.pour ? await publicProfile(query.pour) : null;
   const now = new Date();
+  const dates = dateWindow(urgent, now);
+  const requested = await liveRequestsFrom(user.id, dates.min);
 
   return (
-    <SpaceShell user={user} title={urgent ? t.formulaire.titreUrgent : t.formulaire.titre}>
+    <>
+      <SpaceHeading user={user} title={urgent ? t.formulaire.titreUrgent : t.formulaire.titre} />
       <p className="max-w-2xl text-intro text-taupe">
         {urgent ? t.formulaire.introUrgente : t.formulaire.sousTitre}
       </p>
       <RequestForm
         action={publishRequestAction}
         mode={urgent ? "urgente" : "normale"}
-        dates={dateWindow(urgent, now)}
+        dates={dates}
+        requested={requested}
         seriesDates={urgent ? undefined : seriesWindow(now)}
         defaults={{
           commune: profile.locality ? localityValue(profile.locality) : "",
@@ -89,6 +95,6 @@ export default async function NouvelleDemandePage({
             : undefined
         }
       />
-    </SpaceShell>
+    </>
   );
 }

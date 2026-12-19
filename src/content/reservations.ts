@@ -132,13 +132,15 @@ export const reservations = catalogue({
       voirProfil: "Voir le profil complet",
       /** Guide — bouton de choix. */
       accepter: "Accepter et réserver",
+      /** @relecture Surya — le bouton « Accepter et réserver » pendant que la réservation se fait. */
+      enCours: "Réservation en cours",
       /** @relecture Surya — aucune réponse encore. */
       aucuneReponse:
         "Aucune professionnelle n'a encore répondu à votre demande. Vous recevrez un e-mail à chaque réponse.",
       /** @relecture Surya — une réponse, sur la carte de « Mes demandes ». */
-      uneReponse: "une réponse",
+      uneReponse: "Une professionnelle a répondu",
       /** @relecture Surya — plusieurs réponses. */
-      reponses: "{n} réponses",
+      reponses: "{n} professionnelles ont répondu",
       /** @relecture Surya — adresse manquante pour réserver (D-77). */
       adresseRequise:
         "Pour réserver, indiquez d'abord votre adresse dans votre profil. Elle ne sera communiquée qu'à la professionnelle choisie, une fois la réservation confirmée.",
@@ -155,7 +157,7 @@ export const reservations = catalogue({
       /** @relecture Surya — lien d'une demande attribuée vers sa réservation. */
       voirReservation: "Voir ma réservation",
       /** @relecture Surya — photo d'une professionnelle. */
-      photo: "Photo de {prenom}",
+      photo: "Photo {deprenom}",
       erreurs: {
         /** @relecture Surya — demande attribuée, annulée ou commencée entre-temps. */
         nonModifiable: "Cette demande ne peut plus être réservée.",

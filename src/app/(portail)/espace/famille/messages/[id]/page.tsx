@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { ConversationView, loadConversation } from "@/components/messagerie/conversation-view";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { words } from "@/content/locale";
 import { messagerie } from "@/content/messagerie";
 import { familyMay } from "@/lib/abonnements/rules";
@@ -31,12 +31,13 @@ export default async function ConversationFamillePage({ params }: { params: Prom
   const thread = await loadConversation(user.id, "famille", id);
   const subscribed = await isSubscribed(user.id, new Date());
   return (
-    <SpaceShell user={user} title={conversationTitle(thread)}>
+    <>
+      <SpaceHeading user={user} title={conversationTitle(thread)} />
       <ConversationView
         side="famille"
         thread={thread}
         locked={!familyMay("ecrire", { subscribed, booked: thread.booked })}
       />
-    </SpaceShell>
+    </>
   );
 }

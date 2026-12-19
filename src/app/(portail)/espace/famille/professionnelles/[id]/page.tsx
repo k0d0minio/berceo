@@ -10,7 +10,7 @@ import { AcceptAnswer } from "@/components/reservations/accept-answer";
 import { AdaptedTimes } from "@/components/reservations/adapted-times";
 import { ProfessionalPhoto } from "@/components/reservations/professional-photo";
 import { ProfessionalTeaser } from "@/components/recherche/public-professional";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { abonnements } from "@/content/abonnements";
 import { words } from "@/content/locale";
@@ -82,7 +82,8 @@ export default async function ProfilProfessionnellePage({
   if (!familyMay("profil", { subscribed })) {
     // Her public teaser, inside the space, then the invitation line (JAM-582).
     return (
-      <SpaceShell user={user} title={r.meta.profil}>
+      <>
+        <SpaceHeading user={user} title={r.meta.profil} />
         <div className="max-w-2xl">
           <ProfessionalTeaser
             firstName={profile.firstName}
@@ -96,7 +97,7 @@ export default async function ProfilProfessionnellePage({
           />
         </div>
         <SubscriptionRequired action={requis.profilPriorite} />
-      </SpaceShell>
+      </>
     );
   }
 
@@ -122,7 +123,8 @@ export default async function ProfilProfessionnellePage({
   const communes = profile.communes.map((ins) => communeName(ins) ?? ins).sort((a, b) => a.localeCompare(b, "fr"));
 
   return (
-    <SpaceShell user={user} title={r.meta.profil}>
+    <>
+      <SpaceHeading user={user} title={r.meta.profil} />
       <article className="flex max-w-2xl flex-col gap-6 rounded-carte bg-blanc px-6 py-8 md:px-10">
         <div className="flex flex-wrap items-center gap-6">
           <ProfessionalPhoto photoId={profile.photoId} prenom={profile.firstName} className="size-28" />
@@ -215,6 +217,6 @@ export default async function ProfilProfessionnellePage({
           </Button>
         ) : null}
       </div>
-    </SpaceShell>
+    </>
   );
 }

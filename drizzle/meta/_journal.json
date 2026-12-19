@@ -330,6 +330,13 @@
       "when": 1797594744826,
       "tag": "0046_nouvelle-verification-demandee",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1797602115610,
+      "tag": "0047_gift-cards",
+      "breakpoints": true
     }
   ]
 }

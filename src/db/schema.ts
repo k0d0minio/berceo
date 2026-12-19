@@ -1223,6 +1223,65 @@ export const nightPasses = pgTable(
 );
 
 // ---------------------------------------------------------------------------
+// The gift card (JAM-961)
+// ---------------------------------------------------------------------------
+
+/**
+ * A gift card sold on `/carte-cadeau` (JAM-961): one row per paid Checkout,
+ * made by the Stripe webhook and unique on the Checkout session id, so a
+ * replayed event makes nothing twice. `plan` is a plan of `SIGNUP_CHOICES`
+ * (`une-nuit` or a subscription). The row holds the code and its Stripe
+ * promotion code; whether it was used is read from Stripe. `src/lib/abonnements/gift-cards.ts`
+ * alone reads and writes it.
+ */
+export const giftCards = pgTable(
+  "gift_cards",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    stripeCheckoutSessionId: text("stripe_checkout_session_id").notNull().unique(),
+    plan: text("plan").notNull(),
+    buyerName: text("buyer_name").notNull(),
+    buyerEmail: text("buyer_email"),
+    recipientEmail: text("recipient_email").notNull(),
+    message: text("message").notNull().default(""),
+    /** The amount paid in cents. */
+    amountPaid: integer("amount_paid").notNull(),
+    code: text("code").notNull().unique(),
+    stripePromotionCodeId: text("stripe_promotion_code_id"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    /** Claimed once the e-mail to the recipient left. */
+    emailSentAt: timestamp("email_sent_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    check(
+      "gift_cards_plan",
+      sql`${table.plan} in ('une-nuit', 'decouverte', 'parenthese', 'serenite', 'premium')`,
+    ),
+  ],
+);
+
+/**
+ * The price of a gift card for each plan, when the team lowered it (JAM-961).
+ * A plan with no row sells its card at the plan's own price.
+ */
+export const giftCardPrices = pgTable(
+  "gift_card_prices",
+  {
+    plan: text("plan").primaryKey(),
+    priceCents: integer("price_cents").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    check("gift_card_prices_price", sql`${table.priceCents} > 0`),
+    check(
+      "gift_card_prices_plan",
+      sql`${table.plan} in ('une-nuit', 'decouverte', 'parenthese', 'serenite', 'premium')`,
+    ),
+  ],
+);
+
+// ---------------------------------------------------------------------------
 // The professional's registration fee (JAM-630)
 // ---------------------------------------------------------------------------
 
@@ -1589,6 +1648,7 @@ export type RefundReason = (typeof refundReasonEnum.enumValues)[number];
 export type Subscription = typeof subscriptions.$inferSelect;
 export type SubscriptionPlan = (typeof subscriptionPlanEnum.enumValues)[number];
 export type SubscriptionStatus = (typeof subscriptionStatusEnum.enumValues)[number];
+export type GiftCard = typeof giftCards.$inferSelect;
 export type NightPass = typeof nightPasses.$inferSelect;
 export type NightPassStatus = (typeof nightPassStatusEnum.enumValues)[number];
 export type RegistrationFee = typeof registrationFees.$inferSelect;

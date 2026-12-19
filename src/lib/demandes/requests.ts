@@ -2,7 +2,7 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 
-import { and, desc, eq, exists, inArray, isNull, ne, notExists, or, sql } from "drizzle-orm";
+import { and, desc, eq, exists, gte, inArray, isNull, ne, notExists, or, sql } from "drizzle-orm";
 
 import {
   bookings,
@@ -574,6 +574,21 @@ export async function liveRequestOn(userId: string, nightDate: string): Promise<
   return row?.id ?? null;
 }
 
+/** Her open or booked requests from `from` on, by night: `{ "2026-12-29": id }`, for the form to mark them. */
+export async function liveRequestsFrom(userId: string, from: string): Promise<Record<string, string>> {
+  const rows = await db
+    .select({ id: careRequests.id, nightDate: careRequests.nightDate })
+    .from(careRequests)
+    .where(
+      and(
+        eq(careRequests.familyUserId, userId),
+        gte(careRequests.nightDate, from),
+        inArray(careRequests.status, ["ouverte", "attribuee"]),
+      ),
+    );
+  return Object.fromEntries(rows.map((row) => [row.nightDate, row.id]));
+}
+
 type PriorityResult = "ok" | "nonModifiable";
 
 /**
@@ -626,8 +641,8 @@ export function setPriorityStatement(userId: string, id: string, profileId: stri
 }
 
 /**
- * A request this professional could still answer: she was not declined on it
- * and holds no confirmed garde that night (a cancelled one frees it). Sending her anything else in priority would
+ * A request this professional could still answer: she has not answered it
+ * (unless she withdrew) and holds no confirmed garde that night (a cancelled one frees it). Sending her anything else in priority would
  * e-mail her a request her list hides (D-70, D-73).
  */
 function reachableBy(profileId: string) {
@@ -640,7 +655,7 @@ function reachableBy(profileId: string) {
           and(
             eq(careRequestApplications.requestId, careRequests.id),
             eq(careRequestApplications.profileId, profileId),
-            eq(careRequestApplications.status, "non_retenue"),
+            ne(careRequestApplications.status, "retiree"),
           ),
         ),
     ),

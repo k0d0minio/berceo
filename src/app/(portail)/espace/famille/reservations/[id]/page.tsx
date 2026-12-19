@@ -9,7 +9,7 @@ import { GivenRating } from "@/components/avis/stars";
 import { CancelGarde, ContestAbsence, ReportAbsence, RepublishGarde } from "@/components/gardes/garde-dialogs";
 import { GardeStateMark } from "@/components/gardes/garde-state";
 import { ProfessionalPhoto } from "@/components/reservations/professional-photo";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { avis } from "@/content/avis";
 import { gardes } from "@/content/gardes";
@@ -55,6 +55,8 @@ const requis = words(abonnements).requis.actions;
 const t = words(reservations);
 const m = words(messagerie);
 const g = words(gardes);
+
+const link = "w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4";
 
 type Notice = { confirmee?: string; annulee?: string; absence?: string; contestation?: string; erreur?: string };
 
@@ -164,7 +166,8 @@ export default async function ReservationPage({
   const cancelDescription = fill(g.annulation.descriptionFamille, { prenom: professional.firstName });
 
   return (
-    <SpaceShell user={user} title={t.recapitulatif.titre}>
+    <>
+      <SpaceHeading user={user} title={t.recapitulatif.titre} />
       {notice ? <FormMessage>{notice}</FormMessage> : null}
       <article className="flex max-w-2xl flex-col gap-6 rounded-carte bg-blanc px-6 py-8 md:px-10">
         <GardeStateMark state={state} />
@@ -234,9 +237,9 @@ export default async function ReservationPage({
         <Button asChild variant="raye">
           <Link href={professionalProfilePath(professional.profileId)}>{t.famille.voirProfil}</Link>
         </Button>
-        <Button asChild variant="raye">
-          <Link href={priorityPath(professional.profileId)}>{t.reservationsFamille.recontacter}</Link>
-        </Button>
+        <Link href={priorityPath(professional.profileId)} className={link}>
+          {t.reservationsFamille.recontacter}
+        </Link>
         <Button asChild variant="raye">
           <Link href={FAMILY_BOOKINGS_PATH}>{t.reservationsFamille.retour}</Link>
         </Button>
@@ -257,6 +260,6 @@ export default async function ReservationPage({
           <ContestAbsence onContest={contestAbsenceAction.bind(null, booking.id)} />
         ) : null}
       </div>
-    </SpaceShell>
+    </>
   );
 }

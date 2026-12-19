@@ -7,6 +7,7 @@ import {
   syncFromInvoice,
   syncSubscription,
 } from "@/lib/abonnements/subscriptions";
+import { confirmGiftCardCheckout, isGiftCardSession } from "@/lib/abonnements/gift-cards";
 import { confirmFeeCheckout, markFeeClosed } from "@/lib/frais-inscription/fees";
 import { isFeeSession } from "@/lib/frais-inscription/rules";
 import { confirmPayment, markSession, syncRefund } from "@/lib/paiements/payments";
@@ -27,6 +28,8 @@ import { siteOrigin } from "@/lib/site-origin";
  * A Checkout in subscription mode goes to the subscriptions, a one-night
  * pass's Checkout (JAM-304, its metadata) to the passes, a professional's
  * registration fee Checkout (JAM-630, its metadata) to the registration fees,
+ * a gift card's Checkout (JAM-961, its metadata) to the gift cards, which
+ * make nothing for one that expired or failed,
  * every other Checkout to the fee.
  *
  * Nothing is read before the signature is checked on the raw body: an
@@ -66,6 +69,10 @@ export async function POST(request: Request): Promise<Response> {
             await markNightPassClosed(session.id, now);
           } else {
             await confirmNightPassCheckout(session.id, now);
+          }
+        } else if (isGiftCardSession(session)) {
+          if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
+            await confirmGiftCardCheckout(session.id, await siteOrigin(), now);
           }
         } else if (isFeeSession(session)) {
           if (event.type === "checkout.session.expired" || event.type === "checkout.session.async_payment_failed") {

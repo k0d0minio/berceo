@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { RatingScreen } from "@/components/avis/rating-screen";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { avis } from "@/content/avis";
 import { fill, words } from "@/content/locale";
 import { requireAccess } from "@/lib/auth/guard";
@@ -45,7 +45,8 @@ export default async function FamilyRatingPage({
   const { merci } = query;
 
   return (
-    <SpaceShell user={user} title={fill(t.formulaire.titreFamille, { prenom: target.otherFirstName })}>
+    <>
+      <SpaceHeading user={user} title={fill(t.formulaire.titreFamille, { prenom: target.otherFirstName })} />
       <RatingScreen
         side="famille"
         target={target}
@@ -53,6 +54,6 @@ export default async function FamilyRatingPage({
         action={rateFamilyAction.bind(null, target.bookingId)}
         backHref={familyBookingPath(target.bookingId)}
       />
-    </SpaceShell>
+    </>
   );
 }

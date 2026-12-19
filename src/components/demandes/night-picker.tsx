@@ -62,6 +62,7 @@ function NightPicker({
   describedBy,
   multiple = false,
   maxCount,
+  marked,
   onChange,
 }: {
   name: string
@@ -78,6 +79,8 @@ function NightPicker({
   multiple?: boolean
   /** With `multiple`: the most nights a tap may tick. */
   maxCount?: number
+  /** The nights she already holds a request for: a sign on the day and a word in its button's name. */
+  marked?: readonly string[]
   /** Told the nights ticked, in date order, after each tap: the form shows each night's own hours (JAM-303). */
   onChange?: (nights: string[]) => void
 }) {
@@ -196,12 +199,13 @@ function NightPicker({
               if (!day.inWindow) return <span key={day.date} aria-hidden="true" className="min-h-11" />
               const open = day.date >= min && day.date <= max
               const isSelected = selected.includes(day.date)
+              const isMarked = marked?.includes(day.date) ?? false
               return (
                 <button
                   key={day.date}
                   type="button"
                   data-date={day.date}
-                  aria-label={nightName(day.date)}
+                  aria-label={isMarked ? `${nightName(day.date)} (${t.dejaDemandee})` : nightName(day.date)}
                   aria-pressed={isSelected}
                   disabled={!open}
                   tabIndex={day.date === active ? 0 : -1}
@@ -218,6 +222,7 @@ function NightPicker({
                   )}
                 >
                   {dayNumber(day.date)}
+                  {isMarked ? <span aria-hidden="true" className="ml-0.5 text-legende leading-none">•</span> : null}
                 </button>
               )
             })}

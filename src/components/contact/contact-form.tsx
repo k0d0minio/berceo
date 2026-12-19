@@ -2,13 +2,12 @@
 
 import { useActionState, useState } from "react"
 
-import { Field, FieldError, FormMessage } from "@/components/auth/field"
+import { Field, FormMessage, TextareaField } from "@/components/auth/field"
 import { Button } from "@/components/ui/button"
 import { contact } from "@/content/contact"
 import { fill, words } from "@/content/locale"
 import { BRAND_MAX, MESSAGE_MAX, TRAP_FIELD } from "@/lib/contact/rules"
 import type { ContactState } from "@/lib/contact/send"
-import { Textarea } from "@/components/ui/textarea"
 
 /*
  * The contact form (JAM-327): the name, the e-mail address and the message,
@@ -60,6 +59,8 @@ function ContactForm({
   const [state, submit, pending] = useActionState(action, {})
   const [used, setUsed] = useState(() => [...(state.values?.message ?? "")].length)
   const [cut, setCut] = useState(false)
+  // The answer whose e-mail error the visitor has corrected: a new answer is a new object, so it shows again.
+  const [emailCleared, setEmailCleared] = useState<ContactState>()
   const extra = words(contact).champs
 
   if (state.sent) return <FormMessage>{t.confirmation}</FormMessage>
@@ -95,45 +96,38 @@ function ContactForm({
         label={t.champs.email}
         autoComplete="email"
         defaultValue={state.values?.email}
-        error={state.errors?.email ? t.erreurs.email : undefined}
+        onChange={() => setEmailCleared(state)}
+        error={state.errors?.email && emailCleared !== state ? t.erreurs.email : undefined}
         required
       />
-      <div className="flex flex-col gap-2">
-        <label htmlFor="champ-message" className="text-corps font-semibold text-taupe">
-          {t.champs.message}
-        </label>
-        <Textarea
-          id="champ-message"
-          name="message"
-          rows={6}
-          maxLength={MESSAGE_MAX}
-          defaultValue={state.values?.message}
-          onChange={(event) => {
-            const after = [...event.currentTarget.value].length
-            setCut((cut) => keepsCut(cut, used, after))
-            setUsed(after)
-          }}
-          onPaste={(event) => {
-            // The field stops at the maximum: a paste that goes past it is cut, and the person is told.
-            const field = event.currentTarget
-            const kept = [...field.value].length - [...field.value.slice(field.selectionStart, field.selectionEnd)].length
-            setCut(kept + [...event.clipboardData.getData("text")].length > MESSAGE_MAX)
-          }}
-          aria-invalid={messageError ? true : undefined}
-          aria-describedby={messageError ? "champ-message-aide champ-message-erreur" : "champ-message-aide"}
-          required
-        />
-        <p id="champ-message-aide" className="px-6 text-legende text-taupe">
-          {t.champs.messageAide}
-        </p>
-        <p className="px-6 text-legende text-taupe">
+      <TextareaField
+        name="message"
+        label={t.champs.message}
+        rows={6}
+        maxLength={MESSAGE_MAX}
+        defaultValue={state.values?.message}
+        onChange={(event) => {
+          const after = [...event.currentTarget.value].length
+          setCut((cut) => keepsCut(cut, used, after))
+          setUsed(after)
+        }}
+        onPaste={(event) => {
+          // The field stops at the maximum: a paste that goes past it is cut, and the person is told.
+          const field = event.currentTarget
+          const kept = [...field.value].length - [...field.value.slice(field.selectionStart, field.selectionEnd)].length
+          setCut(kept + [...event.clipboardData.getData("text")].length > MESSAGE_MAX)
+        }}
+        help={t.champs.messageAide}
+        error={messageError}
+        required
+      >
+        <p className="px-6 text-legende text-texte">
           {fill(extra.messageCompteur, { n: used.toLocaleString("fr-BE") })}
         </p>
-        <p role="status" className="px-6 text-legende font-semibold text-taupe empty:hidden">
+        <p role="status" className="px-6 text-legende font-semibold text-texte empty:hidden">
           {cut ? extra.messageCoupe : null}
         </p>
-        {messageError ? <FieldError id="champ-message-erreur">{messageError}</FieldError> : null}
-      </div>
+      </TextareaField>
       <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
         <label>
           {TRAP_FIELD}

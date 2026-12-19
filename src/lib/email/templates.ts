@@ -516,6 +516,41 @@ export function gracePeriodEmail(input: {
 }
 
 /**
+ * The gift card's recipient (JAM-961): the code, the plan, the last day of its
+ * validity and the one button, to the family sign-up with no code in its link.
+ * The recipient's first name is not known: « Bonjour, ».
+ */
+export function giftCardEmail(input: {
+  siteUrl: string;
+  /** The buyer's name. */
+  acheteur: string;
+  /** « Parenthèse ». */
+  formule: string;
+  message: string;
+  code: string;
+  /** « 18/12/2027 ». */
+  date: string;
+  url: string;
+}): RenderedEmail {
+  const r = t.carteCadeau;
+  return {
+    subject: r.objet,
+    ...layout({
+      siteUrl: input.siteUrl,
+      prenom: null,
+      paragraphs: [
+        fill(r.corps, { acheteur: input.acheteur, formule: input.formule }),
+        ...(input.message ? [fill(r.message, { message: input.message })] : []),
+        r.code,
+      ],
+      emphasis: input.code,
+      cta: { label: r.cta, href: input.url },
+      note: fill(r.validite, { date: input.date }),
+    }),
+  };
+}
+
+/**
  * The end of a family's subscription or of her one-night plan (JAM-631): one
  * e-mail, once, that invites her to take a new plan on « Votre abonnement »,
  * with the link that stops these e-mails. No price, no code (JAM-623).

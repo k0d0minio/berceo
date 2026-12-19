@@ -75,7 +75,8 @@ never over stripes), `espace-blanc` (signed-in spaces: a white panel gets a pear
   `FieldError` under it; `BlockingCount` above the buttons; a refused submit focuses the first
   blocking field. A message for the whole form is `FormMessage`.
 - **Empty states**: `EmptyState`, with one illustrative icon and the way out as a `taupe` Button.
-- **Loading and pending**: no spinner and no `loading.tsx`. While an action runs, its button is
+- **Loading and pending**: the family space's frame (header, menu, footer) stays while a page loads, and only the
+  content shows the spinner (`role="status"`, from each `loading.tsx`). While an action runs, its button is
   `disabled` and its label becomes the « … en cours » text from the content catalogue.
 - **Feedback**: failure is `FieldError` and `FormMessage` (`role="alert"`); success is a
   `role="status"` line (`max-w-xs text-legende text-taupe`) beside the button, or a notice shown in

@@ -6,7 +6,7 @@ import { LuneIcon } from "@/components/berceo-icons";
 import { CancelRequest } from "@/components/demandes/cancel-request";
 import { RequestCard } from "@/components/demandes/request-card";
 import { SeriesCard } from "@/components/demandes/series-card";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -71,7 +71,8 @@ export default async function MesDemandesPage({ searchParams }: { searchParams: 
   }
 
   return (
-    <SpaceShell user={user} title={t.famille.titre}>
+    <>
+      <SpaceHeading user={user} title={t.famille.titre} />
       {notice ? <FormMessage>{notice}</FormMessage> : null}
       <p className="max-w-2xl text-intro text-taupe">{t.famille.intro}</p>
       <div className="flex flex-wrap gap-3">
@@ -118,6 +119,6 @@ export default async function MesDemandesPage({ searchParams }: { searchParams: 
           </ul>
         </CardField>
       )}
-    </SpaceShell>
+    </>
   );
 }

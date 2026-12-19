@@ -876,6 +876,7 @@ export async function startNightPass(input: {
         customer: customerId,
         payment_method_types: ["card", "bancontact"],
         line_items: [{ price: priceId, quantity: 1 }],
+        allow_promotion_codes: true,
         invoice_creation: { enabled: true },
         client_reference_id: id,
         metadata,

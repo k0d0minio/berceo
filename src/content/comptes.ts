@@ -86,6 +86,8 @@ export const comptes = catalogue({
         title: "Trouvez une aide la nuit pour votre nourrisson",
         accroche:
           "Accédez aux profils des professionnelles de santé disponibles pour des gardes de nuit à domicile.",
+        /** @relecture Surya — la phrase du guide SEO sur la vérification des profils. */
+        verification: "Chaque profil est vérifié par notre équipe avant d'être visible sur la plateforme.",
         /** The page while families are closed (`families-open` off, JAM-709). */
         fermee: {
           /** @relecture Alix — titre de la page quand les inscriptions des familles sont fermées. */
@@ -234,6 +236,9 @@ export const comptes = catalogue({
       /** @relecture Surya — lien vers la connexion. */
       connexion: "Aller à la connexion",
       aide: "Vous ne le trouvez pas ? Pensez à regarder dans vos courriers indésirables.",
+      /** @relecture Surya — aide sans adresse nommée : se lit seule, renvoie le lien par le champ. */
+      aideSansAdresse:
+        "Vous ne trouvez pas l'e-mail ? Pensez à regarder dans vos courriers indésirables, ou saisissez votre adresse pour recevoir un nouveau lien.",
     },
 
     erreurs: {

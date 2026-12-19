@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { ConversationList } from "@/components/messagerie/conversation-list";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { words } from "@/content/locale";
 import { messagerie } from "@/content/messagerie";
 import { requireAccess } from "@/lib/auth/guard";
@@ -21,8 +21,9 @@ export const dynamic = "force-dynamic";
 export default async function MessagesFamillePage() {
   const user = await requireAccess(FAMILY_MESSAGES_PATH);
   return (
-    <SpaceShell user={user} title={t.liste.titre}>
+    <>
+      <SpaceHeading user={user} title={t.liste.titre} />
       <ConversationList userId={user.id} side="famille" />
-    </SpaceShell>
+    </>
   );
 }
