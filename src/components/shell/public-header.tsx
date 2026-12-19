@@ -21,8 +21,8 @@ import { contactEnabled } from "@/lib/contact/config"
  * contact address (src/lib/contact/config.ts), as does « Nos partenaires »
  * (JAM-677), placed after « Tarifs ». Below xl the links move into the menu
  * panel with « Se connecter » as a button under them; the account icon stays.
- * From xl a « Se connecter » text link sits just before the icon, outside the
- * nav list; it is hidden below xl so 1024 px does not crowd. Five links overflow a 768 px screen by 15 px
+ * From md a « Se connecter » text link sits just before the icon, outside the
+ * nav list; on a phone it is only in the menu. Five links overflow a 768 px screen by 15 px
  * (row from lg, JAM-581); six start the row at xl (1280 px) since JAM-677.
  */
 function PublicHeader({ fullLogo }: { fullLogo?: boolean } = {}) {
@@ -52,7 +52,7 @@ function PublicHeader({ fullLogo }: { fullLogo?: boolean } = {}) {
         <div className="flex items-center gap-3">
           <Link
             href={SIGN_IN_PATH}
-            className="hidden rounded-md font-display text-nav whitespace-nowrap underline-offset-8 hover:underline xl:inline"
+            className="hidden rounded-md font-display text-nav whitespace-nowrap underline-offset-8 hover:underline md:inline"
           >
             {tc.inscription.seConnecter}
           </Link>
