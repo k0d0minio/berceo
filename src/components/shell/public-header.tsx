@@ -19,11 +19,12 @@ import { contactEnabled } from "@/lib/contact/config"
  * The account icon opens the sign-in page, which sends a signed-in person to
  * their own space. « Contact » exists only where the environment has a
  * contact address (src/lib/contact/config.ts), as does « Nos partenaires »
- * (JAM-677), placed after « Tarifs ». Below xl the links move into the menu
+ * (JAM-677), placed after « Tarifs ». Below 2xl the links move into the menu
  * panel with « Se connecter » as a button under them; the account icon stays.
  * From md a « Se connecter » text link sits just before the icon, outside the
- * nav list; on a phone it is only in the menu. Five links overflow a 768 px screen by 15 px
- * (row from lg, JAM-581); six start the row at xl (1280 px) since JAM-677.
+ * nav list; on a phone it is only in the menu. Five links overflow a 768 px
+ * screen by 15 px (row from lg, JAM-581); six started the row at xl (JAM-677);
+ * with « Se connecter » beside them the row starts at 2xl (1536 px, JAM-934).
  */
 function PublicHeader({ fullLogo }: { fullLogo?: boolean } = {}) {
   const t = words(common)
@@ -43,7 +44,7 @@ function PublicHeader({ fullLogo }: { fullLogo?: boolean } = {}) {
           <HeaderLogo full={fullLogo} />
         </Link>
 
-        <nav aria-label={t.header.navLabel} className="hidden xl:block">
+        <nav aria-label={t.header.navLabel} className="hidden 2xl:block">
           <ul className="flex items-center gap-10">
             <NavLinks links={links} variant="public" />
           </ul>
@@ -63,7 +64,7 @@ function PublicHeader({ fullLogo }: { fullLogo?: boolean } = {}) {
           >
             <UserIcon aria-hidden className="size-7" />
           </Link>
-          <div className="xl:hidden">
+          <div className="2xl:hidden">
             <MobileMenu
               variant="sauge"
               links={links}
