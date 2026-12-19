@@ -8,6 +8,7 @@ import { Field } from "@/components/auth/field";
 import { Button } from "@/components/ui/button";
 import { comptes } from "@/content/comptes";
 import { words } from "@/content/locale";
+import { CONTACT_PATH, contactEnabled } from "@/lib/contact/config";
 import { SIGN_IN_PATH } from "@/lib/auth/routing";
 import { VERIFICATION_COOKIE } from "@/lib/auth/verification-adresse";
 
@@ -36,12 +37,13 @@ export default async function VerificationEmailPage({ searchParams }: PageProps<
             {t.verification.adresse} <strong>{email}</strong>
           </p>
         ) : null}
+        <p className="text-corps text-texte">{t.verification.delai}</p>
         <p className="text-corps text-texte">
           {email ? t.verification.aide : t.verification.aideSansAdresse}
         </p>
         <form action={resendVerificationFromPage} noValidate className="flex flex-col gap-6">
           {email ? null : <Field name="email" type="email" label={t.champs.email} autoComplete="email" required />}
-          <Button type="submit" className="self-start">
+          <Button type="submit" className="self-start text-texte">
             {t.connexion.renvoyer}
           </Button>
         </form>
@@ -49,6 +51,11 @@ export default async function VerificationEmailPage({ searchParams }: PageProps<
           <p role="status" className="text-corps text-texte">
             {t.connexion.renvoye}
           </p>
+        ) : null}
+        {contactEnabled() ? (
+          <Link href={CONTACT_PATH} className="text-corps text-texte underline">
+            {t.verification.contact}
+          </Link>
         ) : null}
         <Link href={SIGN_IN_PATH} className="text-corps text-texte underline">
           {t.verification.connexion}
