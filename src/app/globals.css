@@ -186,7 +186,7 @@
   --rayure: 1.5rem;
 
   /* The line measure of a body paragraph: 60-75 characters (the DA). */
-  --mesure: 68ch;
+  --mesure: 54ch;
 
   /*
    * The BAXTER request button (UAT and dev server only): the DA's tokens for

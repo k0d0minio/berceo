@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { KeepWords } from "@/components/ui/keep-words"
+import { KeepWords, hasLongWord } from "@/components/ui/keep-words"
 
 /*
  * One band of a vitrine page: full width, on one of the DA's surfaces, with
@@ -33,7 +33,7 @@ function VitrineSection({
         )}
       >
         {title ? (
-          <h2 className={cn("font-display text-h2", tones[tone].heading)}>
+          <h2 className={cn("font-display", hasLongWord(title) ? "text-h2-long" : "text-h2", tones[tone].heading)}>
             <KeepWords text={title} />
           </h2>
         ) : null}

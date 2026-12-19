@@ -91,7 +91,7 @@ function AlertDialogDescription({
       data-slot="alert-dialog-description"
       className={cn(
         "text-corps text-pretty",
-        typeof children === "string" && children.length <= LONG_DESCRIPTION ? null : "text-left",
+        typeof children === "string" && children.length > LONG_DESCRIPTION && "text-left",
         className
       )}
       {...props}

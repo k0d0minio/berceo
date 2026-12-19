@@ -7,7 +7,7 @@ import { KeepWords } from "@/components/ui/keep-words"
 type Ornament = IconComponent
 
 /** An introduction longer than this runs past three lines on a phone: it is left-aligned there. */
-const LONG_INTRO = 150
+const LONG_INTRO = 115
 
 /*
  * The top of an inner public page: the DA's section banner (slide 10;
