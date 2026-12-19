@@ -116,7 +116,7 @@ export const recherche = catalogue({
       ctaTexte:
         "Avec un abonnement, vous voyez son profil complet et ses prochaines disponibilités, et vous pouvez lui envoyer votre demande en priorité.",
       /** @relecture Surya — le bouton de l'appel. */
-      ctaBouton: "Voir le profil complet",
+      ctaBouton: "M'abonner pour voir son profil",
     },
 
     commune: {
