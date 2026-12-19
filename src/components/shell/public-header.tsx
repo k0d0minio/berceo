@@ -24,7 +24,8 @@ import { contactEnabled } from "@/lib/contact/config"
  * From md a « Se connecter » text link sits just before the icon, outside the
  * nav list; on a phone it is only in the menu. Five links overflow a 768 px
  * screen by 15 px (row from lg, JAM-581); six started the row at xl (JAM-677);
- * with « Se connecter » beside them the row starts at 2xl (1536 px, JAM-934).
+ * with « Se connecter » beside them the row starts at 2xl (1536 px, JAM-934),
+ * where the row widens to 1536 px.
  */
 function PublicHeader({ fullLogo }: { fullLogo?: boolean } = {}) {
   const t = words(common)
@@ -39,7 +40,7 @@ function PublicHeader({ fullLogo }: { fullLogo?: boolean } = {}) {
 
   return (
     <HeaderFrame>
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 md:px-8 md:py-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 md:px-8 md:py-6 2xl:max-w-(--breakpoint-2xl)">
         <Link href="/" aria-label={t.header.homeLabel} className="shrink-0 rounded-md">
           <HeaderLogo full={fullLogo} />
         </Link>
