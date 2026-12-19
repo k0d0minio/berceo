@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { words } from "@/content/locale"
 import { recherche } from "@/content/recherche"
 import type { Profession } from "@/db/schema"
+import { isStudent } from "@/lib/professionnelle/rules"
 import type { Note } from "@/lib/avis/ratings"
 import { professionLabel } from "@/lib/reservations/format"
 import { cn } from "@/lib/utils"
@@ -62,6 +63,9 @@ function ProfessionalTeaser({
         </Heading>
         <p className="text-intro text-taupe">{professionLabel(profession)}</p>
         <p className="text-legende font-semibold text-taupe">{t.carte.verifie}</p>
+        {isStudent(profession) ? null : (
+          <p className="text-legende font-semibold text-taupe">{t.carte.diplomeVerifie}</p>
+        )}
       </div>
       <NoteDisplay note={note} />
       <div className="flex flex-col gap-4">

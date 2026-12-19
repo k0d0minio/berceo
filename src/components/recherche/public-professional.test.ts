@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import type { Profession } from "@/db/schema";
 import { PublicProfessional } from "./public-professional";
 
 /**
@@ -91,5 +92,31 @@ describe("the public professional page (D-14)", () => {
     expect(html).not.toContain("/api/fichiers/");
     expect(html).not.toContain("<img");
     expect(html).not.toMatch(/€/);
+  });
+});
+
+describe("the diploma line (JAM-955)", () => {
+  const page = (profession: Profession) =>
+    renderToStaticMarkup(
+      createElement(PublicProfessional, {
+        firstName: "Emma",
+        profession,
+        bio: null,
+        formations: null,
+        zone: [],
+        reach: null,
+        note: { note: null, gardes: 0 },
+        signUpHref: SIGN_UP,
+      }),
+    );
+
+  it.each(["sage_femme", "infirmiere_neonatologie", "puericultrice"] as const)("shows it for %s", (profession) => {
+    expect(page(profession)).toContain("Diplôme vérifié par Berceo");
+  });
+
+  it.each(["etudiante_sage_femme_3e", "etudiante_sage_femme_4e"] as const)("leaves it out for %s", (profession) => {
+    const html = page(profession);
+    expect(html).toContain("Profil vérifié par Berceo");
+    expect(html).not.toContain("Diplôme vérifié");
   });
 });

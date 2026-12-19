@@ -80,6 +80,8 @@ export const recherche = catalogue({
 
     carte: {
       verifie: "Profil vérifié par Berceo",
+      /** @relecture Surya — under the verified line, for a graduate (not a student). */
+      diplomeVerifie: "Diplôme vérifié par Berceo",
       /** The deck's capsule at the foot of the profile card (slide 25; JAM-327). */
       voirComplet: "Voir le profil complet",
       /** The visitor's card button: the profile opens, the full one needs a plan. */
