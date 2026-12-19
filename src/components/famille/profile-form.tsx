@@ -4,7 +4,7 @@ import * as React from "react"
 import { useActionState } from "react"
 
 import type { ProfileState } from "@/app/(portail)/espace/famille/profil/actions"
-import { BlockingCount, Field, FieldError, FormMessage, useFocusFirstBlocking } from "@/components/auth/field"
+import { BlockingCount, Field, FieldLabel, FormMessage, TextareaField, useFocusFirstBlocking } from "@/components/auth/field"
 import { CommuneCombobox } from "@/components/famille/commune-combobox"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -14,7 +14,6 @@ import { fill, words } from "@/content/locale"
 import { parseLocalityValue, type Locality } from "@/lib/communes"
 import { ACCESS_NOTES_MAX, CONTEXT_MAX } from "@/lib/famille/limits"
 import { characterCount, type ProfileError } from "@/lib/famille/validation"
-import { Textarea } from "@/components/ui/textarea"
 
 /*
  * The family's profile form: her details (the e-mail shown, not editable), her
@@ -99,9 +98,7 @@ function ProfileForm({
         </div>
         {/* Not a form field: the server never reads an e-mail from this form. */}
         <div className="flex flex-col gap-2">
-          <label htmlFor="champ-email" className="text-corps font-semibold text-taupe">
-            {c.champs.email}
-          </label>
+          <FieldLabel htmlFor="champ-email">{c.champs.email}</FieldLabel>
           <Input
             id="champ-email"
             type="email"
@@ -111,7 +108,7 @@ function ProfileForm({
             aria-describedby="champ-email-aide"
             className="bg-perle"
           />
-          <p id="champ-email-aide" className="px-6 text-legende text-taupe">
+          <p id="champ-email-aide" className="px-6 text-legende text-texte">
             {t.aides.email}
           </p>
         </div>
@@ -141,7 +138,7 @@ function ProfileForm({
           defaultValue={locality}
           defaultText={v && !locality ? v.commune : undefined}
         />
-        <p className="text-corps text-taupe">{t.aides.adresse}</p>
+        <p className="text-corps text-texte">{t.aides.adresse}</p>
         <div className="grid gap-6 md:grid-cols-[1fr_8rem_8rem]">
           <Field
             name="rue"
@@ -163,66 +160,56 @@ function ProfileForm({
             error={errorText(e.boite)}
           />
         </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="champ-acces" className="text-corps font-semibold text-taupe">
-            {t.champs.acces}
-          </label>
-          <Textarea
-            id="champ-acces"
-            name="acces"
-            rows={2}
-            value={acces}
-            onChange={(event) => setAcces(event.target.value)}
-            aria-invalid={e.acces ? true : undefined}
-            aria-describedby={["champ-acces-aide", e.acces ? "champ-acces-erreur" : ""]
-              .filter(Boolean)
-              .join(" ")}
-            className="min-w-0 focus-visible:outline-none"
-          />
-          <p id="champ-acces-aide" className="px-6 text-legende text-taupe">
-            {t.aides.acces}{" "}
-            <span aria-live="polite">
-              {fill(t.aides.compteur, { n: String(characterCount(acces.trim())) })}
-            </span>
-          </p>
-          {e.acces ? (
-            <FieldError id="champ-acces-erreur">{errorText(e.acces)}</FieldError>
-          ) : characterCount(acces.trim()) > ACCESS_NOTES_MAX ? (
-            <FieldError>{t.erreurs.accesLong}</FieldError>
-          ) : null}
-        </div>
+        <TextareaField
+          name="acces"
+          label={t.champs.acces}
+          rows={2}
+          value={acces}
+          onChange={(event) => setAcces(event.target.value)}
+          error={
+            e.acces
+              ? errorText(e.acces)
+              : characterCount(acces.trim()) > ACCESS_NOTES_MAX
+                ? t.erreurs.accesLong
+                : undefined
+          }
+          help={
+            <>
+              {t.aides.acces}{" "}
+              <span aria-live="polite">
+                {fill(t.aides.compteur, { n: String(characterCount(acces.trim())) })}
+              </span>
+            </>
+          }
+          className="min-w-0 focus-visible:outline-none"
+        />
       </section>
 
       <section className="flex flex-col gap-6">
         <SectionTitle>{t.sections.famille}</SectionTitle>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="champ-contexte" className="text-corps font-semibold text-taupe">
-            {t.champs.contexte}
-          </label>
-          <Textarea
-            id="champ-contexte"
-            name="contexte"
-            rows={4}
-            value={contexte}
-            onChange={(event) => setContexte(event.target.value)}
-            aria-invalid={e.contexte ? true : undefined}
-            aria-describedby={["champ-contexte-aide", e.contexte ? "champ-contexte-erreur" : ""]
-              .filter(Boolean)
-              .join(" ")}
-            className="min-w-0 focus-visible:outline-none"
-          />
-          <p id="champ-contexte-aide" className="px-6 text-legende text-taupe">
-            {t.aides.contexte}{" "}
-            <span aria-live="polite">
-              {fill(t.aides.compteur, { n: String(characterCount(contexte.trim())) })}
-            </span>
-          </p>
-          {e.contexte ? (
-            <FieldError id="champ-contexte-erreur">{errorText(e.contexte)}</FieldError>
-          ) : characterCount(contexte.trim()) > CONTEXT_MAX ? (
-            <FieldError>{t.erreurs.contexteLong}</FieldError>
-          ) : null}
-        </div>
+        <TextareaField
+          name="contexte"
+          label={t.champs.contexte}
+          rows={4}
+          value={contexte}
+          onChange={(event) => setContexte(event.target.value)}
+          error={
+            e.contexte
+              ? errorText(e.contexte)
+              : characterCount(contexte.trim()) > CONTEXT_MAX
+                ? t.erreurs.contexteLong
+                : undefined
+          }
+          help={
+            <>
+              {t.aides.contexte}{" "}
+              <span aria-live="polite">
+                {fill(t.aides.compteur, { n: String(characterCount(contexte.trim())) })}
+              </span>
+            </>
+          }
+          className="min-w-0 focus-visible:outline-none"
+        />
       </section>
 
       <BlockingCount count={blocking} />

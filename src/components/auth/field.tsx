@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { PasswordInput } from "@/components/auth/password-input"
 import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
 import { comptes } from "@/content/comptes"
 import { fill, words } from "@/content/locale"
 import { cn } from "@/lib/utils"
@@ -45,9 +46,7 @@ function Field({
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-corps font-semibold text-texte">
-        {label}
-      </label>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
       {type === "password" ? (
         <PasswordInput id={id} name={name} showLabel={showLabel} hideLabel={hideLabel} {...a11y} {...input} />
       ) : suffix ? (
@@ -65,6 +64,64 @@ function Field({
           {help}
         </p>
       ) : null}
+      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+    </div>
+  )
+}
+
+/** The label of every field of the forms: Field, TextareaField and the fields that cannot use them. */
+function FieldLabel({ className, ...props }: React.ComponentProps<"label">) {
+  return <label className={cn("text-corps font-semibold text-texte", className)} {...props} />
+}
+
+/**
+ * Field's twin for long text: the same label, help line and error, around a
+ * Textarea. `intro` is a help line above the box, `children` more lines
+ * under it (a counter, a status), before the error.
+ */
+function TextareaField({
+  name,
+  label,
+  intro,
+  help,
+  error,
+  children,
+  className,
+  ...input
+}: React.ComponentProps<typeof Textarea> & {
+  name: string
+  label: string
+  intro?: React.ReactNode
+  help?: React.ReactNode
+  error?: string
+  children?: React.ReactNode
+}) {
+  const id = `champ-${name}`
+  const introId = intro ? `${id}-intro` : undefined
+  const helpId = help ? `${id}-aide` : undefined
+  const errorId = error ? `${id}-erreur` : undefined
+  return (
+    <div className="flex flex-col gap-2">
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      {intro ? (
+        <p id={introId} className="px-6 text-legende text-texte">
+          {intro}
+        </p>
+      ) : null}
+      <Textarea
+        id={id}
+        name={name}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={[introId, helpId, errorId].filter(Boolean).join(" ") || undefined}
+        {...input}
+        className={cn("text-texte placeholder:text-texte/80", className)}
+      />
+      {help ? (
+        <p id={helpId} className="px-6 text-legende text-texte">
+          {help}
+        </p>
+      ) : null}
+      {children}
       {error ? <FieldError id={errorId}>{error}</FieldError> : null}
     </div>
   )
@@ -120,4 +177,4 @@ function useFocusFirstBlocking(
   }, [form, refusal, count])
 }
 
-export { BlockingCount, Field, FieldError, FormMessage, useFocusFirstBlocking }
+export { BlockingCount, Field, FieldError, FieldLabel, FormMessage, TextareaField, useFocusFirstBlocking }
