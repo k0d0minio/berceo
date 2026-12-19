@@ -31,7 +31,7 @@ function Charte({ level, id, hideTitle = false }: { level: 1 | 2; id?: string; h
 
       {hideTitle ? (
         <nav aria-label={t.sommaire} className="flex flex-col gap-3">
-          <h2 className="font-display text-h3">{t.sommaire}</h2>
+          <h2 className="font-display text-h3"><KeepWords text={t.sommaire} /></h2>
           <ol className="flex flex-col gap-1">
             {t.sections.map((section, i) => (
               <li key={section.title}>
