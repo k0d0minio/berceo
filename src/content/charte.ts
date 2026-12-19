@@ -20,6 +20,8 @@ export const charte = catalogue({
     },
 
     title: "Charte des professionnelles Berceo",
+    /** @relecture Surya — nom de l'onglet dans l'espace famille, qui ajoute déjà « Berceo ». */
+    onglet: "Charte des professionnelles",
 
     /** The list of the 17 sections, at the top of the public page. */
     sommaire: "Dans cette charte",

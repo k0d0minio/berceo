@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useActionState } from "react"
 
-import { FormMessage } from "@/components/auth/field"
+import { FieldError, FormMessage } from "@/components/auth/field"
 import { Button } from "@/components/ui/button"
 import { avis } from "@/content/avis"
 import { fill, words } from "@/content/locale"
@@ -21,12 +21,36 @@ import { Star } from "./stars"
  */
 
 const t = words(avis).formulaire
+const { erreurs } = words(avis)
 
 function starName(n: number): string {
   return fill(n === 1 ? t.etoile : t.etoiles, { n: String(n) })
 }
 
-function StarInput({ name, label }: { name: string; label: string }) {
+/** The names (`score_1`…) of the criteria that have no star in the form's data. */
+function unrated(count: number, has: (name: string) => boolean): string[] {
+  return Array.from({ length: count }, (_, i) => `score_${i + 1}`).filter((name) => !has(name))
+}
+
+/** The sentence that lists the criteria still without a star, or null when none is. */
+function missingMessage(labels: readonly string[], missing: readonly string[]): string | null {
+  const names = labels.filter((_, i) => missing.includes(`score_${i + 1}`))
+  return names.length === 0 ? null : fill(erreurs.manque, { criteres: names.join(", ") })
+}
+
+function StarInput({
+  name,
+  label,
+  error,
+  onRate,
+}: {
+  name: string
+  label: string
+  /** Shown under the group, which then reads as invalid. */
+  error?: string
+  onRate?: () => void
+}) {
+  const errorId = React.useId()
   const [value, setValue] = React.useState(0)
   const [hover, setHover] = React.useState(0)
   const shown = hover || value
@@ -34,7 +58,13 @@ function StarInput({ name, label }: { name: string; label: string }) {
   return (
     <fieldset className="flex flex-col gap-2">
       <legend className="mb-2 text-corps font-semibold text-taupe">{label}</legend>
-      <div role="radiogroup" aria-label={label} className="flex" onMouseLeave={() => setHover(0)}>
+      <div
+        role="radiogroup"
+        aria-label={label}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        className="flex"
+        onMouseLeave={() => setHover(0)}>
         {Array.from({ length: MAX_SCORE }, (_, i) => {
           const n = i + 1
           return (
@@ -48,7 +78,10 @@ function StarInput({ name, label }: { name: string; label: string }) {
                 name={name}
                 value={n}
                 checked={value === n}
-                onChange={() => setValue(n)}
+                onChange={() => {
+                  setValue(n)
+                  onRate?.()
+                }}
                 aria-label={starName(n)}
                 className="sr-only"
               />
@@ -57,6 +90,7 @@ function StarInput({ name, label }: { name: string; label: string }) {
           )
         })}
       </div>
+      {error ? <FieldError id={errorId} className="px-0">{error}</FieldError> : null}
     </fieldset>
   )
 }
@@ -69,24 +103,21 @@ function RatingForm({
   labels: readonly string[]
 }) {
   const [state, submit, pending] = useActionState(action, {})
-  const { erreurs, refus } = words(avis)
-  const [missing, setMissing] = React.useState<string | null>(null)
+  const { refus } = words(avis)
+  const [missing, setMissing] = React.useState<string[]>([])
   const error = state.error
   const message =
-    missing ??
+    missingMessage(labels, missing) ??
     (error === undefined ? null : error === "incomplet" || error === "generique" ? erreurs[error] : refus[error])
 
   // The browser's bubble would hide our message and is not announced: check here, before the action.
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     const data = new FormData(event.currentTarget)
-    const absent = labels.map((label, i) => ({ label, name: `score_${i + 1}` })).filter(({ name }) => !data.get(name))
-    if (absent.length === 0) {
-      setMissing(null)
-      return
-    }
+    const absent = unrated(labels.length, (name) => Boolean(data.get(name)))
+    setMissing(absent)
+    if (absent.length === 0) return
     event.preventDefault()
-    setMissing(fill(erreurs.manque, { criteres: absent.map(({ label }) => label).join(", ") }))
-    event.currentTarget.querySelector<HTMLInputElement>(`input[name="${absent[0].name}"]`)?.focus()
+    event.currentTarget.querySelector<HTMLInputElement>(`input[name="${absent[0]}"]`)?.focus()
   }
 
   return (
@@ -95,7 +126,13 @@ function RatingForm({
       {message ? <FormMessage>{message}</FormMessage> : null}
       <p className="text-corps text-taupe">{t.consigne}</p>
       {labels.map((label, i) => (
-        <StarInput key={label} name={`score_${i + 1}`} label={label} />
+        <StarInput
+          key={label}
+          name={`score_${i + 1}`}
+          label={label}
+          error={missing.includes(`score_${i + 1}`) ? erreurs.critere : undefined}
+          onRate={() => setMissing((names) => names.filter((n) => n !== `score_${i + 1}`))}
+        />
       ))}
       <Button type="submit" disabled={pending} className="self-start">
         {pending ? t.envoi : t.bouton}
@@ -104,4 +141,4 @@ function RatingForm({
   )
 }
 
-export { RatingForm, StarInput }
+export { missingMessage, RatingForm, StarInput, unrated }

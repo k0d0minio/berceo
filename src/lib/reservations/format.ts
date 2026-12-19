@@ -131,3 +131,13 @@ export function agreedStartLine(request: { startTime: string; requestedStartTime
     convenu: formatTime(request.startTime),
   });
 }
+
+/**
+ * A stored E.164 phone as people read it: a Belgian mobile in groups
+ * (« +32 470 00 00 00 »), any other number as stored. The `tel:` link keeps
+ * the stored value.
+ */
+export function phoneLine(phone: string): string {
+  const mobile = /^\+32(4\d{2})(\d{2})(\d{2})(\d{2})$/.exec(phone);
+  return mobile ? `+32 ${mobile.slice(1).join(" ")}` : phone;
+}

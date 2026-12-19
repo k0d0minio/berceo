@@ -21,7 +21,7 @@ import { canRate } from "@/lib/avis/rules";
 import { cardTitle, childrenLine, nightLine, placeLine } from "@/lib/demandes/format";
 import { NEW_REQUEST_PATH } from "@/lib/demandes/paths";
 import { hasNightStarted } from "@/lib/demandes/rules";
-import { gardeDisplayState } from "@/lib/gardes/rules";
+import { gardeDisplayState, type GardeDisplayState } from "@/lib/gardes/rules";
 import { familyBookings, type FamilyBooking } from "@/lib/reservations/bookings";
 import { agreedStartLine, professionLabel, rateLine } from "@/lib/reservations/format";
 import { FAMILY_BOOKINGS_PATH, familyBookingPath, priorityPath } from "@/lib/reservations/paths";
@@ -61,11 +61,14 @@ function List({
   items,
   rated,
   now,
+  sectionState,
 }: {
   title: string;
   items: FamilyBooking[];
   rated: Set<string>;
   now: Date;
+  /** The state the section's own title already says: its mark is not repeated on each card. */
+  sectionState?: GardeDisplayState;
 }) {
   if (items.length === 0) return null;
   return (
@@ -74,11 +77,12 @@ function List({
       <CardField className={items.length > 1 ? "max-w-4xl" : "max-w-2xl"}>
         <ul className={items.length > 1 ? "grid gap-6 md:grid-cols-2" : "grid gap-6"}>
           {items.map(({ id, request, professional, garde, nightRateEur }) => {
+            const state = gardeDisplayState({ ...request, ...garde }, now);
             const toRate = canRate({ ...request, status: garde.status }, rated.has(id), now);
             return (
             <li key={id}>
               <article className="flex h-full flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-taupe md:px-10">
-                <GardeStateMark state={gardeDisplayState({ ...request, ...garde }, now)} />
+                {state === sectionState ? null : <GardeStateMark state={state} />}
                 <h3 className="font-display text-intro text-balance text-taupe">
                   <KeepWords text={cardTitle(request.communeIns, request.locality)} />
                 </h3>
@@ -157,7 +161,7 @@ export default async function ReservationsPage() {
           </Button>
         </EmptyState>
       ) : null}
-      <List title={t.reservationsFamille.aVenir} items={coming} rated={rated} now={now} />
+      <List title={t.reservationsFamille.aVenir} items={coming} rated={rated} now={now} sectionState="a_venir" />
       <List title={t.reservationsFamille.passees} items={past} rated={rated} now={now} />
     </>
   );
