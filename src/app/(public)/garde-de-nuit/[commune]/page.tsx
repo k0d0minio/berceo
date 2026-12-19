@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { NoResult } from "@/components/recherche/no-result";
 import { TeaserCard } from "@/components/recherche/professional-card";
 import { Button } from "@/components/ui/button";
+import { CommuneFinder } from "@/components/vitrine/commune-finder";
 import { PageHeader } from "@/components/vitrine/page-header";
 import { VitrineSection } from "@/components/vitrine/section";
 import { common } from "@/content/common";
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ commune: 
  * indexable (D-128): the title, an introduction for the commune, the teaser
  * cards of the validated professionals who serve it in the search order
  * (D-123; no photo, no availability, D-126), or the no-result message with a
- * way to create an account; then the call to create a family account and the
+ * way to create an account; then the commune search; then the call to create a family account and the
  * links to the vitrine. An unknown slug is not found.
  */
 export default async function CommunePage({ params }: { params: Promise<{ commune: string }> }) {
@@ -77,6 +78,10 @@ export default async function CommunePage({ params }: { params: Promise<{ commun
             ))}
           </ul>
         )}
+      </VitrineSection>
+
+      <VitrineSection>
+        <CommuneFinder />
       </VitrineSection>
 
       <VitrineSection title={fill(t.ctaTitre, { commune: name })}>
