@@ -62,7 +62,9 @@ export default function AccueilPage() {
           <h1 className="font-display text-h3 text-balance">
             <KeepWords text={t.premier.title} />
           </h1>
-          <p className="text-pretty max-md:self-stretch max-md:text-left">{t.hero.text}</p>
+          <p className="text-pretty max-md:self-stretch max-md:text-left">
+            {t.hero.text}
+          </p>
           <div className="flex flex-col items-center gap-2">
             <Button asChild variant="sauge">
               <Link href={c.pages.inscriptionFamille.href}>
@@ -97,11 +99,17 @@ export default function AccueilPage() {
               <KeepWords text={t.dormir.title} />
             </h2>
             <p>{t.dormir.text}</p>
-            <div className="flex justify-around pt-2">
-              <MaisonIcon className="size-10" />
-              <LuneIcon className="size-10" />
-              <BiberonIcon className="size-10" />
-            </div>
+            <ul className="flex justify-around gap-2 pt-2 text-center text-sm">
+              {[MaisonIcon, LuneIcon, BiberonIcon].map((Icon, i) => (
+                <li
+                  key={t.dormir.icones[i]}
+                  className="flex flex-1 flex-col items-center gap-2"
+                >
+                  <Icon className="size-10" />
+                  <span>{t.dormir.icones[i]}</span>
+                </li>
+              ))}
+            </ul>
           </TranslucentBlock>
         </div>
       </section>
