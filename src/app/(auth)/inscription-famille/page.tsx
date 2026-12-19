@@ -87,7 +87,7 @@ export default async function InscriptionFamillePage({ searchParams }: PageProps
   return (
     <AuthPage
       title={t.inscription.famille.title}
-      intro={[t.inscription.message, t.inscription.famille.accroche]}
+      intro={[t.inscription.message, t.inscription.famille.accroche, t.inscription.famille.verification]}
     >
       <SignUpForm
         action={signUp.bind(null, "parent", retour)}
