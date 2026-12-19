@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { OwnNote } from "@/components/avis/stars";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { avis } from "@/content/avis";
 import { abonnements } from "@/content/abonnements";
@@ -104,7 +104,8 @@ export default async function EspaceFamillePage() {
   const needsPlan = !running && !pass;
 
   return (
-    <SpaceShell user={user}>
+    <>
+      <SpaceHeading user={user} />
       {responses.map(({ request, firstName }) => (
         <section
           key={request.id}
@@ -247,6 +248,6 @@ export default async function EspaceFamillePage() {
         <Link href={FAMILY_CHARTER_PATH}>{f.charte}</Link>
       </Button>
       {note.gardes > 0 ? <OwnNote note={note} /> : null}
-    </SpaceShell>
+    </>
   );
 }

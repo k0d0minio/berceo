@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { common } from "@/content/common";
 import { words } from "@/content/locale";
@@ -14,13 +14,14 @@ export default async function NotFound() {
   const user = await requireAccess(SPACES.parent);
 
   return (
-    <SpaceShell user={user} title={t.title}>
+    <>
+      <SpaceHeading user={user} title={t.title} />
       <div className="flex flex-col items-start gap-6 text-taupe">
         <p>{t.texte}</p>
         <Button asChild>
           <Link href={SPACES.parent}>{t.monEspace}</Link>
         </Button>
       </div>
-    </SpaceShell>
+    </>
   );
 }

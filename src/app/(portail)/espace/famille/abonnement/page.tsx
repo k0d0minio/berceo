@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { FormMessage } from "@/components/auth/field";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { StripedSection } from "@/components/ui/striped-section";
 import { abonnements } from "@/content/abonnements";
@@ -71,7 +71,8 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
     running || pending ? null : planToFinish(signupChoiceOf(user), await hasCompletedCheckout(user.id));
 
   return (
-    <SpaceShell user={user} title={t.espace.titre}>
+    <>
+      <SpaceHeading user={user} title={t.espace.titre} />
       {notice ? (
         <FormMessage>
           {t.retour[notice]}
@@ -197,6 +198,6 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
         </Link>
         {t.espace.aide.apres}
       </p>
-    </SpaceShell>
+    </>
   );
 }

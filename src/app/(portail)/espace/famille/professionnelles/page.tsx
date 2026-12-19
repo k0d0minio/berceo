@@ -5,7 +5,7 @@ import { SubscriptionRequired } from "@/components/abonnements/subscription-requ
 import { CoeursIcon } from "@/components/berceo-icons";
 import { MarkButton } from "@/components/favoris/mark-button";
 import { ProfessionalListCard } from "@/components/favoris/professional-list-card";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -105,7 +105,8 @@ export default async function MesProfessionnellesPage() {
     );
 
   return (
-    <SpaceShell user={user} title={t.nav}>
+    <>
+      <SpaceHeading user={user} title={t.nav} />
       <p className="max-w-2xl text-intro text-taupe">{t.liste.intro}</p>
       {open ? null : <SubscriptionRequired action="ajouter une professionnelle à votre liste" />}
       {marked.length === 0 && past.length === 0 ? (
@@ -120,6 +121,6 @@ export default async function MesProfessionnellesPage() {
           {block(t.liste.passees, past, false)}
         </>
       )}
-    </SpaceShell>
+    </>
   );
 }

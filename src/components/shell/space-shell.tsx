@@ -36,19 +36,32 @@ import { KeepWords } from "@/components/ui/keep-words"
  * professional get the sage footer band with the FAQ and Contact too (JAM-811);
  * the founders' back office keeps the two-link line.
  */
+/** The page's greeting and heading: the title under the greeting, or the greeting alone as the heading. */
+function SpaceHeading({ user, title }: { user: User; title?: string }) {
+  const greeting = fill(words(comptes).espaces.salutation, { prenom: user.firstName })
+  return (
+    <>
+      {title ? <p className="text-intro text-taupe">{greeting}</p> : null}
+      <h1 className="font-display text-h1 text-taupe"><KeepWords text={title ?? greeting} /></h1>
+    </>
+  )
+}
+
 async function SpaceShell({
   user,
   title,
+  bare = false,
   children,
 }: {
   user: User
   /** The page's heading; the greeting when omitted. */
   title?: string
+  /** The frame only: each page draws its own heading with `SpaceHeading` (the family space's layout). */
+  bare?: boolean
   children?: React.ReactNode
 }) {
   const t = words(comptes).espaces
   const home = homeFor(user.role)
-  const greeting = fill(t.salutation, { prenom: user.firstName })
   const m = words(messagerie).nav
   const side = user.role === "parent" ? "famille" : user.role === "professionnel" ? "professionnelle" : null
   const unread = side ? await unreadCount(user.id, side) : 0
@@ -93,12 +106,11 @@ async function SpaceShell({
       ]}
     >
       <div className="flex flex-col gap-6">
-        {title ? <p className="text-intro text-taupe">{greeting}</p> : null}
-        <h1 className="font-display text-h1 text-taupe"><KeepWords text={title ?? greeting} /></h1>
+        {bare ? null : <SpaceHeading user={user} title={title} />}
         {children}
       </div>
     </PortalShell>
   )
 }
 
-export { SpaceShell }
+export { SpaceHeading, SpaceShell }

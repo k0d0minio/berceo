@@ -6,7 +6,7 @@ import { SubscriptionRequired } from "@/components/abonnements/subscription-requ
 import { FormMessage } from "@/components/auth/field";
 import { LuneIcon } from "@/components/berceo-icons";
 import { RequestCard } from "@/components/demandes/request-card";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -61,7 +61,8 @@ export default async function PrioritePage({
   if (!profile) notFound();
   if (!(await familyMayNow(user.id, "priorite", new Date()))) {
     return (
-      <SpaceShell user={user} title={r.meta.priorite}>
+      <>
+        <SpaceHeading user={user} title={r.meta.priorite} />
         <SubscriptionRequired
           action={
             <>
@@ -72,7 +73,7 @@ export default async function PrioritePage({
             </>
           }
         />
-      </SpaceShell>
+      </>
     );
   }
   if (!(await familyCommune(user.id))) redirect(profileReturningTo({ pour: profile.id }));
@@ -81,7 +82,8 @@ export default async function PrioritePage({
   const pour = `pour=${profile.id}`;
 
   return (
-    <SpaceShell user={user} title={r.meta.priorite}>
+    <>
+      <SpaceHeading user={user} title={r.meta.priorite} />
       {notice.envoyee === "1" ? (
         <FormMessage>{fill(r.priorite.envoyee, { prenom: profile.firstName })}</FormMessage>
       ) : null}
@@ -131,6 +133,6 @@ export default async function PrioritePage({
           <Link href={professionalProfilePath(profile.id)}>{r.famille.voirProfil}</Link>
         </Button>
       </div>
-    </SpaceShell>
+    </>
   );
 }

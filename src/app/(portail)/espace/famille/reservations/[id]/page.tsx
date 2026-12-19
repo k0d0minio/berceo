@@ -9,7 +9,7 @@ import { GivenRating } from "@/components/avis/stars";
 import { CancelGarde, ContestAbsence, ReportAbsence, RepublishGarde } from "@/components/gardes/garde-dialogs";
 import { GardeStateMark } from "@/components/gardes/garde-state";
 import { ProfessionalPhoto } from "@/components/reservations/professional-photo";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { avis } from "@/content/avis";
 import { gardes } from "@/content/gardes";
@@ -164,7 +164,8 @@ export default async function ReservationPage({
   const cancelDescription = fill(g.annulation.descriptionFamille, { prenom: professional.firstName });
 
   return (
-    <SpaceShell user={user} title={t.recapitulatif.titre}>
+    <>
+      <SpaceHeading user={user} title={t.recapitulatif.titre} />
       {notice ? <FormMessage>{notice}</FormMessage> : null}
       <article className="flex max-w-2xl flex-col gap-6 rounded-carte bg-blanc px-6 py-8 md:px-10">
         <GardeStateMark state={state} />
@@ -257,6 +258,6 @@ export default async function ReservationPage({
           <ContestAbsence onContest={contestAbsenceAction.bind(null, booking.id)} />
         ) : null}
       </div>
-    </SpaceShell>
+    </>
   );
 }

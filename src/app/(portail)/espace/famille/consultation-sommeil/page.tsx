@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { CalendrierIcon, EnvoiIcon, LuneIcon } from "@/components/berceo-icons";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { StepList } from "@/components/vitrine/step-list";
 import { consultationSommeil } from "@/content/consultation-sommeil";
 import { words } from "@/content/locale";
@@ -39,7 +39,8 @@ export default async function ConsultationSommeilFamillePage() {
   if (!url) notFound();
 
   return (
-    <SpaceShell user={user} title={t.title}>
+    <>
+      <SpaceHeading user={user} title={t.title} />
       <p className="max-w-3xl text-intro text-taupe">{t.intro}</p>
       {/* A long text reads on white (DA, slide 14; JAM-327). */}
       <section className="flex flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-taupe md:px-10">
@@ -66,6 +67,6 @@ export default async function ConsultationSommeilFamillePage() {
         <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.etapes.title} /></h2>
         <StepList steps={t.etapes.items} icons={[CalendrierIcon, EnvoiIcon, LuneIcon]} />
       </section>
-    </SpaceShell>
+    </>
   );
 }

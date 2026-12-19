@@ -12,7 +12,7 @@ import { RequestCard } from "@/components/demandes/request-card";
 import { RequestReason } from "@/components/demandes/request-reason";
 import { AcceptAnswer } from "@/components/reservations/accept-answer";
 import { RepublishRequest } from "@/components/reservations/republish-request";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -133,7 +133,8 @@ export default async function DemandePage({
   if (request.seriesWhole && request.seriesId) {
     const subscribed = await isSubscribed(user.id, now);
     return (
-      <SpaceShell user={user} title={t.meta.detail}>
+      <>
+        <SpaceHeading user={user} title={t.meta.detail} />
         {notice ? <FormMessage>{notice}</FormMessage> : null}
         {query.paiement === "enCours" ? (
           <Link
@@ -154,7 +155,7 @@ export default async function DemandePage({
           subscribed={subscribed}
           now={now}
         />
-      </SpaceShell>
+      </>
     );
   }
 
@@ -189,7 +190,8 @@ export default async function DemandePage({
   const conversationIds = await conversationsOfAnswers(user.id, answers.map((answer) => answer.applicationId));
 
   return (
-    <SpaceShell user={user} title={t.meta.detail}>
+    <>
+      <SpaceHeading user={user} title={t.meta.detail} />
       {notice ? <FormMessage>{notice}</FormMessage> : null}
       {query.paiement === "enCours" ? (
         <Link
@@ -324,6 +326,6 @@ export default async function DemandePage({
           <p key={ligne}>{ligne}</p>
         ))}
       </section>
-    </SpaceShell>
+    </>
   );
 }

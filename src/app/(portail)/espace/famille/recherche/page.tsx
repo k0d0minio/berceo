@@ -7,7 +7,7 @@ import { OursonIcon } from "@/components/berceo-icons";
 import { MarkButton } from "@/components/favoris/mark-button";
 import { ProfessionalCard, TeaserCard } from "@/components/recherche/professional-card";
 import { SearchForm } from "@/components/recherche/search-form";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -106,7 +106,8 @@ export default async function RecherchePage({
   const names = communes.map((ins) => communeName(ins) ?? ins).join(", ");
 
   return (
-    <SpaceShell user={user} title={t.recherche.titre}>
+    <>
+      <SpaceHeading user={user} title={t.recherche.titre} />
       <SearchForm defaultValue={defaultValue} defaultText={typed} error={error} />
 
       {communes.length > 0 ? (
@@ -184,6 +185,6 @@ export default async function RecherchePage({
           )}
         </section>
       ) : null}
-    </SpaceShell>
+    </>
   );
 }

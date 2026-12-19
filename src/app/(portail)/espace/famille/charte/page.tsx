@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { Charte } from "@/components/professionnelle/charte";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { charte } from "@/content/charte";
 import { words } from "@/content/locale";
 import { requireAccess } from "@/lib/auth/guard";
@@ -27,11 +27,12 @@ export const dynamic = "force-dynamic";
 export default async function CharteFamillePage() {
   const user = await requireAccess(FAMILY_CHARTER_PATH);
   return (
-    <SpaceShell user={user} title={t.title}>
+    <>
+      <SpaceHeading user={user} title={t.title} />
       {/* A long text reads on white (DA, slide 14; JAM-327). */}
       <div className="max-w-2xl rounded-carte bg-blanc px-6 py-8 md:px-10">
         <Charte level={1} hideTitle />
       </div>
-    </SpaceShell>
+    </>
   );
 }
