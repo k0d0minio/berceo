@@ -36,7 +36,7 @@ function ReasonGrid({
               </h3>
             </CardHeader>
             <CardContent>
-              <p className="max-w-[55ch]">{item.text}</p>
+              <p className="max-w-(--mesure)">{item.text}</p>
             </CardContent>
           </Card>
         </li>

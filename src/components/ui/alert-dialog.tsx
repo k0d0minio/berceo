@@ -6,6 +6,9 @@ import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 import { keepWordsIn } from "@/components/ui/keep-words"
 
+/** A description longer than this runs past three lines in the box: it is left-aligned. */
+const LONG_DESCRIPTION = 100
+
 /*
  * shadcn's alert dialog, on the DA: a 32 px white panel, no shadow, the page
  * behind veiled in pearl. Radix traps focus inside, closes on Escape and
@@ -80,14 +83,21 @@ function AlertDialogTitle({
 
 function AlertDialogDescription({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
   return (
     <AlertDialogPrimitive.Description
       data-slot="alert-dialog-description"
-      className={cn("text-corps text-pretty", className)}
+      className={cn(
+        "text-corps text-pretty",
+        typeof children === "string" && children.length <= LONG_DESCRIPTION ? null : "text-left",
+        className
+      )}
       {...props}
-    />
+    >
+      {children}
+    </AlertDialogPrimitive.Description>
   )
 }
 
