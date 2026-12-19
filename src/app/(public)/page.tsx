@@ -71,24 +71,12 @@ export default function AccueilPage() {
             </Button>
             <p className="text-legende">{c.cta.creerCompteFamilleSuite}</p>
           </div>
-          <ul className="flex flex-wrap justify-center gap-x-8 gap-y-2">
-            <li>
-              <Link
-                href={c.pages.inscriptionFamille.href}
-                className="rounded-md font-semibold underline underline-offset-4"
-              >
-                {t.hero.entrees.parent}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={c.pages.inscriptionProfessionnelle.href}
-                className="rounded-md font-semibold underline underline-offset-4"
-              >
-                {t.hero.entrees.professionnelle}
-              </Link>
-            </li>
-          </ul>
+          <Link
+            href={c.pages.inscriptionProfessionnelle.href}
+            className="rounded-md font-semibold underline underline-offset-4"
+          >
+            {t.hero.entrees.professionnelle}
+          </Link>
           <p className="flex items-center gap-2 font-semibold">
             <DocumentIcon aria-hidden className="size-7" />
             {t.hero.preuve}
