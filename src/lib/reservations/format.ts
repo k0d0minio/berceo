@@ -71,7 +71,7 @@ export function recapNight(
   };
 }
 
-/** « 1 réponse », « 3 réponses ». */
+/** « Une professionnelle a répondu », « 3 professionnelles ont répondu ». */
 export function answersCount(n: number): string {
   return n === 1 ? t.famille.uneReponse : fill(t.famille.reponses, { n: String(n) });
 }
