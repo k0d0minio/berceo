@@ -17,6 +17,7 @@ import {
   logWriteError,
   ownRequest,
   publishRequest,
+  liveRequestOn,
   publishSeries,
   setPriority,
   updateRequest,
@@ -67,9 +68,22 @@ export type RequestState = {
   message?: "generique" | "nonModifiable";
   /** Regular nights she already holds a request for (D-65): the form names them. */
   conflits?: string[];
+  /** A night refused as a duplicate: the request she already holds for it, for the link. */
+  existing?: { date: string; id: string };
   /** What was typed, so a refused form keeps it. */
   values?: RequestInput;
 };
+
+/** The request she already holds for `date`, for the refusal's link; none when it cannot be read. */
+async function existingOn(userId: string, date: string): Promise<RequestState["existing"]> {
+  try {
+    const id = await liveRequestOn(userId, date);
+    return id ? { date, id } : undefined;
+  } catch (error) {
+    logWriteError("existing request not read", { userId }, error);
+    return undefined;
+  }
+}
 
 export async function publishRequestAction(
   _previous: RequestState,
@@ -119,7 +133,11 @@ export async function publishRequestAction(
     if (result.reason === "commune") {
       redirect(profileReturningTo({ urgente: urgent ? "1" : undefined, pour: priority?.id }));
     }
-    return { errors: { date: "doublon" }, values: input };
+    return {
+      errors: { date: "doublon" },
+      existing: await existingOn(user.id, checked.values.nightDate),
+      values: input,
+    };
   }
 
   if (urgent || priority) {
@@ -207,7 +225,13 @@ export async function updateRequestAction(
     logWriteError("request not updated", { userId: user.id, requestId: id }, error);
     return { message: "generique", values: input };
   }
-  if (result === "doublon") return { errors: { date: "doublon" }, values: input };
+  if (result === "doublon") {
+    return {
+      errors: { date: "doublon" },
+      existing: await existingOn(user.id, checked.values.nightDate),
+      values: input,
+    };
+  }
   if (result === "nonModifiable") return { message: "nonModifiable", values: input };
 
   revalidatePath(SPACES.parent, "layout");

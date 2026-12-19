@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { startTransition, useActionState, useEffect, useMemo, useRef, useState } from "react"
 
 import type { RequestState } from "@/app/(portail)/espace/famille/demandes/actions"
@@ -13,7 +14,7 @@ import { demandes } from "@/content/demandes"
 import { famille } from "@/content/famille"
 import { fill, words } from "@/content/locale"
 import { parseLocalityValue } from "@/lib/communes"
-import { endLine, extraHoursLabel, formatDate, formatTime } from "@/lib/demandes/format"
+import { endLine, existingRequestId, extraHoursLabel, formatDate, formatTime } from "@/lib/demandes/format"
 import {
   AGE_UNITS,
   EXTRA_HOURS,
@@ -37,6 +38,7 @@ import {
   type RequestField,
   type RequestInput,
 } from "@/lib/demandes/validation"
+import { familyRequestPath } from "@/lib/demandes/paths"
 import { nightName } from "@/lib/disponibilites/format"
 import { characterCount } from "@/lib/famille/validation"
 import { cn } from "@/lib/utils"
@@ -72,6 +74,9 @@ const f = words(famille).profil
 
 const legend = "text-corps font-semibold text-taupe"
 const helpText = "px-6 text-legende text-taupe"
+
+/** A required field says so after its name, like the profile's « (facultatif) » says the reverse. */
+const required = (label: string) => `${label} (${t.formulaire.requis})`
 
 /** The start times, as the options of one select. */
 function StartOptions() {
@@ -169,6 +174,7 @@ function RequestForm({
   id,
   defaults,
   priority,
+  requested,
 }: {
   action: (state: RequestState, form: FormData) => Promise<RequestState>
   mode: RequestFormMode
@@ -184,6 +190,8 @@ function RequestForm({
   defaults?: Partial<Omit<RequestInput, "confirmation">>
   /** Published from a professional's profile: sent to her « en priorité » (D-71), with the line saying so. */
   priority?: { profileId: string; note: string }
+  /** A publication: her open or booked requests by night (`{ date: id }`), to mark them on the calendar. */
+  requested?: Record<string, string>
 }) {
   const [state, submit, pending] = useActionState(action, {})
   const e = useMemo(() => state.errors ?? {}, [state.errors])
@@ -197,7 +205,8 @@ function RequestForm({
     mode === "normale" && seriesDates && v?.nature === "reguliere" ? "reguliere" : "ponctuelle"
   )
 
-  // One night: its start and its extra hours, held here so its end shows at once.
+  // One night: the one chosen, its start and its extra hours, held here so its end shows at once.
+  const [night, setNight] = useState(v?.date ?? "")
   const [start, setStart] = useState(v?.heure ?? "")
   const [extra, setExtra] = useState(v?.heuresSupplementaires || "0")
   // Regular nights: the nights ticked, and each night's own start and extra hours.
@@ -222,6 +231,7 @@ function RequestForm({
     setSeen(state)
     if (state.values) {
       setRound(round + 1)
+      setNight(state.values.date ?? "")
       setStart(state.values.heure ?? "")
       setExtra(state.values.heuresSupplementaires || "0")
       setNights(splitNights(state.values.nuits))
@@ -253,6 +263,14 @@ function RequestForm({
     setChildren((current) => current.map((child, i) => (i === index ? { ...child, ...change } : child)))
   }
 
+  // The request she already holds for the night chosen: said before sending, and again if the server refuses.
+  const existingId = existingRequestId(requested ?? {}, state.existing, night)
+  const existingLink = existingId ? (
+    <Link href={familyRequestPath(existingId)} className="font-semibold underline underline-offset-4">
+      {fill(t.erreurs.voirDemande, { date: formatDate(night) })}
+    </Link>
+  ) : null
+
   function errorOf(field: RequestField): string | undefined {
     const error: RequestError | undefined = e[field]
     if (error === undefined) return undefined
@@ -261,6 +279,9 @@ function RequestForm({
     if (field === "enfants" && error === "requis") return t.erreurs.ageRequis
     if (error === "requis") return c.erreurs.requis
     if (error === "date") return fill(t.erreurs.date, bounds)
+    if (field === "date" && error === "doublon" && existingId) {
+      return fill(t.erreurs.doublonDate, { date: formatDate(night) })
+    }
     if (field === "nuits") {
       if (error === "nuits") return fill(t.erreurs.nuits, seriesBounds)
       if (error === "doublon") {
@@ -339,7 +360,7 @@ function RequestForm({
       {kind === "reguliere" && seriesDates ? (
         <div className="flex flex-col gap-2">
           <p id="champ-nuits-libelle" className={legend}>
-            {t.formulaire.champs.nuits}
+            {required(t.formulaire.champs.nuits)}
           </p>
           <NightPicker
             // A refused form remounts the calendar with the nights ticked.
@@ -368,7 +389,7 @@ function RequestForm({
       ) : (
         <div className="flex flex-col gap-2">
           <p id="champ-date-libelle" className={legend}>
-            {t.formulaire.champs.date}
+            {required(t.formulaire.champs.date)}
           </p>
           <NightPicker
             // A refused form remounts the calendar with what was chosen.
@@ -378,6 +399,8 @@ function RequestForm({
             min={dates.min}
             max={dates.max}
             defaultValue={v?.date ?? ""}
+            marked={Object.keys(requested ?? {})}
+            onChange={(chosen) => setNight(chosen[0] ?? "")}
             invalid={Boolean(e.date)}
             describedBy={["champ-date-aide", e.date ? "champ-date-erreur" : ""].filter(Boolean).join(" ")}
           />
@@ -386,8 +409,12 @@ function RequestForm({
           </p>
           {e.date ? (
             <FieldError id="champ-date-erreur">
-              {errorOf("date")}
+              {errorOf("date")} {e.date === "doublon" ? existingLink : null}
             </FieldError>
+          ) : existingLink ? (
+            <p id="champ-date-doublon" role="status" className="px-6 text-corps font-semibold text-taupe">
+              {fill(t.erreurs.doublonDate, { date: formatDate(night) })} {existingLink}
+            </p>
           ) : null}
         </div>
       )}
@@ -418,7 +445,7 @@ function RequestForm({
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="flex flex-col gap-2">
                       <label htmlFor={`champ-${nightStartField(date)}`} className={helpText}>
-                        {t.formulaire.champs.heure}
+                        {required(t.formulaire.champs.heure)}
                       </label>
                       <Select
                         key={round}
@@ -462,7 +489,7 @@ function RequestForm({
         <>
           <div className="flex flex-col gap-2">
             <label htmlFor="champ-heure" className={legend}>
-              {t.formulaire.champs.heure}
+              {required(t.formulaire.champs.heure)}
             </label>
             <Select
               key={round}
@@ -538,7 +565,7 @@ function RequestForm({
               <li key={index} className="flex flex-col gap-2">
                 <p className="px-2 text-corps font-semibold text-taupe">{name}</p>
                 <label htmlFor={`champ-age-${index}`} className="px-2 text-corps text-taupe">
-                  {t.formulaire.champs.ageValeur}
+                  {required(t.formulaire.champs.ageValeur)}
                 </label>
                 <div className="grid grid-cols-[6rem_1fr] items-center gap-3 sm:grid-cols-[6rem_1fr_auto]">
                   <Input
@@ -548,7 +575,7 @@ function RequestForm({
                     inputMode="numeric"
                     min={0}
                     step={1}
-                    aria-label={`${name}, ${t.formulaire.champs.ageValeur}`}
+                    aria-label={`${name}, ${required(t.formulaire.champs.ageValeur)}`}
                     aria-invalid={invalid ? true : undefined}
                     value={child.ageValeur}
                     onChange={(event) => setChild(index, { ageValeur: event.target.value })}
@@ -606,7 +633,7 @@ function RequestForm({
           .filter(Boolean)
           .join(" ")}
       >
-        <legend className={cn(legend, "mb-3")}>{t.formulaire.champs.alimentation}</legend>
+        <legend className={cn(legend, "mb-3")}>{required(t.formulaire.champs.alimentation)}</legend>
         <p id="champ-alimentation-aide" className={helpText}>
           {t.formulaire.aides.alimentation}
         </p>
@@ -679,7 +706,7 @@ function RequestForm({
         >
           <Field
             name="rue"
-            label={f.champs.rue}
+            label={required(f.champs.rue)}
             autoComplete="address-line1"
             defaultValue={v?.rue ?? ""}
             error={errorOf("rue")}
@@ -687,7 +714,7 @@ function RequestForm({
           />
           <Field
             name="numero"
-            label={f.champs.numero}
+            label={required(f.champs.numero)}
             defaultValue={v?.numero ?? ""}
             error={errorOf("numero")}
             required
@@ -716,7 +743,9 @@ function RequestForm({
               aria-describedby={e.confirmation ? "champ-confirmation-erreur" : undefined}
               className="mt-1 size-5 shrink-0 accent-sauge"
             />
-            <span>{t.formulaire.confirmation}</span>
+            <span>
+              {t.formulaire.confirmation} ({t.formulaire.requis})
+            </span>
           </label>
           {e.confirmation ? (
             <FieldError id="champ-confirmation-erreur">
