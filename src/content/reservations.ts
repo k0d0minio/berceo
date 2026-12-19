@@ -155,7 +155,7 @@ export const reservations = catalogue({
       /** @relecture Surya — lien d'une demande attribuée vers sa réservation. */
       voirReservation: "Voir ma réservation",
       /** @relecture Surya — photo d'une professionnelle. */
-      photo: "Photo de {prenom}",
+      photo: "Photo {deprenom}",
       erreurs: {
         /** @relecture Surya — demande attribuée, annulée ou commencée entre-temps. */
         nonModifiable: "Cette demande ne peut plus être réservée.",
