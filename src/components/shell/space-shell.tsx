@@ -79,6 +79,7 @@ async function SpaceShell({
           : []),
       ]}
       home={home}
+      menu={user.role === "parent" ? "always" : "xl"}
       actions={<SignOutDialog onSignOut={signOut} variant="sauge" />}
       pageActions={<SignOutDialog onSignOut={signOut} />}
       footer={
