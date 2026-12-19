@@ -132,6 +132,8 @@ export const reservations = catalogue({
       voirProfil: "Voir le profil complet",
       /** Guide — bouton de choix. */
       accepter: "Accepter et réserver",
+      /** @relecture Surya — le bouton « Accepter et réserver » pendant que la réservation se fait. */
+      enCours: "Réservation en cours",
       /** @relecture Surya — aucune réponse encore. */
       aucuneReponse:
         "Aucune professionnelle n'a encore répondu à votre demande. Vous recevrez un e-mail à chaque réponse.",
