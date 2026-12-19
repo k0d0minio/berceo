@@ -193,6 +193,22 @@ export const emails = catalogue({
       carte: "Vous pouvez aussi changer de moyen de paiement depuis « Votre abonnement ».",
     },
 
+    /** La carte cadeau reçue (JAM-961) : le code, la formule, la fin de validité, un seul bouton. */
+    carteCadeau: {
+      /** @relecture Surya — objet. */
+      objet: "Une carte cadeau Berceo pour vous",
+      /** @relecture Surya — qui l'offre, et la formule. */
+      corps: "{acheteur} vous offre la formule {formule} de Berceo.",
+      /** @relecture Surya — le message de l'acheteur, entre guillemets. */
+      message: "Son message : « {message} »",
+      /** @relecture Surya — le code, affiché sous cette phrase. */
+      code: "Voici votre code, à usage unique :",
+      /** @relecture Surya — la date de fin de validité. */
+      validite: "Il est valable jusqu'au {date}. Saisissez-le sur la page de paiement de Stripe, quand vous choisissez cette formule.",
+      /** @relecture Surya — bouton. */
+      cta: "Créer mon compte famille",
+    },
+
     /** La fin d'un abonnement ou de la formule Une nuit (JAM-631) : un e-mail, une fois, pour inviter à reprendre une formule. */
     finFormule: {
       /** @relecture Surya — objet, l'abonnement est terminé. */
