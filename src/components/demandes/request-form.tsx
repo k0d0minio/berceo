@@ -132,8 +132,8 @@ function ReasonField({ defaultValue, error }: { defaultValue: string; error?: st
       rows={4}
       value={reason}
       onChange={(event) => setReason(event.target.value)}
-      error={error ?? (count > REASON_MAX ? t.erreurs.motifLong : undefined)}
-      aria-describedby={["champ-motif-intro", "champ-motif-avertissement", error || count > REASON_MAX ? "champ-motif-erreur" : ""]
+      error={error}
+      aria-describedby={["champ-motif-intro", "champ-motif-avertissement", error ? "champ-motif-erreur" : ""]
         .filter(Boolean)
         .join(" ")}
       className="min-w-0 focus-visible:outline-none"
@@ -142,6 +142,7 @@ function ReasonField({ defaultValue, error }: { defaultValue: string; error?: st
         {t.formulaire.aides.motifAvertissement}{" "}
         <span aria-live="polite">{fill(t.formulaire.aides.compteur, { n: String(count) })}</span>
       </p>
+      {!error && count > REASON_MAX ? <FieldError>{t.erreurs.motifLong}</FieldError> : null}
     </TextareaField>
   )
 }
@@ -297,7 +298,7 @@ function RequestForm({
       {priority ? (
         <>
           <input type="hidden" name="priorite" value={priority.profileId} />
-          <p className="text-corps font-semibold text-texte">{priority.note}</p>
+          <p className="text-corps font-semibold text-taupe">{priority.note}</p>
         </>
       ) : null}
 
@@ -403,9 +404,9 @@ function RequestForm({
                   <p className="text-corps font-semibold text-texte">{nightName(date)}</p>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="flex flex-col gap-2">
-                      <label htmlFor={`champ-${nightStartField(date)}`} className={helpText}>
+                      <FieldLabel htmlFor={`champ-${nightStartField(date)}`}>
                         {t.formulaire.champs.heure}
-                      </label>
+                      </FieldLabel>
                       <Select
                         key={round}
                         id={`champ-${nightStartField(date)}`}
@@ -419,9 +420,9 @@ function RequestForm({
                       </Select>
                     </div>
                     <div className="flex flex-col gap-2">
-                      <label htmlFor={`champ-${nightExtraField(date)}`} className={helpText}>
+                      <FieldLabel htmlFor={`champ-${nightExtraField(date)}`}>
                         {t.formulaire.champs.heuresSupplementaires}
-                      </label>
+                      </FieldLabel>
                       <Select
                         key={round}
                         id={`champ-${nightExtraField(date)}`}
@@ -523,9 +524,9 @@ function RequestForm({
               // The rows hold no state of their own: the index is a stable key.
               <li key={index} className="flex flex-col gap-2">
                 <p className="px-2 text-corps font-semibold text-texte">{name}</p>
-                <label htmlFor={`champ-age-${index}`} className="px-2 text-corps text-texte">
+                <FieldLabel htmlFor={`champ-age-${index}`} className="px-2">
                   {t.formulaire.champs.ageValeur}
-                </label>
+                </FieldLabel>
                 <div className="grid grid-cols-[6rem_1fr] items-center gap-3 sm:grid-cols-[6rem_1fr_auto]">
                   <Input
                     id={`champ-age-${index}`}
@@ -559,7 +560,7 @@ function RequestForm({
                       type="button"
                       aria-label={fill(t.formulaire.enfants.retirerEnfant, { n })}
                       onClick={() => setChildren((current) => current.filter((_, i) => i !== index))}
-                      className="col-span-2 min-h-11 w-fit rounded-md px-2 text-corps font-semibold text-texte underline underline-offset-4 sm:col-span-1"
+                      className="col-span-2 min-h-11 w-fit rounded-md px-2 text-corps font-semibold text-taupe underline underline-offset-4 sm:col-span-1"
                     >
                       {t.formulaire.enfants.retirer}
                     </button>

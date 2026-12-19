@@ -4,7 +4,7 @@ import * as React from "react"
 import { useActionState } from "react"
 
 import type { ProfileState } from "@/app/(portail)/espace/famille/profil/actions"
-import { BlockingCount, Field, FieldLabel, FormMessage, TextareaField, useFocusFirstBlocking } from "@/components/auth/field"
+import { BlockingCount, Field, FieldError, FieldLabel, FormMessage, TextareaField, useFocusFirstBlocking } from "@/components/auth/field"
 import { CommuneCombobox } from "@/components/famille/commune-combobox"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -138,7 +138,7 @@ function ProfileForm({
           defaultValue={locality}
           defaultText={v && !locality ? v.commune : undefined}
         />
-        <p className="text-corps text-texte">{t.aides.adresse}</p>
+        <p className="text-corps text-taupe">{t.aides.adresse}</p>
         <div className="grid gap-6 md:grid-cols-[1fr_8rem_8rem]">
           <Field
             name="rue"
@@ -166,13 +166,7 @@ function ProfileForm({
           rows={2}
           value={acces}
           onChange={(event) => setAcces(event.target.value)}
-          error={
-            e.acces
-              ? errorText(e.acces)
-              : characterCount(acces.trim()) > ACCESS_NOTES_MAX
-                ? t.erreurs.accesLong
-                : undefined
-          }
+          error={e.acces ? errorText(e.acces) : undefined}
           help={
             <>
               {t.aides.acces}{" "}
@@ -182,7 +176,9 @@ function ProfileForm({
             </>
           }
           className="min-w-0 focus-visible:outline-none"
-        />
+        >
+          {!e.acces && characterCount(acces.trim()) > ACCESS_NOTES_MAX ? <FieldError>{t.erreurs.accesLong}</FieldError> : null}
+        </TextareaField>
       </section>
 
       <section className="flex flex-col gap-6">
@@ -193,13 +189,7 @@ function ProfileForm({
           rows={4}
           value={contexte}
           onChange={(event) => setContexte(event.target.value)}
-          error={
-            e.contexte
-              ? errorText(e.contexte)
-              : characterCount(contexte.trim()) > CONTEXT_MAX
-                ? t.erreurs.contexteLong
-                : undefined
-          }
+          error={e.contexte ? errorText(e.contexte) : undefined}
           help={
             <>
               {t.aides.contexte}{" "}
@@ -209,7 +199,9 @@ function ProfileForm({
             </>
           }
           className="min-w-0 focus-visible:outline-none"
-        />
+        >
+          {!e.contexte && characterCount(contexte.trim()) > CONTEXT_MAX ? <FieldError>{t.erreurs.contexteLong}</FieldError> : null}
+        </TextareaField>
       </section>
 
       <BlockingCount count={blocking} />

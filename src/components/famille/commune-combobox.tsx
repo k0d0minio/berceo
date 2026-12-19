@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { FieldError } from "@/components/auth/field"
+import { FieldError, FieldLabel } from "@/components/auth/field"
 import { Input } from "@/components/ui/input"
 import {
   localityLabel,
@@ -88,9 +88,7 @@ function CommuneCombobox({
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-corps font-semibold text-taupe">
-        {label}
-      </label>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <div className="relative">
         <Input
           id={id}
@@ -149,11 +147,11 @@ function CommuneCombobox({
           </ul>
         ) : null}
       </div>
-      <p id={helpId} className="px-6 text-legende text-taupe">
+      <p id={helpId} className="px-6 text-legende text-texte">
         {help}
       </p>
       {note ? (
-        <p id={noteId} className="px-6 text-legende text-taupe">
+        <p id={noteId} className="px-6 text-legende text-texte">
           {note}
         </p>
       ) : null}
