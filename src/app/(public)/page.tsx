@@ -142,9 +142,9 @@ export default function AccueilPage() {
             </Link>
           </li>
         </ul>
-      </VitrineSection>
-
-      <VitrineSection>
+        <h3 className="font-display text-h3 text-balance">
+          <KeepWords text={t.etapes.recherche.title} />
+        </h3>
         <CommuneFinder />
       </VitrineSection>
 

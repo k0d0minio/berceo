@@ -97,6 +97,10 @@ export const accueil = catalogue({
         commentCaMarche: "Voir toutes les étapes",
         tarifs: "Consulter les tarifs",
       },
+      recherche: {
+        /** @relecture Surya — titre de la recherche par commune, à défaut d'un texte de sa part. */
+        title: "Des moonies près de chez vous ?",
+      },
     },
 
     pourquoi: {
