@@ -230,3 +230,18 @@ describe("the FAQ's limits", () => {
     expect(answers).toContain("ne peut garantir l'authenticité absolue");
   });
 });
+
+describe("« Qui sommes-nous »", () => {
+  it("holds at most 3000 characters of text", () => {
+    const { title, sections } = quiSommesNous.fr;
+    const text = [
+      title,
+      ...sections.flatMap((section) => [
+        section.title,
+        ...section.paragraphs,
+        ...section.values.flatMap((value) => [value.name, value.text]),
+      ]),
+    ].join("");
+    expect(text.length).toBeLessThanOrEqual(3000);
+  });
+});

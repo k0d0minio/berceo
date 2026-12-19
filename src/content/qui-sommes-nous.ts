@@ -2,8 +2,8 @@ import { catalogue } from "./locale";
 
 /**
  * `/qui-sommes-nous` — the founders' story, written by Alix and Jordane and
- * delivered in feedback round 2 (`Retour 2 JAMIE.pdf`, JAM-301), which
- * replaces the text of round 1. Verbatim, with its headings: seven sections
+ * delivered in feedback round 2 (`Retour 2 JAMIE.pdf`, JAM-301), then
+ * shortened to Jamie's short version of 2026-12-18 (JAM-971): six sections
  * under the H1, the values as four named items. The apostrophes are straight,
  * as everywhere in the catalogue.
  *
@@ -64,10 +64,7 @@ export const quiSommesNous = catalogue({
       {
         title: "Notre vision de l'accompagnement de nuit",
         paragraphs: [
-          "Accueillir une professionnelle chez soi et lui confier son bébé est une démarche personnelle, qui demande de la confiance.",
-          "Pour nous, un accompagnement de nuit repose sur l'attention portée au bébé, mais aussi sur l'écoute de ses parents. Il se prépare par un échange sur les habitudes de la famille, les besoins de l'enfant et les attentes de chacun.",
-          "Selon ses qualifications et dans les limites de ses compétences, la professionnelle accompagne le bébé pendant la nuit et apporte aux parents une présence rassurante.",
-          "L'objectif est de leur offrir un temps pour se reposer, tout en respectant leur place et leurs choix.",
+          "Accueillir une professionnelle chez soi et lui confier son bébé demande de la confiance. Un accompagnement de nuit se prépare par un échange sur les habitudes de la famille, les besoins de l'enfant et les attentes de chacun. L'objectif est d'offrir aux parents un temps pour se reposer, tout en respectant leur place et leurs choix.",
         ],
         values: [],
       },
@@ -77,38 +74,26 @@ export const quiSommesNous = catalogue({
         values: [
           {
             name: "La bienveillance, sans jugement.",
-            text: "Chaque parent vit les premières semaines et les premiers mois à sa manière. Nous souhaitons accueillir les besoins de chaque famille avec respect, sans minimiser sa fatigue ni lui demander de justifier son besoin d'aide.",
+            text: "Accueillir les besoins de chaque famille, sans lui demander de justifier sa fatigue.",
           },
           {
             name: "La confiance, construite dans l'échange.",
-            text: "La confiance se nourrit d'informations claires et d'un dialogue ouvert. Nous accordons une place essentielle à la présentation des profils, à la compréhension du rôle de chacune et aux échanges qui précèdent une garde.",
+            text: "Des profils clairs et un dialogue ouvert avant chaque garde.",
           },
           {
             name: "Le respect de chaque famille.",
-            text: "Les habitudes, les choix et les attentes diffèrent d'un foyer à l'autre. Nous défendons un accompagnement qui se construit avec les parents, en tenant compte du rythme de leur bébé et de leur réalité quotidienne.",
+            text: "Un accompagnement qui suit le rythme du bébé et les choix des parents.",
           },
           {
             name: "La reconnaissance des compétences.",
-            text: "Les professionnelles de la périnatalité possèdent des qualifications et des expériences différentes, qu'il est essentiel de rendre lisibles. Nous souhaitons valoriser leurs compétences et permettre aux familles de comprendre l'accompagnement que chacune peut proposer.",
+            text: "Des qualifications lisibles, pour que chaque famille sache ce que chaque professionnelle peut proposer.",
           },
         ],
       },
       {
         title: "Notre engagement : vous aider à demander du soutien",
         paragraphs: [
-          "Demander de l'aide reste parfois difficile. On peut hésiter, penser que l'on devrait réussir seul ou attendre que la fatigue devienne trop importante.",
-          "Nous souhaitons contribuer à changer ce regard.",
-          "Avoir besoin de dormir est légitime. Souhaiter passer le relais quelques heures l'est tout autant. Accepter du soutien peut permettre de préserver son énergie et de vivre plus sereinement son quotidien avec son enfant.",
-          "Vous n'avez pas besoin d'être à bout pour avoir le droit de souffler.",
-        ],
-        values: [],
-      },
-      {
-        title: "Et si nous préparions vos prochaines nuits ?",
-        paragraphs: [
-          "Avec Berceo, nous voulons faire une place au repos des parents dans l'accompagnement après la naissance.",
-          "Découvrez les professionnelles présentes sur la plateforme et échangez avec elles pour trouver le relais qui correspond à votre famille.",
-          "Parce que les parents aussi méritent que l'on prenne soin d'eux.",
+          "Demander de l'aide reste parfois difficile, et nous souhaitons changer ce regard. Vous n'avez pas besoin d'être à bout pour avoir le droit de souffler.",
         ],
         values: [],
       },
