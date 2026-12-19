@@ -62,9 +62,7 @@ export default function AccueilPage() {
           <h1 className="font-display text-h3 text-balance">
             <KeepWords text={t.premier.title} />
           </h1>
-          <p className="text-pretty max-md:self-stretch max-md:text-left">
-            {t.hero.text}
-          </p>
+          <p className="text-pretty max-md:self-stretch max-md:text-left">{t.hero.text}</p>
           <div className="flex flex-col items-center gap-2">
             <Button asChild variant="sauge">
               <Link href={c.pages.inscriptionFamille.href}>

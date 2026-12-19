@@ -127,8 +127,7 @@ export const accueil = catalogue({
 
     professionnelles: {
       /** @relecture Surya — bloc d'appel aux professionnelles, rédigé d'après les messages prioritaires du guide. */
-      title:
-        "Professionnelles de santé, votre expertise a sa place chez Berceo",
+      title: "Professionnelles de santé, votre expertise a sa place chez Berceo",
       /** @relecture Surya — idem. */
       text: "Sage-femme, infirmière en néonatologie ou puéricultrice, proposez des gardes de nuit à domicile. Vous choisissez vos disponibilités, vos zones et vos gardes. Vous restez indépendante : Berceo vous met en relation avec des familles.",
     },
