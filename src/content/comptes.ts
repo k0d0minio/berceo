@@ -234,6 +234,9 @@ export const comptes = catalogue({
       /** @relecture Surya — lien vers la connexion. */
       connexion: "Aller à la connexion",
       aide: "Vous ne le trouvez pas ? Pensez à regarder dans vos courriers indésirables.",
+      /** @relecture Surya — aide sans adresse nommée : se lit seule, renvoie le lien par le champ. */
+      aideSansAdresse:
+        "Vous ne trouvez pas l'e-mail ? Pensez à regarder dans vos courriers indésirables, ou saisissez votre adresse pour recevoir un nouveau lien.",
     },
 
     erreurs: {

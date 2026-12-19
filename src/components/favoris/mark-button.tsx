@@ -6,6 +6,7 @@ import { useFormStatus } from "react-dom"
 import { Button } from "@/components/ui/button"
 import { favoris } from "@/content/favoris"
 import { fill, words } from "@/content/locale"
+import { capitalizeName } from "@/lib/recherche/rules"
 import { cn } from "@/lib/utils"
 
 /*
@@ -20,7 +21,7 @@ const t = words(favoris)
 
 function Submit({ marked, prenom, compact }: { marked: boolean; prenom: string; compact: boolean }) {
   const { pending } = useFormStatus()
-  const label = fill(marked ? t.retirerNom : t.ajouterNom, { prenom })
+  const label = fill(marked ? t.retirerNom : t.ajouterNom, { prenom: capitalizeName(prenom) })
   return (
     <Button
       type="submit"

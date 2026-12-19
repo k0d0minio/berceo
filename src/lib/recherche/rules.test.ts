@@ -6,6 +6,7 @@ import { COMMUNES, LOCALITIES } from "@/lib/communes/data";
 import {
   communeMeta,
   communesOfParams,
+  deCommune,
   compareProfessionals,
   metaZone,
   orderProfessionals,
@@ -170,6 +171,20 @@ describe("the public pages' titles and metas (the guide's patterns)", () => {
       }
       expect(length(meta.description), meta.description).toBeGreaterThanOrEqual(140);
       expect(length(meta.description), meta.description).toBeLessThanOrEqual(160);
+    }
+  });
+});
+
+describe("« de » or « d' » before a commune", () => {
+  it("elides before a vowel and keeps « de » before a consonant", () => {
+    expect(deCommune("Ixelles")).toBe("d'Ixelles");
+    expect(deCommune("Schaerbeek")).toBe("de Schaerbeek");
+    expect(deCommune("Écaussinnes")).toBe("d'Écaussinnes");
+  });
+
+  it("keeps « de » before an aspirated h", () => {
+    for (const name of ["Huy", "Hasselt", "Herstal", "Halle", "Hannut"]) {
+      expect(deCommune(name)).toBe(`de ${name}`);
     }
   });
 });

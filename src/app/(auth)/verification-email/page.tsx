@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 
 import { resendVerificationFromPage } from "@/app/(auth)/actions";
 import { AuthPage } from "@/components/auth/auth-page";
+import { Field } from "@/components/auth/field";
 import { Button } from "@/components/ui/button";
 import { comptes } from "@/content/comptes";
 import { words } from "@/content/locale";
@@ -35,12 +36,15 @@ export default async function VerificationEmailPage({ searchParams }: PageProps<
             {t.verification.adresse} <strong>{email}</strong>
           </p>
         ) : null}
-        <p className="text-corps text-texte">{t.verification.aide}</p>
-        {email ? (
-          <form action={resendVerificationFromPage}>
-            <Button type="submit">{t.connexion.renvoyer}</Button>
-          </form>
-        ) : null}
+        <p className="text-corps text-texte">
+          {email ? t.verification.aide : t.verification.aideSansAdresse}
+        </p>
+        <form action={resendVerificationFromPage} noValidate className="flex flex-col gap-6">
+          {email ? null : <Field name="email" type="email" label={t.champs.email} autoComplete="email" required />}
+          <Button type="submit" className="self-start">
+            {t.connexion.renvoyer}
+          </Button>
+        </form>
         {resent ? (
           <p role="status" className="text-corps text-texte">
             {t.connexion.renvoye}

@@ -4,7 +4,7 @@ import Link from "next/link"
 import { startTransition, useActionState, useEffect, useMemo, useRef, useState } from "react"
 
 import type { RequestState } from "@/app/(portail)/espace/famille/demandes/actions"
-import { Field, FieldError, FormMessage, useFocusFirstBlocking } from "@/components/auth/field"
+import { Field, FieldError, FieldLabel, FormMessage, TextareaField, useFocusFirstBlocking } from "@/components/auth/field"
 import { NightPicker } from "@/components/demandes/night-picker"
 import { CommuneCombobox } from "@/components/famille/commune-combobox"
 import { Button } from "@/components/ui/button"
@@ -43,7 +43,6 @@ import { nightName } from "@/lib/disponibilites/format"
 import { characterCount } from "@/lib/famille/validation"
 import { cn } from "@/lib/utils"
 import { Select } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
 
 /*
  * The request form (the guide, "Les annonces"): the date in a month calendar
@@ -72,8 +71,8 @@ const c = words(comptes)
 const t = words(demandes)
 const f = words(famille).profil
 
-const legend = "text-corps font-semibold text-taupe"
-const helpText = "px-6 text-legende text-taupe"
+const legend = "text-corps font-semibold text-texte"
+const helpText = "px-6 text-legende text-texte"
 
 /** A required field says so after its name, like the profile's « (facultatif) » says the reverse. */
 const required = (label: string) => `${label} (${t.formulaire.requis})`
@@ -131,37 +130,25 @@ function ReasonField({ defaultValue, error }: { defaultValue: string; error?: st
   const [reason, setReason] = useState(defaultValue)
   const count = characterCount(reason.trim())
   return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor="champ-motif" className={legend}>
-        {t.formulaire.champs.motif}
-      </label>
-      <p id="champ-motif-aide" className={helpText}>
-        {t.formulaire.aides.motif}
-      </p>
-      <Textarea
-        id="champ-motif"
-        name="motif"
-        rows={4}
-        value={reason}
-        onChange={(event) => setReason(event.target.value)}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={["champ-motif-aide", "champ-motif-avertissement", error ? "champ-motif-erreur" : ""]
-          .filter(Boolean)
-          .join(" ")}
-        className="min-w-0 focus-visible:outline-none"
-      />
+    <TextareaField
+      name="motif"
+      label={t.formulaire.champs.motif}
+      intro={t.formulaire.aides.motif}
+      rows={4}
+      value={reason}
+      onChange={(event) => setReason(event.target.value)}
+      error={error}
+      aria-describedby={["champ-motif-intro", "champ-motif-avertissement", error ? "champ-motif-erreur" : ""]
+        .filter(Boolean)
+        .join(" ")}
+      className="min-w-0 focus-visible:outline-none"
+    >
       <p id="champ-motif-avertissement" className={helpText}>
         {t.formulaire.aides.motifAvertissement}{" "}
         <span aria-live="polite">{fill(t.formulaire.aides.compteur, { n: String(count) })}</span>
       </p>
-      {error ? (
-        <FieldError id="champ-motif-erreur">
-          {error}
-        </FieldError>
-      ) : count > REASON_MAX ? (
-        <FieldError>{t.erreurs.motifLong}</FieldError>
-      ) : null}
-    </div>
+      {!error && count > REASON_MAX ? <FieldError>{t.erreurs.motifLong}</FieldError> : null}
+    </TextareaField>
   )
 }
 
@@ -341,7 +328,7 @@ function RequestForm({
           <legend className={cn(legend, "mb-3")}>{t.formulaire.champs.nature}</legend>
           <div className="flex flex-wrap gap-6 px-2">
             {REQUEST_KINDS.map((key) => (
-              <label key={key} className="flex min-h-12 items-center gap-3 text-corps text-taupe">
+              <label key={key} className="flex min-h-12 items-center gap-3 text-corps text-texte">
                 <input
                   type="radio"
                   name="nature"
@@ -441,12 +428,12 @@ function RequestForm({
                   key={date}
                   className="flex flex-col gap-3 border-t border-solid border-taupe pt-4 first:border-t-0 first:pt-0"
                 >
-                  <p className="text-corps font-semibold text-taupe">{nightName(date)}</p>
+                  <p className="text-corps font-semibold text-texte">{nightName(date)}</p>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="flex flex-col gap-2">
-                      <label htmlFor={`champ-${nightStartField(date)}`} className={helpText}>
+                      <FieldLabel htmlFor={`champ-${nightStartField(date)}`}>
                         {t.formulaire.champs.heure}
-                      </label>
+                      </FieldLabel>
                       <Select
                         key={round}
                         id={`champ-${nightStartField(date)}`}
@@ -460,9 +447,9 @@ function RequestForm({
                       </Select>
                     </div>
                     <div className="flex flex-col gap-2">
-                      <label htmlFor={`champ-${nightExtraField(date)}`} className={helpText}>
+                      <FieldLabel htmlFor={`champ-${nightExtraField(date)}`}>
                         {t.formulaire.champs.heuresSupplementaires}
-                      </label>
+                      </FieldLabel>
                       <Select
                         key={round}
                         id={`champ-${nightExtraField(date)}`}
@@ -488,9 +475,9 @@ function RequestForm({
       ) : (
         <>
           <div className="flex flex-col gap-2">
-            <label htmlFor="champ-heure" className={legend}>
+            <FieldLabel htmlFor="champ-heure">
               {required(t.formulaire.champs.heure)}
-            </label>
+            </FieldLabel>
             <Select
               key={round}
               id="champ-heure"
@@ -511,9 +498,9 @@ function RequestForm({
           </div>
 
           <div className="flex flex-col gap-2">
-            <label htmlFor="champ-heures-supplementaires" className={legend}>
+            <FieldLabel htmlFor="champ-heures-supplementaires">
               {t.formulaire.champs.heuresSupplementaires}
-            </label>
+            </FieldLabel>
             <Select
               key={round}
               id="champ-heures-supplementaires"
@@ -563,10 +550,10 @@ function RequestForm({
             return (
               // The rows hold no state of their own: the index is a stable key.
               <li key={index} className="flex flex-col gap-2">
-                <p className="px-2 text-corps font-semibold text-taupe">{name}</p>
-                <label htmlFor={`champ-age-${index}`} className="px-2 text-corps text-taupe">
+                <p className="px-2 text-corps font-semibold text-texte">{name}</p>
+                <FieldLabel htmlFor={`champ-age-${index}`} className="px-2">
                   {required(t.formulaire.champs.ageValeur)}
-                </label>
+                </FieldLabel>
                 <div className="grid grid-cols-[6rem_1fr] items-center gap-3 sm:grid-cols-[6rem_1fr_auto]">
                   <Input
                     id={`champ-age-${index}`}
@@ -639,7 +626,7 @@ function RequestForm({
         </p>
         <div key={`alimentation-${(v?.alimentation ?? []).join("-")}`} className="flex flex-wrap gap-x-6 gap-y-1 px-2">
           {FEEDINGS.map((key) => (
-            <label key={key} className="flex min-h-12 items-center gap-3 text-corps text-taupe">
+            <label key={key} className="flex min-h-12 items-center gap-3 text-corps text-texte">
               <input
                 type="checkbox"
                 name="alimentation"
@@ -660,15 +647,15 @@ function RequestForm({
 
       <fieldset className="flex flex-col gap-6" aria-describedby="champ-adresse-aide">
         <legend className={cn(legend, "mb-2")}>{t.formulaire.champs.adresse}</legend>
-        <p id="champ-adresse-aide" className="text-corps text-taupe">
+        <p id="champ-adresse-aide" className="text-corps text-texte">
           {mode === "modification" ? t.formulaire.aides.adresseModification : t.formulaire.aides.adresse}
         </p>
         {mode === "modification" ? (
           // Not a form field: the commune stays as published.
           <div className="flex flex-col gap-2">
-            <label htmlFor="champ-commune" className={legend}>
+            <FieldLabel htmlFor="champ-commune">
               {t.formulaire.champs.commune}
-            </label>
+            </FieldLabel>
             <Input
               id="champ-commune"
               value={commune ?? ""}
@@ -732,7 +719,7 @@ function RequestForm({
 
       {mode === "modification" ? null : (
         <div className="flex flex-col gap-2">
-          <label className="flex items-start gap-3 text-corps text-taupe">
+          <label className="flex items-start gap-3 text-corps text-texte">
             <input
               type="checkbox"
               name="confirmation"
