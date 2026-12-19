@@ -6,7 +6,7 @@ import { BebeIcon, CalendrierIcon, LieuIcon, LuneIcon, type IconComponent } from
 import { GardeStateMark } from "@/components/gardes/garde-state";
 import { EuroIcon } from "@/components/icons";
 import { ProfessionalPhoto } from "@/components/reservations/professional-photo";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -147,7 +147,8 @@ export default async function ReservationsPage() {
   const rated = new Set((await ratingsGiven("famille", past.map((b) => b.id))).keys());
 
   return (
-    <SpaceShell user={user} title={t.reservationsFamille.titre}>
+    <>
+      <SpaceHeading user={user} title={t.reservationsFamille.titre} />
       <p className="max-w-2xl text-intro text-taupe">{t.reservationsFamille.intro}</p>
       {all.length === 0 ? (
         <EmptyState icon={LuneIcon} text={t.reservationsFamille.vide}>
@@ -158,6 +159,6 @@ export default async function ReservationsPage() {
       ) : null}
       <List title={t.reservationsFamille.aVenir} items={coming} rated={rated} now={now} />
       <List title={t.reservationsFamille.passees} items={past} rated={rated} now={now} />
-    </SpaceShell>
+    </>
   );
 }

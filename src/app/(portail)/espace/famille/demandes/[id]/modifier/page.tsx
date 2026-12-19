@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 
 import { SubscriptionRequired } from "@/components/abonnements/subscription-required";
 import { RequestForm } from "@/components/demandes/request-form";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { demandes } from "@/content/demandes";
 import { words } from "@/content/locale";
 import { familyMayNow } from "@/lib/abonnements/subscriptions";
@@ -46,9 +46,10 @@ export default async function ModifierDemandePage({ params }: { params: Promise<
   const now = new Date();
   if (!(await familyMayNow(user.id, "modifier", now))) {
     return (
-      <SpaceShell user={user} title={t.formulaire.titreModification}>
+      <>
+        <SpaceHeading user={user} title={t.formulaire.titreModification} />
         <SubscriptionRequired action="modifier votre demande" />
-      </SpaceShell>
+      </>
     );
   }
   // One answer ever, on it or on any night of its regular request, locks it (JAM-302, Q4).
@@ -57,7 +58,8 @@ export default async function ModifierDemandePage({ params }: { params: Promise<
   const address = await ownRequestAddress(user.id, request.id);
 
   return (
-    <SpaceShell user={user} title={t.formulaire.titreModification}>
+    <>
+      <SpaceHeading user={user} title={t.formulaire.titreModification} />
       <RequestForm
         action={updateRequestAction}
         mode="modification"
@@ -76,6 +78,6 @@ export default async function ModifierDemandePage({ params }: { params: Promise<
           motif: request.reason ?? "",
         }}
       />
-    </SpaceShell>
+    </>
   );
 }

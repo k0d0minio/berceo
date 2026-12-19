@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { FormMessage } from "@/components/auth/field";
 import { AccountBlock } from "@/components/compte/account-block";
 import { ProfileForm } from "@/components/famille/profile-form";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { famille } from "@/content/famille";
 import { words } from "@/content/locale";
 import { requireAccess } from "@/lib/auth/guard";
@@ -40,7 +40,8 @@ export default async function ProfilFamillePage({
   const askToComplete = query.completer === "1" && !profile?.locality;
 
   return (
-    <SpaceShell user={user} title={t.titre}>
+    <>
+      <SpaceHeading user={user} title={t.titre} />
       {askToComplete ? (
         <FormMessage>
           <span className="font-semibold">{completer.titre}</span> {completer.texte}
@@ -64,6 +65,6 @@ export default async function ProfilFamillePage({
         }}
       />
       <AccountBlock side="famille" lastName={user.lastName} />
-    </SpaceShell>
+    </>
   );
 }

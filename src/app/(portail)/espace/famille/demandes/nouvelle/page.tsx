@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 import { SubscriptionRequired } from "@/components/abonnements/subscription-required";
 import { RequestForm } from "@/components/demandes/request-form";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { demandes } from "@/content/demandes";
 import { fill, words } from "@/content/locale";
 import { reservations } from "@/content/reservations";
@@ -56,9 +56,10 @@ export default async function NouvelleDemandePage({
   if (!(await familyMayNow(user.id, "publier", new Date()))) {
     const toFinish = planToFinish(signupChoiceOf(user), await hasCompletedCheckout(user.id));
     return (
-      <SpaceShell user={user} title={urgent ? t.formulaire.titreUrgent : t.formulaire.titre}>
+      <>
+        <SpaceHeading user={user} title={urgent ? t.formulaire.titreUrgent : t.formulaire.titre} />
         <SubscriptionRequired publier={{ toFinish }} />
-      </SpaceShell>
+      </>
     );
   }
 
@@ -71,7 +72,8 @@ export default async function NouvelleDemandePage({
   const requested = await liveRequestsFrom(user.id, dates.min);
 
   return (
-    <SpaceShell user={user} title={urgent ? t.formulaire.titreUrgent : t.formulaire.titre}>
+    <>
+      <SpaceHeading user={user} title={urgent ? t.formulaire.titreUrgent : t.formulaire.titre} />
       <p className="max-w-2xl text-intro text-taupe">
         {urgent ? t.formulaire.introUrgente : t.formulaire.sousTitre}
       </p>
@@ -93,6 +95,6 @@ export default async function NouvelleDemandePage({
             : undefined
         }
       />
-    </SpaceShell>
+    </>
   );
 }

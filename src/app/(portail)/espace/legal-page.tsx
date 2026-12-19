@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading, SpaceShell } from "@/components/shell/space-shell";
 import { legal } from "@/content/legal";
 import { words } from "@/content/locale";
 import { requireAccess } from "@/lib/auth/guard";
@@ -33,8 +33,8 @@ export async function SpaceLegalPage({
   const user = await requireAccess(legalPath(role, page));
   const calendly = page === "confidentialite" && sleepConsultationEnabled();
 
-  return (
-    <SpaceShell user={user} title={t[page].title}>
+  const text = (
+    <>
       {/* A long text reads on white (DA, slide 14; JAM-327). */}
       <div className="flex max-w-2xl flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-taupe md:px-10">
         <p className="text-intro">{t[page].placeholder}</p>
@@ -47,6 +47,21 @@ export async function SpaceLegalPage({
           </>
         ) : null}
       </div>
+    </>
+  );
+
+  // A family's frame comes from her space's layout; a professional's page draws it.
+  if (role === "parent") {
+    return (
+      <>
+        <SpaceHeading user={user} title={t[page].title} />
+        {text}
+      </>
+    );
+  }
+  return (
+    <SpaceShell user={user} title={t[page].title}>
+      {text}
     </SpaceShell>
   );
 }
