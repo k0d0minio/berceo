@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { OwnNote } from "@/components/avis/stars";
 import { FormMessage } from "@/components/auth/field";
 import { FeeBlock } from "@/components/frais-inscription/fee-block";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { avis } from "@/content/avis";
 import { comptes } from "@/content/comptes";
@@ -33,8 +33,8 @@ import { loadFile } from "@/lib/professionnelle/file";
 import { firstIncompleteStep } from "@/lib/professionnelle/rules";
 import { studentsAdmitted } from "@/lib/settings";
 
-import { startFeeAction } from "./frais-inscription/actions";
-import { ONBOARDING } from "./inscription/step";
+import { startFeeAction } from "../frais-inscription/actions";
+import { ONBOARDING } from "../inscription/step";
 
 const t = words(comptes);
 const p = words(professionnelle);
@@ -112,7 +112,8 @@ export default async function EspaceProfessionnellePage({
   const families = await Promise.all(toRate.map((b) => professionalBooking(user.id, b.id)));
 
   return (
-    <SpaceShell user={user}>
+    <>
+      <SpaceHeading user={user} />
       {justSent && status === "en_attente" ? <FormMessage>{p.messages.envoye}</FormMessage> : null}
       {justResent && status === "en_attente" ? <FormMessage>{p.renvoi.envoye}</FormMessage> : null}
       {notice ? (
@@ -194,6 +195,6 @@ export default async function EspaceProfessionnellePage({
         ) : null}
       </div>
       {note ? <OwnNote note={note} /> : null}
-    </SpaceShell>
+    </>
   );
 }

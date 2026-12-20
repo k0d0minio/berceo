@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { ReportsTable } from "@/components/admin/reports-table";
 import { DocumentIcon } from "@/components/berceo-icons";
@@ -46,7 +46,8 @@ export default async function SignalementsPage({
   const empty: Record<ReportFilter, string> = { "a-traiter": t.vide, litige: t.videLitige, tous: t.videTous };
 
   return (
-    <AdminShell user={user} title={t.titre} current="signalements">
+    <>
+      <SpaceHeading user={user} title={t.titre} />
       <p className="max-w-[54ch] text-corps text-texte">{t.intro}</p>
       <ListPending>
       <FilterLinks
@@ -66,6 +67,6 @@ export default async function SignalementsPage({
       <Pager page={page} pages={pages} href={(n) => href(filtre, n)} />
       </ListArea>
       </ListPending>
-    </AdminShell>
+    </>
   );
 }

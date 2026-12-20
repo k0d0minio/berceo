@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { listHref, Pager } from "@/components/admin/list-controls";
 import { RatingsTable } from "@/components/avis/ratings-table";
 import { CoeursIcon } from "@/components/berceo-icons";
@@ -36,7 +36,8 @@ export default async function AvisPage({ searchParams }: { searchParams: Promise
   const rows = await adminRatings(page);
 
   return (
-    <AdminShell user={user} title={a.avis.titre} current="avis">
+    <>
+      <SpaceHeading user={user} title={a.avis.titre} />
       <p className="max-w-[54ch] text-corps text-texte">{a.avis.intro}</p>
       {rows.length === 0 ? (
         <EmptyState icon={CoeursIcon} text={a.avis.vide} />
@@ -44,6 +45,6 @@ export default async function AvisPage({ searchParams }: { searchParams: Promise
         <RatingsTable rows={rows} />
       )}
       <Pager page={page} pages={pages} href={(n) => listHref(ADMIN_RATINGS_PATH, { page: n > 1 ? String(n) : null })} />
-    </AdminShell>
+    </>
   );
 }

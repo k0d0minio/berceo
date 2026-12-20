@@ -5,7 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { FormMessage } from "@/components/auth/field";
 import { RequestCard } from "@/components/demandes/request-card";
 import { RequestReason } from "@/components/demandes/request-reason";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { demandes } from "@/content/demandes";
 import { words } from "@/content/locale";
@@ -20,8 +20,8 @@ import { professionalBookingPath } from "@/lib/reservations/paths";
 import { savedRatesOfAnswers } from "@/lib/reservations/answers";
 import { seriesShownRates, shownRates, type Rates } from "@/lib/reservations/rules";
 
-import { AnswerFooter, answerNotice, ownProposal, type AnswerNotice } from "../answer-footer";
-import { SeriesEntry } from "../series-entry";
+import { AnswerFooter, answerNotice, ownProposal, type AnswerNotice } from "@/app/(portail)/espace/professionnelle/demandes/answer-footer";
+import { SeriesEntry } from "@/app/(portail)/espace/professionnelle/demandes/series-entry";
 
 const t = words(demandes);
 const r = words(reservations).professionnelle;
@@ -79,7 +79,8 @@ export default async function DemandeProfessionnellePage({
       savedRatesOfAnswers(user.id, nightIds),
     ]);
     return (
-      <SpaceShell user={user} title={t.professionnelle.titre}>
+      <>
+        <SpaceHeading user={user} title={t.professionnelle.titre} />
         {notice ? <FormMessage>{notice}</FormMessage> : null}
         <div className="max-w-2xl">
           <SeriesEntry
@@ -97,7 +98,7 @@ export default async function DemandeProfessionnellePage({
             <Link href={PROFESSIONAL_REQUESTS_PATH}>{t.professionnelle.retour}</Link>
           </Button>
         </div>
-      </SpaceShell>
+      </>
     );
   }
 
@@ -108,7 +109,8 @@ export default async function DemandeProfessionnellePage({
   const rates = shownRates(profileRates, request.answer, savedRates.get(request.id));
 
   return (
-    <SpaceShell user={user} title={t.professionnelle.titre}>
+    <>
+      <SpaceHeading user={user} title={t.professionnelle.titre} />
       {notice ? <FormMessage>{notice}</FormMessage> : null}
       <div className="max-w-2xl">
         <RequestCard
@@ -136,6 +138,6 @@ export default async function DemandeProfessionnellePage({
           <Link href={PROFESSIONAL_REQUESTS_PATH}>{t.professionnelle.retour}</Link>
         </Button>
       </div>
-    </SpaceShell>
+    </>
   );
 }

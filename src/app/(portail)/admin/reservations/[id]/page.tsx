@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { BerceoCancelButton } from "@/components/admin/berceo-cancel-button";
 import { DetailRow } from "@/components/admin/detail-row";
 import { JournalTable } from "@/components/admin/journal-table";
@@ -82,7 +82,8 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
   );
 
   return (
-    <AdminShell user={user} title={fill(t.titre, { date })} current="reservations">
+    <>
+      <SpaceHeading user={user} title={fill(t.titre, { date })} />
       <Link
         href={ADMIN_BOOKINGS_PATH}
         className="self-start text-corps font-semibold text-texte underline underline-offset-4"
@@ -134,6 +135,6 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
       ) : (
         <JournalTable entries={history} />
       )}
-    </AdminShell>
+    </>
   );
 }

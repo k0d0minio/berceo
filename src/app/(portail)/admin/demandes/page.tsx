@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { RequestsTable } from "@/components/admin/requests-table";
 import { LuneIcon } from "@/components/berceo-icons";
@@ -57,7 +57,8 @@ export default async function DemandesPage({
     });
 
   return (
-    <AdminShell user={user} title={t.titre} current="demandes">
+    <>
+      <SpaceHeading user={user} title={t.titre} />
       {family ? (
         <div className="flex flex-wrap items-center gap-6">
           <p className="text-corps font-semibold text-texte">{fill(t.deCompte, { nom: fullName(family) })}</p>
@@ -99,6 +100,6 @@ export default async function DemandesPage({
       <Pager page={page} pages={pages} href={(n) => href({ page: n })} />
       </ListArea>
       </ListPending>
-    </AdminShell>
+    </>
   );
 }

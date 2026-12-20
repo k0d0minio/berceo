@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { ConversationView, loadConversation } from "@/components/messagerie/conversation-view";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { words } from "@/content/locale";
 import { messagerie } from "@/content/messagerie";
 import { requireAccess } from "@/lib/auth/guard";
@@ -23,8 +23,9 @@ export default async function ConversationProfessionnellePage({ params }: { para
   const user = await requireAccess(conversationPath("professionnelle", id));
   const thread = await loadConversation(user.id, "professionnelle", id);
   return (
-    <SpaceShell user={user} title={conversationTitle(thread)}>
+    <>
+      <SpaceHeading user={user} title={conversationTitle(thread)} />
       <ConversationView side="professionnelle" thread={thread} />
-    </SpaceShell>
+    </>
   );
 }

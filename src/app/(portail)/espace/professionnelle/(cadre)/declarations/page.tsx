@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 import { CHARTER_TITLE_ID, Charte } from "@/components/professionnelle/charte";
 import { DeclarationsForm } from "@/components/professionnelle/declarations-form";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { words } from "@/content/locale";
 import { professionnelle } from "@/content/professionnelle";
 import { requireAccess } from "@/lib/auth/guard";
@@ -31,8 +31,9 @@ export default async function NewDeclarationsPage() {
   if (!(await mustRenewDeclarations(user.id))) redirect(SPACES.professionnel);
 
   return (
-    <SpaceShell user={user} title={t.declarations.nouvelles}>
+    <>
+      <SpaceHeading user={user} title={t.declarations.nouvelles} />
       <DeclarationsForm mode="renouvellement" charte={<Charte level={2} id={CHARTER_TITLE_ID} />} />
-    </SpaceShell>
+    </>
   );
 }

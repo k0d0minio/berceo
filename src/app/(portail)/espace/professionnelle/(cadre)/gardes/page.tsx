@@ -5,7 +5,7 @@ import { RequestCard } from "@/components/demandes/request-card";
 import { GardeStateMark } from "@/components/gardes/garde-state";
 import { OursonIcon } from "@/components/berceo-icons";
 import { FileStatus } from "@/components/professionnelle/file-status";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
 import { avis } from "@/content/avis";
@@ -97,9 +97,10 @@ export default async function GardesPage() {
   const pending = await pendingFile(user.id);
   if (pending) {
     return (
-      <SpaceShell user={user} title={t.gardes.titre}>
+      <>
+        <SpaceHeading user={user} title={t.gardes.titre} />
         <FileStatus file={pending} />
-      </SpaceShell>
+      </>
     );
   }
   const now = new Date();
@@ -110,11 +111,12 @@ export default async function GardesPage() {
   const rated = new Set((await ratingsGiven("professionnelle", past.map((b) => b.id))).keys());
 
   return (
-    <SpaceShell user={user} title={t.gardes.titre}>
+    <>
+      <SpaceHeading user={user} title={t.gardes.titre} />
       <p className="max-w-2xl text-intro text-texte">{t.gardes.intro}</p>
       {all.length === 0 ? <EmptyState icon={OursonIcon} text={t.gardes.vide} /> : null}
       <List title={t.gardes.aVenir} items={coming} rated={rated} now={now} />
       <List title={t.gardes.passees} items={past} rated={rated} now={now} />
-    </SpaceShell>
+    </>
   );
 }

@@ -6,7 +6,7 @@ import { DocumentsForm } from "@/components/professionnelle/documents-form";
 import { ProfileForm } from "@/components/professionnelle/profile-form";
 import { ReopenDialog } from "@/components/professionnelle/reopen-dialog";
 import { ResendForm } from "@/components/professionnelle/resend-form";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { fill, words } from "@/content/locale";
 import { professionnelle } from "@/content/professionnelle";
 import { requireAccess } from "@/lib/auth/guard";
@@ -16,7 +16,7 @@ import { PROFESSIONS, isStudent, firstIncompleteStep, isEditable } from "@/lib/p
 import { declarationText } from "@/lib/professionnelle/wording";
 import { studentsAdmitted } from "@/lib/settings";
 
-import { ONBOARDING } from "../inscription/step";
+import { ONBOARDING } from "../../inscription/step";
 import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(professionnelle);
@@ -65,7 +65,8 @@ export default async function DossierPage() {
   const latest = file.declarations.filter((d) => d.acceptedAt.getTime() === last);
 
   return (
-    <SpaceShell user={user} title={t.meta.dossier}>
+    <>
+      <SpaceHeading user={user} title={t.meta.dossier} />
       {profile.status === "complement_demande" ? <ResendForm reason={profile.reviewReason} /> : null}
       <ReopenDialog />
 
@@ -109,6 +110,6 @@ export default async function DossierPage() {
       </ul>
 
       <AccountBlock side="professionnelle" lastName={user.lastName} />
-    </SpaceShell>
+    </>
   );
 }
