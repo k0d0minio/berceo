@@ -85,7 +85,7 @@ export default async function DemandesPage({
           {etat ? (
             <Link
               href={listHref(ADMIN_REQUESTS_PATH, { famille })}
-              className="text-corps font-semibold text-blanc underline underline-offset-4"
+              className="text-corps font-semibold text-texte underline underline-offset-4"
             >
               {t.toutesLesDemandes}
             </Link>

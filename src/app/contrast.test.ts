@@ -115,6 +115,10 @@ const pairs: Pair[] = [
   // JAM-1004: the header and menu, the empty state, the empty star, the error text.
   ["header and menu ink on the sage ink surface (Mon espace, Se déconnecter, links)", "blanc", "encre-sauge", "body"],
   ["empty-state ink on its white block", "texte", "blanc", "body"],
+  ["empty-state buttons: white on the sage ink", "blanc", "encre-sauge", "body"],
+  ["empty-state buttons hovered: texte on butter", "texte", "beurre", "body"],
+  ["current admin tab: texte on butter", "texte", "beurre", "body"],
+  ["admin tab: texte on white", "texte", "blanc", "body"],
   ["empty star on white", "texte", "blanc", "boundary"],
   ["error text on white (field messages)", "rouge-erreur", "blanc", "body"],
   ["error text on the sage band's white card", "rouge-erreur", "card", "body"],

@@ -31,7 +31,7 @@ function EmptyState({
       )}
     >
       <Icon aria-hidden className="size-16 shrink-0 text-icone max-sm:hidden" />
-      <div className="flex min-w-0 flex-col items-start gap-3">
+      <div className="flex min-w-0 flex-col items-start gap-3 [&_[data-slot=button]]:bg-encre-sauge [&_[data-slot=button]]:text-blanc [&_[data-slot=button]:hover]:bg-beurre [&_[data-slot=button]:hover]:text-texte">
         {title ? <h2 className="text-h3 font-bold text-balance"><KeepWords text={title} /></h2> : null}
         <p className="text-corps">{text}</p>
         {children}
