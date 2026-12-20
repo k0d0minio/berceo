@@ -31,7 +31,7 @@ import { professionalBooking } from "@/lib/reservations/bookings";
 import { recapNight } from "@/lib/reservations/format";
 import { PROFESSIONAL_BOOKINGS_PATH, professionalBookingPath } from "@/lib/reservations/paths";
 
-import { cancelGardeAction, contestAbsenceAction, reportAbsenceAction } from "../actions";
+import { cancelGardeAction, contestAbsenceAction, reportAbsenceAction } from "@/app/(portail)/espace/professionnelle/gardes/actions";
 
 const t = words(reservations);
 const m = words(messagerie);

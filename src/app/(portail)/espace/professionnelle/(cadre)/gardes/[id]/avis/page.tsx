@@ -11,7 +11,7 @@ import { professionalRatingPath } from "@/lib/avis/paths";
 import { ratingTarget } from "@/lib/avis/ratings";
 import { professionalBookingPath } from "@/lib/reservations/paths";
 
-import { rateProfessionalAction } from "./actions";
+import { rateProfessionalAction } from "@/app/(portail)/espace/professionnelle/gardes/[id]/avis/actions";
 
 const t = words(avis);
 

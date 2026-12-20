@@ -20,8 +20,8 @@ import { professionalBookingPath } from "@/lib/reservations/paths";
 import { savedRatesOfAnswers } from "@/lib/reservations/answers";
 import { seriesShownRates, shownRates, type Rates } from "@/lib/reservations/rules";
 
-import { AnswerFooter, answerNotice, ownProposal, type AnswerNotice } from "../answer-footer";
-import { SeriesEntry } from "../series-entry";
+import { AnswerFooter, answerNotice, ownProposal, type AnswerNotice } from "@/app/(portail)/espace/professionnelle/demandes/answer-footer";
+import { SeriesEntry } from "@/app/(portail)/espace/professionnelle/demandes/series-entry";
 
 const t = words(demandes);
 const r = words(reservations).professionnelle;

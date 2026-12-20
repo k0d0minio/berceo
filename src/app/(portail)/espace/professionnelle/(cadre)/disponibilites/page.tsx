@@ -13,7 +13,7 @@ import { availabilityWindow, calendarMonths } from "@/lib/disponibilites/rules";
 
 import { pendingFile } from "@/lib/professionnelle/pending";
 
-import { saveNightsAction } from "./actions";
+import { saveNightsAction } from "@/app/(portail)/espace/professionnelle/disponibilites/actions";
 import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(disponibilites);
