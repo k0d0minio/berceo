@@ -70,7 +70,7 @@ function ProfileForm({
   const t = words(professionnelle)
   const e = state.errors ?? {}
   const v = state.values
-  const blocking = Object.values(e).filter(Boolean).length
+  const blocking = Object.entries(e).filter(([k, m]) => m && !(k === "photo" && photo)).length
   const form = React.useRef<HTMLFormElement>(null)
   useFocusFirstBlocking(form, state, blocking)
   const [bio, setBio] = React.useState(v?.bio ?? saved.bio ?? "")
