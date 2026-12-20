@@ -121,7 +121,7 @@ function ContactForm({
         error={messageError}
         required
       >
-        <p className="px-6 text-legende text-texte">
+        <p aria-live="polite" className="px-6 text-legende text-texte">
           {fill(extra.messageCompteur, { n: used.toLocaleString("fr-BE") })}
         </p>
         <p role="status" className="px-6 text-legende font-semibold text-texte empty:hidden">

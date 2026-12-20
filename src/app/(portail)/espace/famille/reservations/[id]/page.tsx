@@ -39,7 +39,7 @@ import {
   gardeDisplayState,
 } from "@/lib/gardes/rules";
 import { familyBooking } from "@/lib/reservations/bookings";
-import { extraHourLine, professionLabel, rateLine, recapNight } from "@/lib/reservations/format";
+import { extraHourLine, phoneLine, professionLabel, rateLine, recapNight } from "@/lib/reservations/format";
 import { isAdapted, requestedStart } from "@/lib/reservations/rules";
 import {
   FAMILY_BOOKINGS_PATH,
@@ -189,7 +189,7 @@ export default async function ReservationPage({
             <dd className="text-corps text-taupe">
               {booking.phone ? (
                 <a href={`tel:${booking.phone}`} className="underline underline-offset-4">
-                  {booking.phone}
+                  {phoneLine(booking.phone)}
                 </a>
               ) : (
                 t.gardes.nonRenseigne
@@ -228,7 +228,7 @@ export default async function ReservationPage({
           ) : null
         ) : null}
         {conversationId ? (
-          <Button asChild>
+          <Button asChild variant="taupe">
             <Link href={conversationPath("famille", conversationId)} prefetch={false}>
               {fill(m.liens.ecrire, { prenom: professional.firstName })}
             </Link>
@@ -243,13 +243,6 @@ export default async function ReservationPage({
         <Button asChild variant="raye">
           <Link href={FAMILY_BOOKINGS_PATH}>{t.reservationsFamille.retour}</Link>
         </Button>
-        {cancellable ? (
-          <CancelGarde
-            side="famille"
-            description={cancelDescription}
-            onCancel={cancelGardeAction.bind(null, booking.id)}
-          />
-        ) : null}
         {canReportAbsence(facts, now) ? (
           <ReportAbsence
             description={fill(g.absence.descriptionFamille, { prenom: professional.firstName })}
@@ -260,6 +253,16 @@ export default async function ReservationPage({
           <ContestAbsence onContest={contestAbsenceAction.bind(null, booking.id)} />
         ) : null}
       </div>
+      {cancellable ? (
+        <div className="flex max-w-2xl border-t border-solid border-taupe pt-6">
+          <CancelGarde
+            side="famille"
+            description={cancelDescription}
+            onCancel={cancelGardeAction.bind(null, booking.id)}
+            asLink
+          />
+        </div>
+      ) : null}
     </>
   );
 }

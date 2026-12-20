@@ -30,10 +30,13 @@ function CancelGarde({
   side,
   description,
   onCancel,
+  asLink = false,
 }: {
   side: BookingSide
   description: string
   onCancel: (reason: CancellationReason) => Promise<void>
+  /** The trigger reads as a link, for a page where the button row has other actions (JAM-991). */
+  asLink?: boolean
 }) {
   const g = words(gardes)
   const t = g.annulation
@@ -46,9 +49,19 @@ function CancelGarde({
   return (
     <ConfirmDialog
       trigger={
-        <Button variant="raye" disabled={pending}>
-          {t.bouton}
-        </Button>
+        asLink ? (
+          <button
+            type="button"
+            disabled={pending}
+            className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+          >
+            {t.bouton}
+          </button>
+        ) : (
+          <Button variant="raye" disabled={pending}>
+            {t.bouton}
+          </Button>
+        )
       }
       title={t.titre}
       description={description}

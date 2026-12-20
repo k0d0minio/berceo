@@ -26,13 +26,13 @@ export default async function NouveauMotDePassePage({
   const valid = typeof token === "string" && token !== "";
 
   return (
-    <AuthPage title={valid ? t.nouveauMotDePasse.title : t.nouveauMotDePasse.lienExpire}>
+    <AuthPage title={valid ? t.nouveauMotDePasse.title : t.nouveauMotDePasse.lienIncomplet}>
       {valid ? (
         <NewPasswordForm action={setNewPassword.bind(null, token)} />
       ) : (
         <div className="flex flex-col gap-6">
           <FormMessage>{t.erreurs.lienInvalide}</FormMessage>
-          <Button asChild className="self-start">
+          <Button asChild className="self-start text-texte">
             <Link href="/mot-de-passe-oublie">{t.nouveauMotDePasse.nouveauLien}</Link>
           </Button>
         </div>

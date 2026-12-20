@@ -6,6 +6,7 @@ import {
   answersCount,
   extraHourLine,
   ownProposalLine,
+  phoneLine,
   proposalOptions,
   professionInSentence,
   professionLabel,
@@ -106,5 +107,16 @@ describe("the adapted schedule, as it reads (JAM-306)", () => {
     );
     expect(agreedStartLine({ startTime: "19:00:00", requestedStartTime: null })).toBeNull();
     expect(agreedStartLine({ startTime: "19:00:00" })).toBeNull();
+  });
+});
+
+describe("phoneLine", () => {
+  it("writes a Belgian mobile in groups", () => {
+    expect(phoneLine("+32470000000")).toBe("+32 470 00 00 00");
+  });
+
+  it("leaves any other number as stored", () => {
+    expect(phoneLine("+33612345678")).toBe("+33612345678");
+    expect(phoneLine("+3221234567")).toBe("+3221234567");
   });
 });

@@ -135,7 +135,7 @@ function SignUpForm({
         type="tel"
         label={t.champs.telephone}
         autoComplete="tel"
-        help={t.aides.telephone}
+        help={plans ? t.aides.telephoneFamille : t.aides.telephone}
         defaultValue={v?.telephone}
         error={fieldError(e.telephone)}
         required

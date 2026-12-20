@@ -40,15 +40,15 @@ function PageHeader({
     <div className={cn("bg-sauge text-blanc [--ring:var(--blanc)]", className)}>
       <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-4 pt-10 pb-14 text-center md:px-8 md:pt-14 md:pb-20">
         {/* The box never grows past the band, so a long word in capitals breaks on a phone. */}
-        <div className="relative max-w-full px-6 md:px-12">
+        <div className="relative max-w-full px-8 md:px-12">
           <First
             aria-hidden
-            className="pointer-events-none absolute -top-7 right-0 size-10 text-beurre md:-top-9 md:size-14"
+            className="pointer-events-none absolute -top-7 right-0 size-8 text-beurre md:-top-9 md:size-14"
           />
           <Title className="font-display text-h1 text-balance"><KeepWords text={title} /></Title>
           <Second
             aria-hidden
-            className="pointer-events-none absolute -bottom-8 left-0 size-10 text-beurre md:-bottom-10 md:size-14"
+            className="pointer-events-none absolute -bottom-8 left-0 size-8 text-beurre md:-bottom-10 md:size-14"
           />
         </div>
         {intro ? <p className={cn("max-w-2xl pt-4 text-intro", intro.length > LONG_INTRO && "max-md:text-left")}>{intro}</p> : null}

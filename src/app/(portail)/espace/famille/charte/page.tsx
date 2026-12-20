@@ -11,7 +11,7 @@ import { familyTab } from "@/lib/famille/tab-title";
 const t = words(charte);
 
 export const metadata: Metadata = {
-  title: familyTab(t.title),
+  title: familyTab(t.onglet),
   robots: { index: false, follow: false },
 };
 

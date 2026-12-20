@@ -58,7 +58,9 @@ export default async function ConnexionPage({ searchParams }: PageProps<"/connex
             ? t.connexion.motDePasseChange
             : first(params.renvoye)
               ? t.connexion.renvoye
-              : undefined;
+              : retour
+                ? t.connexion.connexionRequise
+                : undefined;
 
   return (
     <AuthPage title={t.connexion.title}>

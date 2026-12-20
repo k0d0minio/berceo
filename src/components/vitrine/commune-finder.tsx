@@ -16,7 +16,7 @@ import { communePath } from "@/lib/recherche/slugs"
  * locality, or a commune name typed in full; any other text says the commune
  * is unknown and stays on the page.
  */
-function CommuneFinder() {
+function CommuneFinder({ "aria-labelledby": labelledBy }: { "aria-labelledby"?: string }) {
   const t = words(recherche).recherche
   const router = useRouter()
   const [error, setError] = React.useState<string | undefined>()
@@ -34,7 +34,7 @@ function CommuneFinder() {
   }
 
   return (
-    <form onSubmit={onSubmit} role="search" className="flex max-w-2xl flex-col gap-4">
+    <form onSubmit={onSubmit} role="search" aria-labelledby={labelledBy} className="flex max-w-2xl flex-col gap-4">
       <CommuneCombobox
         name="commune"
         label={t.label}

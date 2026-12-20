@@ -88,6 +88,8 @@ export const avis = catalogue({
       incomplet: "Choisissez d'une à cinq étoiles pour chacun des quatre critères.",
       /** @relecture Surya — avant l'envoi : les critères sans étoile, séparés par des virgules. */
       manque: "Choisissez des étoiles pour les quatre critères. Il manque : {criteres}.",
+      /** @relecture Surya — sous un critère sans étoile après un envoi. */
+      critere: "Choisissez d'une à cinq étoiles pour ce critère.",
       generique: "Votre avis n'a pas pu être enregistré. Réessayez dans un instant.",
     },
 

@@ -57,6 +57,9 @@ export const comptes = catalogue({
        * le numéro n'est pas vérifié en V1 (D-27).
        */
       telephone: "Il ne sera jamais partagé avec des tiers.",
+      /** @relecture Surya — à quoi sert le téléphone de la famille. */
+      telephoneFamille:
+        "La professionnelle que vous réservez le reçoit pour vous joindre la nuit de la garde. Il n'est jamais partagé avec des tiers.",
       /** @relecture Surya — règle du mot de passe, sous le champ. */
       motDePasse: "Huit caractères au minimum.",
     },
@@ -146,6 +149,8 @@ export const comptes = catalogue({
       bouton: "Se connecter",
       /** @relecture Surya — état du bouton pendant l'envoi. */
       enCours: "Connexion en cours",
+      /** @relecture Surya — ligne au-dessus du formulaire quand une page demande de se connecter. */
+      connexionRequise: "Connectez-vous pour accéder à votre espace",
       oublie: "Mot de passe oublié ?",
       /** @relecture Surya — invitation à s'inscrire sous le formulaire. */
       pasDeCompte: "Pas encore de compte ?",
@@ -180,6 +185,8 @@ export const comptes = catalogue({
     nouveauMotDePasse: {
       /** @relecture Surya — titre de la page quand le lien n'est plus valide. */
       lienExpire: "Ce lien a expiré",
+      /** @relecture Surya — titre de la page quand l'adresse n'a pas de jeton. */
+      lienIncomplet: "Ce lien est incomplet",
       /** @relecture Surya — bouton pour demander un nouveau lien. */
       nouveauLien: "Recevoir un nouveau lien",
       /** @relecture Surya — titre de la page. */
@@ -235,6 +242,10 @@ export const comptes = catalogue({
       adresse: "Nous avons envoyé un lien à",
       /** @relecture Surya — lien vers la connexion. */
       connexion: "Aller à la connexion",
+      /** @relecture Surya — délai de l'e-mail et durée du lien (une heure, réglage par défaut de Neon Auth). */
+      delai: "L'e-mail arrive en général en quelques minutes ; le lien reste valable une heure.",
+      /** @relecture Surya — lien vers le contact quand l'e-mail n'arrive pas. */
+      contact: "Toujours rien après quelques minutes ? Écrivez-nous",
       aide: "Vous ne le trouvez pas ? Pensez à regarder dans vos courriers indésirables.",
       /** @relecture Surya — aide sans adresse nommée : se lit seule, renvoie le lien par le champ. */
       aideSansAdresse:

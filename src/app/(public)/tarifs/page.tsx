@@ -68,15 +68,16 @@ export default function TarifsPage() {
                     {plan.name}
                   </h3>
                 </CardHeader>
-                <CardContent className="flex flex-col gap-2">
+                <CardContent className="flex flex-1 flex-col gap-2">
                   <p>{plan.duree}</p>
                   <p className="font-display text-h2 whitespace-nowrap">
                     {plan.prix}
                   </p>
                   {plan.parMois ? <p>{plan.parMois}</p> : null}
-                  <Button asChild variant="blanc" className="mt-4 self-start">
+                  <Button asChild variant="blanc" className="mt-auto self-start">
                     <Link href={`${c.pages.inscriptionFamille.href}?formule=${plan.value}`}>
                       {a.choisirCetteFormule}
+                      <span className="sr-only"> {plan.name}</span>
                     </Link>
                   </Button>
                 </CardContent>

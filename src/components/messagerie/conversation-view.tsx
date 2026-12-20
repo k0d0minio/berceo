@@ -14,7 +14,6 @@ import { conversationFor, markRead, type Thread as ThreadData } from "@/lib/mess
 import { conversationNight } from "@/lib/messagerie/format"
 import { messagesPath } from "@/lib/messagerie/paths"
 import { isConversationOpen, type Side } from "@/lib/messagerie/rules"
-import { professionLabel } from "@/lib/reservations/format"
 import { familyBookingPath, professionalBookingPath } from "@/lib/reservations/paths"
 
 /*
@@ -59,9 +58,6 @@ function ConversationView({ side, thread, locked = false }: { side: Side; thread
   return (
     <>
       <div className="flex flex-col gap-1">
-        {thread.profession ? (
-          <p className="text-corps text-taupe">{professionLabel(thread.profession)}</p>
-        ) : null}
         <p className="text-corps font-semibold text-taupe">
           {conversationNight(thread.nightDate, thread.startTime, thread.extraHours)}
         </p>
