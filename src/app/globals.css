@@ -11,12 +11,13 @@
  * web.pdf` exists, plus the two confirmation colours (JAM-300). Filled
  * controls and outlines use the charter's sage and taupe as the DA shows
  * them. The client accepts that they are below WCAG AA until after launch
- * (Jamie, 2026-11-18): JAM-300 replaces finition-accueil D-1, D-2 and D-24,
- * and src/app/contrast.test.ts is skipped.
+ * (Jamie, 2026-11-18): JAM-300 replaces finition-accueil D-1, D-2 and D-24.
+ * Text on white, pearl and butter is AA since JAM-1000: it is `texte`, and
+ * src/app/contrast.test.ts holds it.
  *
  * Text colour follows the block's background (JAM-641, signed off by the
  * client, Jamie 2026-12-01). Text is never sage. On white, pearl and butter
- * it is the charter's dark grey, taupe (`text-taupe`, `text-foreground`). On
+ * it is `texte`, the charter's taupe darkened to AA (`text-texte`, `text-foreground`; JAM-1000). On
  * taupe and sage it is white. Sage stays for surfaces, outlines and icons:
  * an icon names `text-icone`, never `text-sauge` (src/app/text-colour.test.ts).
  * Pearl is a small surface (a chip, a field, a calendar day): a section or a
@@ -134,19 +135,19 @@
 
   /* --- the shadcn contract, on the DA --- */
   --background: var(--blanc);
-  --foreground: var(--taupe);
+  --foreground: var(--texte);
   --card: var(--blanc);
-  --card-foreground: var(--taupe);
+  --card-foreground: var(--texte);
   --popover: var(--blanc);
-  --popover-foreground: var(--taupe);
+  --popover-foreground: var(--texte);
   --primary: var(--sauge);
   --primary-foreground: var(--blanc);
   --secondary: var(--perle);
-  --secondary-foreground: var(--taupe);
+  --secondary-foreground: var(--texte);
   --muted: var(--perle);
-  --muted-foreground: var(--taupe);
+  --muted-foreground: var(--texte);
   --accent: var(--beurre);
-  --accent-foreground: var(--taupe);
+  --accent-foreground: var(--texte);
   /*
    * Form errors: the border and the message of a field that blocks the form
    * (onboarding-retour-1). The DA's confirmation red (JAM-300, Q6).
@@ -276,7 +277,7 @@
   }
   ::selection {
     background: var(--beurre);
-    color: var(--taupe);
+    color: var(--texte);
   }
   /*
    * The display face (Comodo, Fredoka until JAM-308) is set in capitals

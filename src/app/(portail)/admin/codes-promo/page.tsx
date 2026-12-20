@@ -44,25 +44,25 @@ export default async function CodesPromoPage() {
 
   return (
     <AdminShell user={user} title={t.titre} current="codesPromo">
-      <p className="max-w-2xl text-corps text-taupe">{t.intro}</p>
+      <p className="max-w-2xl text-corps text-texte">{t.intro}</p>
       <PromoCodeForm />
       {rows === null ? (
-        <p role="status" className="text-corps text-taupe">{t.illisible}</p>
+        <p role="status" className="text-corps text-texte">{t.illisible}</p>
       ) : rows.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={t.vide} />
       ) : (
         <PromoCodesTable rows={rows} />
       )}
-      <h2 className="font-display text-h3 text-taupe"><KeepWords text={t.cartes.titre} /></h2>
+      <h2 className="font-display text-h3 text-texte"><KeepWords text={t.cartes.titre} /></h2>
       {cards === null ? (
-        <p role="status" className="text-corps text-taupe">{t.cartes.illisible}</p>
+        <p role="status" className="text-corps text-texte">{t.cartes.illisible}</p>
       ) : cards.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={t.cartes.vide} />
       ) : (
         <GiftCardsTable cards={cards} />
       )}
-      <h2 className="font-display text-h3 text-taupe"><KeepWords text={t.cartes.prixTitre} /></h2>
-      <p className="max-w-2xl text-corps text-taupe">{t.cartes.prixIntro}</p>
+      <h2 className="font-display text-h3 text-texte"><KeepWords text={t.cartes.prixTitre} /></h2>
+      <p className="max-w-2xl text-corps text-texte">{t.cartes.prixIntro}</p>
       <GiftCardPrices offers={offers} />
     </AdminShell>
   );

@@ -115,11 +115,11 @@ export default async function RecherchePage({
       {communes.length > 0 ? (
         <section className="flex flex-col gap-4" aria-labelledby="resultats">
           <div className="flex flex-col gap-1">
-            <h2 id="resultats" className="text-h3 font-bold text-taupe">
+            <h2 id="resultats" className="text-h3 font-bold text-texte">
               {fill(t.recherche.resultatsPour, { communes: names })}
             </h2>
             {cards.length > 0 ? (
-              <p className="text-legende text-taupe">
+              <p className="text-legende text-texte">
                 {cards.length === 1
                   ? t.recherche.uneProfessionnelle
                   : fill(t.recherche.professionnelles, { n: String(cards.length) })}

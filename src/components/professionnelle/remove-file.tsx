@@ -39,7 +39,7 @@ function RemoveFile({
           onClick={(event) => {
             if (busy) event.preventDefault()
           }}
-          className="text-taupe underline disabled:opacity-50 aria-disabled:opacity-50"
+          className="text-texte underline disabled:opacity-50 aria-disabled:opacity-50"
         >
           {t.retirer}
         </button>

@@ -82,7 +82,7 @@ export const common = catalogue({
 
     header: {
       /** @relecture Surya — icône de compte de l'en-tête, lue par les lecteurs d'écran. */
-      compte: "Mon compte",
+      compte: "Se connecter",
       /** @relecture Surya — libellé d'accessibilité de la navigation principale. */
       navLabel: "Navigation principale",
       /** @relecture Surya — bouton du menu sur mobile. */

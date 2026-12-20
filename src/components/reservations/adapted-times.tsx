@@ -16,12 +16,12 @@ const h = words(reservations).famille.horaires
 function AdaptedTimes({ prenom, lignes }: { prenom: string; lignes: readonly string[] }) {
   if (lignes.length === 0) return null
   return (
-    <div className="flex flex-col gap-2 text-corps text-taupe">
+    <div className="flex flex-col gap-2 text-corps text-texte">
       <Mark className="bg-beurre">{h.marque}</Mark>
       <p className="font-semibold">{fill(h.titre, { prenom })}</p>
       <ul className="flex flex-col gap-1">
         {lignes.map((ligne) => (
-          <li key={ligne} className="font-semibold text-taupe">
+          <li key={ligne} className="font-semibold text-texte">
             {ligne}
           </li>
         ))}

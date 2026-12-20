@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { AdminShell } from "@/components/admin/admin-shell";
-import { FilterLinks, listHref, Pager } from "@/components/admin/list-controls";
+import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { PaymentsTable } from "@/components/admin/payments-table";
 import { RegistrationFeesTable } from "@/components/admin/registration-fees-table";
 import { DocumentIcon } from "@/components/berceo-icons";
@@ -70,6 +70,7 @@ export default async function PaiementsPage({
 
   return (
     <AdminShell user={user} title={t.titre} current="paiements">
+      <ListPending>
       <FilterLinks
         label={t.filtres.libelle}
         options={[
@@ -78,18 +79,21 @@ export default async function PaiementsPage({
           { label: t.filtres.aRembourser, href: href(1, "aRembourser"), current: filter === "aRembourser" },
         ]}
       />
+      <ListArea>
       {rows.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={empty} />
       ) : (
         <PaymentsTable rows={rows} now={now} />
       )}
       <Pager page={page} pages={pages} href={(n) => href(n)} />
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.fraisInscription.listeTitre} /></h2>
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={a.fraisInscription.listeTitre} /></h2>
       {registrationFeeRows.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={a.fraisInscription.vide} />
       ) : (
         <RegistrationFeesTable rows={registrationFeeRows} />
       )}
+      </ListArea>
+      </ListPending>
     </AdminShell>
   );
 }
