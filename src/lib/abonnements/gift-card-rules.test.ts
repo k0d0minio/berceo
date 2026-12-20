@@ -18,15 +18,19 @@ describe("the purchase form", () => {
     for (const plan of ["une-nuit", "decouverte", "parenthese", "serenite", "premium"]) {
       expect(parseGiftCardForm({ ...form, plan }).ok).toBe(true);
     }
-    expect(parseGiftCardForm({ ...form, plan: "gratuit" })).toEqual({ ok: false, error: "formule" });
+    expect(parseGiftCardForm({ ...form, plan: "gratuit" })).toEqual({ ok: false, errors: ["formule"] });
   });
 
   it("holds the name, the e-mail and the message to their limits", () => {
-    expect(parseGiftCardForm({ ...form, buyerName: " " })).toEqual({ ok: false, error: "nom" });
-    expect(parseGiftCardForm({ ...form, buyerName: "a".repeat(81) })).toEqual({ ok: false, error: "nom" });
-    expect(parseGiftCardForm({ ...form, recipientEmail: "pas une adresse" })).toEqual({ ok: false, error: "email" });
-    expect(parseGiftCardForm({ ...form, message: "a".repeat(301) })).toEqual({ ok: false, error: "message" });
+    expect(parseGiftCardForm({ ...form, buyerName: " " })).toEqual({ ok: false, errors: ["nom"] });
+    expect(parseGiftCardForm({ ...form, buyerName: "a".repeat(81) })).toEqual({ ok: false, errors: ["nom"] });
+    expect(parseGiftCardForm({ ...form, recipientEmail: "pas une adresse" })).toEqual({ ok: false, errors: ["email"] });
+    expect(parseGiftCardForm({ ...form, message: "a".repeat(301) })).toEqual({ ok: false, errors: ["message"] });
     expect(parseGiftCardForm({ ...form, message: "" }).ok).toBe(true);
+  });
+
+  it("gives every error together when there is no formula and no name", () => {
+    expect(parseGiftCardForm({ ...form, plan: "", buyerName: "" })).toEqual({ ok: false, errors: ["formule", "nom"] });
   });
 });
 

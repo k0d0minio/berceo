@@ -27,6 +27,16 @@ export const carteCadeau = catalogue({
       prixReduit: "{prix} au lieu de {valeur}",
       /** @relecture Surya — l'étiquette du bouton radio d'une formule : nom, durée, prix. */
       etiquette: "{nom}, {duree}",
+      /** @relecture Surya — ce que permet une formule, sous son nom : la formule Une nuit, reprise de /tarifs. */
+      ligneNuit:
+        "Un paiement unique, sans renouvellement. Elle donne le même accès qu'un abonnement, pour une réservation.",
+      /** @relecture Surya — ce que permet un abonnement, sous son nom, repris de /tarifs. */
+      ligneAbonnement:
+        "Accès aux profils complets des professionnelles et à leur contact, avec autant de demandes que nécessaire, pendant {duree}.",
+      /** @relecture Surya — la garde n'est pas comprise dans la carte. */
+      garde: "La garde elle-même se règle à la professionnelle.",
+      /** @relecture Surya — le lien vers /tarifs. */
+      comparer: "Comparer les formules",
     },
     champs: {
       /** @relecture Surya — vos coordonnées et celles de la personne qui reçoit la carte. */
@@ -39,6 +49,8 @@ export const carteCadeau = catalogue({
     },
     /** @relecture Surya — le bouton qui ouvre la page de paiement de Stripe. */
     payer: "Payer {prix}",
+    /** @relecture Surya — le bouton pendant que la page de paiement s'ouvre. */
+    payerEnCours: "Ouverture du paiement en cours",
     /** @relecture Surya — rappel de la validité, sous le bouton. */
     validite: "La carte est valable {mois} mois à partir de l'achat. Le code ne sert qu'une fois, pour la formule offerte.",
     /** @relecture Surya — les erreurs du formulaire. */
@@ -58,6 +70,12 @@ export const carteCadeau = catalogue({
         "Votre paiement est reçu. Le code part par e-mail à la personne que vous avez choisie, dans quelques instants.",
       /** @relecture Surya — la phrase quand l'adresse du destinataire est connue. */
       texteAdresse: "Votre paiement est reçu. Le code part par e-mail à {email}, dans quelques instants.",
+      /** @relecture Surya — la formule et le montant payés, lus chez Stripe. */
+      formuleMontant: "Formule offerte : {formule}. Montant payé : {montant}.",
+      /** @relecture Surya — que faire si l'e-mail n'arrive pas. */
+      emailAbsent: "Le code n'est pas arrivé ? Vérifiez les courriers indésirables, puis ",
+      /** @relecture Surya — le lien vers la page Contact. */
+      emailAbsentLien: "contactez-nous",
       /** @relecture Surya — le lien de retour. */
       retourCarte: "Offrir une autre carte",
     },

@@ -79,10 +79,10 @@ function PriceRow({ offer }: { offer: GiftCardOffer }) {
             name="prix"
             inputMode="decimal"
             defaultValue={custom ? eurosFromCents(offer.priceCents) : ""}
-            placeholder={eurosFromCents(offer.valueCents)}
             aria-label={fill(t.prixChamp, { formule: offer.name })}
             className="max-w-40"
           />
+          {custom ? null : <span className="text-legende text-texte">{t.prixDeLaFormule}</span>}
           <Button type="submit" disabled={pending}>
             {t.enregistrer}
           </Button>

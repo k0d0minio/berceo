@@ -12,15 +12,15 @@ import { siteOrigin } from "@/lib/site-origin";
  */
 export async function startGiftCardAction(
   input: GiftCardFormInput,
-): Promise<{ ok: true; url: string } | { ok: false; error: GiftCardFormError | "generique" }> {
+): Promise<{ ok: true; url: string } | { ok: false; errors: GiftCardFormError[]; generique: boolean }> {
   const parsed = parseGiftCardForm({
     plan: String(input?.plan ?? ""),
     buyerName: String(input?.buyerName ?? ""),
     recipientEmail: String(input?.recipientEmail ?? ""),
     message: String(input?.message ?? ""),
   });
-  if (!parsed.ok) return parsed;
+  if (!parsed.ok) return { ok: false, errors: parsed.errors, generique: false };
 
   const result = await startGiftCard(parsed.draft, await siteOrigin(), new Date());
-  return result.kind === "stripe" ? { ok: true, url: result.url } : { ok: false, error: "generique" };
+  return result.kind === "stripe" ? { ok: true, url: result.url } : { ok: false, errors: [], generique: true };
 }

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { CoeursIcon, LuneIcon } from "@/components/berceo-icons";
 import { GiftCardForm } from "@/components/abonnements/gift-card-form";
 import { PageHeader } from "@/components/vitrine/page-header";
@@ -27,6 +29,10 @@ export default async function CarteCadeauPage() {
     <>
       <PageHeader title={t.title} intro={t.intro} ornaments={[LuneIcon, CoeursIcon]} />
       <VitrineSection title={t.formule.titre}>
+        <p className="max-w-xl text-corps text-texte">{t.formule.garde}</p>
+        <Link href="/tarifs" className="self-start font-semibold text-texte underline underline-offset-4">
+          {t.formule.comparer}
+        </Link>
         <GiftCardForm offers={offers} />
       </VitrineSection>
     </>

@@ -149,15 +149,25 @@ function choiceOf(value: string | undefined): SignupChoice | null {
   return value === NIGHT_PASS_CHOICE || isPlan(value) ? value : null;
 }
 
-/** The address a paid gift card's code goes to, read from the Checkout at Stripe; null for anything else, or on any failure. */
-export async function giftCardRecipientOf(sessionId: string | undefined): Promise<string | null> {
+export type GiftCardPurchase = { email: string | null; formule: string | null; amountCents: number | null };
+
+/**
+ * What the thank-you page shows of a paid gift card, read from the Checkout at Stripe: the recipient's
+ * address, the plan's name and the amount paid. Null for anything else, or on any failure.
+ */
+export async function giftCardPurchaseOf(sessionId: string | undefined): Promise<GiftCardPurchase | null> {
   if (!sessionId || !isSessionId(sessionId)) return null;
   try {
     const session = await stripe().checkout.sessions.retrieve(sessionId);
     if (!isGiftCardSession(session) || session.payment_status !== "paid") return null;
-    return session.metadata?.recipient_email || null;
+    const plan = choiceOf(session.metadata?.plan);
+    return {
+      email: session.metadata?.recipient_email || null,
+      formule: plan ? giftCardPlanWords(plan).name : null,
+      amountCents: session.amount_total ?? null,
+    };
   } catch (error) {
-    logError("gift card recipient not read", { sessionId }, error);
+    logError("gift card purchase not read", { sessionId }, error);
     return null;
   }
 }
