@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { AccountsTable } from "@/components/admin/accounts-table";
 import { AdminShell } from "@/components/admin/admin-shell";
-import { FilterLinks, listHref, Pager } from "@/components/admin/list-controls";
+import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { OursonIcon } from "@/components/berceo-icons";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -58,6 +58,7 @@ export default async function UtilisateursPage({
         {role ? <input type="hidden" name="role" value={role} /> : null}
         <Button type="submit">{t.rechercher}</Button>
       </form>
+      <ListPending>
       <FilterLinks
         label={t.filtres.libelle}
         options={[
@@ -65,6 +66,7 @@ export default async function UtilisateursPage({
           ...ROLE_FILTERS.map((filter) => ({ label: t.filtres[filter], href: href(filter), current: role === filter })),
         ]}
       />
+      <ListArea>
       {q ? (
         <div className="flex flex-wrap items-center gap-6">
           <p className="text-corps text-taupe">{fill(t.resultats, { q })}</p>
@@ -81,6 +83,8 @@ export default async function UtilisateursPage({
         <AccountsTable rows={rows} />
       )}
       <Pager page={page} pages={pages} href={(n) => href(role, n)} />
+      </ListArea>
+      </ListPending>
     </AdminShell>
   );
 }
