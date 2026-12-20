@@ -113,6 +113,8 @@ export const admin = catalogue({
       /** @relecture Surya — les justificatifs. */
       ouvrir: "Ouvrir dans un nouvel onglet",
       pdfIndisponible: "L'aperçu n'est pas disponible sur cet appareil.",
+      /** @relecture Surya — photo du dossier que le serveur ne sert pas. */
+      photoIndisponible: "Cette photo ne s'affiche pas. Ouvrez-la dans un nouvel onglet ou demandez-la à la professionnelle.",
       aucunDocument: "Aucun fichier déposé.",
       /** @relecture Surya — déclarations. */
       accepteeLe: "Acceptée le {date} (version {version})",
