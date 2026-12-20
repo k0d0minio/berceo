@@ -18,7 +18,7 @@ import { requireAccess } from "@/lib/auth/guard";
 import { familyRatingPath } from "@/lib/avis/paths";
 import { ratingsGiven } from "@/lib/avis/ratings";
 import { canRate } from "@/lib/avis/rules";
-import { cardTitle, childrenLine, nightLine, placeLine } from "@/lib/demandes/format";
+import { childrenLine, nightLine, nightTitle, placeLine } from "@/lib/demandes/format";
 import { NEW_REQUEST_PATH } from "@/lib/demandes/paths";
 import { hasNightStarted } from "@/lib/demandes/rules";
 import { gardeDisplayState, type GardeDisplayState } from "@/lib/gardes/rules";
@@ -84,7 +84,7 @@ function List({
               <article className="flex h-full flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-texte md:px-10">
                 {state === sectionState ? null : <GardeStateMark state={state} />}
                 <h3 className="font-display text-intro text-balance text-texte">
-                  <KeepWords text={cardTitle(request.communeIns, request.locality)} />
+                  <KeepWords text={nightTitle(request.nightDate)} />
                 </h3>
                 <div className="flex items-center gap-4">
                   <ProfessionalPhoto photoId={professional.photoId} prenom={professional.firstName} className="size-14" />

@@ -131,6 +131,22 @@ export function cardTitle(communeIns: string, locality: string): string {
   return fill(t.titre, { commune: communeName(communeIns) ?? locality });
 }
 
+/** « Nuit du 29 au 30 décembre » from `2026-12-29`: the night that starts that day and ends the next. */
+export function nightTitle(nightDate: string): string {
+  const [y, m, d] = nightDate.split("-").map(Number);
+  const start = new Date(Date.UTC(y, m - 1, d));
+  const end = new Date(Date.UTC(y, m - 1, d + 1));
+  const part = (date: Date, type: "day" | "month") =>
+    new Intl.DateTimeFormat("fr-BE", { timeZone: "UTC", day: "numeric", month: "long" })
+      .formatToParts(date)
+      .find((p) => p.type === type)?.value ?? "";
+  const sameMonth = start.getUTCMonth() === end.getUTCMonth();
+  return fill(t.titreNuit, {
+    debut: sameMonth ? part(start, "day") : `${part(start, "day")} ${part(start, "month")}`,
+    fin: `${part(end, "day")} ${part(end, "month")}`,
+  });
+}
+
 /** « 1050 Ixelles ». */
 export function placeLine(postcode: string, locality: string): string {
   return `${postcode} ${locality}`;

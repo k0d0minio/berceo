@@ -8,7 +8,7 @@ import { Mark } from "@/components/ui/mark"
 import { demandes } from "@/content/demandes"
 import { fill, words } from "@/content/locale"
 import { reservations } from "@/content/reservations"
-import { cardTitle, childrenLine, feedingLine, nightLine, placeLine } from "@/lib/demandes/format"
+import { cardTitle, childrenLine, nightTitle, feedingLine, nightLine, placeLine } from "@/lib/demandes/format"
 import type { RequestCard as Request } from "@/lib/demandes/requests"
 import type { DisplayStatus } from "@/lib/demandes/rules"
 import { agreedStartLine, extraHourLine, rateLine } from "@/lib/reservations/format"
@@ -39,6 +39,7 @@ function RequestCard({
   status,
   href,
   showPublished = false,
+  titledByNight = false,
   priority = false,
   rate,
   extraHourRate,
@@ -53,6 +54,8 @@ function RequestCard({
   /** The family's view: a link to the request. */
   href?: string
   showPublished?: boolean
+  /** The family's list: the title names the night, « Nuit du 29 au 30 décembre », the commune stays on its line below. */
+  titledByNight?: boolean
   /** The professional's view: sent to her « en priorité » (D-71). */
   priority?: boolean
   /** The professional's view: her rate, the DA's « 150 € pour la garde de nuit ». */
@@ -91,9 +94,15 @@ function RequestCard({
           ) : null}
         </div>
       ) : null}
-      <h2 className="font-display text-intro text-balance text-texte">
-        <KeepWords text={cardTitle(request.communeIns, request.locality)} />
-      </h2>
+      {titledByNight ? (
+        <h3 className="font-display text-intro text-balance text-texte">
+          <KeepWords text={nightTitle(request.nightDate)} />
+        </h3>
+      ) : (
+        <h2 className="font-display text-intro text-balance text-texte">
+          <KeepWords text={cardTitle(request.communeIns, request.locality)} />
+        </h2>
+      )}
       <ul className="flex flex-col gap-3">
         <Fact icon={LieuIcon}>{placeLine(request.postcode, request.locality)}</Fact>
         <Fact icon={CalendrierIcon}>
