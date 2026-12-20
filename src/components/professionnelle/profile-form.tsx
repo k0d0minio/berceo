@@ -44,7 +44,7 @@ type ProfileValues = {
   bio: string | null
 }
 
-const legend = "text-corps font-semibold text-taupe"
+const legend = "text-corps font-semibold text-texte"
 
 // An optional field says so after its label, like the INAMI number's « (facultatif) ».
 const optional = (label: string, word: string) => `${label} (${word})`

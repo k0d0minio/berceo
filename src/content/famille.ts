@@ -33,11 +33,11 @@ export const famille = catalogue({
         /** @relecture Surya — libellé. */
         numero: "Numéro",
         /** @relecture Surya — libellé. */
-        boite: "Boîte",
+        boite: "Boîte (facultatif)",
         /** @relecture Surya — libellé du champ facultatif après l'adresse (JAM-652). */
-        acces: "Précisions pour trouver votre domicile",
+        acces: "Précisions pour trouver votre domicile (facultatif)",
         /** @relecture Surya — libellé du champ facultatif sur la famille. */
-        contexte: "Quelques mots sur votre famille",
+        contexte: "Quelques mots sur votre famille (facultatif)",
       },
 
       aides: {
@@ -51,10 +51,10 @@ export const famille = catalogue({
           "Votre adresse n'est communiquée à la professionnelle qu'une fois la réservation confirmée. Vous pouvez la compléter maintenant ou au moment de réserver.",
         /** @relecture Surya — exemples de précisions d'accès (JAM-652). */
         acces:
-          "Facultatif. Par exemple une place de garage, le stationnement dans la rue, l'entrée, la sonnette ou l'étage. La professionnelle les lit avec votre adresse, une fois la réservation confirmée.",
+          "Par exemple une place de garage, le stationnement dans la rue, l'entrée, la sonnette ou l'étage. La professionnelle les lit avec votre adresse, une fois la réservation confirmée.",
         /** @relecture Surya — aucune donnée de santé (D-20). */
         contexte:
-          "Facultatif. N'indiquez aucune information de santé ni le prénom de vos enfants.",
+          "N'indiquez aucune information de santé ni le prénom de vos enfants.",
         /** @relecture Surya — compteur de caractères. */
         compteur: "{n} caractères sur 300",
       },

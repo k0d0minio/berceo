@@ -117,7 +117,7 @@ function FileSlot({
   return (
     // The input is visually hidden: the form scrolls this block into view when the slot blocks.
     <div data-champ className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-corps font-semibold text-taupe">
+      <label htmlFor={id} className="text-corps font-semibold text-texte">
         {label}
       </label>
 

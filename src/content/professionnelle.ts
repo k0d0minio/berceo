@@ -35,7 +35,7 @@ export const professionnelle = catalogue({
 
     champs: {
       /** @relecture Surya — le mot qui suit le libellé d'un champ facultatif, entre parenthèses. */
-      facultatif: "Facultatif",
+      facultatif: "facultatif",
       profession: "Ma profession",
       /** @relecture Surya — le statut de l'étape 4 (answers-2026-12-18). */
       statut: "Mon statut",
@@ -58,7 +58,7 @@ export const professionnelle = catalogue({
 
     aides: {
       /** @relecture Surya — les formations sont facultatives, en texte libre. */
-      formations: "Facultatif. Citez les formations que vous avez suivies, avec vos mots.",
+      formations: "Citez les formations que vous avez suivies, avec vos mots.",
       /** @relecture Surya — compteur sous le champ. */
       formationsRestant: "{n} caractères restants",
       /** @relecture Surya — la recherche de communes (D-11), au pluriel : elle peut en choisir plusieurs (retour 2, JAM-301). */
