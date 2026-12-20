@@ -41,8 +41,6 @@ async function main(): Promise<number> {
       profileId: professionalProfiles.id,
       status: professionalProfiles.status,
       noticeVersion: professionalProfiles.declarationsNoticeVersion,
-      suspendedAt: users.suspendedAt,
-      deletedAt: users.deletedAt,
       email: users.email,
       firstName: users.firstName,
     })

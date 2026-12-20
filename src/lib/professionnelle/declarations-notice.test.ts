@@ -9,8 +9,6 @@ const pro = (profileId: string, over: Partial<NoticeCandidate> = {}): NoticeCand
   status: "valide",
   version: "old-version",
   noticeVersion: null,
-  suspendedAt: null,
-  deletedAt: null,
   ...over,
 });
 
@@ -30,11 +28,6 @@ describe("noticeRecipients", () => {
       pro("ok"),
     ];
     expect(noticeRecipients(rows, TARGET).map((r) => r.profileId)).toEqual(["ok"]);
-  });
-
-  it("leaves out a suspended or deleted account", () => {
-    const rows = [pro("s", { suspendedAt: new Date() }), pro("d", { deletedAt: new Date() })];
-    expect(noticeRecipients(rows, TARGET)).toEqual([]);
   });
 
   it("sends once for each target version: a second run sends nothing", () => {

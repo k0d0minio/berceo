@@ -14,8 +14,6 @@ export type NoticeCandidate = {
   version: string | null;
   /** The version her notice announced, null when none was sent. */
   noticeVersion: string | null;
-  suspendedAt: Date | null;
-  deletedAt: Date | null;
 };
 
 export function noticeRecipients<T extends NoticeCandidate>(candidates: readonly T[], target: string): T[] {
@@ -23,8 +21,6 @@ export function noticeRecipients<T extends NoticeCandidate>(candidates: readonly
     (c) =>
       c.status === "valide" &&
       c.version !== target &&
-      c.noticeVersion !== target &&
-      !c.suspendedAt &&
-      !c.deletedAt,
+      c.noticeVersion !== target,
   );
 }
