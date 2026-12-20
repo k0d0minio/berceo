@@ -23,18 +23,25 @@ import { cn } from "@/lib/utils"
  * block's bottom right as on the deck's slides 19 and 26 (JAM-327). It is
  * decoration: it shows from md up only, where the block has room for it
  * beside the button.
+ *
+ * `tone` is the block's colour. The default is the taupe above. "sauge" is
+ * the DA's sage block, for the one band that must stand apart from the
+ * family blocks: its text is the dark sage ink, never white (white on sage
+ * fails AA, src/app/contrast.test.ts).
  */
 function StripedSection({
   className,
   blockClassName,
   innerClassName,
   ornament,
+  tone = "taupe",
   children,
   ...props
 }: React.ComponentProps<"section"> & {
   blockClassName?: string
   innerClassName?: string
   ornament?: React.ReactNode
+  tone?: "taupe" | "sauge"
 }) {
   return (
     <section
@@ -49,7 +56,10 @@ function StripedSection({
         <div
           data-slot="striped-section-block"
           className={cn(
-            "relative flex flex-col items-start gap-6 rounded-carte bg-taupe p-6 text-blanc [--ring:var(--blanc)] md:p-12",
+            "relative flex flex-col items-start gap-6 rounded-carte p-6 md:p-12",
+            tone === "sauge"
+              ? "bg-sauge text-encre-sauge [--ring:var(--encre-sauge)]"
+              : "bg-taupe text-blanc [--ring:var(--blanc)]",
             blockClassName
           )}
         >

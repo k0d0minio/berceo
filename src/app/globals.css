@@ -36,6 +36,7 @@
   --color-sauge: var(--sauge); /* couleur identitaire, 25 % */
   --color-taupe: var(--taupe); /* couleur de soutien, surface éditoriale, 15 % */
   --color-texte: var(--texte); /* le texte sur fond blanc : un taupe assombri, au contraste AA */
+  --color-encre-sauge: var(--encre-sauge); /* dark sage ink: the text on the sage block */
   --color-perle: var(--perle); /* fond discret, 5 % */
   --color-beurre: var(--beurre); /* couleur d'accent, survol, 5 % */
 
@@ -123,6 +124,7 @@
   --sauge: #8baf9f;
   --taupe: #bab9ad;
   --texte: #5f5e55;
+  --encre-sauge: #3c584b;
   --perle: #e0ded8;
   --beurre: #fef5b5;
 

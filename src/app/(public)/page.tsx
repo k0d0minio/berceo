@@ -162,8 +162,9 @@ export default function AccueilPage() {
         />
       </VitrineSection>
 
-      <StripedSection>
-        {/* « PROFESSIONNELLES » is wider than a phone's block at 30 px: this title shrinks to keep it whole (JAM-642). */}
+      <StripedSection tone="sauge">
+        <Photo photo={p.mainsPieds} className="max-h-64" />
+        {/* The title shrinks on a phone to keep its longest word whole (JAM-642). */}
         <h2 className="font-display text-h2-long text-balance">
           <KeepWords text={t.professionnelles.title} />
         </h2>
