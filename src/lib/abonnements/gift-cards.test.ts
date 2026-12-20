@@ -91,12 +91,18 @@ describe("a paid gift card Checkout", () => {
       expect(await confirmGiftCardCheckout("cs_test_a1", "https://uat.berceo.be", now)).toBe("faite");
     }
     expect(world.promotions).toBe(1);
-    expect(world.emails).toHaveLength(1);
+    expect(world.emails).toHaveLength(2);
     expect(world.emails[0].to).toBe("amie@example.com");
     expect(world.emails[0].text).toContain(String(world.row?.code));
     expect(world.emails[0].text).toMatch(/^Bonjour,/);
     expect(world.emails[0].text).toContain("https://uat.berceo.be/inscription-famille");
     expect(world.emails[0].text).not.toContain(`inscription-famille?`);
+    expect(world.emails[1].to).toBe("acheteuse@example.com");
+    expect(world.emails[1].text).toMatch(/^Bonjour Julie Martin/);
+    expect(world.emails[1].text).toContain("amie@example.com");
+    expect(world.emails[1].text).toContain("Parenthèse");
+    expect(world.emails[1].text).toContain("/2027");
+    expect(world.emails[1].text).not.toContain(String(world.row?.code));
   });
 
   it("finishes the e-mail on the retry when the send failed, with no second code", async () => {
@@ -105,7 +111,13 @@ describe("a paid gift card Checkout", () => {
     world.sendFails = false;
     expect(await confirmGiftCardCheckout("cs_test_a1", "https://uat.berceo.be", now)).toBe("faite");
     expect(world.promotions).toBe(1);
-    expect(world.emails).toHaveLength(1);
+    expect(world.emails.map((e) => e.to)).toEqual(["amie@example.com", "acheteuse@example.com"]);
+  });
+
+  it("sends only the recipient's e-mail when the buyer has none", async () => {
+    world.session = { ...paid, customer_details: { email: null } };
+    await confirmGiftCardCheckout("cs_test_a1", "https://uat.berceo.be", now);
+    expect(world.emails.map((e) => e.to)).toEqual(["amie@example.com"]);
   });
 
   it("makes nothing while the payment is not paid, or for another kind of Checkout", async () => {

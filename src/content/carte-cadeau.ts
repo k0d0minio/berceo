@@ -56,6 +56,8 @@ export const carteCadeau = catalogue({
       title: "Merci pour votre carte cadeau",
       texte:
         "Votre paiement est reçu. Le code part par e-mail à la personne que vous avez choisie, dans quelques instants.",
+      /** @relecture Surya — la phrase quand l'adresse du destinataire est connue. */
+      texteAdresse: "Votre paiement est reçu. Le code part par e-mail à {email}, dans quelques instants.",
       /** @relecture Surya — le lien de retour. */
       retourCarte: "Offrir une autre carte",
     },
