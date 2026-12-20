@@ -53,6 +53,7 @@ function List({
             <li key={booking.id}>
               <RequestCard
                 request={booking.request}
+                headingLevel={3}
                 rate={booking.nightRateEur}
                 extraHourRate={booking.extraHourRateEur}
                 footer={

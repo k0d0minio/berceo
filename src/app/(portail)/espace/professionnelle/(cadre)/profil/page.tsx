@@ -68,9 +68,8 @@ export default async function DossierPage() {
     <>
       <SpaceHeading user={user} title={t.meta.dossier} />
       {profile.status === "complement_demande" ? <ResendForm reason={profile.reviewReason} /> : null}
-      <ReopenDialog />
-
-      <h2 className="font-display text-h2 text-texte"><KeepWords text={t.etapes.titres.profil} /></h2>
+      
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={t.dossier.titres.profil} /></h2>
       <ProfileForm
         mode="dossier"
         professions={professions}
@@ -87,7 +86,7 @@ export default async function DossierPage() {
 
       {profile.profession ? (
         <>
-          <h2 className="font-display text-h2 text-texte"><KeepWords text={t.etapes.titres.justificatifs} /></h2>
+          <h2 className="font-display text-h2 text-texte"><KeepWords text={t.dossier.titres.justificatifs} /></h2>
           <DocumentsForm
             mode="dossier"
             locked={locked}
@@ -108,6 +107,8 @@ export default async function DossierPage() {
           </li>
         ))}
       </ul>
+
+      <ReopenDialog />
 
       <AccountBlock side="professionnelle" lastName={user.lastName} />
     </>

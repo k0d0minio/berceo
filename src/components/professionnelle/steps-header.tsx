@@ -13,8 +13,8 @@ import type { Step } from "@/lib/professionnelle/rules"
  * Step 1, the account, is always done by the time she is here. A step already
  * complete says so; the one she is on is marked for screen readers
  * (aria-current). The steps are a list, not links: the pages themselves send
- * her to the first incomplete one. The track is white, since the page is
- * pearl (JAM-327).
+ * her to the first incomplete one. The track is a light taupe, since a white one
+ * vanishes on the pearl page.
  */
 const ORDER = ["compte", "profil", "justificatifs", "declarations"] as const
 
@@ -29,7 +29,7 @@ function StepsHeader({ current, done }: { current: Step; done: readonly Step[] }
       <Progress
         value={(completed / ORDER.length) * 100}
         aria-label={t.progression}
-        className="h-2 bg-blanc [&>[data-slot=progress-indicator]]:bg-sauge"
+        className="h-2 bg-taupe/30 [&>[data-slot=progress-indicator]]:bg-sauge"
       />
       <ol className="grid gap-3 md:grid-cols-4">
         {ORDER.map((step, i) => {
