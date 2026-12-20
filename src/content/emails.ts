@@ -52,6 +52,20 @@ export const emails = catalogue({
       cta: "Voir mon espace",
     },
 
+    /** L'avis envoyé avant une nouvelle version des déclarations (scripts/send-declarations-notice.ts). {resume} est le résumé des changements. */
+    avisDeclarations: {
+      /** @relecture Surya — objet de l'avis. */
+      objet: "Berceo met à jour ses déclarations",
+      /** @relecture Surya — premier paragraphe de l'avis. */
+      corps:
+        "Berceo met à jour les déclarations que chaque professionnelle accepte. Ce qui change : {resume}.",
+      /** @relecture Surya — second paragraphe de l'avis. */
+      suite:
+        "À votre prochaine connexion, Berceo vous demandera de confirmer votre statut et ces déclarations, puis d'accepter la charte ; votre profil reste tel qu'il est. Vos gardes des prochaines 24 heures restent accessibles en attendant.",
+      /** @relecture Surya — mot avant la signature de l'avis. */
+      merci: "Merci,",
+    },
+
     /** Le rappel d'une inscription restée en brouillon (JAM-941). {etape} est le titre de l'étape où elle s'est arrêtée. */
     relanceInscription: {
       /** @relecture Surya — objet du rappel d'inscription. */

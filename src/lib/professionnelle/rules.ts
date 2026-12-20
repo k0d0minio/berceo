@@ -14,6 +14,8 @@ import type {
   ProfessionalStatus,
   ProfileStatus,
 } from "@/db/schema";
+import { hasNightStarted } from "@/lib/demandes/rules";
+import { isAddressVisible, type GardeFacts } from "@/lib/gardes/rules";
 
 // ---------------------------------------------------------------------------
 // The lists
@@ -90,6 +92,20 @@ export const RENEWING_STATUSES = [
 export function needsNewDeclarations(status: ProfileStatus, version: string | null): boolean {
   const submitted = (RENEWING_STATUSES as readonly ProfileStatus[]).includes(status);
   return submitted && version !== DECLARATIONS_VERSION;
+}
+
+/** A garde that starts within this many hours stays open to her while her declarations are old. */
+export const DECLARATIONS_GRACE_HOURS = 24;
+
+/**
+ * Whether a garde stays open to a professional who owes the new declarations:
+ * her profile is `valide`, the garde is confirmed with its night not ended
+ * (`isAddressVisible`), and it starts within the next 24 hours.
+ */
+export function isInDeclarationsGrace(status: ProfileStatus, garde: GardeFacts, now: Date): boolean {
+  if (status !== "valide" || !isAddressVisible(garde, now)) return false;
+  const horizon = new Date(now.getTime() + DECLARATIONS_GRACE_HOURS * 60 * 60 * 1000);
+  return hasNightStarted(garde.nightDate, garde.startTime, horizon);
 }
 
 // ---------------------------------------------------------------------------
