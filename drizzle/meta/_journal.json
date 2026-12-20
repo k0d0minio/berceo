@@ -337,6 +337,13 @@
       "when": 1797602115610,
       "tag": "0047_gift-cards",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1797777053080,
+      "tag": "0048_professional-langues",
+      "breakpoints": true
     }
   ]
 }

@@ -259,6 +259,8 @@ export const reservations = catalogue({
       zone: "Communes où elle intervient",
       /** Le mot des fondatrices (retour 1, onboarding-retour-1). */
       formations: "Formations complémentaires",
+      /** @relecture Surya — les langues qu'elle parle (profil-langues). */
+      langues: "Langues",
       /** @relecture Surya — sa présentation. */
       bio: "Présentation",
       /** Guide — l'envoi en priorité. */

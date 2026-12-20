@@ -50,6 +50,7 @@ const context = {
 const blank: ProfileInput = {
   profession: "",
   formations: "",
+  langues: [],
   communes: [],
   rayon: "",
   tarif: "",
@@ -62,6 +63,7 @@ const complete: FileState = {
   draft: {
     profession: "sage_femme",
     formationsComplementaires: null,
+    langues: [],
     communes: ["21009"],
     zone: { radiusKm: 0, wholeBelgium: false },
     nightRateEur: 150,
@@ -227,6 +229,26 @@ describe("step 2", () => {
     expect(long.errors.formations).toBe("formationsLongues");
     expect(long.values.formationsComplementaires).toBeNull();
     expect(checkProfile({ ...blank, formations: "   " }, context).values.formationsComplementaires).toBeNull();
+  });
+});
+
+describe("languages (profil-langues)", () => {
+  it("keeps the admitted languages, in the form's order", () => {
+    const { values, errors } = checkProfile({ ...blank, langues: ["Anglais", "Français"] }, context);
+    expect(errors.langues).toBeUndefined();
+    expect(values.langues).toEqual(["Français", "Anglais"]);
+  });
+
+  it("refuses a value outside the list", () => {
+    const { values, errors } = checkProfile({ ...blank, langues: ["Français", "Klingon"] }, context);
+    expect(errors.langues).toBe("langue");
+    expect(values.langues).toEqual([]);
+  });
+
+  it("does not block a step 2 without a language, nor a validated file's edit", () => {
+    const { values } = checkProfile(blank, context);
+    expect(missingProfile(values, false)).not.toHaveProperty("langues");
+    expect(changeNeedsReview("valide", "details")).toBe(false);
   });
 });
 

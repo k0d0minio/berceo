@@ -18,6 +18,7 @@ import {
   RATE_MIN,
   ZONE_CHOICES,
   zoneChoice,
+  LANGUES,
   type Zone,
 } from "@/lib/professionnelle/rules"
 import { Textarea } from "@/components/ui/textarea"
@@ -35,6 +36,7 @@ import { Textarea } from "@/components/ui/textarea"
 type ProfileValues = {
   profession: Profession | null
   formationsComplementaires: string | null
+  langues: string[]
   communes: string[]
   zone: Zone | null
   nightRateEur: number | null
@@ -72,6 +74,8 @@ function ProfileForm({
   useFocusFirstBlocking(form, state, blocking)
   const [bio, setBio] = React.useState(v?.bio ?? saved.bio ?? "")
   const [formations, setFormations] = React.useState(v?.formations ?? saved.formationsComplementaires ?? "")
+
+  const langues = v?.langues ?? saved.langues
 
   const profession = v?.profession ?? saved.profession ?? ""
   // A profile starts at her communes only (profil-zone-rayon-saisie).
@@ -161,6 +165,23 @@ function ProfileForm({
           <FieldError id="champ-formations-erreur">{errorOf("formations")}</FieldError>
         ) : null}
       </div>
+
+      <fieldset data-champ className="flex flex-col gap-3" aria-describedby={e.langues ? "champ-langues-erreur" : undefined}>
+        <legend className={legend}>{optional(t.champs.langues, t.champs.facultatif)}</legend>
+        {LANGUES.map((key) => (
+          <label key={key} className="flex items-center gap-3 text-corps text-taupe">
+            <input
+              type="checkbox"
+              name="langues"
+              value={key}
+              defaultChecked={langues.includes(key)}
+              className="size-5 shrink-0 accent-sauge"
+            />
+            {key}
+          </label>
+        ))}
+        {e.langues ? <FieldError id="champ-langues-erreur">{errorOf("langues")}</FieldError> : null}
+      </fieldset>
 
       <div className="flex flex-col gap-2">
         <label htmlFor="champ-zone" className={legend}>
