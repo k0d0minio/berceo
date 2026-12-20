@@ -72,10 +72,6 @@ export const carteCadeau = catalogue({
       texteAdresse: "Votre paiement est reçu. Le code part par e-mail à {email}, dans quelques instants.",
       /** @relecture Surya — la formule et le montant payés, lus chez Stripe. */
       formuleMontant: "Formule offerte : {formule}. Montant payé : {montant}.",
-      /** @relecture Surya — la formule seule, quand le montant n'est pas lu. */
-      formuleSeule: "Formule offerte : {formule}.",
-      /** @relecture Surya — le montant seul, quand la formule n'est pas lue. */
-      montantSeul: "Montant payé : {montant}.",
       /** @relecture Surya — que faire si l'e-mail n'arrive pas. */
       emailAbsent: "Le code n'est pas arrivé ? Vérifiez les courriers indésirables, puis ",
       /** @relecture Surya — le lien vers la page Contact. */

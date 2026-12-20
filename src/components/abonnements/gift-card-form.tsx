@@ -41,6 +41,7 @@ function GiftCardForm({ offers }: { offers: readonly GiftCardOffer[] }) {
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (busy) return
+    setRefusal(null)
     const data = new FormData(event.currentTarget)
     start(async () => {
       const result = await startGiftCardAction({

@@ -24,14 +24,7 @@ export default async function CarteCadeauMerciPage({
   const email = purchase?.email ?? null;
   const montant = purchase?.amountCents != null ? formatCents(purchase.amountCents) : null;
   const formule = purchase?.formule ?? null;
-  const detail =
-    formule && montant
-      ? fill(t.retour.formuleMontant, { formule, montant })
-      : formule
-        ? fill(t.retour.formuleSeule, { formule })
-        : montant
-          ? fill(t.retour.montantSeul, { montant })
-          : null;
+  const detail = formule && montant ? fill(t.retour.formuleMontant, { formule, montant }) : null;
   return (
     <>
       <PageHeader title={t.retour.title} ornaments={[LuneIcon, CoeursIcon]} />
