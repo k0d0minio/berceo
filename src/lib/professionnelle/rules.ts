@@ -130,6 +130,8 @@ const RATE_STORABLE_MAX = Math.floor(2_147_483_647 / 3);
 export const BIO_MAX = 500;
 /** « Formations complémentaires », free text: hundreds of trainings exist (onboarding-retour-1). */
 export const FORMATIONS_MAX = 300;
+/** The languages a professional can tick, in the order the form and the full profile show them. */
+export const LANGUES = ["Français", "Néerlandais", "Anglais", "Allemand", "Autre"] as const;
 const COMMUNES_MIN = 1;
 export const COMMUNES_MAX = 50;
 /**
@@ -173,6 +175,7 @@ export type FieldError =
   | "tarifHeure"
   | "bioLongue"
   | "formationsLongues"
+  | "langue"
   | "rayon"
   | "photo"
   | "inami"
@@ -182,6 +185,7 @@ export type FieldError =
 export type ProfileField =
   | "profession"
   | "formations"
+  | "langues"
   | "communes"
   | "rayon"
   | "tarif"
@@ -240,6 +244,7 @@ export function zoneChoice(zone: Zone): ZoneChoice {
 export type ProfileDraft = {
   profession: Profession | null;
   formationsComplementaires: string | null;
+  langues: string[];
   communes: string[];
   /** Null when the form sent no radius: the stored one stays. */
   zone: Zone | null;
@@ -251,6 +256,7 @@ export type ProfileDraft = {
 export type ProfileInput = {
   profession: string;
   formations: string;
+  langues: string[];
   communes: string[];
   rayon: string;
   tarif: string;
@@ -279,6 +285,7 @@ export function checkProfile(
   const values: ProfileDraft = {
     profession: null,
     formationsComplementaires: null,
+    langues: [],
     communes: [],
     zone: null,
     nightRateEur: null,
@@ -303,6 +310,10 @@ export function checkProfile(
     if (formations.length > FORMATIONS_MAX) errors.formations = "formationsLongues";
     else values.formationsComplementaires = formations;
   }
+
+  const langues = [...new Set(input.langues)];
+  if (!langues.every((l) => (LANGUES as readonly string[]).includes(l))) errors.langues = "langue";
+  else values.langues = LANGUES.filter((l) => langues.includes(l));
 
   const communes = [...new Set(input.communes.map((c) => c.trim()).filter(Boolean))];
   if (!communes.every(context.isKnownCommune)) errors.communes = "commune";

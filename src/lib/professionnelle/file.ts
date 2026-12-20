@@ -100,6 +100,7 @@ async function loadFileOf(profile: ProfessionalProfile): Promise<ProfessionalFil
       draft: {
         profession: profile.profession,
         formationsComplementaires: profile.formationsComplementaires,
+        langues: profile.langues,
         communes: codes,
         zone: { radiusKm: profile.zoneRadiusKm, wholeBelgium: profile.zoneWholeBelgium },
         nightRateEur: profile.nightRateEur,
