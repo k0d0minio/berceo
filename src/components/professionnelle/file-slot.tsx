@@ -41,6 +41,7 @@ function FileSlot({
   error,
   disabled,
   required,
+  onBusyChange,
 }: {
   kind: DocumentKind
   label: string
@@ -50,6 +51,8 @@ function FileSlot({
   error?: string
   disabled?: boolean
   required?: boolean
+  /** Called whenever the slot starts or stops working. */
+  onBusyChange?: (busy: boolean) => void
 }) {
   const t = words(professionnelle)
   const router = useRouter()
@@ -61,6 +64,10 @@ function FileSlot({
   const full = !photo && files.length >= FILES_PER_DOCUMENT_MAX
   const message = failure ? t.erreurs[failure] : error
   const refocus = React.useRef(false)
+
+  React.useEffect(() => {
+    onBusyChange?.(busy)
+  }, [busy, onBusyChange])
 
   // After a removal, once the slot is free again (and no longer full).
   React.useEffect(() => {
