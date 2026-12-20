@@ -115,6 +115,8 @@ const swatchClass: Record<string, string> = {
   taupe: "bg-taupe",
   perle: "bg-perle",
   beurre: "bg-beurre",
+  texte: "bg-texte",
+  "encre-sauge": "bg-encre-sauge",
   "rouge-confirmation": "bg-rouge-confirmation",
   "vert-confirmation": "bg-vert-confirmation",
 };

@@ -30,7 +30,7 @@ function Charte({ level, id, hideTitle = false }: { level: 1 | 2; id?: string; h
       )}
 
       {hideTitle ? (
-        <nav aria-label={t.sommaire} className="flex flex-col gap-3">
+        <nav id="sommaire" aria-label={t.sommaire} className="flex flex-col gap-3">
           <h2 className="font-display text-h3"><KeepWords text={t.sommaire} /></h2>
           <ol className="flex flex-col gap-1">
             {t.sections.map((section, i) => (
@@ -73,6 +73,11 @@ function Charte({ level, id, hideTitle = false }: { level: 1 | 2; id?: string; h
             {apres.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            {hideTitle ? (
+              <a href="#sommaire" className="self-start font-semibold underline underline-offset-4">
+                {t.retourSommaire}
+              </a>
+            ) : null}
           </section>
         )
       })}

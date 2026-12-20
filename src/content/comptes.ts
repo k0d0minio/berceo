@@ -187,6 +187,8 @@ export const comptes = catalogue({
       lienExpire: "Ce lien a expiré",
       /** @relecture Surya — titre de la page quand l'adresse n'a pas de jeton. */
       lienIncomplet: "Ce lien est incomplet",
+      /** @relecture Surya — ligne sous le titre quand l'adresse n'a pas de jeton. */
+      lienIncompletTexte: "Ce lien est incomplet. Demandez-en un nouveau.",
       /** @relecture Surya — bouton pour demander un nouveau lien. */
       nouveauLien: "Recevoir un nouveau lien",
       /** @relecture Surya — titre de la page. */
