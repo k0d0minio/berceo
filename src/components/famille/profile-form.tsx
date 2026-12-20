@@ -175,7 +175,7 @@ function ProfileForm({
               </span>
             </>
           }
-          className="min-w-0 focus-visible:outline-none"
+          className="min-w-0"
         >
           {!e.acces && characterCount(acces.trim()) > ACCESS_NOTES_MAX ? <FieldError>{t.erreurs.accesLong}</FieldError> : null}
         </TextareaField>
@@ -198,7 +198,7 @@ function ProfileForm({
               </span>
             </>
           }
-          className="min-w-0 focus-visible:outline-none"
+          className="min-w-0"
         >
           {!e.contexte && characterCount(contexte.trim()) > CONTEXT_MAX ? <FieldError>{t.erreurs.contexteLong}</FieldError> : null}
         </TextareaField>

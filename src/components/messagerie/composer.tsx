@@ -56,7 +56,7 @@ function Composer({ action }: { action: (state: SendState, form: FormData) => Pr
         value={text}
         onChange={(event) => setText(event.target.value)}
         aria-invalid={state.error === "vide" || state.error === "tropLong" ? true : undefined}
-        className="min-w-0 focus-visible:outline-none"
+        className="min-w-0"
       />
       <Button type="submit" disabled={pending} className="w-fit">
         {t.conversation.envoyer}
