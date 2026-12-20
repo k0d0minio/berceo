@@ -10,6 +10,7 @@ import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
+import { KeepWords } from "@/components/ui/keep-words";
 import { comptes } from "@/content/comptes";
 import { demandes } from "@/content/demandes";
 import { fill, words } from "@/content/locale";
@@ -116,7 +117,7 @@ export default async function MesDemandesPage({
           {sections.map((section) => (
             <section key={section.title} className="flex flex-col gap-4">
               <h2 className="font-display text-h2 text-taupe">
-                {section.title}
+                <KeepWords text={section.title} />
               </h2>
               <CardField
                 className={
