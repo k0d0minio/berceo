@@ -20,7 +20,7 @@ import { contactEnabled } from "@/lib/contact/config"
  * their own space. « Contact » exists only where the environment has a
  * contact address (src/lib/contact/config.ts), as does « Nos partenaires »
  * (JAM-677), placed after « Tarifs ». Below 2xl the links move into the menu
- * panel with « Se connecter » as a button under them; the account icon stays.
+ * panel with « Se connecter » as a button under them; the account icon stays, named « Se connecter » like the text link.
  * From md a « Se connecter » text link sits just before the icon, outside the
  * nav list; on a phone it is only in the menu. Five links overflow a 768 px
  * screen by 15 px (row from lg, JAM-581); six started the row at xl (JAM-677);

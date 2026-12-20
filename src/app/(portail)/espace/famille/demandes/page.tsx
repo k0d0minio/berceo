@@ -84,7 +84,7 @@ export default async function MesDemandesPage({ searchParams }: { searchParams: 
     <>
       <SpaceHeading user={user} title={t.famille.titre} />
       {notice ? <FormMessage>{notice}</FormMessage> : null}
-      <p className="max-w-2xl text-intro text-taupe">{t.famille.intro}</p>
+      <p className="max-w-2xl text-intro text-texte">{t.famille.intro}</p>
       <div className="flex flex-wrap gap-3">
         <Button asChild>
           <Link href={NEW_REQUEST_PATH}>{t.boutons.publier}</Link>
@@ -99,7 +99,7 @@ export default async function MesDemandesPage({ searchParams }: { searchParams: 
         <div className="flex flex-col gap-8">
           {sections.map((section) => (
             <section key={section.title} className="flex flex-col gap-4">
-              <h2 className="font-display text-h2 text-taupe">
+              <h2 className="font-display text-h2 text-texte">
                 <KeepWords text={section.title} />
               </h2>
               <CardField className={section.entries.length > 1 ? "max-w-4xl" : "max-w-2xl"}>

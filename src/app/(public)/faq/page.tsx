@@ -28,7 +28,7 @@ export default function FaqPage() {
           <ul className="mt-4 flex flex-col gap-2">
             {t.groups.map((group, index) => (
               <li key={group.title}>
-                <a href={`#section-${index + 1}`} className="font-semibold text-taupe underline underline-offset-4">
+                <a href={`#section-${index + 1}`} className="font-semibold text-texte underline underline-offset-4">
                   {group.title}
                 </a>
               </li>
@@ -52,7 +52,7 @@ export default function FaqPage() {
                       <>
                         <Link
                           href={c.nav.contact.href}
-                          className="font-semibold text-taupe underline underline-offset-4"
+                          className="font-semibold text-texte underline underline-offset-4"
                         >
                           {item.contactLink.label}
                         </Link>
@@ -65,7 +65,7 @@ export default function FaqPage() {
                       href={
                         c.pages[item.link.page as keyof typeof c.pages].href
                       }
-                      className="self-start font-semibold text-taupe underline underline-offset-4"
+                      className="self-start font-semibold text-texte underline underline-offset-4"
                     >
                       {item.link.label}
                     </Link>

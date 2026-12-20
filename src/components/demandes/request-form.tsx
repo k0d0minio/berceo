@@ -115,7 +115,7 @@ function EndTime({ start, extra }: { start: string; extra: string }) {
   const hours = parseExtraHours(extra)
   const fin = isStartTime(start) && !Number.isNaN(hours) ? endLine(start, hours) : ""
   return (
-    <p aria-live="polite" className="px-2 text-h3 font-bold text-taupe">
+    <p aria-live="polite" className="px-2 text-h3 font-bold text-texte">
       {fin ? fill(t.formulaire.aides.fin, { fin }) : t.formulaire.aides.finInconnue}
     </p>
   )
@@ -141,7 +141,7 @@ function ReasonField({ defaultValue, error }: { defaultValue: string; error?: st
       aria-describedby={["champ-motif-intro", "champ-motif-avertissement", error ? "champ-motif-erreur" : ""]
         .filter(Boolean)
         .join(" ")}
-      className="min-w-0 focus-visible:outline-none"
+      className="min-w-0"
     >
       <p id="champ-motif-avertissement" className={helpText}>
         {t.formulaire.aides.motifAvertissement}{" "}
@@ -319,7 +319,7 @@ function RequestForm({
       {priority ? (
         <>
           <input type="hidden" name="priorite" value={priority.profileId} />
-          <p className="text-corps font-semibold text-taupe">{priority.note}</p>
+          <p className="text-corps font-semibold text-texte">{priority.note}</p>
         </>
       ) : null}
 
@@ -399,7 +399,7 @@ function RequestForm({
               {errorOf("date")} {e.date === "doublon" ? existingLink : null}
             </FieldError>
           ) : existingLink ? (
-            <p id="champ-date-doublon" role="status" className="px-6 text-corps font-semibold text-taupe">
+            <p id="champ-date-doublon" role="status" className="px-6 text-corps font-semibold text-texte">
               {fill(t.erreurs.doublonDate, { date: formatDate(night) })} {existingLink}
             </p>
           ) : null}
@@ -587,7 +587,7 @@ function RequestForm({
                       type="button"
                       aria-label={fill(t.formulaire.enfants.retirerEnfant, { n })}
                       onClick={() => setChildren((current) => current.filter((_, i) => i !== index))}
-                      className="col-span-2 min-h-11 w-fit rounded-md px-2 text-corps font-semibold text-taupe underline underline-offset-4 sm:col-span-1"
+                      className="col-span-2 min-h-11 w-fit rounded-md px-2 text-corps font-semibold text-texte underline underline-offset-4 sm:col-span-1"
                     >
                       {t.formulaire.enfants.retirer}
                     </button>

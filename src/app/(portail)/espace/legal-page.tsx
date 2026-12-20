@@ -36,11 +36,11 @@ export async function SpaceLegalPage({
   const text = (
     <>
       {/* A long text reads on white (DA, slide 14; JAM-327). */}
-      <div className="flex max-w-2xl flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-taupe md:px-10">
+      <div className="flex max-w-2xl flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-texte md:px-10">
         <p className="text-intro">{t[page].placeholder}</p>
         {calendly ? (
           <>
-            <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.confidentialite.consultationSommeil.title} /></h2>
+            <h2 className="font-display text-h2 text-texte"><KeepWords text={t.confidentialite.consultationSommeil.title} /></h2>
             {t.confidentialite.consultationSommeil.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

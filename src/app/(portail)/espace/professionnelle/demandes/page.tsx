@@ -73,7 +73,7 @@ export default async function DemandesProfessionnellePage({
         pending ? <FileStatus file={pending} /> : null
       ) : (
         <>
-          <p className="max-w-2xl text-intro text-taupe">{t.professionnelle.intro}</p>
+          <p className="max-w-2xl text-intro text-texte">{t.professionnelle.intro}</p>
           {view.requests.length === 0 ? (
             <EmptyState icon={LuneIcon} text={t.professionnelle.vide} />
           ) : (

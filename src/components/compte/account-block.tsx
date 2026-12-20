@@ -38,10 +38,10 @@ function AccountBlock({ side, lastName }: { side: "famille" | "professionnelle";
 
   return (
     <section aria-labelledby="mon-compte" className="flex max-w-2xl flex-col gap-4 rounded-carte bg-blanc px-6 py-8 md:px-10">
-      <h2 id="mon-compte" className="text-h3 font-bold text-taupe">
+      <h2 id="mon-compte" className="text-h3 font-bold text-texte">
         <KeepWords text={t.titre} />
       </h2>
-      <p className="text-corps text-taupe">{t.intro}</p>
+      <p className="text-corps text-texte">{t.intro}</p>
       {message ? <FormMessage>{message}</FormMessage> : null}
       <div className="flex flex-col gap-1">
         <Button asChild variant="raye" className="self-start">
@@ -49,7 +49,7 @@ function AccountBlock({ side, lastName }: { side: "famille" | "professionnelle";
             {t.telecharger}
           </a>
         </Button>
-        <p className="text-corps text-taupe">{t.telechargerAide}</p>
+        <p className="text-corps text-texte">{t.telechargerAide}</p>
       </div>
       <div className="flex flex-wrap gap-4">
         <ConfirmDialog

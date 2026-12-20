@@ -165,7 +165,7 @@ function NightPicker({
         >
           <CaretLeftIcon aria-hidden="true" className="size-6" />
         </button>
-        <p aria-live="polite" className="text-h3 font-bold text-taupe">
+        <p aria-live="polite" className="text-h3 font-bold text-texte">
           {monthHeading(month)}
         </p>
         <button
@@ -188,7 +188,7 @@ function NightPicker({
         tabIndex={-1}
         className="flex flex-col gap-px sm:gap-1"
       >
-        <div aria-hidden="true" className="grid grid-cols-7 gap-px pb-1 text-center text-corps text-taupe sm:gap-1">
+        <div aria-hidden="true" className="grid grid-cols-7 gap-px pb-1 text-center text-corps text-texte sm:gap-1">
           {n.joursCourts.map((day) => (
             <span key={day}>{day}</span>
           ))}
@@ -217,8 +217,8 @@ function NightPicker({
                     isSelected
                       ? "bg-sauge text-blanc focus-visible:outline-beurre"
                       : open
-                        ? "bg-perle text-taupe hover:bg-beurre"
-                        : "text-taupe"
+                        ? "bg-perle text-texte hover:bg-beurre"
+                        : "text-texte"
                   )}
                 >
                   {dayNumber(day.date)}
@@ -231,7 +231,7 @@ function NightPicker({
       </div>
 
       {selected.length > 0 ? (
-        <p aria-live="polite" className="px-2 text-corps font-semibold text-taupe">
+        <p aria-live="polite" className="px-2 text-corps font-semibold text-texte">
           {!multiple
             ? nightName(selected[0])
             : selected.length === 1
