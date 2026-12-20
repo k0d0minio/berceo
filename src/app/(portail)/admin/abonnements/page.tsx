@@ -16,10 +16,13 @@ import { KeepWords } from "@/components/ui/keep-words";
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.abonnements.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(ADMIN_SUBSCRIPTIONS_PATH);
+  return {
+    title: a.abonnements.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 

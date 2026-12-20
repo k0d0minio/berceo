@@ -27,10 +27,13 @@ const a = words(admin);
 
 const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "short", timeZone: "Europe/Brussels" });
 
-export const metadata: Metadata = {
-  title: words(comptes).espaces.admin.title,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(SPACES.admin);
+  return {
+    title: words(comptes).espaces.admin.title,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 

@@ -14,10 +14,13 @@ import { ADMIN_JOURNAL_PATH } from "@/lib/admin/paths";
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.journal.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(JOURNAL);
+  return {
+    title: a.journal.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 
