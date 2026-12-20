@@ -1,1 +1,1 @@
-export { default } from "@/app/(portail)/loading";
+export { default } from "@/components/shell/portail-loading";

@@ -13,10 +13,13 @@ import { cancellationDelaySetting, studentsSetting } from "@/lib/settings";
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.reglages.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(ADMIN_SETTINGS_PATH);
+  return {
+    title: a.reglages.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 

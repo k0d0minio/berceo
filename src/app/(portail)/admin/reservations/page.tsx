@@ -18,10 +18,13 @@ import { requireAccess } from "@/lib/auth/guard";
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.reservations.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(ADMIN_BOOKINGS_PATH);
+  return {
+    title: a.reservations.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 

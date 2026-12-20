@@ -18,10 +18,13 @@ import { isToRefundFilter, TO_REFUND } from "@/lib/paiements/rules";
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.paiements.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(ADMIN_PAYMENTS_PATH);
+  return {
+    title: a.paiements.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 

@@ -13,10 +13,13 @@ import { ADMIN_PAGE_SIZE, adminRatingCount, adminRatings } from "@/lib/avis/rati
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.avis.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(ADMIN_RATINGS_PATH);
+  return {
+    title: a.avis.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 

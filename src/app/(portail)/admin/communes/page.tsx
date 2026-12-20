@@ -18,10 +18,13 @@ import { siteOrigin } from "@/lib/site-origin";
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.communes.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(ADMIN_COMMUNES_PATH);
+  return {
+    title: a.communes.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 
