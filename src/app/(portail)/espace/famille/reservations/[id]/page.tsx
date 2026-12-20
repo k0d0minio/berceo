@@ -56,7 +56,7 @@ const t = words(reservations);
 const m = words(messagerie);
 const g = words(gardes);
 
-const link = "w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4";
+const link = "w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4";
 
 type Notice = { confirmee?: string; annulee?: string; absence?: string; contestation?: string; erreur?: string };
 
@@ -173,20 +173,20 @@ export default async function ReservationPage({
         <GardeStateMark state={state} />
         <div className="flex items-center gap-4">
           <ProfessionalPhoto photoId={professional.photoId} prenom={professional.firstName} className="size-16" />
-          <h2 className="text-h3 font-bold text-taupe">
+          <h2 className="text-h3 font-bold text-texte">
             {cardTitle(request.communeIns, request.locality)}
           </h2>
         </div>
         <dl className="flex flex-col gap-3">
           {rows.map(([label, value]) => (
             <div key={label} className="flex flex-wrap justify-between gap-x-4">
-              <dt className="text-corps font-semibold text-taupe">{label}</dt>
-              <dd className="text-corps text-taupe">{value}</dd>
+              <dt className="text-corps font-semibold text-texte">{label}</dt>
+              <dd className="text-corps text-texte">{value}</dd>
             </div>
           ))}
           <div className="flex flex-wrap justify-between gap-x-4">
-            <dt className="text-corps font-semibold text-taupe">{l.telephone}</dt>
-            <dd className="text-corps text-taupe">
+            <dt className="text-corps font-semibold text-texte">{l.telephone}</dt>
+            <dd className="text-corps text-texte">
               {booking.phone ? (
                 <a href={`tel:${booking.phone}`} className="underline underline-offset-4">
                   {phoneLine(booking.phone)}
@@ -197,10 +197,10 @@ export default async function ReservationPage({
             </dd>
           </div>
         </dl>
-        <p className="text-corps text-taupe">{t.recapitulatif.paiement}</p>
-        {cancelled ? <p className="text-corps font-semibold text-taupe">{cancelled}</p> : null}
-        {reason ? <p className="text-corps text-taupe">{reason}</p> : null}
-        {dispute ? <p className="text-corps font-semibold text-taupe">{dispute}</p> : null}
+        <p className="text-corps text-texte">{t.recapitulatif.paiement}</p>
+        {cancelled ? <p className="text-corps font-semibold text-texte">{cancelled}</p> : null}
+        {reason ? <p className="text-corps text-texte">{reason}</p> : null}
+        {dispute ? <p className="text-corps font-semibold text-texte">{dispute}</p> : null}
       </article>
       {myRating ? (
         <GivenRating

@@ -25,6 +25,8 @@ export const charte = catalogue({
 
     /** The list of the 17 sections, at the top of the public page. */
     sommaire: "Dans cette charte",
+    /** @relecture Surya — lien à la fin de chaque section, vers la liste. */
+    retourSommaire: "Retour au sommaire",
 
     intro: {
       title: "Notre engagement",

@@ -81,7 +81,7 @@ function RequestCard({
   const agreed = agreedStartLine(request)
 
   return (
-    <article className="flex h-full min-w-0 flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-taupe md:px-10">
+    <article className="flex h-full min-w-0 flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-texte md:px-10">
       {priority || request.urgent || status ? (
         <div className="flex flex-wrap items-center gap-2">
           {priority ? <Mark className="bg-beurre">{r.professionnelle.prioritaire}</Mark> : null}
@@ -91,7 +91,7 @@ function RequestCard({
           ) : null}
         </div>
       ) : null}
-      <h2 className="font-display text-intro text-balance text-taupe">
+      <h2 className="font-display text-intro text-balance text-texte">
         <KeepWords text={cardTitle(request.communeIns, request.locality)} />
       </h2>
       <ul className="flex flex-col gap-3">
@@ -139,7 +139,7 @@ function Fact({
 }) {
   return (
     <li className="flex items-start gap-3 text-corps">
-      <Icon aria-hidden className="mt-0.5 size-6 shrink-0 text-taupe" />
+      <Icon aria-hidden className="mt-0.5 size-6 shrink-0 text-texte" />
       <span className="min-w-0">{children}</span>
     </li>
   )
@@ -164,9 +164,9 @@ function RateFact({
   return (
     <Fact icon={EuroIcon}>
       {label ? <span className="block text-legende">{label}</span> : null}
-      <span className="block font-semibold text-taupe">{rateLine(rate)}</span>
+      <span className="block font-semibold text-texte">{rateLine(rate)}</span>
       {extraHourRate ? (
-        <span className="block font-semibold text-taupe">{extraHourLine(extraHourRate)}</span>
+        <span className="block font-semibold text-texte">{extraHourLine(extraHourRate)}</span>
       ) : null}
     </Fact>
   )

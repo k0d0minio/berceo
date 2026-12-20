@@ -73,7 +73,7 @@ export function CalendarEmbed({
             {labels.bouton}
           </a>
         </Button>
-        <p className="max-w-(--mesure) text-taupe">{labels.service}</p>
+        <p className="max-w-(--mesure) text-texte">{labels.service}</p>
       </div>
     );
   }
@@ -108,7 +108,7 @@ export function CalendarEmbed({
         referrerPolicy="strict-origin"
         className="h-[1100px] w-full rounded-carte border border-solid border-perle bg-blanc md:h-[760px]"
       />
-      <p className="max-w-(--mesure) text-taupe">{labels.service}</p>
+      <p className="max-w-(--mesure) text-texte">{labels.service}</p>
     </div>
   );
 }

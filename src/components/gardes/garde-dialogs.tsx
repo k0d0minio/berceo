@@ -53,7 +53,7 @@ function CancelGarde({
           <button
             type="button"
             disabled={pending}
-            className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+            className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
           >
             {t.bouton}
           </button>
@@ -86,9 +86,9 @@ function CancelGarde({
       cancel={{ label: t.non, tone: "confirmation" }}
     >
       <fieldset className="flex flex-col gap-2" aria-describedby={missing ? `${id}-erreur` : undefined}>
-        <legend className="mb-2 text-corps font-semibold text-taupe">{t.motif}</legend>
+        <legend className="mb-2 text-corps font-semibold text-texte">{t.motif}</legend>
         {reasons.map((key) => (
-          <label key={key} className="flex min-h-12 items-center gap-3 text-corps text-taupe">
+          <label key={key} className="flex min-h-12 items-center gap-3 text-corps text-texte">
             <input
               type="radio"
               name={`${id}-motif`}

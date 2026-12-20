@@ -42,7 +42,7 @@ export const metadata = pageMetadata(t.meta, "/");
  * photograph, the block of slide 15, the three steps, why Berceo, the
  * family's call to action and the professionals' band. The striped block and
  * the taupe cards share the site's column, so their edges line up (JAM-639).
- * Signing in is the header's « Mon compte » icon.
+ * Signing in is the header's « Se connecter » icon.
  */
 export default function AccueilPage() {
   return (
@@ -136,7 +136,7 @@ export default function AccueilPage() {
           <li>
             <Link
               href={c.pages.commentCaMarche.href}
-              className="font-semibold text-taupe underline underline-offset-4"
+              className="font-semibold text-texte underline underline-offset-4"
             >
               {t.etapes.liens.commentCaMarche}
             </Link>
@@ -144,7 +144,7 @@ export default function AccueilPage() {
           <li>
             <Link
               href={c.pages.tarifs.href}
-              className="font-semibold text-taupe underline underline-offset-4"
+              className="font-semibold text-texte underline underline-offset-4"
             >
               {t.etapes.liens.tarifs}
             </Link>
