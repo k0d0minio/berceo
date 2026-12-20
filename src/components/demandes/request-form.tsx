@@ -141,7 +141,7 @@ function ReasonField({ defaultValue, error }: { defaultValue: string; error?: st
       aria-describedby={["champ-motif-intro", "champ-motif-avertissement", error ? "champ-motif-erreur" : ""]
         .filter(Boolean)
         .join(" ")}
-      className="min-w-0 focus-visible:outline-none"
+      className="min-w-0"
     >
       <p id="champ-motif-avertissement" className={helpText}>
         {t.formulaire.aides.motifAvertissement}{" "}
