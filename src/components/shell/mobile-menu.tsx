@@ -7,6 +7,7 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 import { MenuIcon, MenuLinesIcon, XIcon } from "@/components/icons"
 
 import { BerceoLogomark } from "@/components/berceo-logo"
+import { LinkPending } from "@/components/shell/link-pending"
 import { Button } from "@/components/ui/button"
 
 /*
@@ -66,6 +67,7 @@ function NavLinks({
             >
               {link.label}
               {link.badge && link.badge.count > 0 ? <Badge {...link.badge} /> : null}
+              <LinkPending />
             </Link>
           </li>
         )
