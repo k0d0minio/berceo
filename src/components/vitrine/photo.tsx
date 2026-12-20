@@ -18,20 +18,24 @@ function Photo({
   sizes = fillHeight
     ? "(min-width: 64rem) 50vw, 100vw"
     : "(min-width: 48rem) 50vw, 100vw",
+  width = photoSize.width,
+  height = photoSize.height,
   className,
 }: {
   photo: { src: string; alt: string }
   preload?: boolean
   fillHeight?: boolean
   sizes?: string
+  width?: number
+  height?: number
   className?: string
 }) {
   return (
     <Image
       src={photo.src}
       alt={photo.alt}
-      width={photoSize.width}
-      height={photoSize.height}
+      width={width}
+      height={height}
       sizes={sizes}
       preload={preload}
       className={cn(
