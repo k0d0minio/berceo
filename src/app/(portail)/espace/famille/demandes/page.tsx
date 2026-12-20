@@ -90,13 +90,13 @@ export default async function MesDemandesPage({ searchParams }: { searchParams: 
           <Button asChild>
             <Link href={NEW_REQUEST_PATH}>{t.boutons.publier}</Link>
           </Button>
-          {needsPlan ? <span className="text-corps text-taupe">{a.requis.mention}</span> : null}
+          {needsPlan ? <span className="text-corps text-texte">{a.requis.mention}</span> : null}
         </div>
         <div className="flex flex-col items-start gap-1">
           <Button asChild variant="raye">
             <Link href={NEW_URGENT_REQUEST_PATH}>{t.boutons.publierUrgente}</Link>
           </Button>
-          {needsPlan ? <span className="text-corps text-taupe">{a.requis.mention}</span> : null}
+          {needsPlan ? <span className="text-corps text-texte">{a.requis.mention}</span> : null}
         </div>
       </div>
       {requests.length === 0 ? (
