@@ -4,12 +4,11 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 /*
- * SKIPPED by JAM-300 (Jamie, 2026-11-18). The client's palette replaces
- * finition-accueil D-1, D-2 and D-24 until after launch: text uses the
- * charter's sage and taupe as Surya's DA shows them, below AA, and the two
- * inks no longer exist. Accessibility is reviewed after launch. The decision
- * note is JAM-300. Do not delete this test: un-skip it and
- * update its pairs when the review comes.
+ * Un-skipped by JAM-1004 after the launch of 15 December (skipped by JAM-300).
+ * The pairs below are the ones that reach AA today. Other colours of the DA
+ * are still below it (taupe text on white, the shadcn taupe pairs, field
+ * borders, focus rings, white on the confirmation red); JAM-1000 and later
+ * tickets add their pairs here when they fix them.
  */
 
 /**
@@ -101,65 +100,53 @@ type Pair = [string, string, string, Kind, string?];
 
 const pairs: Pair[] = [
   // Body text: the inks on the surfaces text sits on.
-  ["body text on white", "foreground", "background", "body"],
-  ["taupe ink on white", "encre-taupe", "blanc", "body"],
-  ["taupe ink on pearl (steps, request cards, calendar)", "encre-taupe", "perle", "body"],
-  ["taupe ink on butter (selection, marks, hovered menu)", "encre-taupe", "beurre", "body"],
+  ["taupe ink on white", "texte", "blanc", "body"],
+  ["taupe ink on pearl (steps, request cards, calendar)", "texte", "perle", "body"],
+  ["taupe ink on butter (selection, marks, hovered menu)", "texte", "beurre", "body"],
   ["sage ink on white (headings, nav, links)", "encre-sauge", "blanc", "body"],
   ["sage ink on pearl", "encre-sauge", "perle", "body"],
   ["sage ink on butter (hovered nav)", "encre-sauge", "beurre", "body"],
   ["white on the sage ink (footer, filled buttons, marked night)", "blanc", "encre-sauge", "body"],
-  ["white on the taupe ink (taupe row, taupe card)", "blanc", "encre-taupe", "body"],
+  ["white on the taupe ink (taupe row, taupe card)", "blanc", "texte", "body"],
   // The light sage band: only its heading sits on it, as large text.
   ["sage band heading", "encre-sauge", "sauge", "large"],
 
-  // The shadcn contract.
-  ["card", "card-foreground", "card", "body"],
-  ["popover", "popover-foreground", "popover", "body"],
-  ["primary", "primary-foreground", "primary", "body"],
-  ["secondary", "secondary-foreground", "secondary", "body"],
-  ["muted", "muted-foreground", "muted", "body"],
-  ["accent", "accent-foreground", "accent", "body"],
-  ["error text", "destructive", "card", "body"],
-  ["error text on white (field messages, the count above the buttons)", "destructive", "blanc", "body"],
-  ["dimmed error text", "destructive/90", "card", "body"],
-  ["tooltip", "background", "foreground", "body"],
+  // JAM-1004: the header and menu, the empty state, the empty star, the error text.
+  ["header and menu ink on the sage ink surface (Mon espace, Se déconnecter, links)", "blanc", "encre-sauge", "body"],
+  ["empty-state ink on its white block", "texte", "blanc", "body"],
+  ["empty star on white", "texte", "blanc", "boundary"],
+  ["error text on white (field messages)", "rouge-erreur", "blanc", "body"],
+  ["error text on the sage band's white card", "rouge-erreur", "card", "body"],
 
   // Dimmed text and the pearl veil, composited.
-  ["field placeholder", "encre-taupe/90", "blanc", "body"],
+  ["field placeholder", "texte/90", "blanc", "body"],
   ["translucent block over the sage band", "encre-sauge", "perle/75", "body", "sauge"],
 
   // The four button rows, at rest and hovered.
   ["blanc row", "encre-sauge", "blanc", "body"],
   ["blanc row hovered", "blanc", "encre-sauge", "body"],
-  ["raye row", "encre-taupe", "blanc", "body"],
-  ["raye row hovered", "encre-taupe", "beurre", "body"],
+  ["raye row", "texte", "blanc", "body"],
+  ["raye row hovered", "texte", "beurre", "body"],
   ["sauge row", "blanc", "encre-sauge", "body"],
   ["sauge row hovered", "encre-sauge", "beurre", "body"],
-  ["taupe row", "blanc", "encre-taupe", "body"],
-  ["taupe row hovered", "encre-taupe", "beurre", "body"],
+  ["taupe row", "blanc", "texte", "body"],
+  ["taupe row hovered", "texte", "beurre", "body"],
 
   // The confirmation dialog's two answers (D-24, D-11).
-  ["red answer", "blanc", "rouge-confirmation", "body"],
   ["green answer", "encre-sauge", "vert-confirmation", "body"],
 
   // What identifies a control, against the surface around it.
   ["blanc row outline on white", "encre-sauge", "blanc", "boundary"],
-  ["raye row outline on white", "encre-taupe", "blanc", "boundary"],
+  ["raye row outline on white", "texte", "blanc", "boundary"],
   ["sauge row fill on the sage band", "encre-sauge", "sauge", "boundary"],
-  ["taupe row fill on white", "encre-taupe", "blanc", "boundary"],
-  ["field border on white", "input", "blanc", "boundary"],
+  ["taupe row fill on white", "texte", "blanc", "boundary"],
   ["field error border on white (onboarding-retour-1)", "destructive", "blanc", "boundary"],
-  ["focus ring on white", "ring", "blanc", "boundary"],
-  ["focus ring on pearl", "ring", "perle", "boundary"],
-  ["focus ring on the sage band", "ring", "sauge", "boundary"],
-  ["focus ring on butter", "ring", "beurre", "boundary"],
   ["focus ring on the footer (white)", "blanc", "encre-sauge", "boundary"],
-  ["selected night outline on butter", "encre-taupe", "beurre", "boundary"],
+  ["selected night outline on butter", "texte", "beurre", "boundary"],
   ["selected night outline on the sage ink", "beurre", "encre-sauge", "boundary"],
 ];
 
-describe.skip("contrast: every declared pair reaches WCAG AA", () => {
+describe("contrast: every declared pair reaches WCAG AA", () => {
   it.each(pairs)("%s: %s on %s (%s)", (_where, text, surface, kind, backdrop) => {
     const under = paint(surface, rgb(hex(backdrop ?? "blanc")));
     const value = ratio(paint(text, under), under);
@@ -169,7 +156,7 @@ describe.skip("contrast: every declared pair reaches WCAG AA", () => {
   });
 });
 
-describe.skip("contrast: the tokens", () => {
+describe("contrast: the tokens", () => {
   it("keeps the DA's five colours as the DA wrote them", () => {
     expect({
       blanc: hex("blanc"),
@@ -186,26 +173,25 @@ describe.skip("contrast: the tokens", () => {
     });
   });
 
-  it("declares the two inks", () => {
+  it("declares the inks", () => {
     expect(hex("encre-sauge")).toBe("#3c584b");
-    expect(hex("encre-taupe")).toBe("#646254");
+    expect(hex("texte")).toBe("#5f5e55");
   });
 });
 
-/** Every .ts and .tsx file under src/, this test excepted. */
+/** Every .ts and .tsx file under src/, the tests excepted. */
 function sourceFiles(): string[] {
   return readdirSync(srcDir, { recursive: true, encoding: "utf8" })
-    .filter((file) => /\.tsx?$/.test(file))
-    .map((file) => join(srcDir, file))
-    .filter((file) => file !== fileURLToPath(import.meta.url));
+    .filter((file) => /\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file))
+    .map((file) => join(srcDir, file));
 }
 
-describe.skip("contrast: the DA's light colours never paint text", () => {
-  // `text-sauge`, `hover:text-taupe`, `placeholder:text-taupe/70`… but not
-  // `text-encre-sauge` or a longer token name.
-  const lightText = /(^|[^\w-])text-(sauge|taupe)(?![\w-])/;
+describe("contrast: the DA's light colours never paint text", () => {
+  // `text-sauge`, `hover:text-sauge`… but not `text-encre-sauge` or a longer
+  // token name. Text in taupe is JAM-1000's, not checked here.
+  const lightText = /(^|[^\w-])text-sauge(?![\w-])/;
 
-  it("no file under src/ names text-sauge or text-taupe", () => {
+  it("no file under src/ names text-sauge", () => {
     const offenders = sourceFiles().flatMap((file) =>
       readFileSync(file, "utf8")
         .split("\n")

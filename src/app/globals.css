@@ -10,9 +10,11 @@
  * they never carry a hex. Only the charter palette of `Direction artistique
  * web.pdf` exists, plus the two confirmation colours (JAM-300). Filled
  * controls and outlines use the charter's sage and taupe as the DA shows
- * them. The client accepts that they are below WCAG AA until after launch
- * (Jamie, 2026-11-18): JAM-300 replaces finition-accueil D-1, D-2 and D-24,
- * and src/app/contrast.test.ts is skipped.
+ * them. The client's acceptance of below-AA colours ran until after launch
+ * (Jamie, 2026-11-18; the site launched on 15 December). JAM-1004 brings the
+ * header and menu, the ink on butter, the empty states, the empty stars and
+ * the error text to AA, and src/app/contrast.test.ts runs again for those
+ * pairs. Taupe body text on white is still below AA (JAM-1000).
  *
  * Text colour follows the block's background (JAM-641, signed off by the
  * client, Jamie 2026-12-01). Text is never sage. On white, pearl and butter
@@ -50,6 +52,7 @@
    */
   --color-rouge-confirmation: var(--rouge-confirmation);
   --color-vert-confirmation: var(--vert-confirmation);
+  --color-erreur: var(--rouge-erreur);
 
   /* --- the shadcn contract, so src/components/ui/ reads the DA --- */
   --color-background: var(--background);
@@ -131,6 +134,8 @@
   /* The DA's confirmation colours, as the DA writes them (JAM-300). */
   --rouge-confirmation: #ed5957;
   --vert-confirmation: #b6d3c6;
+  /* The red of an error message: --rouge-confirmation darkened to 4.5:1 on white. Borders and icons keep --destructive. */
+  --rouge-erreur: #d03a38;
 
   /* --- the shadcn contract, on the DA --- */
   --background: var(--blanc);

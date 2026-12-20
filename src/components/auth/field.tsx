@@ -129,7 +129,7 @@ function TextareaField({
 
 /** The red message under a field that blocks the form. */
 function FieldError({ className, ...props }: React.ComponentProps<"p">) {
-  return <p className={cn("px-6 text-legende font-semibold text-destructive", className)} {...props} />
+  return <p className={cn("px-6 text-legende font-semibold text-erreur", className)} {...props} />
 }
 
 /**

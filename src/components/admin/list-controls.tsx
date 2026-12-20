@@ -35,7 +35,7 @@ function FilterLinks({
               href={option.href}
               aria-current={option.current ? "true" : undefined}
               className={cn(
-                "inline-flex min-h-12 items-center rounded-capsule border border-solid border-taupe bg-blanc px-5 text-corps text-taupe transition-colors duration-200 ease-out hover:bg-beurre",
+                "inline-flex min-h-12 items-center rounded-capsule border border-solid border-taupe bg-blanc px-5 text-corps text-texte transition-colors duration-200 ease-out hover:bg-beurre",
                 option.current && "border-beurre bg-beurre font-semibold",
               )}
             >
