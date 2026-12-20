@@ -28,7 +28,10 @@ const t = a.reservations.page;
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   await requireAccess(`${ADMIN_BOOKINGS_PATH}/${id}`);
-  return { title: a.reservations.titre, robots: { index: false, follow: false } };
+  const robots = { index: false, follow: false };
+  if (!UUID.test(id)) return { title: a.reservations.titre, robots };
+  const booking = await readBooking(id, new Date());
+  return { title: booking ? fill(t.titre, { date: formatDate(booking.nightDate) }) : a.reservations.titre, robots };
 }
 
 export const dynamic = "force-dynamic";

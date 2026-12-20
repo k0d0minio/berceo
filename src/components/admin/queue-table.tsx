@@ -22,6 +22,7 @@ const KINDS: readonly DocumentKind[] = ["diplome", "attestation_inscription", "p
  */
 function QueueTable({ rows, studentsAdmitted }: { rows: QueueRow[]; studentsAdmitted: boolean }) {
   const t = words(admin).file
+  const unset = words(admin).dossier.nonRenseigne
   const p = words(professionnelle)
 
   if (rows.length === 0) return <EmptyState icon={DocumentIcon} text={t.vide} />
@@ -53,7 +54,7 @@ function QueueTable({ rows, studentsAdmitted }: { rows: QueueRow[]; studentsAdmi
                 </Link>
               </TableCell>
               <TableCell>{row.profession ? p.professions[row.profession] : ""}</TableCell>
-              <TableCell>{row.submittedAt ? date.format(row.submittedAt) : ""}</TableCell>
+              <TableCell>{row.submittedAt ? date.format(row.submittedAt) : unset}</TableCell>
               <TableCell>
                 {KINDS.filter((kind) => row.files[kind])
                   .map((kind) => fill(t.nombre, { document: t.documents[kind], n: String(row.files[kind]) }))

@@ -63,6 +63,12 @@ function requestCondition(filter: RequestFilter | null, familyUserId: string | n
   );
 }
 
+/** The overview's « Demandes ouvertes »: counted by the condition `/admin/demandes?etat=ouverte` filters on. */
+export async function requestCount(filter: RequestFilter | null): Promise<number> {
+  const [row] = await db.select({ n: count() }).from(careRequests).where(requestCondition(filter, null));
+  return row?.n ?? 0;
+}
+
 export type AdminRequestRow = {
   id: string;
   nightDate: string;

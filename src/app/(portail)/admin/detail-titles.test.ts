@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { formatDate } from "@/lib/demandes/format";
+
 /*
  * Spec (JAM-887, line 2): the tab's title of /admin/dossiers/<id> and
  * /admin/utilisateurs/<id> carries the person's name for an admin only. A
@@ -12,6 +14,7 @@ const m = vi.hoisted(() => ({
   who: { current: { status: "signed-out" } as unknown },
   select: vi.fn(),
   loadFileById: vi.fn(),
+  readBooking: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
@@ -27,6 +30,10 @@ vi.mock("@/lib/auth/current-user", () => ({ currentUser: async () => m.who.curre
 vi.mock("@/db", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/db")>();
   return { ...actual, db: { select: m.select } };
+});
+vi.mock("@/lib/admin/lists", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/admin/lists")>();
+  return { ...actual, readBooking: m.readBooking };
 });
 vi.mock("@/lib/professionnelle/file", () => ({ loadFileById: m.loadFileById }));
 
@@ -68,5 +75,23 @@ describe.each([
     m.who.current = person("admin");
     const { title } = await generateMetadata({ params });
     expect(title).toContain("Alix Martin");
+  });
+});
+
+describe("the tab's title of /admin/reservations/<id> (JAM-1014)", () => {
+  const reservation = import("./reservations/[id]/page");
+
+  it("names the garde's date, as the page's title does", async () => {
+    m.who.current = person("admin");
+    m.readBooking.mockResolvedValue({ nightDate: "2026-12-24" });
+    const { title } = await (await reservation).generateMetadata({ params });
+    expect(title).toContain(formatDate("2026-12-24"));
+    expect(title).not.toBe("Réservations");
+  });
+
+  it("gives a parent the 404 and reads no booking", async () => {
+    m.who.current = person("parent");
+    await expect((await reservation).generateMetadata({ params })).rejects.toThrow("NEXT_NOT_FOUND");
+    expect(m.readBooking).not.toHaveBeenCalled();
   });
 });

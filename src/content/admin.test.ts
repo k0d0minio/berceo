@@ -7,6 +7,7 @@ import {
   paymentStatusEnum,
   refundReasonEnum,
 } from "@/db/schema";
+import { deCommune } from "@/lib/recherche/rules";
 import { BOOKING_FILTERS, REPORT_FILTERS, REQUEST_FILTERS } from "@/lib/admin/rules";
 
 import { admin } from "./admin";
@@ -181,9 +182,18 @@ describe("the list of communes (JAM-361)", () => {
     expect(a.communes.resultats).toContain("{q}");
   });
 
+  it("names a commune that starts with a vowel with « d'» (JAM-989 rule)", () => {
+    const { qr } = a.communes;
+    const commune = deCommune("Ixelles");
+    for (const text of [a.communes.copierDe, a.communes.ouvrirDe, qr.afficher, qr.svgDe, qr.pngDe]) {
+      expect(fill(text, { commune })).toContain("d'Ixelles");
+    }
+    expect(fill(qr.afficher, { commune: deCommune("Schaerbeek") })).toBe("Afficher le code QR de Schaerbeek");
+  });
+
   it("names the QR code, its image and its two downloads", () => {
     const { qr } = a.communes;
-    expect(qr.afficher).toBe("Afficher le code QR");
+    expect(qr.afficher).toContain("{commune}");
     expect([qr.svg, qr.png]).toEqual(["Télécharger en SVG", "Télécharger en PNG"]);
     for (const text of [qr.alt, qr.svgDe, qr.pngDe]) expect(text).toContain("{commune}");
   });

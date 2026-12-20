@@ -3,12 +3,14 @@ import type { Metadata } from "next";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { PaymentsTable } from "@/components/admin/payments-table";
+import { RecentPaymentsTable } from "@/components/admin/recent-payments-table";
 import { RegistrationFeesTable } from "@/components/admin/registration-fees-table";
 import { DocumentIcon } from "@/components/berceo-icons";
 import { EmptyState } from "@/components/ui/empty-state";
 import { KeepWords } from "@/components/ui/keep-words";
 import { admin } from "@/content/admin";
 import { words } from "@/content/locale";
+import { recentPayments } from "@/lib/admin/accounts";
 import { RECENT_PERIOD, journalPage, recentPaymentCutoff } from "@/lib/admin/rules";
 import { requireAccess } from "@/lib/auth/guard";
 import { paidRegistrationFees } from "@/lib/frais-inscription/fees";
@@ -58,7 +60,11 @@ export default async function PaiementsPage({
       : filter === "recents"
         ? { kind: "depuis", since: recentPaymentCutoff(now) }
         : { kind: "tous" };
-  const [{ rows, pages }, registrationFeeRows] = await Promise.all([readPayments(page, view), paidRegistrationFees()]);
+  const [{ rows, pages }, registrationFeeRows, recent] = await Promise.all([
+    readPayments(page, view),
+    paidRegistrationFees(),
+    recentPayments(now),
+  ]);
   const t = a.paiements;
   const href = (n: number, to: Filter = filter) =>
     listHref(ADMIN_PAYMENTS_PATH, {
@@ -70,6 +76,13 @@ export default async function PaiementsPage({
 
   return (
     <AdminShell user={user} title={t.titre} current="paiements">
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.recents.titre} /></h2>
+      {recent.length === 0 ? (
+        <EmptyState icon={DocumentIcon} text={t.recents.vide} className="max-w-none" />
+      ) : (
+        <RecentPaymentsTable rows={recent} />
+      )}
+      <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.titre} /></h2>
       <ListPending>
       <FilterLinks
         label={t.filtres.libelle}
@@ -81,14 +94,14 @@ export default async function PaiementsPage({
       />
       <ListArea>
       {rows.length === 0 ? (
-        <EmptyState icon={DocumentIcon} text={empty} />
+        <EmptyState icon={DocumentIcon} text={empty} className="max-w-none" />
       ) : (
         <PaymentsTable rows={rows} now={now} />
       )}
       <Pager page={page} pages={pages} href={(n) => href(n)} />
       <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.fraisInscription.listeTitre} /></h2>
       {registrationFeeRows.length === 0 ? (
-        <EmptyState icon={DocumentIcon} text={a.fraisInscription.vide} />
+        <EmptyState icon={DocumentIcon} text={a.fraisInscription.vide} className="max-w-none" />
       ) : (
         <RegistrationFeesTable rows={registrationFeeRows} />
       )}

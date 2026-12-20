@@ -80,6 +80,7 @@ export const admin = catalogue({
         compteCree: "Compte créé le",
         dossierEnvoye: "Dossier envoyé le",
         statut: "Statut",
+        statutProfessionnel: "Statut professionnel",
         profession: "Profession",
         formations: "Formations complémentaires",
         zone: "Zone d'intervention",
@@ -349,6 +350,13 @@ export const admin = catalogue({
         frais: "Frais",
         statut: "Statut",
         reference: "Référence Stripe",
+      },
+      /** @relecture Surya — la section des paiements que le bloc « Paiements récents » compte. */
+      recents: {
+        titre: "Paiements récents",
+        colonnes: { date: "Payé le", payeur: "Payé par", type: "Paiement", montant: "Montant" },
+        types: { nuit: "Pass Une nuit", inscription: "Frais d'inscription" },
+        vide: "Aucun paiement ces 7 derniers jours.",
       },
       /** Le tarif et les frais, l'euro après le nombre. */
       montant: "{montant} €",
@@ -639,6 +647,8 @@ export const admin = catalogue({
         parent: "Famille",
         professionnel: "Professionnelle",
       },
+      /** @relecture Surya — le bloc des demandes ouvertes, le mot du filtre « ouverte ». */
+      demandesOuvertes: "Demandes ouvertes",
       /** @relecture Surya — le lien de chaque bloc. */
       voir: "Voir la liste complète",
     },
@@ -1064,20 +1074,20 @@ export const admin = catalogue({
       },
       /** @relecture Surya — le lien à partager et ses actions. */
       copier: "Copier le lien",
-      copierDe: "Copier le lien de {commune}",
+      copierDe: "Copier le lien {commune}",
       copie: "Lien copié",
       echec: "Le lien n'a pas pu être copié. Sélectionnez-le pour le copier.",
       ouvrir: "Ouvrir la page publique",
-      ouvrirDe: "Ouvrir la page publique de {commune}",
+      ouvrirDe: "Ouvrir la page publique {commune}",
       /** @relecture Surya — le code QR du lien à partager et ses deux téléchargements (JAM-361). */
       qr: {
-        afficher: "Afficher le code QR",
+        afficher: "Afficher le code QR {commune}",
         alt: "Code QR du lien de la page de {commune}",
         aide: "Le fichier SVG convient à l'impression. Le fichier PNG convient aux publications en ligne.",
         svg: "Télécharger en SVG",
-        svgDe: "Télécharger le code QR de {commune} en SVG",
+        svgDe: "Télécharger le code QR {commune} en SVG",
         png: "Télécharger en PNG",
-        pngDe: "Télécharger le code QR de {commune} en PNG",
+        pngDe: "Télécharger le code QR {commune} en PNG",
       },
     },
 
