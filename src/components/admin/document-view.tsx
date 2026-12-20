@@ -1,4 +1,5 @@
 import { admin } from "@/content/admin"
+import { DocumentImage } from "@/components/admin/document-image"
 import { words } from "@/content/locale"
 
 /*
@@ -29,8 +30,7 @@ function DocumentView({
           <p className="p-4 text-corps text-texte">{t.pdfIndisponible}</p>
         </object>
       ) : (
-        // eslint-disable-next-line @next/next/no-img-element -- a private file streamed per request, never optimised or cached
-        <img src={src} alt={`${label} : ${fileName}`} className="max-h-[36rem] w-full rounded-carte object-contain" />
+        <DocumentImage src={src} alt={`${label} : ${fileName}`} unavailable={t.photoIndisponible} />
       )}
       <figcaption className="flex flex-wrap items-center justify-between gap-2 text-legende text-texte">
         <span className="break-all">
