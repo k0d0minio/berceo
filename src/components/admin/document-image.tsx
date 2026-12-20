@@ -26,7 +26,7 @@ function DocumentImage({ src, alt, unavailable }: { src: string; alt: string; un
     return () => img.removeEventListener("error", fail)
   }, [])
 
-  if (failed) return <p className="p-4 text-corps text-taupe">{unavailable}</p>
+  if (failed) return <p className="p-4 text-corps text-texte">{unavailable}</p>
 
   return (
     // eslint-disable-next-line @next/next/no-img-element -- a private file streamed per request, never optimised or cached
