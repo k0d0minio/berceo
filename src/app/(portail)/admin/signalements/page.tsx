@@ -47,7 +47,7 @@ export default async function SignalementsPage({
 
   return (
     <AdminShell user={user} title={t.titre} current="signalements">
-      <p className="max-w-[54ch] text-corps text-taupe">{t.intro}</p>
+      <p className="max-w-[54ch] text-corps text-texte">{t.intro}</p>
       <ListPending>
       <FilterLinks
         label={t.colonnes.suivi}

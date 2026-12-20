@@ -57,7 +57,7 @@ function StarInput({
 
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="mb-2 text-corps font-semibold text-taupe">{label}</legend>
+      <legend className="mb-2 text-corps font-semibold text-texte">{label}</legend>
       <div
         role="radiogroup"
         aria-label={label}
@@ -124,7 +124,7 @@ function RatingForm({
     // A white card on the pearl page (JAM-327).
     <form action={submit} onSubmit={onSubmit} className="flex max-w-2xl flex-col gap-8 rounded-carte bg-blanc px-6 py-8 md:px-10">
       {message ? <FormMessage>{message}</FormMessage> : null}
-      <p className="text-corps text-taupe">{t.consigne}</p>
+      <p className="text-corps text-texte">{t.consigne}</p>
       {labels.map((label, i) => (
         <StarInput
           key={label}

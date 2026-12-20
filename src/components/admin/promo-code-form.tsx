@@ -52,14 +52,14 @@ function PromoCodeForm() {
 
   return (
     <section className="flex flex-col gap-4 rounded-carte bg-blanc p-6 md:p-8">
-      <h2 className="font-display text-h3 text-taupe"><KeepWords text={f.titre} /></h2>
+      <h2 className="font-display text-h3 text-texte"><KeepWords text={f.titre} /></h2>
       {message ? <FormMessage>{message}</FormMessage> : null}
       <form ref={formRef} onSubmit={submit} className="flex max-w-md flex-col gap-4" noValidate>
         <Field name="code" label={f.code} help={f.codeAide} error={fieldError("code")} autoComplete="off" required />
         <fieldset className="flex flex-col gap-2">
-          <legend className="text-corps font-semibold text-taupe">{f.type}</legend>
+          <legend className="text-corps font-semibold text-texte">{f.type}</legend>
           {PROMO_KINDS.map((option) => (
-            <label key={option} className="flex items-center gap-2 text-corps text-taupe">
+            <label key={option} className="flex items-center gap-2 text-corps text-texte">
               <input
                 type="radio"
                 className="accent-sauge"

@@ -133,16 +133,16 @@ export async function SeriesRequest({
 
       {open ? (
         <section className="flex max-w-4xl flex-col gap-4">
-          <h2 className="font-display text-h2 text-taupe"><KeepWords text={r.famille.reponsesTitre} /></h2>
+          <h2 className="font-display text-h2 text-texte"><KeepWords text={r.famille.reponsesTitre} /></h2>
           {answers.length === 0 ? (
             <EmptyState icon={MobileIcon} text={r.famille.aucuneReponse} />
           ) : (
             <>
-              <p className="max-w-2xl text-corps text-taupe">{r.famille.reponsesSerie}</p>
+              <p className="max-w-2xl text-corps text-texte">{r.famille.reponsesSerie}</p>
               {!mayBook ? <SubscriptionRequired action={requis.accepter} /> : null}
               {mayBook && !hasAddress ? (
                 <div className="flex max-w-2xl flex-col gap-3">
-                  <p className="text-corps text-taupe">{r.famille.adresseRequise}</p>
+                  <p className="text-corps text-texte">{r.famille.adresseRequise}</p>
                   <Button asChild variant="raye" className="w-fit">
                     <Link href={PROFILE_PATH}>{r.famille.completerAdresse}</Link>
                   </Button>
@@ -172,7 +172,7 @@ export async function SeriesRequest({
                               <Link
                                 href={conversationPath("famille", conversationId)}
                                 prefetch={false}
-                                className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+                                className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
                               >
                                 {fill(m.liens.ecrire, { prenom: answer.firstName })}
                               </Link>
@@ -215,7 +215,7 @@ export async function SeriesRequest({
       ) : null}
 
       {open && answered > 0 ? (
-        <p className="max-w-2xl text-corps text-taupe">
+        <p className="max-w-2xl text-corps text-texte">
           {republishable ? t.serie.verrouRepubliable : r.famille.verrouSerie}
         </p>
       ) : null}

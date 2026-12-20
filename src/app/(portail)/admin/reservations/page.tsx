@@ -61,10 +61,10 @@ export default async function ReservationsPage({
     <AdminShell user={user} title={t.titre} current="reservations">
       {account ? (
         <div className="flex flex-wrap items-center gap-6">
-          <p className="text-corps font-semibold text-taupe">{fill(t.deCompte, { nom: fullName(account) })}</p>
+          <p className="text-corps font-semibold text-texte">{fill(t.deCompte, { nom: fullName(account) })}</p>
           <Link
             href={listHref(ADMIN_BOOKINGS_PATH, { etat })}
-            className="text-corps font-semibold text-taupe underline underline-offset-4"
+            className="text-corps font-semibold text-texte underline underline-offset-4"
           >
             {t.toutesLesReservations}
           </Link>
