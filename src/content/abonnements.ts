@@ -195,6 +195,20 @@ export const abonnements = catalogue({
       alerte: "Le renouvellement de votre abonnement n'a pas abouti.",
     },
 
+    /** Le bloc de Mon espace tant que la formule n'est pas réglée ou que la commune manque. */
+    avant: {
+      /** @relecture Surya — le titre du bloc, avant la première demande. */
+      titre: "Avant votre première demande",
+      /** @relecture Surya — première étape : la formule. */
+      formule: "Régler votre formule",
+      /** @relecture Surya — seconde étape : la commune. */
+      commune: "Indiquer votre commune",
+      /** @relecture Surya — étape faite, avec une coche. */
+      fait: "Fait",
+      /** @relecture Surya — étape à faire. */
+      aFaire: "À faire",
+    },
+
     /** La ligne à la place d'une action réservée aux familles abonnées. */
     requis: {
       /** @relecture Surya — l'action fermée est nommée par la page ({action}) ; réservée aux familles abonnées. */

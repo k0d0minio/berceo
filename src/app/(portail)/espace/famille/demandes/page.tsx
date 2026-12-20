@@ -10,9 +10,11 @@ import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
+import { abonnements } from "@/content/abonnements";
 import { comptes } from "@/content/comptes";
 import { demandes } from "@/content/demandes";
 import { fill, words } from "@/content/locale";
+import { familyNightPass, liveSubscription } from "@/lib/abonnements/subscriptions";
 import { requireAccess } from "@/lib/auth/guard";
 import { withQuery } from "@/lib/auth/routing";
 import {
@@ -32,6 +34,7 @@ import { familyTab } from "@/lib/famille/tab-title";
 
 const t = words(demandes);
 const c = words(comptes);
+const a = words(abonnements);
 
 export const metadata: Metadata = {
   title: familyTab(t.meta.liste),
@@ -62,7 +65,14 @@ export default async function MesDemandesPage({ searchParams }: { searchParams: 
   const query = await searchParams;
   const user = await requireAccess(withQuery(FAMILY_REQUESTS_PATH, query));
   const now = new Date();
-  const [requests, counts] = await Promise.all([familyRequests(user.id, now), pendingCounts(user.id)]);
+  const [requests, counts, live] = await Promise.all([
+    familyRequests(user.id, now),
+    pendingCounts(user.id),
+    liveSubscription(user.id),
+  ]);
+  // As on Mon espace: without a running plan or an open pass, « Publier » asks for a paid plan.
+  const running = live && (live.status === "active" || live.status === "impayee");
+  const needsPlan = !running && !(await familyNightPass(user.id, now));
   const notice = message(query);
   const entries = groupForList(requests);
 
@@ -76,15 +86,25 @@ export default async function MesDemandesPage({ searchParams }: { searchParams: 
       {notice ? <FormMessage>{notice}</FormMessage> : null}
       <p className="max-w-2xl text-intro text-taupe">{t.famille.intro}</p>
       <div className="flex flex-wrap gap-3">
-        <Button asChild>
-          <Link href={NEW_REQUEST_PATH}>{t.boutons.publier}</Link>
-        </Button>
-        <Button asChild variant="raye">
-          <Link href={NEW_URGENT_REQUEST_PATH}>{t.boutons.publierUrgente}</Link>
-        </Button>
+        <div className="flex flex-col items-start gap-1">
+          <Button asChild>
+            <Link href={NEW_REQUEST_PATH}>{t.boutons.publier}</Link>
+          </Button>
+          {needsPlan ? <span className="text-corps text-taupe">{a.requis.mention}</span> : null}
+        </div>
+        <div className="flex flex-col items-start gap-1">
+          <Button asChild variant="raye">
+            <Link href={NEW_URGENT_REQUEST_PATH}>{t.boutons.publierUrgente}</Link>
+          </Button>
+          {needsPlan ? <span className="text-corps text-taupe">{a.requis.mention}</span> : null}
+        </div>
       </div>
       {requests.length === 0 ? (
-        <EmptyState icon={LuneIcon} text={t.famille.vide} />
+        <EmptyState icon={LuneIcon} text={t.famille.vide}>
+          <Button asChild variant="taupe">
+            <Link href={NEW_REQUEST_PATH}>{t.boutons.publier}</Link>
+          </Button>
+        </EmptyState>
       ) : (
         <CardField className={entries.length > 1 ? "max-w-4xl" : "max-w-2xl"}>
           <ul className={entries.length > 1 ? "grid gap-6 md:grid-cols-2" : "grid gap-6"}>
