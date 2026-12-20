@@ -37,7 +37,7 @@ describe("the guide's lines, verbatim", () => {
       "Indiquez les nuits où vous êtes disponible. Ces informations sont indicatives : vous restez libre d'accepter ou de refuser toute demande.",
     );
     expect(t.professionnelle.boutons.disponible).toBe("Disponible");
-    expect(t.professionnelle.boutons.indisponible).toBe("Indisponible");
+    expect(t.professionnelle.boutons.indisponible).toBe("Retirer");
     expect(t.professionnelle.aide).toBe(
       "Vos disponibilités ne sont pas contractuelles. Vous pouvez les modifier à tout moment et rester libre de refuser une demande même si vous avez indiqué être disponible.",
     );
