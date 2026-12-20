@@ -21,7 +21,7 @@ import { familyCommune } from "@/lib/famille/profile";
 import { requestAddressValues } from "@/lib/famille/request-address";
 import type { Address } from "@/lib/famille/validation";
 
-import { isChangeable, orderForList, TIME_ZONE, type ChildAge, type Feeding, type RequestStatus } from "./rules";
+import { orderForList, TIME_ZONE, type ChildAge, type Feeding, type RequestStatus } from "./rules";
 import type { RequestValues, SeriesNight } from "./validation";
 
 /**

@@ -23,11 +23,7 @@ import {
   familyRequestPath,
 } from "@/lib/demandes/paths";
 import { familyRequests, type ListedRequest } from "@/lib/demandes/requests";
-import {
-  displayStatus,
-  hasNightStarted,
-  isChangeable,
-} from "@/lib/demandes/rules";
+import { displayStatus, hasNightStarted, isChangeable } from "@/lib/demandes/rules";
 import { groupForList } from "@/lib/demandes/series";
 import { pendingCounts } from "@/lib/reservations/answers";
 import { answersCount } from "@/lib/reservations/format";
@@ -48,8 +44,7 @@ export const dynamic = "force-dynamic";
 type Notice = { publiees?: string; annulees?: string; erreur?: string };
 
 function message(notice: Notice): string | null {
-  if (notice.publiees && /^\d+$/.test(notice.publiees))
-    return fill(t.confirmations.publiees, { n: notice.publiees });
+  if (notice.publiees && /^\d+$/.test(notice.publiees)) return fill(t.confirmations.publiees, { n: notice.publiees });
   if (notice.annulees) return t.confirmations.annulees;
   if (notice.erreur === "nonModifiable") return t.erreurs.nonModifiable;
   if (notice.erreur) return c.erreurs.generique;
@@ -64,18 +59,11 @@ function message(notice: Notice): string | null {
  * « Annuler toutes les nuits » while one of them is open. The cards sit on a
  * sage zone, and an empty list is the taupe empty state (JAM-327).
  */
-export default async function MesDemandesPage({
-  searchParams,
-}: {
-  searchParams: Promise<Notice>;
-}) {
+export default async function MesDemandesPage({ searchParams }: { searchParams: Promise<Notice> }) {
   const query = await searchParams;
   const user = await requireAccess(withQuery(FAMILY_REQUESTS_PATH, query));
   const now = new Date();
-  const [requests, counts] = await Promise.all([
-    familyRequests(user.id, now),
-    pendingCounts(user.id),
-  ]);
+  const [requests, counts] = await Promise.all([familyRequests(user.id, now), pendingCounts(user.id)]);
   const notice = message(query);
   const entries = groupForList(requests);
   // A series is coming while one of its nights has not started; the list is ordered so it stands among them.
@@ -85,16 +73,11 @@ export default async function MesDemandesPage({
     );
   const sections = [
     { title: t.famille.aVenir, entries: entries.filter(isComing) },
-    {
-      title: t.famille.passees,
-      entries: entries.filter((entry) => !isComing(entry)),
-    },
+    { title: t.famille.passees, entries: entries.filter((entry) => !isComing(entry)) },
   ].filter((section) => section.entries.length > 0);
 
   function noteOf(request: ListedRequest): string | undefined {
-    return isChangeable(request, now) && counts.get(request.id)
-      ? answersCount(counts.get(request.id) ?? 0)
-      : undefined;
+    return isChangeable(request, now) && counts.get(request.id) ? answersCount(counts.get(request.id) ?? 0) : undefined;
   }
 
   return (
@@ -119,18 +102,8 @@ export default async function MesDemandesPage({
               <h2 className="font-display text-h2 text-taupe">
                 <KeepWords text={section.title} />
               </h2>
-              <CardField
-                className={
-                  section.entries.length > 1 ? "max-w-4xl" : "max-w-2xl"
-                }
-              >
-                <ul
-                  className={
-                    section.entries.length > 1
-                      ? "grid gap-6 md:grid-cols-2"
-                      : "grid gap-6"
-                  }
-                >
+              <CardField className={section.entries.length > 1 ? "max-w-4xl" : "max-w-2xl"}>
+                <ul className={section.entries.length > 1 ? "grid gap-6 md:grid-cols-2" : "grid gap-6"}>
                   {section.entries.map((entry) =>
                     entry.kind === "nuit" ? (
                       <li key={entry.request.id}>
@@ -152,16 +125,8 @@ export default async function MesDemandesPage({
                             note: noteOf(request),
                           }))}
                           footer={
-                            entry.requests.some((request) =>
-                              isChangeable(request, now),
-                            ) ? (
-                              <CancelRequest
-                                serie
-                                onCancel={cancelSeriesAction.bind(
-                                  null,
-                                  entry.seriesId,
-                                )}
-                              />
+                            entry.requests.some((request) => isChangeable(request, now)) ? (
+                              <CancelRequest serie onCancel={cancelSeriesAction.bind(null, entry.seriesId)} />
                             ) : undefined
                           }
                         />
