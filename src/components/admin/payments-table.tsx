@@ -27,7 +27,7 @@ function PaymentsTable({ rows, now }: { rows: AdminPayment[]; now: Date }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-taupe">
+      <Table className="text-corps text-texte">
         <TableHeader>
           <TableRow>
             <TableHead>{p.colonnes.date}</TableHead>

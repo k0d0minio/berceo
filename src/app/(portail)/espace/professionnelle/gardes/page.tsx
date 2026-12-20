@@ -45,7 +45,7 @@ function List({
   if (items.length === 0) return null;
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={title} /></h2>
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={title} /></h2>
       {/* The garde cards sit on the sage zone (slide 25, JAM-327). */}
       <CardField className="max-w-4xl">
         <ul className="grid gap-6 md:grid-cols-2">
@@ -62,14 +62,14 @@ function List({
                     />
                     <Link
                       href={professionalBookingPath(booking.id)}
-                      className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+                      className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
                     >
                       {t.gardes.voir}
                     </Link>
                     {canRate({ ...booking.request, status: booking.garde.status }, rated.has(booking.id), now) ? (
                       <Link
                         href={professionalRatingPath(booking.id)}
-                        className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+                        className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
                       >
                         {words(avis).lien}
                       </Link>
@@ -111,7 +111,7 @@ export default async function GardesPage() {
 
   return (
     <SpaceShell user={user} title={t.gardes.titre}>
-      <p className="max-w-2xl text-intro text-taupe">{t.gardes.intro}</p>
+      <p className="max-w-2xl text-intro text-texte">{t.gardes.intro}</p>
       {all.length === 0 ? <EmptyState icon={OursonIcon} text={t.gardes.vide} /> : null}
       <List title={t.gardes.aVenir} items={coming} rated={rated} now={now} />
       <List title={t.gardes.passees} items={past} rated={rated} now={now} />

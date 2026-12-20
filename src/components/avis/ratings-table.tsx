@@ -22,7 +22,7 @@ function RatingsTable({ rows }: { rows: AdminRating[] }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-taupe">
+      <Table className="text-corps text-texte">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.donne}</TableHead>

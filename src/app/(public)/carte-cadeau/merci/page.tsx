@@ -24,7 +24,7 @@ export default async function CarteCadeauMerciPage({
     <>
       <PageHeader title={t.retour.title} ornaments={[LuneIcon, CoeursIcon]} />
       <VitrineSection>
-        <p className="max-w-2xl text-corps break-words text-taupe">{email ? fill(t.retour.texteAdresse, { email }) : t.retour.texte}</p>
+        <p className="max-w-2xl text-corps break-words text-texte">{email ? fill(t.retour.texteAdresse, { email }) : t.retour.texte}</p>
         <Button asChild className="self-start">
           <Link href="/carte-cadeau">{t.retour.retourCarte}</Link>
         </Button>

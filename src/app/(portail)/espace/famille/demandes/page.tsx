@@ -74,7 +74,7 @@ export default async function MesDemandesPage({ searchParams }: { searchParams: 
     <>
       <SpaceHeading user={user} title={t.famille.titre} />
       {notice ? <FormMessage>{notice}</FormMessage> : null}
-      <p className="max-w-2xl text-intro text-taupe">{t.famille.intro}</p>
+      <p className="max-w-2xl text-intro text-texte">{t.famille.intro}</p>
       <div className="flex flex-wrap gap-3">
         <Button asChild>
           <Link href={NEW_REQUEST_PATH}>{t.boutons.publier}</Link>

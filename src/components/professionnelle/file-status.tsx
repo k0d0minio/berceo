@@ -28,8 +28,8 @@ export function FileStatus({ file }: { file: PendingFile }) {
   const reason = (status === "refuse" || status === "complement_demande") && reviewReason;
   return (
     <>
-      <p className="max-w-2xl text-intro text-taupe">{line}</p>
-      {reason ? <p className="max-w-2xl text-corps text-taupe">{fill(p.messages.motif, { motif: reason })}</p> : null}
+      <p className="max-w-2xl text-intro text-texte">{line}</p>
+      {reason ? <p className="max-w-2xl text-corps text-texte">{fill(p.messages.motif, { motif: reason })}</p> : null}
       {status !== "refuse" ? (
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="blanc">

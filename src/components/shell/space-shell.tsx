@@ -41,8 +41,8 @@ function SpaceHeading({ user, title }: { user: User; title?: string }) {
   const greeting = fill(words(comptes).espaces.salutation, { prenom: user.firstName })
   return (
     <>
-      {title ? <p className="text-intro text-taupe">{greeting}</p> : null}
-      <h1 className="font-display text-h1 text-taupe"><KeepWords text={title ?? greeting} /></h1>
+      {title ? <p className="text-intro text-texte">{greeting}</p> : null}
+      <h1 className="font-display text-h1 text-texte"><KeepWords text={title ?? greeting} /></h1>
     </>
   )
 }

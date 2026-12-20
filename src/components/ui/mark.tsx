@@ -6,7 +6,7 @@ function Mark({ children, className }: { children: ReactNode; className?: string
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center rounded-capsule px-3 py-1 text-legende font-semibold text-taupe",
+        "inline-flex w-fit items-center rounded-capsule px-3 py-1 text-legende font-semibold text-texte",
         className
       )}
     >
