@@ -194,7 +194,8 @@ export function AnswerFooter({
         <form action={answerRequestAction.bind(null, request.id, from)} className="flex w-full flex-col items-start gap-4">
           <ProposalFields nights={[request]} />
           {/* The deck's filled sage capsule (slide 25, JAM-327). */}
-          <Button type="submit" variant="sauge">
+          {/* On her list, « Voir la demande » is the card's filled capsule; on the request's page this one is. */}
+          <Button type="submit" variant={from === "liste" ? "raye" : "sauge"}>
             {r.disponible}
           </Button>
         </form>

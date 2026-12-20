@@ -9,10 +9,8 @@ import { SpaceHeading } from "@/components/shell/space-shell";
 import { Button } from "@/components/ui/button";
 import { avis } from "@/content/avis";
 import { comptes } from "@/content/comptes";
-import { demandes } from "@/content/demandes";
 import { fill, words } from "@/content/locale";
 import { professionnelle } from "@/content/professionnelle";
-import { reservations } from "@/content/reservations";
 import { isHeldStudent } from "@/lib/admin/rules";
 import { requireAccess } from "@/lib/auth/guard";
 import { SPACES, withQuery } from "@/lib/auth/routing";
@@ -22,13 +20,11 @@ import { canRate } from "@/lib/avis/rules";
 import { formatDate } from "@/lib/demandes/format";
 import { hasNightStarted } from "@/lib/demandes/rules";
 import { communeName } from "@/lib/communes";
-import { PROFESSIONAL_REQUESTS_PATH } from "@/lib/demandes/paths";
-import { AVAILABILITY_PATH } from "@/lib/disponibilites/paths";
 import { feeOwedNow } from "@/lib/frais-inscription/fees";
 import { FEE_RETURN_PATH } from "@/lib/frais-inscription/paths";
 import { isSessionId } from "@/lib/paiements/rules";
 import { professionalBooking, professionalBookings } from "@/lib/reservations/bookings";
-import { PROFESSIONAL_BOOKINGS_PATH, professionalBookingPath } from "@/lib/reservations/paths";
+import { professionalBookingPath } from "@/lib/reservations/paths";
 import { loadFile } from "@/lib/professionnelle/file";
 import { firstIncompleteStep } from "@/lib/professionnelle/rules";
 import { studentsAdmitted } from "@/lib/settings";
@@ -38,8 +34,6 @@ import { ONBOARDING } from "../inscription/step";
 
 const t = words(comptes);
 const p = words(professionnelle);
-const d = words(demandes);
-const r = words(reservations);
 
 export const metadata: Metadata = {
   title: t.meta.espace,
@@ -86,11 +80,16 @@ export default async function EspaceProfessionnellePage({
   const held = isHeldStudent(file.profile, await studentsAdmitted());
   const owesFee = status === "valide" && (await feeOwedNow(user.id));
   const notice = feeNotice(params.frais);
+  // The guide's welcome shows on the day of the validation only (Europe/Brussels).
+  const day = (date: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Brussels" }).format(date);
+  const validatedToday = file.profile.reviewedAt !== null && day(file.profile.reviewedAt) === day(new Date());
   const line =
     status === "valide"
       ? owesFee
         ? p.frais.valideAPayer
-        : p.messages.valide
+        : validatedToday
+          ? p.messages.valide
+          : null
       : status === "refuse"
         ? p.messages.refuse
         : status === "complement_demande"
@@ -114,7 +113,11 @@ export default async function EspaceProfessionnellePage({
   return (
     <>
       <SpaceHeading user={user} />
-      {justSent && status === "en_attente" ? <FormMessage>{p.messages.envoye}</FormMessage> : null}
+      {justSent && status === "en_attente" ? (
+        <div className="max-w-2xl">
+          <FormMessage>{p.messages.envoye}</FormMessage>
+        </div>
+      ) : null}
       {justResent && status === "en_attente" ? <FormMessage>{p.renvoi.envoye}</FormMessage> : null}
       {notice ? (
         <FormMessage>
@@ -167,7 +170,7 @@ export default async function EspaceProfessionnellePage({
           </Link>
         </section>
       ))}
-      {justSent && status === "en_attente" && !held ? null : (
+      {(justSent && status === "en_attente" && !held) || line === null ? null : (
         <p className="max-w-2xl text-intro text-texte">{line}</p>
       )}
       {showReason ? (
@@ -175,19 +178,6 @@ export default async function EspaceProfessionnellePage({
       ) : null}
       {owesFee ? <FeeBlock words={p.frais} action={startFeeAction} /> : null}
       <div className="flex flex-wrap gap-3">
-        {status === "valide" && !owesFee ? (
-          <>
-            <Button asChild>
-              <Link href={PROFESSIONAL_REQUESTS_PATH}>{d.professionnelle.lien}</Link>
-            </Button>
-            <Button asChild variant="raye">
-              <Link href={PROFESSIONAL_BOOKINGS_PATH}>{r.professionnelle.lienGardes}</Link>
-            </Button>
-            <Button asChild variant="raye">
-              <Link href={AVAILABILITY_PATH}>{t.espaces.navDisponibilites}</Link>
-            </Button>
-          </>
-        ) : null}
         {status !== "refuse" ? (
           <Button asChild variant={status === "valide" ? "raye" : "blanc"}>
             <Link href={`${SPACES.professionnel}/profil`}>{p.messages.modifierDossier}</Link>

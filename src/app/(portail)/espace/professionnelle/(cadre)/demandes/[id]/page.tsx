@@ -12,6 +12,7 @@ import { words } from "@/content/locale";
 import { reservations } from "@/content/reservations";
 import { requireAccess } from "@/lib/auth/guard";
 import { withQuery } from "@/lib/auth/routing";
+import { cardTitle } from "@/lib/demandes/format";
 import { PROFESSIONAL_REQUESTS_PATH, professionalRequestPath } from "@/lib/demandes/paths";
 import { professionalRequest, professionalRequests } from "@/lib/demandes/requests";
 import { conversationsOfRequests } from "@/lib/messagerie/conversations";
@@ -80,7 +81,7 @@ export default async function DemandeProfessionnellePage({
     ]);
     return (
       <>
-        <SpaceHeading user={user} title={t.professionnelle.titre} />
+        <SpaceHeading user={user} title={cardTitle(request.communeIns, request.locality)} />
         {notice ? <FormMessage>{notice}</FormMessage> : null}
         <div className="max-w-2xl">
           <SeriesEntry
@@ -110,7 +111,7 @@ export default async function DemandeProfessionnellePage({
 
   return (
     <>
-      <SpaceHeading user={user} title={t.professionnelle.titre} />
+      <SpaceHeading user={user} title={cardTitle(request.communeIns, request.locality)} />
       {notice ? <FormMessage>{notice}</FormMessage> : null}
       <div className="max-w-2xl">
         <RequestCard

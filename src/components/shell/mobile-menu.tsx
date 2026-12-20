@@ -61,7 +61,7 @@ function NavLinks({
               aria-current={current ? "page" : undefined}
               className={
                 variant === "portal"
-                  ? `flex items-center gap-2 rounded-capsule px-3 py-2 font-display text-nav whitespace-nowrap transition-colors duration-200 ease-out hover:bg-beurre hover:text-texte${current ? " bg-beurre text-texte" : ""}`
+                  ? `flex items-center gap-2 rounded-capsule px-2 py-2 font-display text-nav whitespace-nowrap transition-colors duration-200 ease-out hover:bg-beurre hover:text-texte${current ? " bg-beurre text-texte" : ""}`
                   : `rounded-md font-display text-nav whitespace-nowrap underline-offset-8 hover:underline${current ? " underline" : ""}`
               }
             >

@@ -47,6 +47,7 @@ function RequestCard({
   note,
   proposal,
   footer,
+  headingLevel = 2,
 }: {
   request: Request
   /** The family's view: the request's status. */
@@ -73,7 +74,10 @@ function RequestCard({
   proposal?: string
   /** The professional's view: her answer's buttons. */
   footer?: React.ReactNode
+  /** The title's level: 2 under a page's H1, 3 under a section's H2 (Mes gardes). */
+  headingLevel?: 2 | 3
 }) {
+  const Heading = headingLevel === 3 ? "h3" : "h2"
   const published = new Intl.DateTimeFormat("fr-BE", {
     timeZone: "Europe/Brussels",
     day: "2-digit",
@@ -99,9 +103,9 @@ function RequestCard({
           <KeepWords text={nightTitle(request.nightDate)} />
         </h3>
       ) : (
-        <h2 className="font-display text-intro text-balance text-texte">
+        <Heading className="font-display text-intro text-balance text-texte">
           <KeepWords text={cardTitle(request.communeIns, request.locality)} />
-        </h2>
+        </Heading>
       )}
       <ul className="flex flex-col gap-3">
         <Fact icon={LieuIcon}>{placeLine(request.postcode, request.locality)}</Fact>
