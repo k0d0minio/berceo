@@ -3,11 +3,12 @@
 import * as React from "react"
 import { useActionState } from "react"
 
-import { FormMessage } from "@/components/auth/field"
+import { FieldError, FormMessage } from "@/components/auth/field"
 import { Button } from "@/components/ui/button"
-import { words } from "@/content/locale"
+import { fill, words } from "@/content/locale"
 import { messagerie } from "@/content/messagerie"
 import type { SendState } from "@/lib/messagerie/actions"
+import { bodyLength } from "@/lib/messagerie/rules"
 import { Textarea } from "@/components/ui/textarea"
 
 /*
@@ -41,11 +42,12 @@ function Composer({ action }: { action: (state: SendState, form: FormData) => Pr
   }
 
   const error = state.error ? t.erreurs[state.error] : null
+  const fieldError = state.error === "vide" || state.error === "tropLong"
 
   return (
     // A white card on the pearl page (JAM-327).
     <form action={send} noValidate className="flex flex-col gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-      {error ? <FormMessage>{error}</FormMessage> : null}
+      {error && !fieldError ? <FormMessage>{error}</FormMessage> : null}
       <label htmlFor="champ-message" className="text-corps font-semibold text-taupe">
         {t.conversation.champ}
       </label>
@@ -55,11 +57,16 @@ function Composer({ action }: { action: (state: SendState, form: FormData) => Pr
         rows={4}
         value={text}
         onChange={(event) => setText(event.target.value)}
-        aria-invalid={state.error === "vide" || state.error === "tropLong" ? true : undefined}
+        aria-invalid={fieldError ? true : undefined}
+        aria-describedby={fieldError ? "champ-message-erreur" : undefined}
         className="min-w-0"
       />
+      <p aria-live="polite" className="px-6 text-legende text-texte">
+        {fill(t.conversation.compteur, { n: String(bodyLength(text)) })}
+      </p>
+      {error && fieldError ? <FieldError id="champ-message-erreur">{error}</FieldError> : null}
       <Button type="submit" disabled={pending} className="w-fit">
-        {t.conversation.envoyer}
+        {pending ? t.conversation.envoiEnCours : t.conversation.envoyer}
       </Button>
     </form>
   )
