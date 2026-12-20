@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { QueueTable } from "@/components/admin/queue-table";
 import { DocumentIcon } from "@/components/berceo-icons";
 import { admin } from "@/content/admin";
@@ -36,13 +36,14 @@ export default async function DossiersPage() {
   const [setting, queue] = await Promise.all([studentsSetting(), loadQueue()]);
 
   return (
-    <AdminShell user={user} title={a.dossiers.titre} current="dossiers">
+    <>
+      <SpaceHeading user={user} title={a.dossiers.titre} />
       {/* One functional icon of Surya's set on the queue's heading (JAM-327). */}
-      <h2 className="flex items-center gap-3 font-display text-h2 text-taupe">
+      <h2 className="flex items-center gap-3 font-display text-h2 text-texte">
         <DocumentIcon aria-hidden className="size-6 shrink-0 text-icone" />
         <span><KeepWords text={a.file.titre} /></span>
       </h2>
       <QueueTable rows={queue} studentsAdmitted={setting.value} />
-    </AdminShell>
+    </>
   );
 }

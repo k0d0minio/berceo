@@ -69,7 +69,7 @@ export default async function PrioritePage({
           action={
             <>
               {requis.prioriteA}{" "}
-              <Link href={professionalProfilePath(profile.id)} className="font-semibold text-taupe underline underline-offset-4">
+              <Link href={professionalProfilePath(profile.id)} className="font-semibold text-texte underline underline-offset-4">
                 {profile.firstName}
               </Link>
             </>
@@ -90,10 +90,10 @@ export default async function PrioritePage({
         <FormMessage>{fill(r.priorite.envoyee, { prenom: profile.firstName })}</FormMessage>
       ) : null}
       {notice.erreur ? <FormMessage>{r.priorite.erreur}</FormMessage> : null}
-      <p className="max-w-2xl text-intro text-taupe">{fill(r.priorite.message, { prenom: profile.firstName })}</p>
+      <p className="max-w-2xl text-intro text-texte">{fill(r.priorite.message, { prenom: profile.firstName })}</p>
 
       <section className="flex max-w-4xl flex-col gap-4">
-        <h2 className="font-display text-h2 text-taupe"><KeepWords text={r.priorite.choisir} /></h2>
+        <h2 className="font-display text-h2 text-texte"><KeepWords text={r.priorite.choisir} /></h2>
         {candidates.length === 0 ? (
           <EmptyState icon={LuneIcon} text={r.priorite.aucune} />
         ) : (
@@ -119,7 +119,7 @@ export default async function PrioritePage({
       </section>
 
       <section className="flex max-w-4xl flex-col gap-4">
-        <h2 className="font-display text-h2 text-taupe"><KeepWords text={r.priorite.nouvelle} /></h2>
+        <h2 className="font-display text-h2 text-texte"><KeepWords text={r.priorite.nouvelle} /></h2>
         <div className="flex flex-wrap gap-3">
           <Button asChild>
             <Link href={`${NEW_REQUEST_PATH}?${pour}`}>{d.boutons.publier}</Link>

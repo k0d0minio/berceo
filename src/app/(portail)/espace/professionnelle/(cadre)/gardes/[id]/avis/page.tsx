@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { RatingScreen } from "@/components/avis/rating-screen";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { avis } from "@/content/avis";
 import { fill, words } from "@/content/locale";
 import { requireAccess } from "@/lib/auth/guard";
@@ -11,7 +11,7 @@ import { professionalRatingPath } from "@/lib/avis/paths";
 import { ratingTarget } from "@/lib/avis/ratings";
 import { professionalBookingPath } from "@/lib/reservations/paths";
 
-import { rateProfessionalAction } from "./actions";
+import { rateProfessionalAction } from "@/app/(portail)/espace/professionnelle/gardes/[id]/avis/actions";
 
 const t = words(avis);
 
@@ -44,7 +44,8 @@ export default async function ProfessionalRatingPage({
   const { merci } = query;
 
   return (
-    <SpaceShell user={user} title={fill(t.formulaire.titreProfessionnelle, { prenom: target.otherFirstName })}>
+    <>
+      <SpaceHeading user={user} title={fill(t.formulaire.titreProfessionnelle, { prenom: target.otherFirstName })} />
       <RatingScreen
         side="professionnelle"
         target={target}
@@ -52,6 +53,6 @@ export default async function ProfessionalRatingPage({
         action={rateProfessionalAction.bind(null, target.bookingId)}
         backHref={professionalBookingPath(target.bookingId)}
       />
-    </SpaceShell>
+    </>
   );
 }

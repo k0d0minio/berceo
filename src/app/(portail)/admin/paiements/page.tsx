@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { PaymentsTable } from "@/components/admin/payments-table";
 import { RegistrationFeesTable } from "@/components/admin/registration-fees-table";
@@ -72,7 +72,8 @@ export default async function PaiementsPage({
   const empty = { tous: t.vide, recents: t.videRecents, aRembourser: t.videARembourser }[filter];
 
   return (
-    <AdminShell user={user} title={t.titre} current="paiements">
+    <>
+      <SpaceHeading user={user} title={t.titre} />
       <ListPending>
       <FilterLinks
         label={t.filtres.libelle}
@@ -89,7 +90,7 @@ export default async function PaiementsPage({
         <PaymentsTable rows={rows} now={now} />
       )}
       <Pager page={page} pages={pages} href={(n) => href(n)} />
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.fraisInscription.listeTitre} /></h2>
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={a.fraisInscription.listeTitre} /></h2>
       {registrationFeeRows.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={a.fraisInscription.vide} />
       ) : (
@@ -97,6 +98,6 @@ export default async function PaiementsPage({
       )}
       </ListArea>
       </ListPending>
-    </AdminShell>
+    </>
   );
 }

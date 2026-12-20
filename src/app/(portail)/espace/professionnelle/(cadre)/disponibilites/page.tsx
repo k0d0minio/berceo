@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { AvailabilityCalendar } from "@/components/disponibilites/availability-calendar";
 import { ProchainesDisponibilites } from "@/components/disponibilites/prochaines-disponibilites";
 import { FileStatus } from "@/components/professionnelle/file-status";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { disponibilites } from "@/content/disponibilites";
 import { words } from "@/content/locale";
 import { requireAccess } from "@/lib/auth/guard";
@@ -13,7 +13,7 @@ import { availabilityWindow, calendarMonths } from "@/lib/disponibilites/rules";
 
 import { pendingFile } from "@/lib/professionnelle/pending";
 
-import { saveNightsAction } from "./actions";
+import { saveNightsAction } from "@/app/(portail)/espace/professionnelle/disponibilites/actions";
 import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(disponibilites);
@@ -41,9 +41,10 @@ export default async function DisponibilitesPage() {
   if (!profile || profile.status !== "valide") {
     const pending = await pendingFile(user.id);
     return (
-      <SpaceShell user={user} title={p.titre}>
+      <>
+        <SpaceHeading user={user} title={p.titre} />
         {pending ? <FileStatus file={pending} /> : null}
-      </SpaceShell>
+      </>
     );
   }
 
@@ -55,15 +56,16 @@ export default async function DisponibilitesPage() {
   ]);
 
   return (
-    <SpaceShell user={user} title={p.titre}>
-      <p className="max-w-2xl text-intro text-taupe">{p.instructions}</p>
+    <>
+      <SpaceHeading user={user} title={p.titre} />
+      <p className="max-w-2xl text-intro text-texte">{p.instructions}</p>
       <AvailabilityCalendar months={calendarMonths(range)} marked={marked} action={saveNightsAction} />
-      <p className="max-w-2xl text-corps text-taupe">{p.aide}</p>
+      <p className="max-w-2xl text-corps text-texte">{p.aide}</p>
 
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={p.apercu} /></h2>
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={p.apercu} /></h2>
       <div className="max-w-md">
         <ProchainesDisponibilites nights={preview} />
       </div>
-    </SpaceShell>
+    </>
   );
 }

@@ -4,7 +4,7 @@ import { FormMessage } from "@/components/auth/field";
 import { RequestCard } from "@/components/demandes/request-card";
 import { LuneIcon } from "@/components/berceo-icons";
 import { FileStatus } from "@/components/professionnelle/file-status";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/empty-state";
 import { demandes } from "@/content/demandes";
@@ -20,8 +20,8 @@ import { pendingFile } from "@/lib/professionnelle/pending";
 import { savedRatesOfAnswers } from "@/lib/reservations/answers";
 import { seriesShownRates, shownRates, type Rates } from "@/lib/reservations/rules";
 
-import { AnswerFooter, answerNotice, ownProposal, type AnswerNotice } from "./answer-footer";
-import { SeriesEntry } from "./series-entry";
+import { AnswerFooter, answerNotice, ownProposal, type AnswerNotice } from "@/app/(portail)/espace/professionnelle/demandes/answer-footer";
+import { SeriesEntry } from "@/app/(portail)/espace/professionnelle/demandes/series-entry";
 
 const t = words(demandes);
 const r = words(reservations).professionnelle;
@@ -67,13 +67,14 @@ export default async function DemandesProfessionnellePage({
     : { nightRateEur: null, extraHourRateEur: null };
 
   return (
-    <SpaceShell user={user} title={t.professionnelle.titre}>
+    <>
+      <SpaceHeading user={user} title={t.professionnelle.titre} />
       {notice ? <FormMessage>{notice}</FormMessage> : null}
       {!view.validated ? (
         pending ? <FileStatus file={pending} /> : null
       ) : (
         <>
-          <p className="max-w-2xl text-intro text-taupe">{t.professionnelle.intro}</p>
+          <p className="max-w-2xl text-intro text-texte">{t.professionnelle.intro}</p>
           {view.requests.length === 0 ? (
             <EmptyState icon={LuneIcon} text={t.professionnelle.vide} />
           ) : (
@@ -129,6 +130,6 @@ export default async function DemandesProfessionnellePage({
           )}
         </>
       )}
-    </SpaceShell>
+    </>
   );
 }

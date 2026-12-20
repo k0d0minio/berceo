@@ -54,8 +54,8 @@ function DeclarationsForm({
         <label
           className={
             blocks
-              ? "flex items-start gap-3 rounded-carte text-corps text-taupe outline-1 outline-offset-4 outline-destructive"
-              : "flex items-start gap-3 text-corps text-taupe"
+              ? "flex items-start gap-3 rounded-carte text-corps text-texte outline-1 outline-offset-4 outline-destructive"
+              : "flex items-start gap-3 text-corps text-texte"
           }
         >
           <input
@@ -90,15 +90,15 @@ function DeclarationsForm({
         <FormMessage>{t.erreurs[state.message]}</FormMessage>
       ) : null}
 
-      <p className="text-corps text-taupe">
+      <p className="text-corps text-texte">
         {mode === "inscription" ? t.declarations.intro : t.declarations.nouvellesIntro}
       </p>
 
       {/* Her status, first: one of four, required. */}
       <fieldset className="flex flex-col gap-3" data-champ>
-        <legend className="mb-1 text-corps font-semibold text-taupe">{t.champs.statut}</legend>
+        <legend className="mb-1 text-corps font-semibold text-texte">{t.champs.statut}</legend>
         {PROFESSIONAL_STATUSES.map((value, i) => (
-          <label key={value} className="flex items-start gap-3 text-corps text-taupe">
+          <label key={value} className="flex items-start gap-3 text-corps text-texte">
             <input
               type="radio"
               name="statut"

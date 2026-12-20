@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { ConversationList } from "@/components/messagerie/conversation-list";
 import { FileStatus } from "@/components/professionnelle/file-status";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { words } from "@/content/locale";
 import { messagerie } from "@/content/messagerie";
 import { requireAccess } from "@/lib/auth/guard";
@@ -23,8 +23,9 @@ export default async function MessagesProfessionnellePage() {
   const user = await requireAccess(PROFESSIONAL_MESSAGES_PATH);
   const pending = await pendingFile(user.id);
   return (
-    <SpaceShell user={user} title={t.liste.titre}>
+    <>
+      <SpaceHeading user={user} title={t.liste.titre} />
       {pending ? <FileStatus file={pending} /> : <ConversationList userId={user.id} side="professionnelle" />}
-    </SpaceShell>
+    </>
   );
 }

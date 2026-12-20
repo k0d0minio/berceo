@@ -14,7 +14,9 @@ import { KeepWords } from "@/components/ui/keep-words"
  * construction » (JAM-327): a photograph across the page, the white
  * logotype, and a translucent pearl block with the H1 in white capitals, one
  * sentence saying the text is coming, two of Surya's yellow icons and an
- * optional capsule. Used by the two legal pages until their texts arrive.
+ * optional capsule. The block is dark sage at 90 %, not pearl: white text
+ * on pearl over a light photograph fell to 1.3:1, and on a white photograph
+ * the dark block still gives 6:1. Used by the two legal pages until their texts arrive.
  */
 function PlaceholderPage({
   title,
@@ -41,7 +43,7 @@ function PlaceholderPage({
         className="absolute inset-0 -z-10 h-full rounded-none"
       />
       <BerceoWordmark aria-hidden className="w-48 text-blanc md:w-64" />
-      <TranslucentBlock className="relative max-w-2xl items-center gap-5 text-center md:px-16 md:py-10">
+      <TranslucentBlock className="relative max-w-2xl items-center gap-5 bg-encre-sauge/90! text-center md:px-16 md:py-10">
         <CoeursIcon
           aria-hidden
           className="pointer-events-none absolute top-4 right-4 size-10 text-beurre md:size-14"

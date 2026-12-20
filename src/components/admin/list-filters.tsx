@@ -69,7 +69,7 @@ function FilterLinks({
                   go(option.href)
                 }}
                 className={cn(
-                  "inline-flex min-h-12 items-center rounded-capsule border border-solid border-taupe bg-blanc px-5 text-corps text-taupe transition-colors duration-200 ease-out hover:bg-beurre",
+                  "inline-flex min-h-12 items-center rounded-capsule border border-solid border-taupe bg-blanc px-5 text-corps text-texte transition-colors duration-200 ease-out hover:bg-beurre",
                   chosen && "border-beurre bg-beurre font-semibold",
                 )}
               >

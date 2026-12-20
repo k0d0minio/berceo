@@ -6,7 +6,7 @@ import { DocumentsForm } from "@/components/professionnelle/documents-form";
 import { ProfileForm } from "@/components/professionnelle/profile-form";
 import { ReopenDialog } from "@/components/professionnelle/reopen-dialog";
 import { ResendForm } from "@/components/professionnelle/resend-form";
-import { SpaceShell } from "@/components/shell/space-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { fill, words } from "@/content/locale";
 import { professionnelle } from "@/content/professionnelle";
 import { requireAccess } from "@/lib/auth/guard";
@@ -16,7 +16,7 @@ import { PROFESSIONS, isStudent, firstIncompleteStep, isEditable } from "@/lib/p
 import { declarationText } from "@/lib/professionnelle/wording";
 import { studentsAdmitted } from "@/lib/settings";
 
-import { ONBOARDING } from "../inscription/step";
+import { ONBOARDING } from "../../inscription/step";
 import { KeepWords } from "@/components/ui/keep-words";
 
 const t = words(professionnelle);
@@ -65,11 +65,12 @@ export default async function DossierPage() {
   const latest = file.declarations.filter((d) => d.acceptedAt.getTime() === last);
 
   return (
-    <SpaceShell user={user} title={t.meta.dossier}>
+    <>
+      <SpaceHeading user={user} title={t.meta.dossier} />
       {profile.status === "complement_demande" ? <ResendForm reason={profile.reviewReason} /> : null}
       <ReopenDialog />
 
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.etapes.titres.profil} /></h2>
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={t.etapes.titres.profil} /></h2>
       <ProfileForm
         mode="dossier"
         professions={professions}
@@ -79,14 +80,14 @@ export default async function DossierPage() {
       />
 
       {profile.professionalStatus ? (
-        <p className="max-w-2xl rounded-carte bg-blanc px-6 py-4 text-corps text-taupe">
+        <p className="max-w-2xl rounded-carte bg-blanc px-6 py-4 text-corps text-texte">
           <span className="font-semibold">{t.champs.statut}</span> : {t.statuts[profile.professionalStatus]}
         </p>
       ) : null}
 
       {profile.profession ? (
         <>
-          <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.etapes.titres.justificatifs} /></h2>
+          <h2 className="font-display text-h2 text-texte"><KeepWords text={t.etapes.titres.justificatifs} /></h2>
           <DocumentsForm
             mode="dossier"
             locked={locked}
@@ -97,11 +98,11 @@ export default async function DossierPage() {
         </>
       ) : null}
 
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.declarations.acceptees} /></h2>
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={t.declarations.acceptees} /></h2>
       {/* White cards on the pearl page (JAM-327). */}
       <ul className="flex max-w-2xl flex-col gap-3">
         {latest.map((d, i) => (
-          <li key={i} className="flex flex-col gap-1 rounded-carte bg-blanc px-6 py-4 text-corps text-taupe">
+          <li key={i} className="flex flex-col gap-1 rounded-carte bg-blanc px-6 py-4 text-corps text-texte">
             <span>{declarationText(d.declaration, d.version)}</span>
             <span className="text-legende">{fill(t.declarations.accepteeLe, { date: date.format(d.acceptedAt) })}</span>
           </li>
@@ -109,6 +110,6 @@ export default async function DossierPage() {
       </ul>
 
       <AccountBlock side="professionnelle" lastName={user.lastName} />
-    </SpaceShell>
+    </>
   );
 }

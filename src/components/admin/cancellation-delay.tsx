@@ -60,15 +60,15 @@ function CancellationDelay({
 
   return (
     <section className="flex flex-col gap-4 rounded-carte bg-blanc p-6 md:p-8">
-      <h2 className="text-h3 font-bold text-taupe">{t.titre}</h2>
-      <p className="max-w-2xl text-corps text-taupe">{t.description}</p>
-      <p className="text-corps font-semibold text-taupe">{fill(t.actuel, { heures: String(value) })}</p>
-      <p className="text-legende text-taupe">
+      <h2 className="text-h3 font-bold text-texte">{t.titre}</h2>
+      <p className="max-w-2xl text-corps text-texte">{t.description}</p>
+      <p className="text-corps font-semibold text-texte">{fill(t.actuel, { heures: String(value) })}</p>
+      <p className="text-legende text-texte">
         {changed ? fill(t.modifie, { date: changed.date, nom: changed.name }) : t.jamais}
       </p>
       {message ? <FormMessage>{message}</FormMessage> : null}
       <div className="flex max-w-xs flex-col gap-2">
-        <label htmlFor={`${id}-heures`} className="text-corps font-semibold text-taupe">
+        <label htmlFor={`${id}-heures`} className="text-corps font-semibold text-texte">
           {t.champ}
         </label>
         <Input

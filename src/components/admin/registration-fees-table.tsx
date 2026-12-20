@@ -21,7 +21,7 @@ function RegistrationFeesTable({ rows }: { rows: PaidRegistrationFee[] }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-taupe">
+      <Table className="text-corps text-texte">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.date}</TableHead>
@@ -34,7 +34,7 @@ function RegistrationFeesTable({ rows }: { rows: PaidRegistrationFee[] }) {
             <TableRow key={row.id}>
               <TableCell>{date.format(row.paidAt)}</TableCell>
               <TableCell>
-                <Link href={adminUserPath(row.userId)} className="text-taupe underline underline-offset-4">
+                <Link href={adminUserPath(row.userId)} className="text-texte underline underline-offset-4">
                   {fullName(row)}
                 </Link>
               </TableCell>

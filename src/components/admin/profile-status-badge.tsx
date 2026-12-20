@@ -14,7 +14,7 @@ function ProfileStatusBadge({ status }: { status: ProfileStatus }) {
       data-status={status}
       className={cn(
         "inline-flex w-fit rounded-capsule px-3 py-1 text-legende whitespace-nowrap",
-        status === "refuse" ? "bg-rouge-confirmation font-semibold text-blanc" : "bg-perle text-taupe"
+        status === "refuse" ? "bg-rouge-confirmation font-semibold text-blanc" : "bg-perle text-texte"
       )}
     >
       {words(admin).dossier.etats[status]}

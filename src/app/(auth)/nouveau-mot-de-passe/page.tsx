@@ -31,7 +31,7 @@ export default async function NouveauMotDePassePage({
         <NewPasswordForm action={setNewPassword.bind(null, token)} />
       ) : (
         <div className="flex flex-col gap-6">
-          <FormMessage>{t.erreurs.lienInvalide}</FormMessage>
+          <FormMessage>{t.nouveauMotDePasse.lienIncompletTexte}</FormMessage>
           <Button asChild className="self-start text-texte">
             <Link href="/mot-de-passe-oublie">{t.nouveauMotDePasse.nouveauLien}</Link>
           </Button>

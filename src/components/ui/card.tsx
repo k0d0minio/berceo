@@ -12,7 +12,7 @@ import { keepWordsIn } from "@/components/ui/keep-words"
  * coloured card the focus ring turns white so it stays visible.
  */
 const cardTones = {
-  blanc: "bg-blanc text-taupe",
+  blanc: "bg-blanc text-texte",
   taupe: "bg-taupe text-blanc [--ring:var(--blanc)]",
   sauge: "bg-sauge text-blanc [--ring:var(--blanc)]",
 } as const
