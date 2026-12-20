@@ -136,7 +136,7 @@ export default function AccueilPage() {
           <li>
             <Link
               href={c.pages.commentCaMarche.href}
-              className="font-semibold text-taupe underline underline-offset-4"
+              className="font-semibold text-texte underline underline-offset-4"
             >
               {t.etapes.liens.commentCaMarche}
             </Link>
@@ -144,7 +144,7 @@ export default function AccueilPage() {
           <li>
             <Link
               href={c.pages.tarifs.href}
-              className="font-semibold text-taupe underline underline-offset-4"
+              className="font-semibold text-texte underline underline-offset-4"
             >
               {t.etapes.liens.tarifs}
             </Link>

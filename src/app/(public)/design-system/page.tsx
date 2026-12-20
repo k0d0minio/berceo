@@ -120,9 +120,9 @@ const swatchClass: Record<string, string> = {
 };
 
 const levelClass: Record<string, string> = {
-  h1: "font-display text-h1 text-taupe",
-  h2: "font-display text-h2 text-taupe",
-  nav: "font-display text-nav text-taupe",
+  h1: "font-display text-h1 text-texte",
+  h2: "font-display text-h2 text-texte",
+  nav: "font-display text-nav text-texte",
   h3: "font-sans text-h3 font-bold",
   intro: "text-intro",
   corps: "text-corps",
@@ -141,17 +141,17 @@ const backgrounds = [
   {
     variant: "raye",
     band: "motif-raye",
-    hover: "border-beurre bg-beurre text-taupe [transform:scale(1.03)]",
+    hover: "border-beurre bg-beurre text-texte [transform:scale(1.03)]",
   },
   {
     variant: "sauge",
     band: "bg-sauge",
-    hover: "border-beurre bg-beurre text-taupe [transform:scale(1.03)]",
+    hover: "border-beurre bg-beurre text-texte [transform:scale(1.03)]",
   },
   {
     variant: "taupe",
     band: "bg-taupe",
-    hover: "border-beurre bg-beurre text-taupe [transform:scale(1.03)]",
+    hover: "border-beurre bg-beurre text-texte [transform:scale(1.03)]",
   },
   {
     /* The founders' « refuser » (JAM-300). */
@@ -170,7 +170,7 @@ function Section({
 }) {
   return (
     <section className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 md:px-8 md:py-16">
-      <h2 className="font-display text-h2 text-taupe">{title}</h2>
+      <h2 className="font-display text-h2 text-texte">{title}</h2>
       {children}
     </section>
   );
@@ -186,7 +186,7 @@ export default function DesignSystemPage() {
   return (
     <>
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pt-12 md:px-8 md:pt-20">
-        <h1 className="font-display text-h1 text-taupe">{t.meta.title}</h1>
+        <h1 className="font-display text-h1 text-texte">{t.meta.title}</h1>
         <p className="max-w-2xl text-intro">{t.intro}</p>
       </div>
 
@@ -279,7 +279,7 @@ export default function DesignSystemPage() {
       </Section>
 
       <div className="mx-auto max-w-6xl px-4 pt-12 md:px-8 md:pt-16">
-        <h2 className="font-display text-h2 text-taupe">{t.striped.title}</h2>
+        <h2 className="font-display text-h2 text-texte">{t.striped.title}</h2>
       </div>
       <div className="py-8">
         <StripedSection>

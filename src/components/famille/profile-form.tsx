@@ -48,7 +48,7 @@ function errorText(error: ProfileError | undefined): string | undefined {
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-h3 font-bold text-taupe">{children}</h2>
+  return <h2 className="text-h3 font-bold text-texte">{children}</h2>
 }
 
 function ProfileForm({
@@ -138,7 +138,7 @@ function ProfileForm({
           defaultValue={locality}
           defaultText={v && !locality ? v.commune : undefined}
         />
-        <p className="text-corps text-taupe">{t.aides.adresse}</p>
+        <p className="text-corps text-texte">{t.aides.adresse}</p>
         <div className="grid gap-6 md:grid-cols-[1fr_8rem_8rem]">
           <Field
             name="rue"

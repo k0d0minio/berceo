@@ -71,12 +71,12 @@ export default async function AdminPage() {
             key={block.key}
             className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8"
           >
-            <h2 className="text-h3 font-bold text-taupe">{a.vueEnsemble.blocs[block.key]}</h2>
-            <p className="font-display text-h1 text-taupe">{block.n}</p>
-            <p className="text-corps text-taupe">{a.vueEnsemble.precisions[block.key]}</p>
+            <h2 className="text-h3 font-bold text-texte">{a.vueEnsemble.blocs[block.key]}</h2>
+            <p className="font-display text-h1 text-texte">{block.n}</p>
+            <p className="text-corps text-texte">{a.vueEnsemble.precisions[block.key]}</p>
             <Link
               href={block.href}
-              className="self-start text-corps font-semibold text-taupe underline underline-offset-4"
+              className="self-start text-corps font-semibold text-texte underline underline-offset-4"
             >
               {a.vueEnsemble.voir}
               <span className="sr-only">{` : ${a.vueEnsemble.blocs[block.key]}`}</span>
@@ -84,11 +84,11 @@ export default async function AdminPage() {
           </li>
         ))}
         <li className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8">
-          <h2 className="text-h3 font-bold text-taupe">{a.vueEnsemble.blocs.comptes}</h2>
-          <p className="text-corps text-taupe">{a.vueEnsemble.precisions.comptes}</p>
+          <h2 className="text-h3 font-bold text-texte">{a.vueEnsemble.blocs.comptes}</h2>
+          <p className="text-corps text-texte">{a.vueEnsemble.precisions.comptes}</p>
           <ul className="flex flex-col gap-2">
             {accounts.map((account) => (
-              <li key={account.id} className="flex flex-wrap items-baseline gap-x-3 text-corps text-taupe">
+              <li key={account.id} className="flex flex-wrap items-baseline gap-x-3 text-corps text-texte">
                 <Link href={adminUserPath(account.id)} className="font-semibold underline underline-offset-4">
                   {`${account.firstName} ${account.lastName}`.trim()}
                 </Link>
@@ -99,7 +99,7 @@ export default async function AdminPage() {
           </ul>
           <Link
             href={ADMIN_USERS_PATH}
-            className="self-start text-corps font-semibold text-taupe underline underline-offset-4"
+            className="self-start text-corps font-semibold text-texte underline underline-offset-4"
           >
             {a.vueEnsemble.voir}
             <span className="sr-only">{` : ${a.vueEnsemble.blocs.comptes}`}</span>

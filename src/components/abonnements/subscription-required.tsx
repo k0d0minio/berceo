@@ -34,7 +34,7 @@ function SubscriptionRequired(
     const a = words(abonnements).accueil
     return (
       <div className={cn("flex max-w-2xl flex-col items-start gap-4", className)}>
-        <p className="text-corps text-taupe">{t.ouvre}</p>
+        <p className="text-corps text-texte">{t.ouvre}</p>
         {toFinish === NIGHT_PASS_CHOICE ? (
           <form action={startNightPassAction}>
             <Button type="submit">{a.finaliserNuit}</Button>
@@ -52,11 +52,11 @@ function SubscriptionRequired(
     )
   }
   return (
-    <p className={cn("max-w-2xl text-corps text-taupe", className)}>
+    <p className={cn("max-w-2xl text-corps text-texte", className)}>
       {avant}
       {action}
       {apres}{" "}
-      <Link href={SUBSCRIPTION_PATH} className="font-semibold text-taupe underline underline-offset-4">
+      <Link href={SUBSCRIPTION_PATH} className="font-semibold text-texte underline underline-offset-4">
         {t.lien}
       </Link>
     </p>

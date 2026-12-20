@@ -121,7 +121,7 @@ function CommuneCombobox({
             className="absolute inset-x-0 top-full z-10 mt-2 max-h-72 overflow-y-auto rounded-carte border border-input bg-blanc py-2"
           >
             {results.length === 0 ? (
-              <li className="px-6 py-3 text-corps text-taupe">{emptyText}</li>
+              <li className="px-6 py-3 text-corps text-texte">{emptyText}</li>
             ) : (
               results.map((locality, index) => (
                 <li
@@ -136,7 +136,7 @@ function CommuneCombobox({
                   }}
                   onMouseEnter={() => setActive(index)}
                   className={cn(
-                    "cursor-pointer px-6 py-3 text-corps text-taupe",
+                    "cursor-pointer px-6 py-3 text-corps text-texte",
                     index === active && "bg-beurre",
                   )}
                 >

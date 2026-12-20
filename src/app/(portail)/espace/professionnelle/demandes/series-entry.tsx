@@ -67,12 +67,12 @@ export function SeriesEntry({
       rateLabel={rates.source === "reponse" ? r.tarifRepondu : r.votreTarif}
       aside={
         <>
-          {state === "repondu" ? <p className="text-corps font-semibold text-taupe">{r.repondu}</p> : null}
-          {proposals.size > 0 ? <p className="text-legende text-taupe">{r.horaires.changer}</p> : null}
+          {state === "repondu" ? <p className="text-corps font-semibold text-texte">{r.repondu}</p> : null}
+          {proposals.size > 0 ? <p className="text-legende text-texte">{r.horaires.changer}</p> : null}
           {from === "liste" ? (
             <Link
               href={professionalRequestPath(first.id)}
-              className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+              className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
             >
               {t.boutons.voir}
             </Link>

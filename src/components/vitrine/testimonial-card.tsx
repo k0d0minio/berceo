@@ -41,7 +41,7 @@ function TestimonialCard({
       )}
     >
       {mark ? (
-        <p className="w-fit rounded-capsule bg-beurre px-3 py-1 text-legende font-semibold text-taupe">
+        <p className="w-fit rounded-capsule bg-beurre px-3 py-1 text-legende font-semibold text-texte">
           {mark}
         </p>
       ) : null}

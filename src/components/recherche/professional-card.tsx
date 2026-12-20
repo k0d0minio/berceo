@@ -42,11 +42,11 @@ type CardProps = {
   className?: string
 }
 
-const CARD = "flex min-w-0 flex-col gap-5 rounded-carte bg-blanc px-6 py-8 text-taupe md:px-8"
+const CARD = "flex min-w-0 flex-col gap-5 rounded-carte bg-blanc px-6 py-8 text-texte md:px-8"
 
 /* The deck's outlined sage capsule, drawn at the foot of the link it belongs to. */
 const CAPSULE =
-  "mt-auto inline-flex min-h-12 items-center justify-center self-center rounded-capsule border border-solid border-sauge px-7 text-bouton font-semibold text-taupe"
+  "mt-auto inline-flex min-h-12 items-center justify-center self-center rounded-capsule border border-solid border-sauge px-7 text-bouton font-semibold text-texte"
 
 /** The capsule: its visible words, and the link's name, which starts with them and ends with her name. */
 function Capsule({ visible, name }: { visible: string; name: string }) {
@@ -90,7 +90,7 @@ function CardFrame({
 function Identity({ firstName, profession }: { firstName: string; profession: Profession | null }) {
   return (
     <div className="flex min-w-0 flex-col items-center gap-3 text-center">
-      <p className="font-display text-intro break-words text-taupe">{firstName}</p>
+      <p className="font-display text-intro break-words text-texte">{firstName}</p>
       <div className="flex w-full flex-col rounded-xl bg-taupe px-4 py-2 text-blanc">
         <p className="text-corps font-semibold">{professionLabel(profession)}</p>
         <p className="text-legende">{t.verifie}</p>
@@ -109,7 +109,7 @@ function Fact({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <Icon aria-hidden className="mt-0.5 size-6 shrink-0 text-taupe" />
+      <Icon aria-hidden className="mt-0.5 size-6 shrink-0 text-texte" />
       <div className="flex min-w-0 flex-col gap-1">{children}</div>
     </div>
   )
