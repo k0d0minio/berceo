@@ -1,23 +1,25 @@
 /**
- * Warn every validated professionnelle before a new version of the declarations.
+ * Warn every professionnelle whose file is submitted before a new version of the declarations.
  *
  *   npm run declarations:notice -- --version <target version> --summary "<what changes>"
  *
  * Run by hand, before the version bump, against the database `DATABASE_URL`
  * names (the local env file, or the shell) and with `RESEND_API_KEY` and
- * `EMAIL_FROM`. It mails each professionnelle whose profile is `valide` and
- * whose last acceptance is not of the target version, through sendEmail, and
+ * `EMAIL_FROM`. It mails each professionnelle whose profile status is in
+ * RENEWING_STATUSES, whose last acceptance is not of the target version and
+ * whose account is neither suspended nor deleted, through sendEmail, and
  * records the target in `professional_profiles.declarations_notice_version`.
  * A second run sends nothing. Exit 1 on a missing argument or a failed send.
  */
 import { config } from "dotenv";
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, inArray } from "drizzle-orm";
 
 import { siteUrl } from "../src/app/site";
 import { db, professionalDeclarations, professionalProfiles, users } from "../src/db";
 import { sendEmail } from "../src/lib/email/send";
 import { declarationsNoticeEmail } from "../src/lib/email/templates";
 import { noticeRecipients } from "../src/lib/professionnelle/declarations-notice";
+import { RENEWING_STATUSES } from "../src/lib/professionnelle/rules";
 
 config({ path: ".env.local" });
 config({ path: ".env" });
@@ -41,12 +43,14 @@ async function main(): Promise<number> {
       profileId: professionalProfiles.id,
       status: professionalProfiles.status,
       noticeVersion: professionalProfiles.declarationsNoticeVersion,
+      suspendedAt: users.suspendedAt,
+      deletedAt: users.deletedAt,
       email: users.email,
       firstName: users.firstName,
     })
     .from(professionalProfiles)
     .innerJoin(users, eq(users.id, professionalProfiles.userId))
-    .where(eq(professionalProfiles.status, "valide"));
+    .where(inArray(professionalProfiles.status, [...RENEWING_STATUSES]));
   const accepted = await db
     .select({ profileId: professionalDeclarations.profileId, version: professionalDeclarations.version })
     .from(professionalDeclarations)
