@@ -58,6 +58,7 @@ function PublicFooter() {
   const links = [
     t.pages.commentCaMarche,
     t.pages.tarifs,
+    t.pages.carteCadeau,
     t.pages.quiSommesNous,
     t.pages.faq,
     ...(sleepConsultationEnabled() ? [t.pages.consultationSommeil] : []),

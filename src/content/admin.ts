@@ -579,6 +579,8 @@ export const admin = catalogue({
         prixTitre: "Prix de vente des cartes",
         prixIntro:
           "Par défaut, une carte coûte le prix de sa formule. Saisissez un prix plus bas pour la vendre moins cher, ou videz le champ pour revenir au prix de la formule.",
+        /** @relecture Surya — à côté du champ vide : la carte se vend au prix de la formule. */
+        prixDeLaFormule: "Prix de la formule",
         prixColonnes: { formule: "Formule", valeur: "Prix de la formule", prix: "Prix de la carte" },
         /** @relecture Surya — le champ de prix, en euros, sans le symbole. */
         prixChamp: "Prix de la carte {formule}, en euros",
