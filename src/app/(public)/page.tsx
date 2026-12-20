@@ -27,6 +27,8 @@ import { KeepWords } from "@/components/ui/keep-words";
 const t = words(accueil);
 const c = words(common);
 const p = words(photos);
+/** The icon of each « Nos engagements » card, in the order of `pourquoi.reasons` (JAM-968). */
+const reasonIcons = [DocumentIcon, CoeursIcon, LuneIcon];
 
 export const metadata = pageMetadata(t.meta, "/");
 
@@ -155,7 +157,9 @@ export default function AccueilPage() {
       </VitrineSection>
 
       <VitrineSection title={t.pourquoi.title} tone="sauge">
-        <ReasonGrid items={t.pourquoi.reasons} />
+        <ReasonGrid
+          items={t.pourquoi.reasons.map((reason, i) => ({ ...reason, icon: reasonIcons[i] }))}
+        />
       </VitrineSection>
 
       <StripedSection>

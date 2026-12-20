@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { KeepWords } from "@/components/ui/keep-words"
+import type { IconComponent } from "@/components/berceo-icons"
 
 /*
  * The reassurance arguments as white cards (the DA puts white cards on sage
@@ -19,7 +20,7 @@ function ReasonGrid({
   items,
   className,
 }: {
-  items: readonly { title: string; text: string }[]
+  items: readonly { title: string; text: string; icon?: IconComponent }[]
   className?: string
 }) {
   return (
@@ -31,6 +32,7 @@ function ReasonGrid({
         >
           <Card className="w-full gap-3 md:row-span-2 md:grid md:grid-rows-subgrid">
             <CardHeader className="md:self-end">
+              {item.icon ? <item.icon className="mb-3 size-8 text-icone" aria-hidden /> : null}
               <h3 className="font-sans text-h3 font-bold text-balance">
                 <KeepWords text={item.title} />
               </h3>

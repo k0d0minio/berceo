@@ -114,11 +114,13 @@ export const accueil = catalogue({
       reasons: [
         {
           title: "Des diplômes contrôlés",
-          text: "Notre équipe vérifie le diplôme ou le certificat d'études de chaque professionnelle avant la publication de son profil.",
+          /** @relecture Surya — une phrase courte par carte (JAM-968). */
+          text: "Notre équipe vérifie le diplôme de chaque professionnelle.",
         },
         {
           title: "Des professionnelles de santé",
-          text: "Formées à reconnaître ce qui ne va pas, à soutenir un allaitement et à réagir en situation d'urgence.",
+          /** @relecture Surya — idem. */
+          text: "Formées à reconnaître ce qui ne va pas.",
         },
         {
           title: "Des avis après chaque garde",
