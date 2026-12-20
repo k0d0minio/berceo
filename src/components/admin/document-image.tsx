@@ -5,7 +5,10 @@ import { useEffect, useRef, useState } from "react"
 /*
  * The image of a dossier file. When the file cannot be served the broken
  * image gives way to one line; the "open in a new tab" link stays beside it.
- * An image that failed before hydration is caught on mount.
+ * React's onError alone misses a failure: the error can fire before
+ * hydration, or on the detached element while a navigation holds the commit
+ * for the image (React then drops the event). So on mount an image already
+ * broken is caught, and one still loading gets a listener of its own.
  */
 function DocumentImage({ src, alt, unavailable }: { src: string; alt: string; unavailable: string }) {
   const [failed, setFailed] = useState(false)
@@ -13,7 +16,14 @@ function DocumentImage({ src, alt, unavailable }: { src: string; alt: string; un
 
   useEffect(() => {
     const img = ref.current
-    if (img && img.complete && img.naturalWidth === 0) setFailed(true)
+    if (!img) return
+    const fail = () => setFailed(true)
+    if (img.complete) {
+      if (img.naturalWidth === 0) fail()
+      return
+    }
+    img.addEventListener("error", fail)
+    return () => img.removeEventListener("error", fail)
   }, [])
 
   if (failed) return <p className="p-4 text-corps text-taupe">{unavailable}</p>
