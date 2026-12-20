@@ -209,6 +209,16 @@ export const emails = catalogue({
       cta: "Créer mon compte famille",
     },
 
+    /** La copie pour l'acheteur d'une carte cadeau : la formule, l'adresse de la personne, la fin de validité, sans le code. */
+    carteCadeauCopie: {
+      /** @relecture Surya — objet. */
+      objet: "Votre carte cadeau Berceo est partie",
+      /** @relecture Surya — la formule et l'adresse du destinataire. */
+      corps: "Votre carte cadeau, formule {formule}, est partie par e-mail à {destinataire}. Si l'adresse n'est pas la bonne, écrivez-nous.",
+      /** @relecture Surya — la fin de validité. */
+      validite: "Elle est valable jusqu'au {date}.",
+    },
+
     /** La fin d'un abonnement ou de la formule Une nuit (JAM-631) : un e-mail, une fois, pour inviter à reprendre une formule. */
     finFormule: {
       /** @relecture Surya — objet, l'abonnement est terminé. */

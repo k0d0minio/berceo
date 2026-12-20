@@ -12,7 +12,7 @@ import { fill, words } from "@/content/locale";
 import { formatDate } from "@/lib/demandes/format";
 import { brusselsNow } from "@/lib/demandes/rules";
 import { sendEmail } from "@/lib/email/send";
-import { giftCardEmail } from "@/lib/email/templates";
+import { giftCardCopyEmail, giftCardEmail } from "@/lib/email/templates";
 import { isSessionId } from "@/lib/paiements/rules";
 import { stripe } from "@/lib/paiements/stripe";
 
@@ -126,7 +126,7 @@ export async function startGiftCard(draft: GiftCardDraft, siteUrl: string, now: 
         message: draft.message,
       },
       expires_at: Math.floor(now.getTime() / 1000) + 31 * 60,
-      success_url: `${siteUrl}/carte-cadeau/merci`,
+      success_url: `${siteUrl}/carte-cadeau/merci?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl}/carte-cadeau`,
     });
     if (!session.url) {
@@ -147,6 +147,19 @@ export function isGiftCardSession(session: Pick<Stripe.Checkout.Session, "mode" 
 
 function choiceOf(value: string | undefined): SignupChoice | null {
   return value === NIGHT_PASS_CHOICE || isPlan(value) ? value : null;
+}
+
+/** The address a paid gift card's code goes to, read from the Checkout at Stripe; null for anything else, or on any failure. */
+export async function giftCardRecipientOf(sessionId: string | undefined): Promise<string | null> {
+  if (!sessionId || !isSessionId(sessionId)) return null;
+  try {
+    const session = await stripe().checkout.sessions.retrieve(sessionId);
+    if (!isGiftCardSession(session) || session.payment_status !== "paid") return null;
+    return session.metadata?.recipient_email || null;
+  } catch (error) {
+    logError("gift card recipient not read", { sessionId }, error);
+    return null;
+  }
 }
 
 export type ConfirmGiftCardResult = "faite" | "enCours" | "inconnue";
@@ -210,6 +223,7 @@ export async function confirmGiftCardCheckout(
     .returning({ id: giftCards.id });
   if (claimed.length === 0) return "faite";
   try {
+    const date = formatDate(brusselsNow(new Date(card.expiresAt.getTime() - 1)).date);
     await sendEmail(
       card.recipientEmail,
       giftCardEmail({
@@ -218,11 +232,24 @@ export async function confirmGiftCardCheckout(
         formule: giftCardPlanWords(plan).name,
         message: card.message,
         code: card.code,
-        date: formatDate(brusselsNow(new Date(card.expiresAt.getTime() - 1)).date),
+        date,
         url: `${siteUrl}/inscription-famille`,
       }),
       `carte-cadeau-${card.id}`,
     );
+    if (card.buyerEmail) {
+      await sendEmail(
+        card.buyerEmail,
+        giftCardCopyEmail({
+          siteUrl,
+          acheteur: card.buyerName,
+          formule: giftCardPlanWords(plan).name,
+          destinataire: card.recipientEmail,
+          date,
+        }),
+        `carte-cadeau-copie-${card.id}`,
+      );
+    }
   } catch (error) {
     await db.update(giftCards).set({ emailSentAt: null }).where(eq(giftCards.id, card.id));
     throw error;
