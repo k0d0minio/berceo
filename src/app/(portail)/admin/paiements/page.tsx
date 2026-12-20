@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { FilterLinks, listHref, Pager } from "@/components/admin/list-controls";
 import { PaymentsTable } from "@/components/admin/payments-table";
 import { RegistrationFeesTable } from "@/components/admin/registration-fees-table";
@@ -69,7 +69,8 @@ export default async function PaiementsPage({
   const empty = { tous: t.vide, recents: t.videRecents, aRembourser: t.videARembourser }[filter];
 
   return (
-    <AdminShell user={user} title={t.titre} current="paiements">
+    <>
+      <SpaceHeading user={user} title={t.titre} />
       <FilterLinks
         label={t.filtres.libelle}
         options={[
@@ -90,6 +91,6 @@ export default async function PaiementsPage({
       ) : (
         <RegistrationFeesTable rows={registrationFeeRows} />
       )}
-    </AdminShell>
+    </>
   );
 }

@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { BookingsTable } from "@/components/admin/bookings-table";
 import { FilterLinks, listHref, Pager } from "@/components/admin/list-controls";
 import { CalendrierIcon } from "@/components/berceo-icons";
@@ -58,7 +58,8 @@ export default async function ReservationsPage({
     });
 
   return (
-    <AdminShell user={user} title={t.titre} current="reservations">
+    <>
+      <SpaceHeading user={user} title={t.titre} />
       {account ? (
         <div className="flex flex-wrap items-center gap-6">
           <p className="text-corps font-semibold text-taupe">{fill(t.deCompte, { nom: fullName(account) })}</p>
@@ -87,6 +88,6 @@ export default async function ReservationsPage({
         <BookingsTable rows={rows} />
       )}
       <Pager page={page} pages={pages} href={(n) => href({ page: n })} />
-    </AdminShell>
+    </>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react"
 
-import type { NightsState } from "@/app/(portail)/espace/professionnelle/disponibilites/actions"
+import type { NightsState } from "@/app/(portail)/espace/professionnelle/(cadre)/disponibilites/actions"
 import { FormMessage } from "@/components/auth/field"
 import { Button } from "@/components/ui/button"
 import { disponibilites } from "@/content/disponibilites"

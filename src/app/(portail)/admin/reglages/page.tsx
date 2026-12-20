@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { CancellationDelay } from "@/components/admin/cancellation-delay";
 import { StudentsSwitch } from "@/components/admin/students-switch";
 import { admin } from "@/content/admin";
@@ -57,9 +57,10 @@ export default async function ReglagesPage() {
   const [changed, delayChanged] = await Promise.all([lastChange(setting), lastChange(delay)]);
 
   return (
-    <AdminShell user={user} title={a.reglages.titre} current="reglages">
+    <>
+      <SpaceHeading user={user} title={a.reglages.titre} />
       <StudentsSwitch value={setting.value} changed={changed} />
       <CancellationDelay value={delay.value} changed={delayChanged} />
-    </AdminShell>
+    </>
   );
 }

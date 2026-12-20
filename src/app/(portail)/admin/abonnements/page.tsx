@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { FilterLinks, listHref, Pager } from "@/components/admin/list-controls";
 import { NightPassesTable, SubscriptionsTable } from "@/components/admin/subscriptions-table";
 import { CoeursIcon, LuneIcon } from "@/components/berceo-icons";
@@ -55,7 +55,8 @@ export default async function AbonnementsPage({
     });
 
   return (
-    <AdminShell user={user} title={t.titre} current="abonnements">
+    <>
+      <SpaceHeading user={user} title={t.titre} />
       <FilterLinks
         label={t.filtres.libelle}
         options={[
@@ -76,6 +77,6 @@ export default async function AbonnementsPage({
         <NightPassesTable rows={nights.rows} />
       )}
       <Pager page={nightsPage} pages={nights.pages} href={(n) => href(page, active, n)} />
-    </AdminShell>
+    </>
   );
 }

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { AccountActions } from "@/components/admin/account-actions";
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { BerceoCancelButton } from "@/components/admin/berceo-cancel-button";
 import { DetailRow } from "@/components/admin/detail-row";
 import { DocumentsList } from "@/components/admin/documents-list";
@@ -115,7 +115,8 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
   const blocked = deleteRefusal(account, view.upcoming.length);
 
   return (
-    <AdminShell user={user} title={name} current="utilisateurs">
+    <>
+      <SpaceHeading user={user} title={name} />
       <Section title={t.sections.identite}>
         <dl className={`${card} flex flex-col gap-3 text-corps text-taupe`}>
           <DetailRow label={t.champs.role}>{u.roles[account.role]}</DetailRow>
@@ -314,6 +315,6 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
           <JournalTable entries={view.journal} />
         )}
       </Section>
-    </AdminShell>
+    </>
   );
 }

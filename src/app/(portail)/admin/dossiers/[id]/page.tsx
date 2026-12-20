@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { DecisionPanel } from "@/components/admin/decision-panel";
 import { DetailRow } from "@/components/admin/detail-row";
 import { DocumentsList } from "@/components/admin/documents-list";
@@ -103,7 +103,8 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
   );
 
   return (
-    <AdminShell user={user} title={fill(a.dossier.titre, { nom: name })} current="dossiers">
+    <>
+      <SpaceHeading user={user} title={fill(a.dossier.titre, { nom: name })} />
       <Link
         href={ADMIN_FILES_PATH}
         className="self-start text-corps font-semibold text-taupe underline underline-offset-4"
@@ -216,6 +217,6 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
           {decision}
         </>
       ) : null}
-    </AdminShell>
+    </>
   );
 }

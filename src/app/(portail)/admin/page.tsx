@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { listHref } from "@/components/admin/list-controls";
 import { admin } from "@/content/admin";
 import { comptes } from "@/content/comptes";
@@ -64,7 +64,8 @@ export default async function AdminPage() {
   ] as const;
 
   return (
-    <AdminShell user={user} title={a.vueEnsemble.titre} current="vueEnsemble">
+    <>
+      <SpaceHeading user={user} title={a.vueEnsemble.titre} />
       <ul className="grid gap-6 sm:grid-cols-2">
         {blocks.map((block) => (
           <li
@@ -106,6 +107,6 @@ export default async function AdminPage() {
           </Link>
         </li>
       </ul>
-    </AdminShell>
+    </>
   );
 }

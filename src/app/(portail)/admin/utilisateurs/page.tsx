@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AccountsTable } from "@/components/admin/accounts-table";
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { FilterLinks, listHref, Pager } from "@/components/admin/list-controls";
 import { OursonIcon } from "@/components/berceo-icons";
 import { Button } from "@/components/ui/button";
@@ -47,7 +47,8 @@ export default async function UtilisateursPage({
     listHref(ADMIN_USERS_PATH, { q, role: next, page: n > 1 ? String(n) : null });
 
   return (
-    <AdminShell user={user} title={t.titre} current="utilisateurs">
+    <>
+      <SpaceHeading user={user} title={t.titre} />
       <form action={ADMIN_USERS_PATH} method="get" role="search" className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="flex flex-1 flex-col gap-2">
           <label htmlFor="recherche-utilisateur" className="text-corps font-semibold text-taupe">
@@ -81,6 +82,6 @@ export default async function UtilisateursPage({
         <AccountsTable rows={rows} />
       )}
       <Pager page={page} pages={pages} href={(n) => href(role, n)} />
-    </AdminShell>
+    </>
   );
 }
