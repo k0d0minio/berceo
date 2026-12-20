@@ -46,7 +46,7 @@ function Composer({ action }: { action: (state: SendState, form: FormData) => Pr
     // A white card on the pearl page (JAM-327).
     <form action={send} noValidate className="flex flex-col gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
       {error ? <FormMessage>{error}</FormMessage> : null}
-      <label htmlFor="champ-message" className="text-corps font-semibold text-taupe">
+      <label htmlFor="champ-message" className="text-corps font-semibold text-texte">
         {t.conversation.champ}
       </label>
       <Textarea
@@ -56,7 +56,7 @@ function Composer({ action }: { action: (state: SendState, form: FormData) => Pr
         value={text}
         onChange={(event) => setText(event.target.value)}
         aria-invalid={state.error === "vide" || state.error === "tropLong" ? true : undefined}
-        className="min-w-0 focus-visible:outline-none"
+        className="min-w-0"
       />
       <Button type="submit" disabled={pending} className="w-fit">
         {t.conversation.envoyer}

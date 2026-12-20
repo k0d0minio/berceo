@@ -104,7 +104,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-10 px-2 text-left align-middle text-legende font-semibold whitespace-nowrap text-taupe [&:has([role=checkbox])]:pr-0",
+        "h-10 px-2 text-left align-middle text-legende font-semibold whitespace-nowrap text-texte [&:has([role=checkbox])]:pr-0",
         className
       )}
       {...props}
@@ -132,7 +132,7 @@ function TableCaption({
   return (
     <caption
       data-slot="table-caption"
-      className={cn("mt-4 text-legende text-taupe", className)}
+      className={cn("mt-4 text-legende text-texte", className)}
       {...props}
     />
   )

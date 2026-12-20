@@ -61,8 +61,8 @@ export const dynamic = "force-dynamic";
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
-      <dt className="text-legende font-semibold text-taupe">{label}</dt>
-      <dd className="text-corps text-taupe">{children}</dd>
+      <dt className="text-legende font-semibold text-texte">{label}</dt>
+      <dd className="text-corps text-texte">{children}</dd>
     </div>
   );
 }
@@ -133,13 +133,13 @@ export default async function GardePage({
           extraHourRate={booking.extraHourRateEur}
           note={duration}
         />
-        {cancelled ? <p className="text-corps font-semibold text-taupe">{cancelled}</p> : null}
-        {reason ? <p className="text-corps text-taupe">{reason}</p> : null}
-        {dispute ? <p className="text-corps font-semibold text-taupe">{dispute}</p> : null}
+        {cancelled ? <p className="text-corps font-semibold text-texte">{cancelled}</p> : null}
+        {reason ? <p className="text-corps text-texte">{reason}</p> : null}
+        {dispute ? <p className="text-corps font-semibold text-texte">{dispute}</p> : null}
       </div>
       {/* White cards on the pearl page (JAM-327). */}
       <section className="flex max-w-2xl flex-col gap-4 rounded-carte bg-blanc px-6 py-6 md:px-8">
-        <h2 className="text-h3 font-bold text-taupe">{t.gardes.famille}</h2>
+        <h2 className="text-h3 font-bold text-texte">{t.gardes.famille}</h2>
         <dl className="flex flex-col gap-4">
           <Row label={t.gardes.nom}>{`${family.firstName} ${family.lastName}`}</Row>
           <Row label={words(avis).note.saNote}>

@@ -83,17 +83,17 @@ function AcceptAnswer({ recap, onAccept }: { recap: Recap; onAccept: () => Promi
       <dl className="flex flex-col gap-3">
         {rows.map(([label, value]) => (
           <div key={label} className="flex flex-wrap justify-between gap-x-4">
-            <dt className="text-corps font-semibold text-taupe">{label}</dt>
-            <dd className="text-corps text-taupe">{value}</dd>
+            <dt className="text-corps font-semibold text-texte">{label}</dt>
+            <dd className="text-corps text-texte">{value}</dd>
           </div>
         ))}
       </dl>
       {needsConsent ? (
-        <div className="flex flex-col gap-2 rounded-carte border border-solid border-taupe px-4 py-4 text-corps text-taupe">
+        <div className="flex flex-col gap-2 rounded-carte border border-solid border-taupe px-4 py-4 text-corps text-texte">
           <p className="font-semibold">{fill(t.famille.horaires.titre, { prenom: recap.prenom })}</p>
           <ul className="flex flex-col gap-1">
             {adapted.map((ligne) => (
-              <li key={ligne} className="font-semibold text-taupe">
+              <li key={ligne} className="font-semibold text-texte">
                 {ligne}
               </li>
             ))}

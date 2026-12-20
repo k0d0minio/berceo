@@ -38,7 +38,7 @@ export default async function AvisPage({ searchParams }: { searchParams: Promise
   return (
     <>
       <SpaceHeading user={user} title={a.avis.titre} />
-      <p className="max-w-[54ch] text-corps text-taupe">{a.avis.intro}</p>
+      <p className="max-w-[54ch] text-corps text-texte">{a.avis.intro}</p>
       {rows.length === 0 ? (
         <EmptyState icon={CoeursIcon} text={a.avis.vide} />
       ) : (

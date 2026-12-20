@@ -107,7 +107,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
       <SpaceHeading user={user} title={fill(a.dossier.titre, { nom: name })} />
       <Link
         href={ADMIN_FILES_PATH}
-        className="self-start text-corps font-semibold text-taupe underline underline-offset-4"
+        className="self-start text-corps font-semibold text-texte underline underline-offset-4"
       >
         {a.dossier.retour}
       </Link>
@@ -115,13 +115,13 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
       {/* The decisions at the top too, so a founder need not scroll the whole file (JAM-648); none when the file awaits none. */}
       {awaitsDecision ? (
         <>
-          <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.decision} /></h2>
+          <h2 className="font-display text-h2 text-texte"><KeepWords text={a.dossier.sections.decision} /></h2>
           {decision}
         </>
       ) : null}
 
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.identite} /></h2>
-      <dl className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8 text-corps text-taupe">
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={a.dossier.sections.identite} /></h2>
+      <dl className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8 text-corps text-texte">
         <DetailRow label={a.dossier.champs.email}>{owner.email}</DetailRow>
         <DetailRow label={a.dossier.champs.telephone}>{owner.phone ?? unset}</DetailRow>
         <DetailRow label={a.dossier.champs.compteCree}>{dateTime.format(owner.createdAt)}</DetailRow>
@@ -137,8 +137,8 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         </DetailRow>
       </dl>
 
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.profil} /></h2>
-      <dl className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8 text-corps text-taupe">
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={a.dossier.sections.profil} /></h2>
+      <dl className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8 text-corps text-texte">
         <DetailRow label={a.dossier.champs.profession}>
           {profile.profession ? p.professions[profile.profession] : unset}
         </DetailRow>
@@ -181,20 +181,20 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
       ) : null}
 
       {/* One functional icon of Surya's set on the files' heading (JAM-327). */}
-      <h2 className="flex items-center gap-3 font-display text-h2 text-taupe">
+      <h2 className="flex items-center gap-3 font-display text-h2 text-texte">
         <DocumentIcon aria-hidden className="size-6 shrink-0 text-icone" />
         <span><KeepWords text={a.dossier.sections.justificatifs} /></span>
       </h2>
       <DocumentsList qualifications={qualifications} />
 
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.declarations} /></h2>
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={a.dossier.sections.declarations} /></h2>
       {file.declarations.length === 0 ? (
-        <p className="text-corps text-taupe">{a.dossier.aucune}</p>
+        <p className="text-corps text-texte">{a.dossier.aucune}</p>
       ) : (
         // Each declaration is a white card on the pearl page (JAM-327).
         <ul className="flex flex-col gap-3">
           {file.declarations.map((d, i) => (
-            <li key={i} className="flex flex-col gap-1 rounded-carte bg-blanc px-6 py-4 text-corps text-taupe">
+            <li key={i} className="flex flex-col gap-1 rounded-carte bg-blanc px-6 py-4 text-corps text-texte">
               <span>{declarationText(d.declaration, d.version)}</span>
               <span className="text-legende">
                 {fill(a.dossier.accepteeLe, { date: dateTime.format(d.acceptedAt), version: d.version })}
@@ -204,7 +204,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         </ul>
       )}
 
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.historique} /></h2>
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={a.dossier.sections.historique} /></h2>
       {history.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={a.dossier.aucunHistorique} />
       ) : (
@@ -213,7 +213,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
 
       {awaitsDecision ? (
         <>
-          <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.dossier.sections.decision} /></h2>
+          <h2 className="font-display text-h2 text-texte"><KeepWords text={a.dossier.sections.decision} /></h2>
           {decision}
         </>
       ) : null}

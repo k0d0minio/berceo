@@ -50,10 +50,10 @@ export default async function CommunesPage({
   return (
     <>
       <SpaceHeading user={user} title={t.titre} />
-      <p className="max-w-2xl text-corps text-taupe">{t.intro}</p>
+      <p className="max-w-2xl text-corps text-texte">{t.intro}</p>
       <form action={ADMIN_COMMUNES_PATH} method="get" role="search" className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="flex flex-1 flex-col gap-2">
-          <label htmlFor="recherche-commune" className="text-corps font-semibold text-taupe">
+          <label htmlFor="recherche-commune" className="text-corps font-semibold text-texte">
             {t.recherche}
           </label>
           <Input id="recherche-commune" name="q" type="search" defaultValue={q} maxLength={SEARCH_MAX} />
@@ -62,8 +62,8 @@ export default async function CommunesPage({
       </form>
       {q ? (
         <div className="flex flex-wrap items-center gap-6">
-          <p className="text-corps text-taupe">{fill(t.resultats, { q })}</p>
-          <Link href={ADMIN_COMMUNES_PATH} className="text-corps font-semibold text-taupe underline underline-offset-4">
+          <p className="text-corps text-texte">{fill(t.resultats, { q })}</p>
+          <Link href={ADMIN_COMMUNES_PATH} className="text-corps font-semibold text-texte underline underline-offset-4">
             {t.effacer}
           </Link>
         </div>
@@ -72,7 +72,7 @@ export default async function CommunesPage({
         <EmptyState icon={OursonIcon} text={t.vide} />
       ) : (
         <>
-          <p className="text-corps text-taupe">{t.ordre}</p>
+          <p className="text-corps text-texte">{t.ordre}</p>
           <CommunesTable rows={rows} />
         </>
       )}

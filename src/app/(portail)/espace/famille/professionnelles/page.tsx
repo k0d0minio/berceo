@@ -80,7 +80,7 @@ export default async function MesProfessionnellesPage() {
   const block = (title: string, cards: ListedProfile[], isMarked: boolean) =>
     cards.length === 0 ? null : (
       <section className="flex flex-col gap-4">
-        <h2 className="font-display text-h2 text-taupe"><KeepWords text={title} /></h2>
+        <h2 className="font-display text-h2 text-texte"><KeepWords text={title} /></h2>
         <CardField className="max-w-4xl">
           <ul className="grid gap-6 md:grid-cols-2">
             {cards.map((card) => (
@@ -109,7 +109,7 @@ export default async function MesProfessionnellesPage() {
   return (
     <>
       <SpaceHeading user={user} title={t.nav} />
-      <p className="max-w-2xl text-intro text-taupe">{t.liste.intro}</p>
+      <p className="max-w-2xl text-intro text-texte">{t.liste.intro}</p>
       {open ? null : <SubscriptionRequired action={requis.ajouterListe} />}
       {marked.length === 0 && past.length === 0 ? (
         <EmptyState icon={CoeursIcon} text={t.liste.vide}>

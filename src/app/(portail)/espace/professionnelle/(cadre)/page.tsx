@@ -124,7 +124,7 @@ export default async function EspaceProfessionnellePage({
               {" "}
               <a
                 href={`${FEE_RETURN_PATH}?session_id=${encodeURIComponent(params.session_id)}`}
-                className="font-semibold text-taupe underline underline-offset-4"
+                className="font-semibold text-texte underline underline-offset-4"
               >
                 {p.frais.actualiser}
               </a>
@@ -134,7 +134,7 @@ export default async function EspaceProfessionnellePage({
       ) : null}
       {next ? (
         <section className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-          <p className="text-corps text-taupe">
+          <p className="text-corps text-texte">
             {fill(p.messages.prochaineGarde, {
               date: formatDate(next.request.nightDate),
               commune: communeName(next.request.communeIns) ?? next.request.locality,
@@ -142,7 +142,7 @@ export default async function EspaceProfessionnellePage({
           </p>
           <Link
             href={professionalBookingPath(next.id)}
-            className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+            className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
           >
             {p.messages.voirGarde}
           </Link>
@@ -153,7 +153,7 @@ export default async function EspaceProfessionnellePage({
           key={booking.id}
           className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8"
         >
-          <p className="text-corps text-taupe">
+          <p className="text-corps text-texte">
             {fill(words(avis).demande, {
               date: formatDate(booking.request.nightDate),
               prenom: families[i]?.family.firstName ?? "",
@@ -161,17 +161,17 @@ export default async function EspaceProfessionnellePage({
           </p>
           <Link
             href={professionalRatingPath(booking.id)}
-            className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+            className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
           >
             {words(avis).lien}
           </Link>
         </section>
       ))}
       {justSent && status === "en_attente" && !held ? null : (
-        <p className="max-w-2xl text-intro text-taupe">{line}</p>
+        <p className="max-w-2xl text-intro text-texte">{line}</p>
       )}
       {showReason ? (
-        <p className="max-w-2xl text-corps text-taupe">{fill(p.messages.motif, { motif: showReason })}</p>
+        <p className="max-w-2xl text-corps text-texte">{fill(p.messages.motif, { motif: showReason })}</p>
       ) : null}
       {owesFee ? <FeeBlock words={p.frais} action={startFeeAction} /> : null}
       <div className="flex flex-wrap gap-3">

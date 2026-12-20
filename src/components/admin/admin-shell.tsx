@@ -53,7 +53,7 @@ function AdminNav() {
             <AdminNavLink
               href={href}
               exact={href === ADMIN_OVERVIEW_PATH}
-              className="inline-flex min-h-12 items-center rounded-capsule border border-solid border-sauge bg-blanc px-5 text-corps font-semibold text-taupe transition-colors duration-200 ease-out hover:bg-beurre"
+              className="inline-flex min-h-12 items-center rounded-capsule border border-solid border-sauge bg-blanc px-5 text-corps font-semibold text-texte transition-colors duration-200 ease-out hover:bg-beurre"
               currentClassName="border-beurre bg-beurre"
             >
               {t[section]}

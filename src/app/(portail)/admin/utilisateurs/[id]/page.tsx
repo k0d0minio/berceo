@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export const dynamic = "force-dynamic";
 
 const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "long", timeZone: "Europe/Brussels" });
-const link = "text-corps font-semibold text-taupe underline underline-offset-4";
+const link = "text-corps font-semibold text-texte underline underline-offset-4";
 /* A white card of 32 px on the pearl page (JAM-327). */
 const card = "rounded-carte bg-blanc p-6 md:p-8";
 
@@ -63,7 +63,7 @@ const card = "rounded-carte bg-blanc p-6 md:p-8";
 function Section({ title, icon: Icon, children }: { title: string; icon?: IconComponent; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="flex items-center gap-3 font-display text-h2 text-taupe">
+      <h2 className="flex items-center gap-3 font-display text-h2 text-texte">
         {Icon ? <Icon aria-hidden className="size-6 shrink-0 text-icone" /> : null}
         <span><KeepWords text={title} /></span>
       </h2>
@@ -118,7 +118,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
     <>
       <SpaceHeading user={user} title={name} />
       <Section title={t.sections.identite}>
-        <dl className={`${card} flex flex-col gap-3 text-corps text-taupe`}>
+        <dl className={`${card} flex flex-col gap-3 text-corps text-texte`}>
           <DetailRow label={t.champs.role}>{u.roles[account.role]}</DetailRow>
           <DetailRow label={t.champs.email}>{account.deletedAt ? t.nonRenseigne : account.email}</DetailRow>
           <DetailRow label={t.champs.telephone}>{account.phone ?? t.nonRenseigne}</DetailRow>
@@ -198,7 +198,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
       {file ? (
         <>
           <Section title={a.dossier.sections.profil}>
-            <dl className={`${card} flex flex-col gap-3 text-corps text-taupe`}>
+            <dl className={`${card} flex flex-col gap-3 text-corps text-texte`}>
               <DetailRow label={a.dossier.champs.formations}>
                 <span className="whitespace-pre-line">{file.profile.formationsComplementaires ?? t.nonRenseigne}</span>
               </DetailRow>
@@ -238,7 +238,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
       ) : null}
 
       <Section title={t.sections.activite}>
-        <ul className={`${card} flex flex-col gap-2 text-corps text-taupe`}>
+        <ul className={`${card} flex flex-col gap-2 text-corps text-texte`}>
           {account.role === "parent" ? (
             <li className="flex flex-wrap gap-x-4">
               {fill(t.compteurs.demandes, { n: String(view.counts.requests) })}
@@ -266,7 +266,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
           {upcoming.length === 0 ? (
             <EmptyState icon={CalendrierIcon} text={t.aucuneGarde} />
           ) : (
-            <ul className={`${card} flex list-disc flex-col gap-3 pl-10 text-corps text-taupe md:pl-12`}>
+            <ul className={`${card} flex list-disc flex-col gap-3 pl-10 text-corps text-texte md:pl-12`}>
               {view.upcoming.map((garde, index) => (
                 <li key={garde.bookingId} className="flex flex-col gap-2">
                   {upcoming[index].line}
@@ -288,9 +288,9 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
 
       <Section title={t.sections.actions}>
         {account.role === "admin" ? (
-          <p className="text-corps text-taupe">{t.sansActionAdmin}</p>
+          <p className="text-corps text-texte">{t.sansActionAdmin}</p>
         ) : account.deletedAt ? (
-          <p className="text-corps text-taupe">{t.sansActionSupprime}</p>
+          <p className="text-corps text-texte">{t.sansActionSupprime}</p>
         ) : (
           <AccountActions
             userId={account.id}

@@ -69,14 +69,14 @@ function DecisionPanel({
     <div className="flex flex-col gap-4">
       {message ? <FormMessage>{message}</FormMessage> : null}
       {!isReviewable(status) ? (
-        <p className="text-corps text-taupe">{t.dossier.sansDecision}</p>
+        <p className="text-corps text-texte">{t.dossier.sansDecision}</p>
       ) : (
         <>
-          {held ? <p className="max-w-2xl text-corps text-taupe">{t.dossier.etudiantesRetenue}</p> : null}
+          {held ? <p className="max-w-2xl text-corps text-texte">{t.dossier.etudiantesRetenue}</p> : null}
           <fieldset className="flex flex-col gap-2">
-            <legend className="mb-2 text-corps font-semibold text-taupe">{steps.titre}</legend>
+            <legend className="mb-2 text-corps font-semibold text-texte">{steps.titre}</legend>
             {checks.map((label) => (
-              <label key={label} className="flex min-h-6 items-start gap-3 text-corps text-taupe">
+              <label key={label} className="flex min-h-6 items-start gap-3 text-corps text-texte">
                 <input type="checkbox" className="mt-1 size-5 shrink-0 accent-sauge" />
                 <span>{label}</span>
               </label>
@@ -182,7 +182,7 @@ function ReasonDialog({
       cancel={{ label: l.non, tone: tone === "sensible" ? "confirmation" : "sensible" }}
     >
       <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-motif`} className="text-corps font-semibold text-taupe">
+        <label htmlFor={`${id}-motif`} className="text-corps font-semibold text-texte">
           {l.motif}
         </label>
         <Textarea
@@ -194,7 +194,7 @@ function ReasonDialog({
           aria-invalid={error ? true : undefined}
           aria-describedby={[`${id}-aide`, error ? `${id}-erreur` : ""].filter(Boolean).join(" ")}
         />
-        <p id={`${id}-aide`} className="px-6 text-legende text-taupe">
+        <p id={`${id}-aide`} className="px-6 text-legende text-texte">
           {l.motifAide}
         </p>
         {error ? (

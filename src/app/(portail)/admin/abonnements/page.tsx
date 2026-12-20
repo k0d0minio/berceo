@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { SpaceHeading } from "@/components/shell/space-shell";
-import { FilterLinks, listHref, Pager } from "@/components/admin/list-controls";
+import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { NightPassesTable, SubscriptionsTable } from "@/components/admin/subscriptions-table";
 import { CoeursIcon, LuneIcon } from "@/components/berceo-icons";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -57,6 +57,7 @@ export default async function AbonnementsPage({
   return (
     <>
       <SpaceHeading user={user} title={t.titre} />
+      <ListPending>
       <FilterLinks
         label={t.filtres.libelle}
         options={[
@@ -64,19 +65,22 @@ export default async function AbonnementsPage({
           { label: t.filtres.actifs, href: href(1, true), current: active },
         ]}
       />
+      <ListArea>
       {rows.length === 0 ? (
         <EmptyState icon={CoeursIcon} text={active ? t.videActifs : t.vide} />
       ) : (
         <SubscriptionsTable rows={rows} />
       )}
       <Pager page={page} pages={pages} href={(n) => href(n)} />
-      <h2 className="font-display text-h3 text-taupe"><KeepWords text={t.nuits.titre} /></h2>
+      <h2 className="font-display text-h3 text-texte"><KeepWords text={t.nuits.titre} /></h2>
       {nights.rows.length === 0 ? (
         <EmptyState icon={LuneIcon} text={t.nuits.vide} />
       ) : (
         <NightPassesTable rows={nights.rows} />
       )}
       <Pager page={nightsPage} pages={nights.pages} href={(n) => href(page, active, n)} />
+      </ListArea>
+      </ListPending>
     </>
   );
 }

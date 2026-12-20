@@ -58,11 +58,11 @@ export default async function DisponibilitesPage() {
   return (
     <>
       <SpaceHeading user={user} title={p.titre} />
-      <p className="max-w-2xl text-intro text-taupe">{p.instructions}</p>
+      <p className="max-w-2xl text-intro text-texte">{p.instructions}</p>
       <AvailabilityCalendar months={calendarMonths(range)} marked={marked} action={saveNightsAction} />
-      <p className="max-w-2xl text-corps text-taupe">{p.aide}</p>
+      <p className="max-w-2xl text-corps text-texte">{p.aide}</p>
 
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={p.apercu} /></h2>
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={p.apercu} /></h2>
       <div className="max-w-md">
         <ProchainesDisponibilites nights={preview} />
       </div>
