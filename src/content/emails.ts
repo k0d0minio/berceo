@@ -214,7 +214,7 @@ export const emails = catalogue({
       /** @relecture Surya — objet. */
       objet: "Votre carte cadeau Berceo est partie",
       /** @relecture Surya — la formule et l'adresse du destinataire. */
-      corps: "Votre carte cadeau, formule {formule}, est partie par e-mail à {destinataire}. Si l'adresse n'est pas la bonne, écrivez-nous.",
+      corps: "Votre carte cadeau, formule {formule}, est partie par e-mail à {destinataire}.",
       /** @relecture Surya — la fin de validité. */
       validite: "Elle est valable jusqu'au {date}.",
     },
