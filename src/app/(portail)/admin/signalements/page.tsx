@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { AdminShell } from "@/components/admin/admin-shell";
-import { FilterLinks, listHref, Pager } from "@/components/admin/list-controls";
+import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { ReportsTable } from "@/components/admin/reports-table";
 import { DocumentIcon } from "@/components/berceo-icons";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -48,6 +48,7 @@ export default async function SignalementsPage({
   return (
     <AdminShell user={user} title={t.titre} current="signalements">
       <p className="max-w-[54ch] text-corps text-taupe">{t.intro}</p>
+      <ListPending>
       <FilterLinks
         label={t.colonnes.suivi}
         options={REPORT_FILTERS.map((filter) => ({
@@ -56,12 +57,15 @@ export default async function SignalementsPage({
           current: filtre === filter,
         }))}
       />
+      <ListArea>
       {rows.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={empty[filtre]} />
       ) : (
         <ReportsTable rows={rows} />
       )}
       <Pager page={page} pages={pages} href={(n) => href(filtre, n)} />
+      </ListArea>
+      </ListPending>
     </AdminShell>
   );
 }

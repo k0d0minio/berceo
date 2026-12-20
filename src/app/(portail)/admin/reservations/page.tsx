@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { AdminShell } from "@/components/admin/admin-shell";
 import { BookingsTable } from "@/components/admin/bookings-table";
-import { FilterLinks, listHref, Pager } from "@/components/admin/list-controls";
+import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { CalendrierIcon } from "@/components/berceo-icons";
 import { EmptyState } from "@/components/ui/empty-state";
 import { admin } from "@/content/admin";
@@ -70,6 +70,7 @@ export default async function ReservationsPage({
           </Link>
         </div>
       ) : null}
+      <ListPending>
       <FilterLinks
         label={t.colonnes.etat}
         options={[
@@ -81,12 +82,15 @@ export default async function ReservationsPage({
           })),
         ]}
       />
+      <ListArea>
       {rows.length === 0 ? (
         <EmptyState icon={CalendrierIcon} text={t.vide} />
       ) : (
         <BookingsTable rows={rows} />
       )}
       <Pager page={page} pages={pages} href={(n) => href({ page: n })} />
+      </ListArea>
+      </ListPending>
     </AdminShell>
   );
 }

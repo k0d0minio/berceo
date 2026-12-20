@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AdminShell } from "@/components/admin/admin-shell";
-import { FilterLinks, listHref, Pager } from "@/components/admin/list-controls";
+import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { RequestsTable } from "@/components/admin/requests-table";
 import { LuneIcon } from "@/components/berceo-icons";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -69,6 +69,7 @@ export default async function DemandesPage({
           </Link>
         </div>
       ) : null}
+      <ListPending>
       <FilterLinks
         label={t.colonnes.etat}
         options={[
@@ -80,6 +81,7 @@ export default async function DemandesPage({
           })),
         ]}
       />
+      <ListArea>
       {rows.length === 0 ? (
         <EmptyState icon={LuneIcon} text={etat ? t.videFiltre[etat] : t.vide}>
           {etat ? (
@@ -95,6 +97,8 @@ export default async function DemandesPage({
         <RequestsTable rows={rows} now={now} />
       )}
       <Pager page={page} pages={pages} href={(n) => href({ page: n })} />
+      </ListArea>
+      </ListPending>
     </AdminShell>
   );
 }
