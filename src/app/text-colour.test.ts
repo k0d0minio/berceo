@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 /*
  * The client's text colours (JAM-641, signed off by the client, Jamie
- * 2026-12-01). Text is never green: taupe on white and pearl, white on taupe
+ * 2026-12-01). Text is never green: `texte` (dark taupe) on white and pearl, white on taupe
  * and sage. An icon in the identity colour names `text-icone`. A section is
  * white, sage or striped, never pearl. The rules are in src/app/globals.css.
  */
@@ -29,7 +29,7 @@ function offenders(pattern: RegExp): string[] {
 
 describe("text colour (JAM-641)", () => {
   it("no file paints text sage or confirmation green", () => {
-    // `text-sauge`, `hover:text-sauge`, `text-vert-confirmation`, `text-primary`.
+    // The sage, hovered sage, confirmation green and primary text classes.
     expect(offenders(/(^|[^\w-])text-(sauge|vert-confirmation|primary)(?![\w-])/)).toEqual([]);
   });
 

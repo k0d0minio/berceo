@@ -23,7 +23,7 @@ function JournalTable({ entries }: { entries: AdminJournalEntry[] }) {
   /** A name that opens the account's page; the name alone when the account is gone. */
   const person = (id: string | null, name: string | null) =>
     id && name ? (
-      <Link href={adminUserPath(id)} className="text-taupe underline underline-offset-4">
+      <Link href={adminUserPath(id)} className="text-texte underline underline-offset-4">
         {name}
       </Link>
     ) : (
@@ -47,7 +47,7 @@ function JournalTable({ entries }: { entries: AdminJournalEntry[] }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-taupe">
+      <Table className="text-corps text-texte">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.date}</TableHead>

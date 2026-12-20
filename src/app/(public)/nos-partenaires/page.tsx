@@ -38,7 +38,7 @@ export default function PartenairesPage() {
       </VitrineSection>
       <VitrineSection title={t.formulaire.titre}>
         <div className="w-full max-w-2xl rounded-carte bg-blanc py-8 md:py-10">
-          <p className="mb-6 text-corps text-taupe">{t.formulaire.intro}</p>
+          <p className="mb-6 text-corps text-texte">{t.formulaire.intro}</p>
           <ContactForm action={sendPartnership} t={t} brand />
         </div>
       </VitrineSection>

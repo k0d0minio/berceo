@@ -25,7 +25,7 @@ function RequestsTable({ rows, now }: { rows: AdminRequestRow[]; now: Date }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-taupe">
+      <Table className="text-corps text-texte">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.nuit}</TableHead>
@@ -47,7 +47,7 @@ function RequestsTable({ rows, now }: { rows: AdminRequestRow[]; now: Date }) {
                 </TableCell>
                 <TableCell>{placeLine(row.postcode, row.locality)}</TableCell>
                 <TableCell>
-                  <Link href={adminUserPath(row.familyUserId)} className="text-taupe underline underline-offset-4">
+                  <Link href={adminUserPath(row.familyUserId)} className="text-texte underline underline-offset-4">
                     {row.family}
                   </Link>
                   {row.familySuspended ? <span className="block text-legende font-semibold">{r.suspendu}</span> : null}
@@ -59,7 +59,7 @@ function RequestsTable({ rows, now }: { rows: AdminRequestRow[]; now: Date }) {
                 <TableRow>
                   <TableCell colSpan={5} className="pt-0">
                     <details>
-                      <summary className="cursor-pointer text-legende font-semibold text-taupe">{t.motif}</summary>
+                      <summary className="cursor-pointer text-legende font-semibold text-texte">{t.motif}</summary>
                       <p className="max-w-2xl pt-2 whitespace-pre-line break-words">{row.reason}</p>
                     </details>
                   </TableCell>

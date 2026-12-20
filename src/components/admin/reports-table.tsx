@@ -49,7 +49,7 @@ function ReportsTable({ rows }: { rows: AdminReportRow[] }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-taupe">
+      <Table className="text-corps text-texte">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.date}</TableHead>
@@ -73,12 +73,12 @@ function ReportsTable({ rows }: { rows: AdminReportRow[] }) {
                 {agreedStartLine(row) ? <span className="block text-legende">{agreedStartLine(row)}</span> : null}
               </TableCell>
               <TableCell>
-                <Link href={adminUserPath(row.family.id)} className="text-taupe underline underline-offset-4">
+                <Link href={adminUserPath(row.family.id)} className="text-texte underline underline-offset-4">
                   {row.family.name}
                 </Link>
               </TableCell>
               <TableCell>
-                <Link href={adminUserPath(row.professional.id)} className="text-taupe underline underline-offset-4">
+                <Link href={adminUserPath(row.professional.id)} className="text-texte underline underline-offset-4">
                   {row.professional.name}
                 </Link>
               </TableCell>
@@ -98,7 +98,7 @@ function ReportsTable({ rows }: { rows: AdminReportRow[] }) {
                     {fill(p.montant, { montant: eurosFromCents(row.fee.amountCents) })}
                     <span className="block text-legende">{p.statuts[row.fee.status]}</span>
                     <span className="block text-legende font-semibold">{t.resultats[reportOutcome(facts(row))]}</span>
-                    <Link href={ADMIN_PAYMENTS_PATH} className="block text-legende text-taupe underline underline-offset-4">
+                    <Link href={ADMIN_PAYMENTS_PATH} className="block text-legende text-texte underline underline-offset-4">
                       {t.lienPaiements}
                     </Link>
                   </>

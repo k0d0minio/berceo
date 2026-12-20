@@ -143,7 +143,7 @@ export const commentCaMarche = catalogue({
        */
       itemsProfessionnelles: [
         {
-          title: "Des familles vérifiées",
+          title: "Des familles avec un compte Berceo",
           text: "Les familles qui vous écrivent ont un compte sur Berceo.",
         },
         {

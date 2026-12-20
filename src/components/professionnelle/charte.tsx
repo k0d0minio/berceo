@@ -22,15 +22,15 @@ function Charte({ level, id, hideTitle = false }: { level: 1 | 2; id?: string; h
   const Value = `h${level + 2}` as Heading
 
   return (
-    <div className="flex flex-col gap-8 text-corps text-taupe">
+    <div className="flex flex-col gap-8 text-corps text-texte">
       {hideTitle ? null : (
-        <Title id={id} className={`font-display ${level === 1 ? "text-h1" : "text-[length:min(2rem,calc((100vw-6rem)/11.5))] leading-[1.15] md:text-h2"} text-balance text-taupe`}>
+        <Title id={id} className={`font-display ${level === 1 ? "text-h1" : "text-[length:min(2rem,calc((100vw-6rem)/11.5))] leading-[1.15] md:text-h2"} text-balance text-texte`}>
           <KeepWords text={t.title} />
         </Title>
       )}
 
       {hideTitle ? (
-        <nav aria-label={t.sommaire} className="flex flex-col gap-3">
+        <nav id="sommaire" aria-label={t.sommaire} className="flex flex-col gap-3">
           <h2 className="font-display text-h3"><KeepWords text={t.sommaire} /></h2>
           <ol className="flex flex-col gap-1">
             {t.sections.map((section, i) => (
@@ -45,7 +45,7 @@ function Charte({ level, id, hideTitle = false }: { level: 1 | 2; id?: string; h
       ) : null}
 
       <section className="flex flex-col gap-3">
-        <Section className="text-h3 font-bold text-taupe">{t.intro.title}</Section>
+        <Section className="text-h3 font-bold text-texte">{t.intro.title}</Section>
         {t.intro.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -57,7 +57,7 @@ function Charte({ level, id, hideTitle = false }: { level: 1 | 2; id?: string; h
         const apres: readonly string[] = section.apres
         return (
           <section key={section.title} id={hideTitle ? `section-${i + 1}` : undefined} className="flex flex-col gap-3">
-            <Section className="text-h3 font-bold text-taupe">
+            <Section className="text-h3 font-bold text-texte">
               {i + 1}. {section.title}
             </Section>
             {section.avant.map((paragraph) => (
@@ -73,18 +73,23 @@ function Charte({ level, id, hideTitle = false }: { level: 1 | 2; id?: string; h
             {apres.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            {hideTitle ? (
+              <a href="#sommaire" className="self-start font-semibold underline underline-offset-4">
+                {t.retourSommaire}
+              </a>
+            ) : null}
           </section>
         )
       })}
 
       <section className="flex flex-col gap-3">
-        <Section className="text-h3 font-bold text-taupe">{t.engagement.title}</Section>
+        <Section className="text-h3 font-bold text-texte">{t.engagement.title}</Section>
         {t.engagement.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
         {t.engagement.valeurs.map((value) => (
           <div key={value.name} className="flex flex-col gap-1">
-            <Value className="text-h3 font-bold text-taupe">{value.name}</Value>
+            <Value className="text-h3 font-bold text-texte">{value.name}</Value>
             <p>{value.text}</p>
           </div>
         ))}

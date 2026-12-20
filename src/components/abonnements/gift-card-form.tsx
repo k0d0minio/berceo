@@ -55,7 +55,7 @@ function GiftCardForm({ offers }: { offers: readonly GiftCardOffer[] }) {
       <fieldset className="flex flex-col gap-3">
         <legend className="sr-only">{t.formule.titre}</legend>
         {offers.map((offer) => (
-          <label key={offer.plan} className="flex items-center gap-3 text-corps text-taupe">
+          <label key={offer.plan} className="flex items-center gap-3 text-corps text-texte">
             <input
               type="radio"
               className="accent-sauge"
@@ -76,7 +76,7 @@ function GiftCardForm({ offers }: { offers: readonly GiftCardOffer[] }) {
         {error === "formule" ? <FieldError role="alert">{t.erreurs.formule}</FieldError> : null}
       </fieldset>
 
-      <h2 className="font-display text-h3 text-taupe"><KeepWords text={t.champs.titre} /></h2>
+      <h2 className="font-display text-h3 text-texte"><KeepWords text={t.champs.titre} /></h2>
       <Field
         name="nom"
         label={t.champs.nom}
@@ -116,7 +116,7 @@ function GiftCardForm({ offers }: { offers: readonly GiftCardOffer[] }) {
       <Button type="submit" disabled={pending} className="self-start">
         {chosen ? fill(t.payer, { prix: formatCents(chosen.priceCents) }) : fill(t.payer, { prix: "" }).trim()}
       </Button>
-      <p className="text-legende text-taupe">{fill(t.validite, { mois: String(GIFT_CARD_VALIDITY_MONTHS) })}</p>
+      <p className="text-legende text-texte">{fill(t.validite, { mois: String(GIFT_CARD_VALIDITY_MONTHS) })}</p>
     </form>
   )
 }

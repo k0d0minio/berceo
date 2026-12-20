@@ -86,7 +86,7 @@ export default async function PaiementsPage({
         <PaymentsTable rows={rows} now={now} />
       )}
       <Pager page={page} pages={pages} href={(n) => href(n)} />
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.fraisInscription.listeTitre} /></h2>
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={a.fraisInscription.listeTitre} /></h2>
       {registrationFeeRows.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={a.fraisInscription.vide} />
       ) : (

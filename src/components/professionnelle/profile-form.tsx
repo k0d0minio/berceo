@@ -44,7 +44,7 @@ type ProfileValues = {
   bio: string | null
 }
 
-const legend = "text-corps font-semibold text-taupe"
+const legend = "text-corps font-semibold text-texte"
 
 // An optional field says so after its label, like the INAMI number's « (facultatif) ».
 const optional = (label: string, word: string) => `${label} (${word})`
@@ -118,7 +118,7 @@ function ProfileForm({
       >
         <legend className={legend}>{t.champs.profession}</legend>
         {professions.map((key) => (
-          <label key={key} className="flex items-center gap-3 text-corps text-taupe">
+          <label key={key} className="flex items-center gap-3 text-corps text-texte">
             <input
               type="radio"
               name="profession"
@@ -155,10 +155,10 @@ function ProfileForm({
             .filter(Boolean)
             .join(" ")}
         />
-        <p id="champ-formations-aide" className="px-6 text-legende text-taupe">
+        <p id="champ-formations-aide" className="px-6 text-legende text-texte">
           {t.aides.formations}
         </p>
-        <p id="champ-formations-compteur" aria-live="polite" className="px-6 text-legende text-taupe">
+        <p id="champ-formations-compteur" aria-live="polite" className="px-6 text-legende text-texte">
           {fill(t.aides.formationsRestant, { n: String(FORMATIONS_MAX - formations.trim().length) })}
         </p>
         {e.formations ? (
@@ -169,7 +169,7 @@ function ProfileForm({
       <fieldset data-champ className="flex flex-col gap-3" aria-describedby={e.langues ? "champ-langues-erreur" : undefined}>
         <legend className={legend}>{optional(t.champs.langues, t.champs.facultatif)}</legend>
         {LANGUES.map((key) => (
-          <label key={key} className="flex items-center gap-3 text-corps text-taupe">
+          <label key={key} className="flex items-center gap-3 text-corps text-texte">
             <input
               type="checkbox"
               name="langues"
@@ -194,7 +194,7 @@ function ProfileForm({
           invalid={Boolean(e.communes)}
           required
         />
-        <p id="champ-zone-aide" className="px-6 text-legende text-taupe">
+        <p id="champ-zone-aide" className="px-6 text-legende text-texte">
           {t.aides.zone}
         </p>
         {e.communes ? (
@@ -214,7 +214,7 @@ function ProfileForm({
       >
         <legend className={legend}>{optional(t.champs.rayon, t.champs.facultatif)}</legend>
         {ZONE_CHOICES.map((choice) => (
-          <label key={choice} className="flex items-center gap-3 text-corps text-taupe">
+          <label key={choice} className="flex items-center gap-3 text-corps text-texte">
             <input
               type="radio"
               name="rayon"
@@ -225,7 +225,7 @@ function ProfileForm({
             {t.rayons[choice]}
           </label>
         ))}
-        <p id="champ-rayon-aide" className="text-legende text-taupe">
+        <p id="champ-rayon-aide" className="text-legende text-texte">
           {t.aides.rayon}
         </p>
         {e.rayon ? <FieldError id="champ-rayon-erreur">{errorOf("rayon")}</FieldError> : null}
@@ -275,10 +275,10 @@ function ProfileForm({
             .filter(Boolean)
             .join(" ")}
         />
-        <p id="champ-bio-aide" className="px-6 text-legende text-taupe">
+        <p id="champ-bio-aide" className="px-6 text-legende text-texte">
           {t.aides.bio}
         </p>
-        <p id="champ-bio-compteur" aria-live="polite" className="px-6 text-legende text-taupe">
+        <p id="champ-bio-compteur" aria-live="polite" className="px-6 text-legende text-texte">
           {fill(t.aides.bioRestant, { n: String(BIO_MAX - bio.trim().length) })}
         </p>
         {e.bio ? (
