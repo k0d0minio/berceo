@@ -66,6 +66,7 @@ function ProfileForm({
   professionLocked?: boolean
 }) {
   const [state, submit, pending] = useActionState<ProfileState, FormData>(saveProfile, {})
+  const [photoBusy, setPhotoBusy] = React.useState(false)
   const t = words(professionnelle)
   const e = state.errors ?? {}
   const v = state.values
@@ -291,7 +292,8 @@ function ProfileForm({
         label={t.champs.photo}
         help={t.aides.photo}
         files={photo ? [photo] : []}
-        error={errorOf("photo")}
+        error={photo ? undefined : errorOf("photo")}
+        onBusyChange={setPhotoBusy}
         required
       />
 
@@ -300,15 +302,15 @@ function ProfileForm({
       <div className="flex flex-wrap gap-4">
         {mode === "onboarding" ? (
           <>
-            <Button type="submit" name="intent" value="continuer" variant="sauge" disabled={pending}>
+            <Button type="submit" name="intent" value="continuer" variant="sauge" disabled={pending || photoBusy}>
               {pending ? t.boutons.enCours : t.boutons.continuer}
             </Button>
-            <Button type="submit" name="intent" value="plus-tard" variant="raye" disabled={pending}>
+            <Button type="submit" name="intent" value="plus-tard" variant="raye" disabled={pending || photoBusy}>
               {t.boutons.plusTard}
             </Button>
           </>
         ) : (
-          <Button type="submit" name="intent" value="enregistrer" disabled={pending}>
+          <Button type="submit" name="intent" value="enregistrer" disabled={pending || photoBusy}>
             {pending ? t.boutons.enCours : t.boutons.enregistrer}
           </Button>
         )}
