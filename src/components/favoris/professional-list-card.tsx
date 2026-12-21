@@ -53,7 +53,7 @@ function ProfessionalListCard({
   className?: string
 }) {
   return (
-    <article className={cn("flex min-w-0 flex-col gap-4 rounded-carte bg-blanc px-5 py-6 md:px-8", className)}>
+    <article className={cn("flex min-w-0 flex-col gap-4 rounded-carte bg-blanc px-5 py-6 lg:px-8", className)}>
       <div className="flex items-center gap-4">
         <ProfessionalPhoto photoId={photoId} prenom={firstName} className="size-20" />
         <div className="flex min-w-0 flex-col gap-1">
@@ -73,7 +73,7 @@ function ProfessionalListCard({
           <Button asChild variant="raye" className="max-w-full px-4">
             <Link href={professionalProfilePath(id)}>{r.famille.voirProfil}</Link>
           </Button>
-          {mark}
+          {mark ? <div className="max-w-full [&_button]:gap-1.5 [&_button]:px-3">{mark}</div> : null}
         </div>
       ) : null}
     </article>
