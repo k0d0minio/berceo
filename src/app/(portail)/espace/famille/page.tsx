@@ -46,6 +46,18 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
+// One step of « Avant votre première demande »: a check mark and « Fait », or « À faire ».
+function StepMark({ done }: { done: boolean }) {
+  return done ? (
+    <span className="font-normal">
+      <span aria-hidden>✓ </span>
+      {a.avant.fait}
+    </span>
+  ) : (
+    <span className="font-normal">{a.avant.aFaire}</span>
+  );
+}
+
 /*
  * The parent's space. Until her commune is saved it asks her to complete her
  * profile. The two ways to publish (D-60), the search, « Mes professionnelles »
@@ -141,86 +153,141 @@ export default async function EspaceFamillePage() {
           </Link>
         </section>
       ))}
-      {commune ? null : (
+      {needsPlan || !commune ? (
         <section className="flex max-w-2xl flex-col items-start gap-4 rounded-carte bg-blanc px-6 py-6 md:px-8">
-          <h2 className="text-h3 font-bold text-texte">{f.completer.titre}</h2>
-          <p className="text-corps text-texte">{f.completer.texte}</p>
-          <Button asChild variant="raye">
-            <Link href={PROFILE_PATH}>{f.completer.lien}</Link>
-          </Button>
+          <h2 className="text-h3 font-bold text-texte">{a.avant.titre}</h2>
+          <ol className="flex w-full flex-col gap-5">
+            <li className="flex flex-col items-start gap-3">
+              <p className="text-corps font-semibold text-texte">
+                1. {a.avant.formule} <StepMark done={!needsPlan} />
+              </p>
+              {needsPlan ? (
+                toFinish === NIGHT_PASS_CHOICE ? (
+                  <>
+                    <p className="text-corps text-texte">{fill(a.accueil.finaliserNuitTexte, { plan: a.uneNuit.name })}</p>
+                    <form action={startNightPassAction}>
+                      <Button type="submit" variant="taupe">{a.accueil.finaliserNuit}</Button>
+                    </form>
+                    <Link
+                      href={SUBSCRIPTION_PATH}
+                      className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
+                    >
+                      {a.accueil.autreFormule}
+                    </Link>
+                  </>
+                ) : toFinish ? (
+                  <>
+                    <p className="text-corps text-texte">
+                      {fill(a.accueil.finaliserTexte, { plan: planWords(toFinish).name })}
+                    </p>
+                    <form action={startSubscriptionAction.bind(null, toFinish)}>
+                      <Button type="submit" variant="taupe">{a.accueil.finaliser}</Button>
+                    </form>
+                    <Link
+                      href={SUBSCRIPTION_PATH}
+                      className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
+                    >
+                      {a.accueil.autreFormule}
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-corps text-texte">{a.accueil.choisir}</p>
+                    <Button asChild variant="taupe">
+                      <Link href={SUBSCRIPTION_PATH}>{a.accueil.voir}</Link>
+                    </Button>
+                  </>
+                )
+              ) : null}
+            </li>
+            <li className="flex flex-col items-start gap-3">
+              <p className="text-corps font-semibold text-texte">
+                2. {a.avant.commune} <StepMark done={Boolean(commune)} />
+              </p>
+              {commune ? null : (
+                <>
+                  <p className="text-corps text-texte">{f.completer.texte}</p>
+                  <Button asChild variant="raye">
+                    <Link href={PROFILE_PATH}>{f.completer.lien}</Link>
+                  </Button>
+                </>
+              )}
+            </li>
+          </ol>
+        </section>
+      ) : (
+        <section className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
+          <h2 className="text-h3 font-bold text-texte">{a.accueil.titre}</h2>
+          {running ? (
+            <>
+              {state === "grace" || state === "suspendue" ? (
+                <p role="alert" className="rounded-carte bg-beurre px-4 py-3 text-corps text-texte">
+                  {a.accueil.alerte}
+                </p>
+              ) : null}
+              <p className="text-corps text-texte">{fill(a.espace.formule, { plan: planWords(running.plan).name })}</p>
+              {state === "resiliee" && running.cancelsAt ? (
+                <p className="text-corps text-texte">{fill(a.espace.finLe, { date: renewalDate(running.cancelsAt) })}</p>
+              ) : running.currentPeriodEnd ? (
+                <p className="text-corps text-texte">
+                  {fill(a.espace.renouvellement, { date: renewalDate(running.currentPeriodEnd) })}
+                </p>
+              ) : null}
+              <Link
+                href={SUBSCRIPTION_PATH}
+                className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
+              >
+                {a.accueil.gerer}
+              </Link>
+            </>
+          ) : pass ? (
+            <>
+              <p className="text-corps text-texte">{pass.booked ? a.espace.uneNuit.reservee : a.espace.uneNuit.active}</p>
+              <Link
+                href={SUBSCRIPTION_PATH}
+                className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
+              >
+                {a.accueil.gerer}
+              </Link>
+            </>
+          ) : toFinish === NIGHT_PASS_CHOICE ? (
+            <>
+              <p className="text-corps text-texte">{fill(a.accueil.finaliserNuitTexte, { plan: a.uneNuit.name })}</p>
+              <form action={startNightPassAction}>
+                <Button type="submit">{a.accueil.finaliserNuit}</Button>
+              </form>
+              <Link
+                href={SUBSCRIPTION_PATH}
+                className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
+              >
+                {a.accueil.autreFormule}
+              </Link>
+            </>
+          ) : toFinish ? (
+            <>
+              <p className="text-corps text-texte">
+                {fill(a.accueil.finaliserTexte, { plan: planWords(toFinish).name })}
+              </p>
+              <form action={startSubscriptionAction.bind(null, toFinish)}>
+                <Button type="submit" variant="taupe">{a.accueil.finaliser}</Button>
+              </form>
+              <Link
+                href={SUBSCRIPTION_PATH}
+                className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
+              >
+                {a.accueil.autreFormule}
+              </Link>
+            </>
+          ) : (
+            <>
+              <p className="text-corps text-texte">{a.accueil.choisir}</p>
+              <Button asChild variant="taupe">
+                <Link href={SUBSCRIPTION_PATH}>{a.accueil.voir}</Link>
+              </Button>
+            </>
+          )}
         </section>
       )}
-      <section className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-        <h2 className="text-h3 font-bold text-texte">{a.accueil.titre}</h2>
-        {running ? (
-          <>
-            {state === "grace" || state === "suspendue" ? (
-              <p role="alert" className="rounded-carte bg-beurre px-4 py-3 text-corps text-texte">
-                {a.accueil.alerte}
-              </p>
-            ) : null}
-            <p className="text-corps text-texte">{fill(a.espace.formule, { plan: planWords(running.plan).name })}</p>
-            {state === "resiliee" && running.cancelsAt ? (
-              <p className="text-corps text-texte">{fill(a.espace.finLe, { date: renewalDate(running.cancelsAt) })}</p>
-            ) : running.currentPeriodEnd ? (
-              <p className="text-corps text-texte">
-                {fill(a.espace.renouvellement, { date: renewalDate(running.currentPeriodEnd) })}
-              </p>
-            ) : null}
-            <Link
-              href={SUBSCRIPTION_PATH}
-              className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
-            >
-              {a.accueil.gerer}
-            </Link>
-          </>
-        ) : pass ? (
-          <>
-            <p className="text-corps text-texte">{pass.booked ? a.espace.uneNuit.reservee : a.espace.uneNuit.active}</p>
-            <Link
-              href={SUBSCRIPTION_PATH}
-              className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
-            >
-              {a.accueil.gerer}
-            </Link>
-          </>
-        ) : toFinish === NIGHT_PASS_CHOICE ? (
-          <>
-            <p className="text-corps text-texte">{fill(a.accueil.finaliserNuitTexte, { plan: a.uneNuit.name })}</p>
-            <form action={startNightPassAction}>
-              <Button type="submit">{a.accueil.finaliserNuit}</Button>
-            </form>
-            <Link
-              href={SUBSCRIPTION_PATH}
-              className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
-            >
-              {a.accueil.autreFormule}
-            </Link>
-          </>
-        ) : toFinish ? (
-          <>
-            <p className="text-corps text-texte">
-              {fill(a.accueil.finaliserTexte, { plan: planWords(toFinish).name })}
-            </p>
-            <form action={startSubscriptionAction.bind(null, toFinish)}>
-              <Button type="submit" variant="taupe">{a.accueil.finaliser}</Button>
-            </form>
-            <Link
-              href={SUBSCRIPTION_PATH}
-              className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
-            >
-              {a.accueil.autreFormule}
-            </Link>
-          </>
-        ) : (
-          <>
-            <p className="text-corps text-texte">{a.accueil.choisir}</p>
-            <Button asChild variant="taupe">
-              <Link href={SUBSCRIPTION_PATH}>{a.accueil.voir}</Link>
-            </Button>
-          </>
-        )}
-      </section>
       <p className="max-w-2xl text-intro text-texte">{d.famille.accueil}</p>
       <div className="flex flex-wrap gap-3">
         <div className="flex flex-col items-start gap-1">
