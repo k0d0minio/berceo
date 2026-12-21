@@ -223,7 +223,7 @@ export default async function DemandePage({
 
       {open ? (
         <section className="flex max-w-4xl flex-col gap-4">
-          <h2 className="font-display text-h2 text-taupe"><KeepWords text={r.famille.reponsesTitre} /></h2>
+          <h2 className="font-display text-h2-long text-taupe"><KeepWords text={r.famille.reponsesTitre} /></h2>
           {answers.length === 0 ? (
             <EmptyState icon={MobileIcon} text={r.famille.aucuneReponse} />
           ) : (

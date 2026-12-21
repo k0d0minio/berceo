@@ -30,7 +30,7 @@ function Submit({ marked, prenom, compact }: { marked: boolean; prenom: string; 
       disabled={pending}
       aria-label={compact ? label : undefined}
       title={compact ? label : undefined}
-      className="w-fit"
+      className={compact ? "size-12" : "w-fit"}
     >
       <HeartIcon aria-hidden="true" className={cn(marked && "text-icone")} />
       {compact ? null : marked ? t.retirer : t.ajouter}

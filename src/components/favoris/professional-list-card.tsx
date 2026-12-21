@@ -53,7 +53,7 @@ function ProfessionalListCard({
   className?: string
 }) {
   return (
-    <article className={cn("flex min-w-0 flex-col gap-4 rounded-carte bg-blanc px-6 py-6 md:px-8", className)}>
+    <article className={cn("flex min-w-0 flex-col gap-4 rounded-carte bg-blanc px-5 py-6 md:px-8", className)}>
       <div className="flex items-center gap-4">
         <ProfessionalPhoto photoId={photoId} prenom={firstName} className="size-20" />
         <div className="flex min-w-0 flex-col gap-1">
@@ -66,11 +66,11 @@ function ProfessionalListCard({
       {!available ? (
         <p className="text-corps text-taupe">{t.indisponible}</p>
       ) : actions ? (
-        <div className="flex flex-wrap gap-3">
-          <Button asChild>
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+          <Button asChild className="max-w-full px-4">
             <Link href={priorityPath(id)}>{r.profil.priorite}</Link>
           </Button>
-          <Button asChild variant="raye">
+          <Button asChild variant="raye" className="max-w-full px-4">
             <Link href={professionalProfilePath(id)}>{r.famille.voirProfil}</Link>
           </Button>
           {mark}
