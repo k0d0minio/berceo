@@ -18,7 +18,7 @@ import { requireAccess } from "@/lib/auth/guard";
 import { familyRatingPath } from "@/lib/avis/paths";
 import { ratingsGiven } from "@/lib/avis/ratings";
 import { canRate } from "@/lib/avis/rules";
-import { cardTitle, childrenLine, nightLine, placeLine } from "@/lib/demandes/format";
+import { childrenLine, nightLine, nightTitle, placeLine } from "@/lib/demandes/format";
 import { NEW_REQUEST_PATH } from "@/lib/demandes/paths";
 import { hasNightStarted } from "@/lib/demandes/rules";
 import { gardeDisplayState, type GardeDisplayState } from "@/lib/gardes/rules";
@@ -38,13 +38,13 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-const link = "w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4";
+const link = "w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4";
 
 /** One fact of a booking card: an icon of 24 px in taupe, then its line, as the request card does. */
 function Fact({ icon: Icon, children }: { icon: IconComponent; children: React.ReactNode }) {
   return (
     <li className="flex items-start gap-3 text-corps">
-      <Icon aria-hidden className="mt-0.5 size-6 shrink-0 text-taupe" />
+      <Icon aria-hidden className="mt-0.5 size-6 shrink-0 text-texte" />
       <span className="min-w-0">{children}</span>
     </li>
   );
@@ -73,7 +73,7 @@ function List({
   if (items.length === 0) return null;
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={title} /></h2>
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={title} /></h2>
       <CardField className={items.length > 1 ? "max-w-4xl" : "max-w-2xl"}>
         <ul className={items.length > 1 ? "grid gap-6 md:grid-cols-2" : "grid gap-6"}>
           {items.map(({ id, request, professional, garde, nightRateEur }) => {
@@ -81,16 +81,16 @@ function List({
             const toRate = canRate({ ...request, status: garde.status }, rated.has(id), now);
             return (
             <li key={id}>
-              <article className="flex h-full flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-taupe md:px-10">
+              <article className="flex h-full flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-texte md:px-10">
                 {state === sectionState ? null : <GardeStateMark state={state} />}
-                <h3 className="font-display text-intro text-balance text-taupe">
-                  <KeepWords text={cardTitle(request.communeIns, request.locality)} />
+                <h3 className="font-display text-intro text-balance text-texte">
+                  <KeepWords text={nightTitle(request.nightDate)} />
                 </h3>
                 <div className="flex items-center gap-4">
                   <ProfessionalPhoto photoId={professional.photoId} prenom={professional.firstName} className="size-14" />
                   <div className="flex min-w-0 flex-col gap-1">
-                    <p className="text-corps font-bold break-words text-taupe">{professional.firstName}</p>
-                    <p className="text-corps text-taupe">{professionLabel(professional.profession)}</p>
+                    <p className="text-corps font-bold break-words text-texte">{professional.firstName}</p>
+                    <p className="text-corps text-texte">{professionLabel(professional.profession)}</p>
                   </div>
                 </div>
                 <ul className="flex flex-col gap-3">
@@ -108,7 +108,7 @@ function List({
                     {childrenLine(request.childAges)}
                   </Fact>
                   <Fact icon={EuroIcon}>
-                    <span className="font-semibold text-taupe">{rateLine(nightRateEur)}</span>
+                    <span className="font-semibold text-texte">{rateLine(nightRateEur)}</span>
                   </Fact>
                 </ul>
                 <Link href={priorityPath(professional.profileId)} className={link}>
@@ -153,7 +153,7 @@ export default async function ReservationsPage() {
   return (
     <>
       <SpaceHeading user={user} title={t.reservationsFamille.titre} />
-      <p className="max-w-2xl text-intro text-taupe">{t.reservationsFamille.intro}</p>
+      <p className="max-w-2xl text-intro text-texte">{t.reservationsFamille.intro}</p>
       {all.length === 0 ? (
         <EmptyState icon={LuneIcon} text={t.reservationsFamille.vide}>
           <Button asChild variant="taupe">

@@ -71,12 +71,12 @@ function SeriesCard({
   const count = nights.length === 1 ? t.serie.uneNuit : fill(t.serie.nombre, { n: String(nights.length) })
 
   return (
-    <article className="flex h-full flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-taupe md:px-10">
+    <article className="flex h-full flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-texte md:px-10">
       <div className="flex flex-wrap items-center gap-2">
         {priority ? <Mark className="bg-beurre">{r.professionnelle.prioritaire}</Mark> : null}
         <Mark className="border border-solid border-taupe bg-blanc">{t.serie.marque}</Mark>
       </div>
-      <h2 className="font-display text-intro text-balance text-taupe">
+      <h2 className="font-display text-intro text-balance text-texte">
         <KeepWords text={cardTitle(first.communeIns, first.locality)} />
       </h2>
       <ul className="flex flex-col gap-3">
@@ -96,7 +96,7 @@ function SeriesCard({
             className="flex flex-col gap-1 border-t border-solid border-taupe pt-3 first:border-t-0 first:pt-0"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-corps font-semibold text-taupe">
+              <span className="text-corps font-semibold text-texte">
                 {nightLine(request.nightDate, request.startTime, request.extraHours)}
               </span>
               {status ? (
@@ -105,13 +105,13 @@ function SeriesCard({
             </div>
             {/* A night booked at a start the professional proposed (JAM-306): the start the family asked for. */}
             {agreedStartLine(request) ? (
-              <p className="text-legende text-taupe">{agreedStartLine(request)}</p>
+              <p className="text-legende text-texte">{agreedStartLine(request)}</p>
             ) : null}
-            {note ? <p className="text-corps text-taupe">{note}</p> : null}
+            {note ? <p className="text-corps text-texte">{note}</p> : null}
             {href ? (
               <Link
                 href={href}
-                className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+                className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
               >
                 {linkLabel ?? t.serie.voir}
               </Link>

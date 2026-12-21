@@ -8,7 +8,7 @@ import { Mark } from "@/components/ui/mark"
 import { demandes } from "@/content/demandes"
 import { fill, words } from "@/content/locale"
 import { reservations } from "@/content/reservations"
-import { cardTitle, childrenLine, feedingLine, nightLine, placeLine } from "@/lib/demandes/format"
+import { cardTitle, childrenLine, nightTitle, feedingLine, nightLine, placeLine } from "@/lib/demandes/format"
 import type { RequestCard as Request } from "@/lib/demandes/requests"
 import type { DisplayStatus } from "@/lib/demandes/rules"
 import { agreedStartLine, extraHourLine, rateLine } from "@/lib/reservations/format"
@@ -39,6 +39,7 @@ function RequestCard({
   status,
   href,
   showPublished = false,
+  titledByNight = false,
   priority = false,
   rate,
   extraHourRate,
@@ -46,6 +47,7 @@ function RequestCard({
   note,
   proposal,
   footer,
+  headingLevel = 2,
 }: {
   request: Request
   /** The family's view: the request's status. */
@@ -53,6 +55,8 @@ function RequestCard({
   /** The family's view: a link to the request. */
   href?: string
   showPublished?: boolean
+  /** The family's list: the title names the night, « Nuit du 29 au 30 décembre », the commune stays on its line below. */
+  titledByNight?: boolean
   /** The professional's view: sent to her « en priorité » (D-71). */
   priority?: boolean
   /** The professional's view: her rate, the DA's « 150 € pour la garde de nuit ». */
@@ -70,7 +74,10 @@ function RequestCard({
   proposal?: string
   /** The professional's view: her answer's buttons. */
   footer?: React.ReactNode
+  /** The title's level: 2 under a page's H1, 3 under a section's H2 (Mes gardes). */
+  headingLevel?: 2 | 3
 }) {
+  const Heading = headingLevel === 3 ? "h3" : "h2"
   const published = new Intl.DateTimeFormat("fr-BE", {
     timeZone: "Europe/Brussels",
     day: "2-digit",
@@ -81,7 +88,7 @@ function RequestCard({
   const agreed = agreedStartLine(request)
 
   return (
-    <article className="flex h-full min-w-0 flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-taupe md:px-10">
+    <article className="flex h-full min-w-0 flex-col gap-4 rounded-carte bg-blanc px-6 py-8 text-texte md:px-10">
       {priority || request.urgent || status ? (
         <div className="flex flex-wrap items-center gap-2">
           {priority ? <Mark className="bg-beurre">{r.professionnelle.prioritaire}</Mark> : null}
@@ -91,9 +98,15 @@ function RequestCard({
           ) : null}
         </div>
       ) : null}
-      <h2 className="font-display text-intro text-balance text-taupe">
-        <KeepWords text={cardTitle(request.communeIns, request.locality)} />
-      </h2>
+      {titledByNight ? (
+        <h3 className="font-display text-intro text-balance text-texte">
+          <KeepWords text={nightTitle(request.nightDate)} />
+        </h3>
+      ) : (
+        <Heading className="font-display text-intro text-balance text-texte">
+          <KeepWords text={cardTitle(request.communeIns, request.locality)} />
+        </Heading>
+      )}
       <ul className="flex flex-col gap-3">
         <Fact icon={LieuIcon}>{placeLine(request.postcode, request.locality)}</Fact>
         <Fact icon={CalendrierIcon}>
@@ -139,7 +152,7 @@ function Fact({
 }) {
   return (
     <li className="flex items-start gap-3 text-corps">
-      <Icon aria-hidden className="mt-0.5 size-6 shrink-0 text-taupe" />
+      <Icon aria-hidden className="mt-0.5 size-6 shrink-0 text-texte" />
       <span className="min-w-0">{children}</span>
     </li>
   )
@@ -164,9 +177,9 @@ function RateFact({
   return (
     <Fact icon={EuroIcon}>
       {label ? <span className="block text-legende">{label}</span> : null}
-      <span className="block font-semibold text-taupe">{rateLine(rate)}</span>
+      <span className="block font-semibold text-texte">{rateLine(rate)}</span>
       {extraHourRate ? (
-        <span className="block font-semibold text-taupe">{extraHourLine(extraHourRate)}</span>
+        <span className="block font-semibold text-texte">{extraHourLine(extraHourRate)}</span>
       ) : null}
     </Fact>
   )

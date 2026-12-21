@@ -564,6 +564,28 @@ export function giftCardEmail(input: {
   };
 }
 
+/** The buyer's copy of a gift card: the formule, the recipient's address and the end date, never the code. */
+export function giftCardCopyEmail(input: {
+  siteUrl: string;
+  /** The buyer's name. */
+  acheteur: string;
+  formule: string;
+  destinataire: string;
+  /** « 18/12/2027 ». */
+  date: string;
+}): RenderedEmail {
+  const r = t.carteCadeauCopie;
+  return {
+    subject: r.objet,
+    ...layout({
+      siteUrl: input.siteUrl,
+      prenom: input.acheteur,
+      paragraphs: [fill(r.corps, { formule: input.formule, destinataire: input.destinataire })],
+      note: fill(r.validite, { date: input.date }),
+    }),
+  };
+}
+
 /**
  * The end of a family's subscription or of her one-night plan (JAM-631): one
  * e-mail, once, that invites her to take a new plan on « Votre abonnement »,

@@ -22,12 +22,12 @@ const buttonVariants = cva(
       /** The background the button sits on — the DA's four rows. */
       variant: {
         blanc:
-          "border-sauge bg-blanc text-taupe hover:border-sauge hover:bg-sauge hover:text-blanc",
-        raye: "border-taupe bg-blanc text-taupe hover:border-beurre hover:bg-beurre hover:text-taupe",
+          "border-sauge bg-blanc text-texte hover:border-sauge hover:bg-sauge hover:text-blanc",
+        raye: "border-taupe bg-blanc text-texte hover:border-beurre hover:bg-beurre hover:text-texte",
         sauge:
-          "border-blanc bg-sauge text-blanc hover:border-beurre hover:bg-beurre hover:text-taupe",
+          "border-blanc bg-sauge text-blanc hover:border-beurre hover:bg-beurre hover:text-texte",
         taupe:
-          "border-blanc bg-taupe text-blanc hover:border-beurre hover:bg-beurre hover:text-taupe",
+          "border-blanc bg-taupe text-blanc hover:border-beurre hover:bg-beurre hover:text-texte",
         /** The founders' « refuser » (JAM-300): the DA's confirmation red, on any background. */
         rouge:
           "border-rouge-confirmation bg-rouge-confirmation text-blanc hover:border-rouge-confirmation hover:bg-rouge-confirmation hover:text-blanc",
