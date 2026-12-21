@@ -6,7 +6,7 @@ import { admin } from "@/content/admin"
 import { demandes } from "@/content/demandes"
 import { fill, words } from "@/content/locale"
 import type { AdminRequestRow } from "@/lib/admin/lists"
-import { adminUserPath } from "@/lib/admin/paths"
+import { adminBookingPath, adminUserPath } from "@/lib/admin/paths"
 import { formatDate, formatTime, placeLine } from "@/lib/demandes/format"
 import { displayStatus } from "@/lib/demandes/rules"
 import { agreedStartLine } from "@/lib/reservations/format"
@@ -40,7 +40,13 @@ function RequestsTable({ rows, now }: { rows: AdminRequestRow[]; now: Date }) {
             <Fragment key={row.id}>
               <TableRow className={row.reason ? "border-b-0" : undefined}>
                 <TableCell>
-                  {fill(t.nuit, { date: formatDate(row.nightDate), heure: formatTime(row.startTime) })}
+                  {row.status === "attribuee" && row.bookingId ? (
+                    <Link href={adminBookingPath(row.bookingId)} className="underline underline-offset-4">
+                      {fill(t.nuit, { date: formatDate(row.nightDate), heure: formatTime(row.startTime) })}
+                    </Link>
+                  ) : (
+                    fill(t.nuit, { date: formatDate(row.nightDate), heure: formatTime(row.startTime) })
+                  )}
                   {/* Booked at a start the professional proposed (JAM-306): the family's own start, as a record. */}
                   {agreedStartLine(row) ? <span className="block text-legende">{agreedStartLine(row)}</span> : null}
                   {row.urgent ? <span className="block text-legende font-semibold">{t.urgente}</span> : null}

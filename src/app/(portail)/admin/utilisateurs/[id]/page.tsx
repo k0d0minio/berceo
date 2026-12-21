@@ -25,7 +25,7 @@ import { familySubscriptionLine } from "@/lib/abonnements/subscriptions";
 import { accountView } from "@/lib/admin/accounts";
 import { upcomingGardeLine } from "@/lib/admin/format";
 import { fullName } from "@/lib/admin/journal";
-import { ADMIN_BOOKINGS_PATH, ADMIN_REQUESTS_PATH, adminFilePath, adminUserPath } from "@/lib/admin/paths";
+import { ADMIN_BOOKINGS_PATH, ADMIN_REQUESTS_PATH, adminBookingPath, adminFilePath, adminUserPath } from "@/lib/admin/paths";
 import { canRequestReverification, deleteRefusal, UUID } from "@/lib/admin/rules";
 import { requireAccess } from "@/lib/auth/guard";
 import { adminFamilyProfile } from "@/lib/famille/profile";
@@ -269,7 +269,9 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
             <ul className={`${card} flex list-disc flex-col gap-3 pl-10 text-corps text-texte md:pl-12`}>
               {view.upcoming.map((garde, index) => (
                 <li key={garde.bookingId} className="flex flex-col gap-2">
-                  {upcoming[index].line}
+                  <Link href={adminBookingPath(garde.bookingId)} className={`${link} self-start`}>
+                    {upcoming[index].line}
+                  </Link>
                   {/* Booked at a start the professional proposed (JAM-306, JAM-350): the family's own start, as a record. */}
                   {upcoming[index].record ? <span className="block text-legende">{upcoming[index].record}</span> : null}
                   {/* « Annuler la garde » for Berceo (annulations-back-office): the account is one side, the line names the other. */}
