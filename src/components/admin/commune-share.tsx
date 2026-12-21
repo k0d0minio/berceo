@@ -23,7 +23,7 @@ function CommuneShare({
 
   return (
     <div data-slot="commune-share" className="flex min-w-72 flex-col gap-3">
-      <span className="break-all text-corps text-taupe select-all">{url}</span>
+      <span className="break-all text-corps text-texte select-all">{url}</span>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <CopyLinkButton
           url={url}
@@ -37,7 +37,7 @@ function CommuneShare({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={fill(t.ouvrirDe, { commune })}
-          className="text-corps font-semibold text-taupe underline underline-offset-4"
+          className="text-corps font-semibold text-texte underline underline-offset-4"
         >
           {t.ouvrir}
         </a>

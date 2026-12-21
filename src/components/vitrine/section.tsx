@@ -11,7 +11,7 @@ import { KeepWords, hasLongWord } from "@/components/ui/keep-words"
  * (JAM-641).
  */
 const tones = {
-  blanc: { band: "bg-blanc", heading: "text-taupe" },
+  blanc: { band: "bg-blanc", heading: "text-texte" },
   sauge: { band: "bg-sauge", heading: "text-blanc" },
 } as const
 

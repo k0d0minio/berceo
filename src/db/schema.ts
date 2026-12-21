@@ -399,6 +399,8 @@ export const professionalProfiles = pgTable(
     /** Reminders sent for an unfinished sign-up, at most two, and when the last left (JAM-941). */
     relanceCount: integer("relance_count").notNull().default(0),
     relanceSentAt: timestamp("relance_sent_at", { withTimezone: true }),
+    /** The declarations version her notice e-mail announced, set by scripts/send-declarations-notice.ts once it is sent; null until then. */
+    declarationsNoticeVersion: text("declarations_notice_version"),
 
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),

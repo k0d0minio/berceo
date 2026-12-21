@@ -21,7 +21,7 @@ type StarTone = "sauge" | "beurre"
 
 const starTones: Record<StarTone, { filled: string; empty: string }> = {
   sauge: { filled: "text-icone", empty: "text-texte" },
-  beurre: { filled: "text-beurre", empty: "text-taupe" },
+  beurre: { filled: "text-beurre", empty: "text-texte" },
 }
 
 function Star({
@@ -96,7 +96,7 @@ function NoteDisplay({
   const gardes = gardesLine(note.gardes)
   return (
     <div className={className}>
-      <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 overflow-x-clip text-corps text-taupe">
+      <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 overflow-x-clip text-corps text-texte">
         {label ? <li className="font-semibold">{label}</li> : null}
         {note.note === null ? (
           <li>{t.aucune}</li>
@@ -147,13 +147,13 @@ function GivenRating({
   const t = words(avis).donne
   return (
     <section className={cn("flex flex-col gap-3", className)}>
-      <h2 className="text-h3 font-bold text-taupe">{t.titre}</h2>
-      <p className="text-legende text-taupe">{fill(t.date, { date })}</p>
-      {publication ? <p className="text-corps text-taupe">{publication}</p> : null}
+      <h2 className="text-h3 font-bold text-texte">{t.titre}</h2>
+      <p className="text-legende text-texte">{fill(t.date, { date })}</p>
+      {publication ? <p className="text-corps text-texte">{publication}</p> : null}
       <dl className="flex flex-col gap-2">
         {labels.map((label, i) => (
           <div key={label} className="flex flex-wrap items-center justify-between gap-x-4">
-            <dt className="text-corps font-semibold text-taupe">{label}</dt>
+            <dt className="text-corps font-semibold text-texte">{label}</dt>
             <dd>
               <span role="img" aria-label={starsText(scores[i])} className="inline-flex">
                 <StarRow value={scores[i]} />
@@ -171,9 +171,9 @@ function OwnNote({ note, className }: { note: Note; className?: string }) {
   const t = words(avis).note
   return (
     <section className={cn("flex max-w-2xl flex-col gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8", className)}>
-      <h2 className="text-h3 font-bold text-taupe">{t.vous}</h2>
+      <h2 className="text-h3 font-bold text-texte">{t.vous}</h2>
       <NoteDisplay note={note} />
-      <p className="text-legende text-taupe">{t.explication}</p>
+      <p className="text-legende text-texte">{t.explication}</p>
     </section>
   )
 }

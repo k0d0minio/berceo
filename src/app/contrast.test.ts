@@ -4,11 +4,10 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 /*
- * Un-skipped by JAM-1004 after the launch of 15 December (skipped by JAM-300).
- * The pairs below are the ones that reach AA today. Other colours of the DA
- * are still below it (taupe text on white, the shadcn taupe pairs, field
- * borders, focus rings, white on the confirmation red); JAM-1000 and later
- * tickets add their pairs here when they fix them.
+ * JAM-1000: text on white, pearl and butter is `texte` and held to AA here.
+ * JAM-1004 adds the header and menu, the empty state, the empty star and the
+ * error text. The pairs left out (white on sage, error red, the field border
+ * and the focus ring) are skipped below.
  */
 
 /**
@@ -101,14 +100,14 @@ type Pair = [string, string, string, Kind, string?];
 const pairs: Pair[] = [
   // Body text: the inks on the surfaces text sits on.
   ["body text on white", "foreground", "background", "body"],
-  ["taupe ink on white", "texte", "blanc", "body"],
-  ["taupe ink on pearl (steps, request cards, calendar)", "texte", "perle", "body"],
-  ["taupe ink on butter (selection, marks, hovered menu)", "texte", "beurre", "body"],
+  ["texte on white", "texte", "blanc", "body"],
+  ["texte on pearl (steps, request cards, calendar)", "texte", "perle", "body"],
+  ["texte on butter (selection, marks, hovered menu)", "texte", "beurre", "body"],
   ["sage ink on white (headings, nav, links)", "encre-sauge", "blanc", "body"],
   ["sage ink on pearl", "encre-sauge", "perle", "body"],
   ["sage ink on butter (hovered nav)", "encre-sauge", "beurre", "body"],
   ["white on the sage ink (footer, filled buttons, marked night)", "blanc", "encre-sauge", "body"],
-  ["white on the taupe ink (taupe row, taupe card)", "blanc", "texte", "body"],
+  ["white on texte (taupe row, taupe card)", "blanc", "texte", "body"],
   // The light sage band: only its heading sits on it, as large text.
   ["sage band heading", "encre-sauge", "sauge", "large"],
 
@@ -126,13 +125,9 @@ const pairs: Pair[] = [
   // The shadcn contract.
   ["card", "card-foreground", "card", "body"],
   ["popover", "popover-foreground", "popover", "body"],
-  ["primary", "primary-foreground", "primary", "body"],
   ["secondary", "secondary-foreground", "secondary", "body"],
   ["muted", "muted-foreground", "muted", "body"],
   ["accent", "accent-foreground", "accent", "body"],
-  ["error text", "destructive", "card", "body"],
-  ["error text on white (field messages, the count above the buttons)", "destructive", "blanc", "body"],
-  ["dimmed error text", "destructive/90", "card", "body"],
   ["tooltip", "background", "foreground", "body"],
 
   // Dimmed text and the pearl veil, composited.
@@ -150,7 +145,6 @@ const pairs: Pair[] = [
   ["taupe row hovered", "texte", "beurre", "body"],
 
   // The confirmation dialog's two answers (D-24, D-11).
-  ["red answer", "blanc", "rouge-confirmation", "body"],
   ["green answer", "encre-sauge", "vert-confirmation", "body"],
 
   // What identifies a control, against the surface around it.
@@ -158,50 +152,44 @@ const pairs: Pair[] = [
   ["raye row outline on white", "texte", "blanc", "boundary"],
   ["sauge row fill on the sage band", "encre-sauge", "sauge", "boundary"],
   ["taupe row fill on white", "texte", "blanc", "boundary"],
-  ["field border on white", "input", "blanc", "boundary"],
   ["field error border on white (onboarding-retour-1)", "destructive", "blanc", "boundary"],
-  ["focus ring on white", "ring", "blanc", "boundary"],
-  ["focus ring on pearl", "ring", "perle", "boundary"],
-  ["focus ring on the sage band", "ring", "sauge", "boundary"],
-  ["focus ring on butter", "ring", "beurre", "boundary"],
   ["focus ring on the footer (white)", "blanc", "encre-sauge", "boundary"],
   ["selected night outline on butter", "texte", "beurre", "boundary"],
   ["selected night outline on the sage ink", "beurre", "encre-sauge", "boundary"],
 ];
 
-/** Pairs still below AA today, skipped until JAM-1000 and later tickets fix them. */
-const belowAA = new Set([
-  "body text on white",
-  "card",
-  "popover",
-  "primary",
-  "secondary",
-  "muted",
-  "accent",
-  "error text",
-  "error text on white (field messages, the count above the buttons)",
-  "dimmed error text",
-  "tooltip",
-  "red answer",
-  "field border on white",
-  "focus ring on white",
-  "focus ring on pearl",
-  "focus ring on the sage band",
-  "focus ring on butter",
-]);
+/** Out of scope here (JAM-1004): white on sage, error red, the field border and the focus ring. */
+const deferred: Pair[] = [
+  ["primary", "primary-foreground", "primary", "body"],
+  ["error text", "destructive", "card", "body"],
+  ["error text on white (field messages, the count above the buttons)", "destructive", "blanc", "body"],
+  ["dimmed error text", "destructive/90", "card", "body"],
+  ["red answer", "blanc", "rouge-confirmation", "body"],
+  ["field border on white", "input", "blanc", "boundary"],
+  ["focus ring on white", "ring", "blanc", "boundary"],
+  ["focus ring on pearl", "ring", "perle", "boundary"],
+  ["focus ring on the sage band", "ring", "sauge", "boundary"],
+  ["focus ring on butter", "ring", "beurre", "boundary"],
+];
 
-function measure(...[, text, surface, kind, backdrop]: Pair) {
-  const under = paint(surface, rgb(hex(backdrop ?? "blanc")));
-  const value = ratio(paint(text, under), under);
-  expect(value, `${text} on ${surface} is ${value.toFixed(2)}:1`).toBeGreaterThanOrEqual(
-    minimum[kind],
-  );
-}
+describe.skip("contrast: the pairs left to JAM-1004", () => {
+  it.each(deferred)("%s: %s on %s (%s)", (_where, text, surface, kind, backdrop) => {
+    const under = paint(surface, rgb(hex(backdrop ?? "blanc")));
+    const value = ratio(paint(text, under), under);
+    expect(value, `${text} on ${surface} is ${value.toFixed(2)}:1`).toBeGreaterThanOrEqual(
+      minimum[kind],
+    );
+  });
+});
 
 describe("contrast: every declared pair reaches WCAG AA", () => {
-  it.each(pairs.filter(([where]) => !belowAA.has(where)))("%s: %s on %s (%s)", measure);
-  // JAM-1000: un-skip each pair as its fix lands.
-  it.skip.each(pairs.filter(([where]) => belowAA.has(where)))("%s: %s on %s (%s)", measure);
+  it.each(pairs)("%s: %s on %s (%s)", (_where, text, surface, kind, backdrop) => {
+    const under = paint(surface, rgb(hex(backdrop ?? "blanc")));
+    const value = ratio(paint(text, under), under);
+    expect(value, `${text} on ${surface} is ${value.toFixed(2)}:1`).toBeGreaterThanOrEqual(
+      minimum[kind],
+    );
+  });
 });
 
 describe("contrast: the tokens", () => {
@@ -235,8 +223,7 @@ function sourceFiles(): string[] {
     .filter((file) => file !== fileURLToPath(import.meta.url));
 }
 
-// Skipped until JAM-1000: taupe body text on white still names text-taupe.
-describe.skip("contrast: the DA's light colours never paint text", () => {
+describe("contrast: the DA's light colours never paint text", () => {
   // `text-sauge`, `hover:text-taupe`, `placeholder:text-taupe/70`… but not
   // `text-encre-sauge` or a longer token name.
   const lightText = /(^|[^\w-])text-(sauge|taupe)(?![\w-])/;

@@ -26,7 +26,7 @@ function BookingsTable({ rows }: { rows: AdminBookingRow[] }) {
 
   const person = (who: AdminBookingRow["family"]) => (
     <>
-      <Link href={adminUserPath(who.id)} className="text-taupe underline underline-offset-4">
+      <Link href={adminUserPath(who.id)} className="text-texte underline underline-offset-4">
         {who.name}
       </Link>
       {who.suspended ? <span className="block text-legende font-semibold">{t.suspendu}</span> : null}
@@ -35,7 +35,7 @@ function BookingsTable({ rows }: { rows: AdminBookingRow[] }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-taupe">
+      <Table className="text-corps text-texte">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.nuit}</TableHead>
@@ -50,7 +50,7 @@ function BookingsTable({ rows }: { rows: AdminBookingRow[] }) {
           {rows.map((row) => (
             <TableRow key={row.id}>
               <TableCell>
-                <Link href={adminBookingPath(row.id)} className="text-taupe underline underline-offset-4">
+                <Link href={adminBookingPath(row.id)} className="text-texte underline underline-offset-4">
                   {fill(a.demandes.nuit, { date: formatDate(row.nightDate), heure: formatTime(row.startTime) })}
                 </Link>
                 {/* Booked at a start the professional proposed (JAM-306): the family's own start, as a record. */}

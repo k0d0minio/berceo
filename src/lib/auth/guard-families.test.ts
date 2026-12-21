@@ -19,6 +19,7 @@ const m = vi.hoisted(() => {
     currentUser: vi.fn(),
     familiesOpen: vi.fn(async () => true),
     mustRenewDeclarations: vi.fn<(userId: string) => Promise<boolean>>(async () => false),
+    declarationsGrace: vi.fn<(userId: string, pathname: string) => Promise<boolean>>(async () => false),
     feeOwedNow: vi.fn<(userId: string) => Promise<boolean>>(async () => false),
   };
 });
@@ -33,7 +34,10 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("./current-user", () => ({ currentUser: m.currentUser }));
 vi.mock("@/flags", () => ({ familiesOpen: m.familiesOpen }));
-vi.mock("@/lib/professionnelle/declarations", () => ({ mustRenewDeclarations: m.mustRenewDeclarations }));
+vi.mock("@/lib/professionnelle/declarations", () => ({
+  mustRenewDeclarations: m.mustRenewDeclarations,
+  declarationsGrace: m.declarationsGrace,
+}));
 vi.mock("@/lib/frais-inscription/fees", () => ({ feeOwedNow: m.feeOwedNow }));
 
 const { requireAccess } = await import("./guard");
@@ -53,6 +57,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   m.familiesOpen.mockResolvedValue(true);
   m.mustRenewDeclarations.mockResolvedValue(false);
+  m.declarationsGrace.mockResolvedValue(false);
   m.feeOwedNow.mockResolvedValue(false);
 });
 
@@ -77,5 +82,48 @@ describe("requireAccess and families-open (JAM-709)", () => {
     m.currentUser.mockResolvedValue({ status: "ok", user: user("professionnel") });
     expect(await outcome("/espace/professionnelle")).toEqual({ user: user("professionnel") });
     expect(m.familiesOpen).not.toHaveBeenCalled();
+  });
+});
+
+describe("requireAccess and the garde of the next 24 hours", () => {
+  const GARDE = "/espace/professionnelle/gardes/7c1f0e2a-3b4d-4e5f-8a9b-0c1d2e3f4a5b";
+  const CONVERSATION = "/espace/professionnelle/messages/1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d";
+
+  beforeEach(() => {
+    m.currentUser.mockResolvedValue({ status: "ok", user: user("professionnel") });
+    m.mustRenewDeclarations.mockResolvedValue(true);
+    // Her one garde of the next 24 hours and its conversation: the helper says yes for these two paths only.
+    m.declarationsGrace.mockImplementation(async (_userId, pathname) => pathname === GARDE || pathname === CONVERSATION);
+  });
+
+  it.each([GARDE, CONVERSATION])("lets her into %s while she owes the declarations", async (path) => {
+    expect(await outcome(path)).toEqual({ user: user("professionnel") });
+    expect(m.declarationsGrace).toHaveBeenCalledWith("u-professionnel", path);
+  });
+
+  it("reads the grace on the pathname, not on the query", async () => {
+    expect(await outcome(`${GARDE}?annulee=1`)).toEqual({ user: user("professionnel") });
+    expect(m.declarationsGrace).toHaveBeenCalledWith("u-professionnel", GARDE);
+  });
+
+  it.each([
+    "/espace/professionnelle/demandes",
+    "/espace/professionnelle/gardes",
+    "/espace/professionnelle/disponibilites",
+    "/espace/professionnelle/profil",
+    "/espace/professionnelle/gardes/another-booking",
+  ])("still sends her from %s to the declarations", async (path) => {
+    expect(await outcome(path)).toEqual({ redirect: "/espace/professionnelle/declarations" });
+  });
+
+  it("sends her from her garde to the declarations when the helper says it is not hers or not within 24 hours", async () => {
+    m.declarationsGrace.mockResolvedValue(false);
+    expect(await outcome(GARDE)).toEqual({ redirect: "/espace/professionnelle/declarations" });
+  });
+
+  it("asks nothing of the grace when she owes no declarations", async () => {
+    m.mustRenewDeclarations.mockResolvedValue(false);
+    expect(await outcome("/espace/professionnelle/demandes")).toEqual({ user: user("professionnel") });
+    expect(m.declarationsGrace).not.toHaveBeenCalled();
   });
 });

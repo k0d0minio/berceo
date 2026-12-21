@@ -46,7 +46,7 @@ function CopyLinkButton({
       <Button type="button" variant="raye" aria-label={ariaLabel} onClick={copy}>
         {label}
       </Button>
-      <span aria-live="polite" className="text-legende text-taupe">
+      <span aria-live="polite" className="text-legende text-texte">
         {state === "copied" ? copied : state === "failed" ? failed : ""}
       </span>
     </span>

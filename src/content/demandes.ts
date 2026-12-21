@@ -274,11 +274,15 @@ export const demandes = catalogue({
       passee: "Passée",
       /** @relecture Surya — une réponse a été acceptée (candidature-et-reservation). */
       attribuee: "Attribuée",
+      /** @relecture Surya — la nuit attribuée a commencé, comme dans Mes réservations. */
+      terminee: "Terminée",
     },
 
     carte: {
       /** @relecture Surya — titre de la carte, d'après l'exemple de la DA. */
       titre: "Garde de nuit à {commune}",
+      /** @relecture Surya — titre de la carte de la famille, la nuit nommée : « Nuit du 29 au 30 décembre ». */
+      titreNuit: "Nuit du {debut} au {fin}",
       /** @relecture Surya — la nuit, d'après l'exemple de la DA « 30/09/2026 de 20h00 à 7h00 ». */
       nuit: "{date} de {debut} à {fin}",
       /** @relecture Surya — les heures de nuits régulières, dites une fois pour toutes. */
@@ -383,6 +387,10 @@ export const demandes = catalogue({
         "Vos demandes de garde de nuit. Tant qu'aucune réservation n'est confirmée, vous pouvez annuler une demande, et la modifier tant qu'aucune professionnelle n'y a répondu.",
       /** @relecture Surya — aucune demande encore. */
       vide: "Vous n'avez pas encore publié de demande.",
+      /** @relecture Surya — demandes dont la nuit est à venir. */
+      aVenir: "À venir",
+      /** @relecture Surya — demandes dont la nuit est passée. */
+      passees: "Passées",
       /** @relecture Surya — accueil de l'espace famille, au-dessus des deux boutons. */
       accueil: "Publiez une demande pour une nuit à venir, ou une demande urgente pour ce soir ou demain soir.",
     },

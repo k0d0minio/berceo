@@ -11,6 +11,7 @@ import {
   formatTime,
   hoursLine,
   nightLine,
+  nightTitle,
   placeLine,
 } from "./format";
 
@@ -38,6 +39,13 @@ describe("the night", () => {
   it("ends on the half hour with a half extra hour (JAM-303)", () => {
     expect(nightLine("2026-09-30", "19:00:00", 2.5)).toBe("30/09/2026 de 19h00 à 8h30");
     expect(nightLine("2026-09-30", "20:30:00", 0.5)).toBe("30/09/2026 de 20h30 à 8h00");
+  });
+});
+
+describe("the night's title", () => {
+  it("names the night and the day it ends", () => {
+    expect(nightTitle("2026-12-29")).toBe("Nuit du 29 au 30 décembre");
+    expect(nightTitle("2026-12-31")).toBe("Nuit du 31 décembre au 1 janvier");
   });
 });
 

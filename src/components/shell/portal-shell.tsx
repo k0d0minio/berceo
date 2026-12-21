@@ -121,7 +121,7 @@ function PortalShell({
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="rounded-md text-legende text-taupe underline-offset-4 hover:underline"
+                    className="rounded-md text-legende text-texte underline-offset-4 hover:underline"
                   >
                     {link.label}
                   </Link>

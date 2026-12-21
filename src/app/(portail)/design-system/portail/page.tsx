@@ -48,11 +48,11 @@ export default function PortalShellPage() {
       actions={<SignOutDialog />}
     >
       <div className="flex flex-col gap-4">
-        <h1 className="font-display text-h1 text-taupe"><KeepWords text={t.title} /></h1>
+        <h1 className="font-display text-h1 text-texte"><KeepWords text={t.title} /></h1>
         <p className="max-w-2xl text-intro">{t.text}</p>
       </div>
       <section className="mt-12 flex flex-col gap-4">
-        <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.disponibilites.title} /></h2>
+        <h2 className="font-display text-h2 text-texte"><KeepWords text={t.disponibilites.title} /></h2>
         <p className="max-w-2xl text-corps">{t.disponibilites.text}</p>
         <div className="grid max-w-4xl gap-6 md:grid-cols-2">
           <ProchainesDisponibilites nights={SAMPLE_NIGHTS} />
@@ -60,7 +60,7 @@ export default function PortalShellPage() {
         </div>
       </section>
       <section className="mt-12 flex flex-col gap-4">
-        <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.avis.title} /></h2>
+        <h2 className="font-display text-h2 text-texte"><KeepWords text={t.avis.title} /></h2>
         <p className="max-w-2xl text-corps">{t.avis.text}</p>
         <div className="flex max-w-2xl flex-col gap-6">
           <NoteDisplay note={{ note: 4.6, gardes: 12 }} />
@@ -69,7 +69,7 @@ export default function PortalShellPage() {
         </div>
       </section>
       <section className="mt-12 flex flex-col gap-4">
-        <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.recherche.title} /></h2>
+        <h2 className="font-display text-h2 text-texte"><KeepWords text={t.recherche.title} /></h2>
         <p className="max-w-2xl text-corps">{t.recherche.text}</p>
         <div className="grid max-w-4xl gap-6 md:grid-cols-2">
           <ProfessionalCard

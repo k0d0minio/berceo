@@ -58,7 +58,7 @@ function ConversationView({ side, thread, locked = false }: { side: Side; thread
   return (
     <>
       <div className="flex flex-col gap-1">
-        <p className="text-corps font-semibold text-taupe">
+        <p className="text-corps font-semibold text-texte">
           {conversationNight(thread.nightDate, thread.startTime, thread.extraHours)}
         </p>
       </div>
@@ -83,7 +83,7 @@ function ConversationView({ side, thread, locked = false }: { side: Side; thread
         ) : open ? (
           <Composer action={sendMessageAction.bind(null, side, thread.id)} />
         ) : (
-          <p className="rounded-carte bg-blanc px-6 py-4 text-corps text-taupe">{t.conversation.fermee}</p>
+          <p className="rounded-carte bg-blanc px-6 py-4 text-corps text-texte">{t.conversation.fermee}</p>
         )}
       </div>
     </>

@@ -38,7 +38,7 @@ function noticeKey(retour: string | undefined): (typeof NOTICES)[number] | null 
 
 /** The mark of the plan the family chose at sign-up. */
 function ChosenMark() {
-  return <p className="text-legende font-semibold text-taupe">{t.espace.votreChoix}</p>;
+  return <p className="text-legende font-semibold text-texte">{t.espace.votreChoix}</p>;
 }
 
 /*
@@ -81,7 +81,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
               {" "}
               <a
                 href={`${SUBSCRIPTION_RETURN_PATH}?session_id=${encodeURIComponent(query.session_id)}`}
-                className="font-semibold text-taupe underline underline-offset-4"
+                className="font-semibold text-texte underline underline-offset-4"
               >
                 {t.retour.actualiser}
               </a>
@@ -94,7 +94,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
         <>
           {unpaid ? (
             <section role="alert" className="flex max-w-2xl flex-col items-start gap-4 rounded-carte bg-beurre px-6 py-6 md:px-8">
-              <p className="text-corps text-taupe">
+              <p className="text-corps text-texte">
                 {state === "grace" && running.graceEndsAt
                   ? fill(t.espace.alerte.grace, { date: renewalDate(running.graceEndsAt) })
                   : t.espace.alerte.suspendue}
@@ -107,49 +107,49 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
             </section>
           ) : null}
           <section className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-            <h2 className="text-h3 font-bold text-taupe">
+            <h2 className="text-h3 font-bold text-texte">
               {fill(t.espace.formule, { plan: planWords(running.plan).name })}
             </h2>
-            <p className="text-corps text-taupe">
+            <p className="text-corps text-texte">
               {fill(t.espace.prix, { prix: planWords(running.plan).prix, duree: planWords(running.plan).duree })}
             </p>
             {state === "resiliee" && running.cancelsAt ? (
-              <p className="text-corps text-taupe">{fill(t.espace.finLe, { date: renewalDate(running.cancelsAt) })}</p>
+              <p className="text-corps text-texte">{fill(t.espace.finLe, { date: renewalDate(running.cancelsAt) })}</p>
             ) : running.currentPeriodEnd ? (
-              <p className="text-corps text-taupe">
+              <p className="text-corps text-texte">
                 {fill(t.espace.renouvellement, { date: renewalDate(running.currentPeriodEnd) })}
               </p>
             ) : null}
-            <p className="text-corps font-semibold text-taupe">{t.espace.statut[state]}</p>
-            <p className="text-corps text-taupe">{t.espace.gererAide}</p>
+            <p className="text-corps font-semibold text-texte">{t.espace.statut[state]}</p>
+            <p className="text-corps text-texte">{t.espace.gererAide}</p>
             <form action={openPortalAction}>
               <SubmitButton>{t.espace.gerer}</SubmitButton>
             </form>
-            <p className="text-corps text-taupe">{t.espace.factures}</p>
+            <p className="text-corps text-texte">{t.espace.factures}</p>
           </section>
         </>
       ) : pending ? (
-        <p className="max-w-2xl rounded-carte bg-blanc px-6 py-6 text-corps text-taupe md:px-8">
+        <p className="max-w-2xl rounded-carte bg-blanc px-6 py-6 text-corps text-texte md:px-8">
           {t.espace.enAttente}
         </p>
       ) : (
         <>
           {pass ? (
             <section className="flex max-w-2xl flex-col items-start gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-              <h2 className="text-h3 font-bold text-taupe">{fill(t.espace.formule, { plan: uneNuit.name })}</h2>
-              <p className="text-corps text-taupe">{pass.booked ? t.espace.uneNuit.reservee : t.espace.uneNuit.active}</p>
+              <h2 className="text-h3 font-bold text-texte">{fill(t.espace.formule, { plan: uneNuit.name })}</h2>
+              <p className="text-corps text-texte">{pass.booked ? t.espace.uneNuit.reservee : t.espace.uneNuit.active}</p>
             </section>
           ) : null}
-          <p className="max-w-2xl text-intro text-taupe">{t.espace.intro}</p>
-          <p className="max-w-2xl text-corps text-taupe">{t.inscription.donne}</p>
+          <p className="max-w-2xl text-intro text-texte">{t.espace.intro}</p>
+          <p className="max-w-2xl text-corps text-texte">{t.inscription.donne}</p>
           <ul className="grid max-w-4xl gap-6 md:grid-cols-2">
             {pass ? null : (
               <li>
                 <article className="flex h-full flex-col gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
                   {toFinish === NIGHT_PASS_CHOICE ? <ChosenMark /> : null}
-                  <h2 className="text-h3 font-bold text-taupe">{uneNuit.name}</h2>
-                  <p className="text-corps text-taupe">{t.espace.uneNuit.texte}</p>
-                  <p className="text-corps font-semibold text-taupe">{uneNuit.prix}</p>
+                  <h2 className="text-h3 font-bold text-texte">{uneNuit.name}</h2>
+                  <p className="text-corps text-texte">{t.espace.uneNuit.texte}</p>
+                  <p className="text-corps font-semibold text-texte">{uneNuit.prix}</p>
                   <form action={startNightPassAction} className="mt-auto">
                     <SubmitButton>
                       {toFinish === NIGHT_PASS_CHOICE ? t.espace.finaliser : fill(t.espace.choisir, { plan: uneNuit.name })}
@@ -165,10 +165,10 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
                 <li key={plan}>
                   <article className="flex h-full flex-col gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
                     {toFinish === plan ? <ChosenMark /> : null}
-                    <h2 className="text-h3 font-bold text-taupe">{name}</h2>
-                    <p className="text-corps text-taupe">{fill(t.espace.duree, { duree })}</p>
-                    <p className="text-corps font-semibold text-taupe">{prix}</p>
-                    {parMois ? <p className="text-corps text-taupe">{parMois}</p> : null}
+                    <h2 className="text-h3 font-bold text-texte">{name}</h2>
+                    <p className="text-corps text-texte">{fill(t.espace.duree, { duree })}</p>
+                    <p className="text-corps font-semibold text-texte">{prix}</p>
+                    {parMois ? <p className="text-corps text-texte">{parMois}</p> : null}
                     <form action={startSubscriptionAction.bind(null, plan)} className="mt-auto">
                       <SubmitButton>
                         {toFinish === plan ? t.espace.finaliser : fill(t.espace.choisir, { plan: name })}
@@ -182,12 +182,12 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
           <StripedSection className="max-w-4xl" innerClassName="max-w-none px-0 md:px-0">
             <p className="max-w-2xl text-corps">{t.espace.codePromo}</p>
           </StripedSection>
-          <p className="max-w-2xl text-corps text-taupe">{t.espace.paiement}</p>
-          <p className="max-w-2xl text-corps text-taupe">{t.espace.factures}</p>
+          <p className="max-w-2xl text-corps text-texte">{t.espace.paiement}</p>
+          <p className="max-w-2xl text-corps text-texte">{t.espace.factures}</p>
         </>
       )}
 
-      <p className="max-w-2xl text-corps text-taupe">
+      <p className="max-w-2xl text-corps text-texte">
         {t.espace.aide.avant}
         <Link href="/faq" className="underline underline-offset-4">
           {t.espace.aide.faq}

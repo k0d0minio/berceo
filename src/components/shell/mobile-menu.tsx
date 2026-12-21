@@ -7,6 +7,7 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 import { MenuIcon, MenuLinesIcon, XIcon } from "@/components/icons"
 
 import { BerceoLogomark } from "@/components/berceo-logo"
+import { LinkPending } from "@/components/shell/link-pending"
 import { Button } from "@/components/ui/button"
 
 /*
@@ -60,12 +61,13 @@ function NavLinks({
               aria-current={current ? "page" : undefined}
               className={
                 variant === "portal"
-                  ? `flex items-center gap-2 rounded-capsule px-3 py-2 font-display text-nav whitespace-nowrap transition-colors duration-200 ease-out hover:bg-beurre hover:text-texte${current ? " bg-beurre text-texte" : ""}`
+                  ? `flex items-center gap-2 rounded-capsule px-2 py-2 font-display text-nav whitespace-nowrap transition-colors duration-200 ease-out hover:bg-beurre hover:text-texte${current ? " bg-beurre text-texte" : ""}`
                   : `rounded-md font-display text-nav whitespace-nowrap underline-offset-8 hover:underline${current ? " underline" : ""}`
               }
             >
               {link.label}
               {link.badge && link.badge.count > 0 ? <Badge {...link.badge} /> : null}
+              <LinkPending />
             </Link>
           </li>
         )
@@ -99,7 +101,7 @@ function MobileMenu({
     total > 0 ? (
       <span
         aria-hidden
-        className="absolute -top-1 -right-1 inline-flex min-w-5 items-center justify-center rounded-capsule bg-beurre px-1.5 font-sans text-legende font-semibold text-taupe"
+        className="absolute -top-1 -right-1 inline-flex min-w-5 items-center justify-center rounded-capsule bg-beurre px-1.5 font-sans text-legende font-semibold text-texte"
       >
         {total}
       </span>

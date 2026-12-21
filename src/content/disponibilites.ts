@@ -22,17 +22,18 @@ export const disponibilites = catalogue({
         "Indiquez les nuits où vous êtes disponible. Ces informations sont indicatives : vous restez libre d'accepter ou de refuser toute demande.",
       boutons: {
         disponible: "Disponible",
-        indisponible: "Indisponible",
+        /** @relecture Surya — le deuxième bouton efface la disponibilité des nuits choisies (D-81). */
+        indisponible: "Retirer",
       },
       aide: "Vos disponibilités ne sont pas contractuelles. Vous pouvez les modifier à tout moment et rester libre de refuser une demande même si vous avez indiqué être disponible.",
       /** @relecture Surya — légende du calendrier. */
-      legende: "Touchez les nuits à modifier, puis choisissez Disponible ou Indisponible.",
+      legende: "Touchez les nuits à modifier, puis choisissez Disponible ou Retirer.",
       /** @relecture Surya — la légende des aspects d'une nuit, près du calendrier. */
       aspects: {
         disponible: "Disponible",
         nonIndiquee: "Non indiquée",
         selectionnee: "Sélectionnée",
-        indisponible: "Une nuit enregistrée Indisponible s'affiche comme une nuit non indiquée.",
+        indisponible: "Retirer efface la disponibilité des nuits choisies.",
       },
       /** @relecture Surya — nom accessible du calendrier. */
       calendrier: "Vos nuits, de ce soir à huit semaines",
@@ -44,6 +45,8 @@ export const disponibilites = catalogue({
         /** @relecture Surya — nom accessible d'une nuit non marquée. */
         nonIndiquee: "{nuit}, non indiquée",
       },
+      /** Texte du bouton pendant l'enregistrement. */
+      enCours: "Enregistrement en cours",
       messages: {
         /** @relecture Surya — après l'enregistrement. */
         enregistre: "Vos disponibilités ont été enregistrées.",

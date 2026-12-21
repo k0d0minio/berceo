@@ -17,6 +17,7 @@
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "admin:grant": "tsx --conditions=react-server scripts/grant-admin.ts",
+    "declarations:notice": "tsx --conditions=react-server scripts/send-declarations-notice.ts",
     "seed:test-roles": "tsx --conditions=react-server scripts/seed-test-roles.ts",
     "demo:db": "tsx --conditions=react-server scripts/demo/db.ts",
     "demo:seed": "tsx --conditions=react-server scripts/demo/seed.ts"

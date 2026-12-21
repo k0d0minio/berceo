@@ -19,18 +19,18 @@ function FeeBlock({
       aria-labelledby="frais-inscription"
       className="flex max-w-2xl flex-col gap-4 rounded-carte bg-blanc px-6 py-6 md:px-8"
     >
-      <h2 id="frais-inscription" className="font-display text-h3 text-taupe">
+      <h2 id="frais-inscription" className="font-display text-h3 text-texte">
         <KeepWords text={words.titre} />
       </h2>
-      <p className="text-corps font-semibold text-taupe">{words.montant}</p>
-      <p className="text-legende text-taupe">{words.conditions}</p>
+      <p className="text-corps font-semibold text-texte">{words.montant}</p>
+      <p className="text-legende text-texte">{words.conditions}</p>
       <form action={action}>
         <Button type="submit" variant="sauge">
           {words.bouton}
         </Button>
       </form>
       {words.texte.map((paragraph, i) => (
-        <p key={i} className="text-corps text-taupe">
+        <p key={i} className="text-corps text-texte">
           {paragraph}
         </p>
       ))}
