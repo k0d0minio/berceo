@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { signOut } from "@/app/(auth)/actions"
 import { PortalShell } from "@/components/shell/portal-shell"
+import { DeclarationsConfirmed } from "@/components/shell/declarations-confirmed"
 import { SignOutDialog } from "@/components/shell/sign-out-dialog"
 import { common } from "@/content/common"
 import { comptes } from "@/content/comptes"
@@ -19,6 +20,7 @@ import { legalPath } from "@/lib/legal/paths"
 import { contactEnabled } from "@/lib/contact/config"
 import { unreadCount } from "@/lib/messagerie/conversations"
 import { unreadLabel } from "@/lib/messagerie/format"
+import { NEW_DECLARATIONS_PATH } from "@/lib/professionnelle/paths"
 import { SEARCH_PATH } from "@/lib/recherche/slugs"
 import { FAMILY_MESSAGES_PATH, PROFESSIONAL_MESSAGES_PATH } from "@/lib/messagerie/paths"
 import { FAMILY_BOOKINGS_PATH, FAMILY_PROFESSIONALS_PATH, PROFESSIONAL_BOOKINGS_PATH } from "@/lib/reservations/paths"
@@ -67,11 +69,13 @@ async function SpaceShell({
   const unread = side ? await unreadCount(user.id, side) : 0
   const badge = { count: unread, label: unreadLabel(unread) }
   const pages = words(common).pages
+  // A professional on the declarations page: the rest of her space opens once she has confirmed.
+  const locked = user.role === "professionnel" ? { unavailableOn: NEW_DECLARATIONS_PATH } : {}
 
   return (
     <PortalShell
       nav={[
-        { label: t.navAccueil, href: home },
+        { label: t.navAccueil, href: home, ...locked },
         ...(user.role === "parent"
           ? [
               { label: words(recherche).nav, href: SEARCH_PATH },
@@ -84,10 +88,10 @@ async function SpaceShell({
           : []),
         ...(user.role === "professionnel"
           ? [
-              { label: t.navDemandesProfessionnelle, href: PROFESSIONAL_REQUESTS_PATH },
-              { label: t.navGardes, href: PROFESSIONAL_BOOKINGS_PATH },
-              { label: m.libelle, href: PROFESSIONAL_MESSAGES_PATH, badge },
-              { label: t.navDisponibilites, href: AVAILABILITY_PATH },
+              { label: t.navDemandesProfessionnelle, href: PROFESSIONAL_REQUESTS_PATH, ...locked },
+              { label: t.navGardes, href: PROFESSIONAL_BOOKINGS_PATH, ...locked },
+              { label: m.libelle, href: PROFESSIONAL_MESSAGES_PATH, badge, ...locked },
+              { label: t.navDisponibilites, href: AVAILABILITY_PATH, ...locked },
             ]
           : []),
       ]}
@@ -106,6 +110,7 @@ async function SpaceShell({
       ]}
     >
       <div className="flex flex-col gap-6">
+        {user.role === "professionnel" ? <DeclarationsConfirmed /> : null}
         {bare ? null : <SpaceHeading user={user} title={title} />}
         {children}
       </div>

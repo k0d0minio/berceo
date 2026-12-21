@@ -27,9 +27,12 @@ import { DECLARATIONS, PROFESSIONAL_STATUSES } from "@/lib/professionnelle/rules
  */
 function DeclarationsForm({
   mode = "inscription",
+  retour,
   charte,
 }: {
   mode?: "inscription" | "renouvellement"
+  /** Where she was going when the guard sent her here. */
+  retour?: string
   charte: ReactNode
 }) {
   const [state, submit, pending] = useActionState<DeclarationsState, FormData>(
@@ -90,6 +93,8 @@ function DeclarationsForm({
         <FormMessage>{t.erreurs[state.message]}</FormMessage>
       ) : null}
 
+      {retour ? <input type="hidden" name="retour" value={retour} /> : null}
+
       <p className="text-corps text-texte">
         {mode === "inscription" ? t.declarations.intro : t.declarations.nouvellesIntro}
       </p>
@@ -97,6 +102,7 @@ function DeclarationsForm({
       {/* Her status, first: one of four, required. */}
       <fieldset className="flex flex-col gap-3" data-champ>
         <legend className="mb-1 text-corps font-semibold text-texte">{t.champs.statut}</legend>
+        <p className="text-legende text-texte">{t.champs.statutAide}</p>
         {PROFESSIONAL_STATUSES.map((value, i) => (
           <label key={value} className="flex items-start gap-3 text-corps text-texte">
             <input

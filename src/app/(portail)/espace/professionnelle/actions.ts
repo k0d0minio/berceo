@@ -16,7 +16,7 @@ import {
   type User,
 } from "@/db";
 import { currentUser } from "@/lib/auth/current-user";
-import { SPACES } from "@/lib/auth/routing";
+import { SPACES, safeReturnPath } from "@/lib/auth/routing";
 import { isKnownCommune } from "@/lib/communes";
 import { deleteObject, inspectUpload, newStorageKey, presignUpload } from "@/lib/documents/storage";
 import { sendEmail } from "@/lib/email/send";
@@ -70,6 +70,8 @@ export type FormMessage =
 
 const ONBOARDING = "/espace/professionnelle/inscription";
 const SPACE = "/espace/professionnelle";
+const CONFIRMED_FLAG = "declarations";
+const CONFIRMED_VALUE = "confirmees";
 
 /** Only a signed-in, verified professional reaches her file. */
 async function professional(): Promise<User | null> {
@@ -584,7 +586,9 @@ export async function renewDeclarations(
     return { message: "generique", ticked, statut: statut ?? undefined };
   }
 
-  redirect(SPACE);
+  // Back where she was going, with the line that says the declarations are confirmed.
+  const back = safeReturnPath(String(form.get("retour") ?? "")) ?? SPACE;
+  redirect(`${back}${back.includes("?") ? "&" : "?"}${CONFIRMED_FLAG}=${CONFIRMED_VALUE}`);
 }
 
 // ---------------------------------------------------------------------------

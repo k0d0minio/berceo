@@ -66,7 +66,7 @@ export async function requireAccess(path: string): Promise<User> {
     (await mustRenewDeclarations(who.user.id)) &&
     !(await declarationsGrace(who.user.id, pathname))
   ) {
-    redirect(NEW_DECLARATIONS_PATH);
+    redirect(withReturn(NEW_DECLARATIONS_PATH, path));
   }
   if (who.user.role === "professionnel" && isFeeGated(pathname) && (await feeOwedNow(who.user.id))) {
     redirect(FEE_PATH);
