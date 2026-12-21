@@ -70,7 +70,7 @@ function DeleteDialog({
       cancel={{ label: cancelLabel, tone: "confirmation" }}
     >
       <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-nom`} className="text-corps font-semibold text-taupe">
+        <label htmlFor={`${id}-nom`} className="text-corps font-semibold text-texte">
           {fieldLabel}
         </label>
         <Input

@@ -27,6 +27,8 @@ export const common = catalogue({
         href: "/comment-ca-marche/professionnelles",
       },
       tarifs: { label: "Tarifs", href: "/tarifs" },
+      /** @relecture Surya — nom de la page de la carte cadeau, dans le pied de page. */
+      carteCadeau: { label: "Carte cadeau", href: "/carte-cadeau" },
       quiSommesNous: { label: "Histoire", href: "/qui-sommes-nous" },
       faq: { label: "FAQ", href: "/faq" },
       /** The charter each professional accepts at step 4 (onboarding-retour-1). */
@@ -82,7 +84,7 @@ export const common = catalogue({
 
     header: {
       /** @relecture Surya — icône de compte de l'en-tête, lue par les lecteurs d'écran. */
-      compte: "Mon compte",
+      compte: "Se connecter",
       /** @relecture Surya — libellé d'accessibilité de la navigation principale. */
       navLabel: "Navigation principale",
       /** @relecture Surya — bouton du menu sur mobile. */

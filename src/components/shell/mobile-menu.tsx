@@ -20,12 +20,18 @@ import { Button } from "@/components/ui/button"
  */
 
 /** A link; `badge` is a count beside it (the unread conversations), hidden at zero. */
-type MenuLink = { label: string; href: string; badge?: { count: number; label: string } }
+type MenuLink = {
+  label: string
+  href: string
+  badge?: { count: number; label: string }
+  /** On this page the link is shown unavailable: greyed, not a link. */
+  unavailableOn?: string
+}
 
 /** The count beside a link: butter yellow, like the other marks; its words for screen readers. */
 function Badge({ count, label }: { count: number; label: string }) {
   return (
-    <span className="inline-flex min-w-6 items-center justify-center rounded-capsule bg-beurre px-2 font-sans text-legende font-semibold text-taupe">
+    <span className="inline-flex min-w-6 items-center justify-center rounded-capsule bg-beurre px-2 font-sans text-legende font-semibold text-texte">
       <span aria-hidden>{count}</span>
       <span className="sr-only">{label}</span>
     </span>
@@ -54,6 +60,18 @@ function NavLinks({
     <>
       {links.map((link) => {
         const current = isCurrent(pathname, link.href, link.href === "/" || link.href === home)
+        if (link.unavailableOn === pathname) {
+          return (
+            <li key={link.href}>
+              <span
+                aria-disabled="true"
+                className="flex cursor-not-allowed items-center gap-2 rounded-capsule px-2 py-2 font-display text-nav whitespace-nowrap opacity-50"
+              >
+                {link.label}
+              </span>
+            </li>
+          )
+        }
         return (
           <li key={link.href}>
             <Link
@@ -61,7 +79,7 @@ function NavLinks({
               aria-current={current ? "page" : undefined}
               className={
                 variant === "portal"
-                  ? `flex items-center gap-2 rounded-capsule px-3 py-2 font-display text-nav whitespace-nowrap transition-colors duration-200 ease-out hover:bg-beurre hover:text-taupe${current ? " bg-beurre text-taupe" : ""}`
+                  ? `flex items-center gap-2 rounded-capsule px-2 py-2 font-display text-nav whitespace-nowrap transition-colors duration-200 ease-out hover:bg-beurre hover:text-texte${current ? " bg-beurre text-texte" : ""}`
                   : `rounded-md font-display text-nav whitespace-nowrap underline-offset-8 hover:underline${current ? " underline" : ""}`
               }
             >
@@ -101,7 +119,7 @@ function MobileMenu({
     total > 0 ? (
       <span
         aria-hidden
-        className="absolute -top-1 -right-1 inline-flex min-w-5 items-center justify-center rounded-capsule bg-beurre px-1.5 font-sans text-legende font-semibold text-taupe"
+        className="absolute -top-1 -right-1 inline-flex min-w-5 items-center justify-center rounded-capsule bg-beurre px-1.5 font-sans text-legende font-semibold text-texte"
       >
         {total}
       </span>
@@ -135,13 +153,13 @@ function MobileMenu({
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 voile-perle" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
-          className="fixed inset-x-4 top-4 z-50 flex max-h-[calc(100dvh-2rem)] flex-col gap-6 overflow-y-auto rounded-carte bg-blanc p-6 text-taupe"
+          className="fixed inset-x-4 top-4 z-50 flex max-h-[calc(100dvh-2rem)] flex-col gap-6 overflow-y-auto rounded-carte bg-blanc p-6 text-texte"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               {/* The logomark of the mobile navigation (DA, JAM-300). */}
               <BerceoLogomark className="h-10 w-auto text-icone" />
-              <DialogPrimitive.Title className="font-display text-nav text-taupe">
+              <DialogPrimitive.Title className="font-display text-nav text-texte">
                 {labels.title}
               </DialogPrimitive.Title>
             </div>
@@ -155,13 +173,25 @@ function MobileMenu({
             <ul className="flex flex-col gap-1">
               {links.map((link) => {
                 const current = isCurrent(pathname, link.href, link.href === "/" || link.href === home)
+                if (link.unavailableOn === pathname) {
+                  return (
+                    <li key={link.href}>
+                      <span
+                        aria-disabled="true"
+                        className="flex cursor-not-allowed items-center gap-2 rounded-capsule px-4 py-3 font-display text-nav text-texte opacity-50"
+                      >
+                        {link.label}
+                      </span>
+                    </li>
+                  )
+                }
                 return (
                   <li key={link.href}>
                     <Link
                       href={link.href}
                       onClick={() => setOpen(false)}
                       aria-current={current ? "page" : undefined}
-                      className={`flex items-center gap-2 rounded-capsule px-4 py-3 font-display text-nav text-taupe transition-colors duration-200 ease-out hover:bg-beurre${current ? " bg-beurre" : ""}`}
+                      className={`flex items-center gap-2 rounded-capsule px-4 py-3 font-display text-nav text-texte transition-colors duration-200 ease-out hover:bg-beurre${current ? " bg-beurre" : ""}`}
                     >
                       {link.label}
                       {link.badge && link.badge.count > 0 ? <Badge {...link.badge} /> : null}

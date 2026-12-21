@@ -21,7 +21,7 @@ import { familyCommune } from "@/lib/famille/profile";
 import { requestAddressValues } from "@/lib/famille/request-address";
 import type { Address } from "@/lib/famille/validation";
 
-import { isChangeable, TIME_ZONE, type ChildAge, type Feeding, type RequestStatus } from "./rules";
+import { orderForList, TIME_ZONE, type ChildAge, type Feeding, type RequestStatus } from "./rules";
 import type { RequestValues, SeriesNight } from "./validation";
 
 /**
@@ -271,10 +271,7 @@ export async function familyRequests(userId: string, now: Date): Promise<ListedR
     .from(careRequests)
     .where(eq(careRequests.familyUserId, userId));
 
-  const key = (r: ListedRequest) => `${r.nightDate}T${r.startTime}`;
-  const open = rows.filter((r) => isChangeable(r, now)).sort((a, b) => key(a).localeCompare(key(b)));
-  const closed = rows.filter((r) => !isChangeable(r, now)).sort((a, b) => key(b).localeCompare(key(a)));
-  return [...open, ...closed];
+  return orderForList(rows, now);
 }
 
 /** One of her requests, or null: an unknown id and another family's id read the same. */

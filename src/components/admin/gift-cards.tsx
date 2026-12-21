@@ -25,7 +25,7 @@ function GiftCardsTable({ cards }: { cards: AdminGiftCard[] }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-taupe">
+      <Table className="text-corps text-texte">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.acheteur}</TableHead>
@@ -79,15 +79,15 @@ function PriceRow({ offer }: { offer: GiftCardOffer }) {
             name="prix"
             inputMode="decimal"
             defaultValue={custom ? eurosFromCents(offer.priceCents) : ""}
-            placeholder={eurosFromCents(offer.valueCents)}
             aria-label={fill(t.prixChamp, { formule: offer.name })}
             className="max-w-40"
           />
+          {custom ? null : <span className="text-legende text-texte">{t.prixDeLaFormule}</span>}
           <Button type="submit" disabled={pending}>
             {t.enregistrer}
           </Button>
           {status ? (
-            <p role="status" className="text-legende text-taupe">
+            <p role="status" className="text-legende text-texte">
               {status === "ok" ? t.enregistre : status === "prix" ? t.erreurPrix : t.erreurGenerique}
             </p>
           ) : null}
@@ -102,7 +102,7 @@ function GiftCardPrices({ offers }: { offers: GiftCardOffer[] }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-taupe">
+      <Table className="text-corps text-texte">
         <TableHeader>
           <TableRow>
             <TableHead>{t.prixColonnes.formule}</TableHead>

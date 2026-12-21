@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { RequestsTable } from "@/components/admin/requests-table";
 import { LuneIcon } from "@/components/berceo-icons";
@@ -18,10 +18,13 @@ import { requireAccess } from "@/lib/auth/guard";
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.demandes.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(ADMIN_REQUESTS_PATH);
+  return {
+    title: a.demandes.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -57,13 +60,14 @@ export default async function DemandesPage({
     });
 
   return (
-    <AdminShell user={user} title={t.titre} current="demandes">
+    <>
+      <SpaceHeading user={user} title={t.titre} />
       {family ? (
         <div className="flex flex-wrap items-center gap-6">
-          <p className="text-corps font-semibold text-taupe">{fill(t.deCompte, { nom: fullName(family) })}</p>
+          <p className="text-corps font-semibold text-texte">{fill(t.deCompte, { nom: fullName(family) })}</p>
           <Link
             href={listHref(ADMIN_REQUESTS_PATH, { etat })}
-            className="text-corps font-semibold text-taupe underline underline-offset-4"
+            className="text-corps font-semibold text-texte underline underline-offset-4"
           >
             {t.toutesLesDemandes}
           </Link>
@@ -99,6 +103,6 @@ export default async function DemandesPage({
       <Pager page={page} pages={pages} href={(n) => href({ page: n })} />
       </ListArea>
       </ListPending>
-    </AdminShell>
+    </>
   );
 }

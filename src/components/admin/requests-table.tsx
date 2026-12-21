@@ -6,7 +6,7 @@ import { admin } from "@/content/admin"
 import { demandes } from "@/content/demandes"
 import { fill, words } from "@/content/locale"
 import type { AdminRequestRow } from "@/lib/admin/lists"
-import { adminUserPath } from "@/lib/admin/paths"
+import { adminBookingPath, adminUserPath } from "@/lib/admin/paths"
 import { formatDate, formatTime, placeLine } from "@/lib/demandes/format"
 import { displayStatus } from "@/lib/demandes/rules"
 import { agreedStartLine } from "@/lib/reservations/format"
@@ -25,7 +25,7 @@ function RequestsTable({ rows, now }: { rows: AdminRequestRow[]; now: Date }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-taupe">
+      <Table className="text-corps text-texte">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.nuit}</TableHead>
@@ -40,14 +40,20 @@ function RequestsTable({ rows, now }: { rows: AdminRequestRow[]; now: Date }) {
             <Fragment key={row.id}>
               <TableRow className={row.reason ? "border-b-0" : undefined}>
                 <TableCell>
-                  {fill(t.nuit, { date: formatDate(row.nightDate), heure: formatTime(row.startTime) })}
+                  {row.status === "attribuee" && row.bookingId ? (
+                    <Link href={adminBookingPath(row.bookingId)} className="underline underline-offset-4">
+                      {fill(t.nuit, { date: formatDate(row.nightDate), heure: formatTime(row.startTime) })}
+                    </Link>
+                  ) : (
+                    fill(t.nuit, { date: formatDate(row.nightDate), heure: formatTime(row.startTime) })
+                  )}
                   {/* Booked at a start the professional proposed (JAM-306): the family's own start, as a record. */}
                   {agreedStartLine(row) ? <span className="block text-legende">{agreedStartLine(row)}</span> : null}
                   {row.urgent ? <span className="block text-legende font-semibold">{t.urgente}</span> : null}
                 </TableCell>
                 <TableCell>{placeLine(row.postcode, row.locality)}</TableCell>
                 <TableCell>
-                  <Link href={adminUserPath(row.familyUserId)} className="text-taupe underline underline-offset-4">
+                  <Link href={adminUserPath(row.familyUserId)} className="text-texte underline underline-offset-4">
                     {row.family}
                   </Link>
                   {row.familySuspended ? <span className="block text-legende font-semibold">{r.suspendu}</span> : null}
@@ -59,7 +65,7 @@ function RequestsTable({ rows, now }: { rows: AdminRequestRow[]; now: Date }) {
                 <TableRow>
                   <TableCell colSpan={5} className="pt-0">
                     <details>
-                      <summary className="cursor-pointer text-legende font-semibold text-taupe">{t.motif}</summary>
+                      <summary className="cursor-pointer text-legende font-semibold text-texte">{t.motif}</summary>
                       <p className="max-w-2xl pt-2 whitespace-pre-line break-words">{row.reason}</p>
                     </details>
                   </TableCell>

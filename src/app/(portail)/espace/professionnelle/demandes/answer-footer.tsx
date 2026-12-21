@@ -96,8 +96,8 @@ function ProposalFields({
   const changing = saved !== undefined;
   const proposedBefore = changing && nights.some((night) => savedValue(night, saved) !== "");
   return (
-    <details className="w-full text-corps text-taupe">
-      <summary className="w-fit cursor-pointer rounded-md font-semibold text-taupe underline underline-offset-4">
+    <details className="w-full text-corps text-texte">
+      <summary className="w-fit cursor-pointer rounded-md font-semibold text-texte underline underline-offset-4">
         {proposedBefore ? h.modifier : h.proposer}
       </summary>
       <div className="flex flex-col items-start gap-4 pt-3">
@@ -194,7 +194,8 @@ export function AnswerFooter({
         <form action={answerRequestAction.bind(null, request.id, from)} className="flex w-full flex-col items-start gap-4">
           <ProposalFields nights={[request]} />
           {/* The deck's filled sage capsule (slide 25, JAM-327). */}
-          <Button type="submit" variant="sauge">
+          {/* On her list, « Voir la demande » is the card's filled capsule; on the request's page this one is. */}
+          <Button type="submit" variant={from === "liste" ? "raye" : "sauge"}>
             {r.disponible}
           </Button>
         </form>
@@ -267,7 +268,7 @@ export function SeriesAnswerFooter({
           </Button>
         </form>
       ) : (
-        <p className="w-full text-corps text-taupe">{r.serieIndisponible}</p>
+        <p className="w-full text-corps text-texte">{r.serieIndisponible}</p>
       )}
     </>
   );

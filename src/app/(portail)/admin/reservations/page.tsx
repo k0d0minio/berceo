@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { BookingsTable } from "@/components/admin/bookings-table";
 import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { CalendrierIcon } from "@/components/berceo-icons";
@@ -18,10 +18,13 @@ import { requireAccess } from "@/lib/auth/guard";
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.reservations.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(ADMIN_BOOKINGS_PATH);
+  return {
+    title: a.reservations.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -58,13 +61,14 @@ export default async function ReservationsPage({
     });
 
   return (
-    <AdminShell user={user} title={t.titre} current="reservations">
+    <>
+      <SpaceHeading user={user} title={t.titre} />
       {account ? (
         <div className="flex flex-wrap items-center gap-6">
-          <p className="text-corps font-semibold text-taupe">{fill(t.deCompte, { nom: fullName(account) })}</p>
+          <p className="text-corps font-semibold text-texte">{fill(t.deCompte, { nom: fullName(account) })}</p>
           <Link
             href={listHref(ADMIN_BOOKINGS_PATH, { etat })}
-            className="text-corps font-semibold text-taupe underline underline-offset-4"
+            className="text-corps font-semibold text-texte underline underline-offset-4"
           >
             {t.toutesLesReservations}
           </Link>
@@ -91,6 +95,6 @@ export default async function ReservationsPage({
       <Pager page={page} pages={pages} href={(n) => href({ page: n })} />
       </ListArea>
       </ListPending>
-    </AdminShell>
+    </>
   );
 }

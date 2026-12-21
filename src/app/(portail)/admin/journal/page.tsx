@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { JournalTable } from "@/components/admin/journal-table";
 import { listHref, Pager } from "@/components/admin/list-controls";
 import { DocumentIcon } from "@/components/berceo-icons";
@@ -14,10 +14,13 @@ import { ADMIN_JOURNAL_PATH } from "@/lib/admin/paths";
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.journal.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(JOURNAL);
+  return {
+    title: a.journal.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -38,13 +41,14 @@ export default async function JournalPage({
   const { entries, pages } = await readJournal(page);
 
   return (
-    <AdminShell user={user} title={a.journal.titre} current="journal">
+    <>
+      <SpaceHeading user={user} title={a.journal.titre} />
       {entries.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={a.journal.vide} />
       ) : (
         <JournalTable entries={entries} />
       )}
       <Pager page={page} pages={pages} href={(n) => listHref(JOURNAL, { page: n > 1 ? String(n) : null })} />
-    </AdminShell>
+    </>
   );
 }

@@ -145,7 +145,7 @@ export default async function DemandePage({
                 ? `${PAYMENT_RETURN_PATH}?session_id=${query.session}`
                 : familyRequestPath(request.id)
             }
-            className="w-fit text-corps font-semibold text-taupe underline underline-offset-4"
+            className="w-fit text-corps font-semibold text-texte underline underline-offset-4"
           >
             {p.retour.actualiser}
           </Link>
@@ -202,7 +202,7 @@ export default async function DemandePage({
               ? `${PAYMENT_RETURN_PATH}?session_id=${query.session}`
               : familyRequestPath(request.id)
           }
-          className="w-fit text-corps font-semibold text-taupe underline underline-offset-4"
+          className="w-fit text-corps font-semibold text-texte underline underline-offset-4"
         >
           {p.retour.actualiser}
         </Link>
@@ -223,7 +223,7 @@ export default async function DemandePage({
 
       {open ? (
         <section className="flex max-w-4xl flex-col gap-4">
-          <h2 className="font-display text-h2-long text-taupe"><KeepWords text={r.famille.reponsesTitre} /></h2>
+          <h2 className="font-display text-h2-long text-texte"><KeepWords text={r.famille.reponsesTitre} /></h2>
           {answers.length === 0 ? (
             <EmptyState icon={MobileIcon} text={r.famille.aucuneReponse} />
           ) : (
@@ -231,7 +231,7 @@ export default async function DemandePage({
               {!mayBook ? <SubscriptionRequired action={requis.accepter} /> : null}
               {mayBook && !hasAddress ? (
                 <div className="flex max-w-2xl flex-col gap-3">
-                  <p className="text-corps text-taupe">{r.famille.adresseRequise}</p>
+                  <p className="text-corps text-texte">{r.famille.adresseRequise}</p>
                   <Button asChild variant="raye" className="w-fit">
                     <Link href={PROFILE_PATH}>{r.famille.completerAdresse}</Link>
                   </Button>
@@ -256,7 +256,7 @@ export default async function DemandePage({
                           <div className="flex flex-wrap items-center gap-3">
                             <Link
                               href={professionalProfilePath(answer.profileId, request.id)}
-                              className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+                              className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
                             >
                               {r.famille.voirProfil}
                             </Link>
@@ -264,7 +264,7 @@ export default async function DemandePage({
                               <Link
                                 href={conversationPath("famille", conversationIds.get(answer.applicationId)!)}
                                 prefetch={false}
-                                className="w-fit rounded-md text-corps font-semibold text-taupe underline underline-offset-4"
+                                className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
                               >
                                 {fill(m.liens.ecrire, { prenom: answer.firstName })}
                               </Link>
@@ -301,7 +301,7 @@ export default async function DemandePage({
         </section>
       ) : null}
 
-      {open && answered > 0 ? <p className="max-w-2xl text-corps text-taupe">{r.famille.verrou}</p> : null}
+      {open && answered > 0 ? <p className="max-w-2xl text-corps text-texte">{r.famille.verrou}</p> : null}
 
       {editable && !familyMay("modifier", { subscribed }) ? <SubscriptionRequired action={requis.modifier} /> : null}
       <div className="flex flex-wrap gap-3">
@@ -320,7 +320,7 @@ export default async function DemandePage({
       </div>
 
       {/* The cancellation conditions, in small print (round 2, JAM-301). */}
-      <section aria-labelledby="conditions-annulation" className="flex max-w-2xl flex-col gap-1 text-legende text-taupe">
+      <section aria-labelledby="conditions-annulation" className="flex max-w-2xl flex-col gap-1 text-legende text-texte">
         <h2 id="conditions-annulation" className="font-semibold">
           {t.conditionsAnnulation.titre}
         </h2>
