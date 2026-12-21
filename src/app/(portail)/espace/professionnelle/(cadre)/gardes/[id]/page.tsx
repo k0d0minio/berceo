@@ -133,7 +133,7 @@ export default async function GardePage({
       {notice ? <FormMessage>{notice}</FormMessage> : null}
       {owesDeclarations ? (
         <div className="flex max-w-2xl flex-col gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-          <p className="text-corps font-semibold text-taupe">{d.bandeauGarde}</p>
+          <p className="text-corps font-semibold text-texte">{d.bandeauGarde}</p>
           <div>
             <Button asChild>
               <Link href={NEW_DECLARATIONS_PATH}>{d.confirmer}</Link>
