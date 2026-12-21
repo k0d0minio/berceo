@@ -172,6 +172,63 @@ export async function recentPaymentCount(now: Date): Promise<number> {
   return (passes?.n ?? 0) + (fees?.n ?? 0);
 }
 
+/** One payment the overview's « Paiements récents » counts: a night pass or a registration fee. */
+export type RecentPayment = {
+  id: string;
+  kind: "nuit" | "inscription";
+  paidAt: Date;
+  /** In cents; null when the row holds none. */
+  amountTotal: number | null;
+  /** Who paid; null for an account deleted since. */
+  user: { id: string; firstName: string; lastName: string } | null;
+};
+
+/** The payments `recentPaymentCount` counts, the same two reads with the same condition, newest first. */
+export async function recentPayments(now: Date): Promise<RecentPayment[]> {
+  const since = recentPaymentCutoff(now);
+  const [passes, fees] = await Promise.all([
+    db
+      .select({
+        id: nightPasses.id,
+        paidAt: nightPasses.paidAt,
+        amountTotal: nightPasses.amountTotal,
+        userId: users.id,
+        firstName: users.firstName,
+        lastName: users.lastName,
+      })
+      .from(nightPasses)
+      .leftJoin(users, eq(users.id, nightPasses.userId))
+      .where(gt(nightPasses.paidAt, since)),
+    db
+      .select({
+        id: registrationFees.id,
+        paidAt: registrationFees.paidAt,
+        amountTotal: registrationFees.amountTotal,
+        userId: users.id,
+        firstName: users.firstName,
+        lastName: users.lastName,
+      })
+      .from(registrationFees)
+      .leftJoin(users, eq(users.id, registrationFees.userId))
+      .where(gt(registrationFees.paidAt, since)),
+  ]);
+  const rows = (kind: RecentPayment["kind"], list: typeof passes): RecentPayment[] =>
+    list.flatMap((row) =>
+      row.paidAt
+        ? [
+            {
+              id: row.id,
+              kind,
+              paidAt: row.paidAt,
+              amountTotal: row.amountTotal,
+              user: row.userId ? { id: row.userId, firstName: row.firstName ?? "", lastName: row.lastName ?? "" } : null,
+            },
+          ]
+        : [],
+    );
+  return [...rows("nuit", passes), ...rows("inscription", fees)].sort((x, y) => y.paidAt.getTime() - x.paidAt.getTime());
+}
+
 const otherUser = alias(users, "other_user");
 const professionalUser = alias(users, "professional_user");
 

@@ -21,8 +21,16 @@ function CommunesTable({ rows }: { rows: CommuneRow[] }) {
         {rows.map((row) => (
           <li key={row.ins} className="flex flex-col gap-2 rounded-carte bg-blanc p-4 text-corps text-texte">
             <p className="font-semibold">{row.name}</p>
-            <p>{row.postcodes.join(", ")}</p>
-            <p>{row.professionals}</p>
+            <p>
+              <span className="font-semibold">{t.colonnes.codesPostaux}</span>
+              {" : "}
+              {row.postcodes.join(", ")}
+            </p>
+            <p>
+              <span className="font-semibold">{t.colonnes.professionnelles}</span>
+              {" : "}
+              {row.professionals}
+            </p>
             <CommuneShare commune={row.name} url={row.shareUrl}>
               <CommuneQr commune={row.name} slug={row.slug} />
             </CommuneShare>

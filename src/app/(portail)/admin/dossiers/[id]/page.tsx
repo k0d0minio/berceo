@@ -142,7 +142,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         <DetailRow label={a.dossier.champs.profession}>
           {profile.profession ? p.professions[profile.profession] : unset}
         </DetailRow>
-        <DetailRow label={p.champs.statut}>
+        <DetailRow label={a.dossier.champs.statutProfessionnel}>
           {profile.professionalStatus ? p.statuts[profile.professionalStatus] : unset}
         </DetailRow>
         <DetailRow label={a.dossier.champs.formations}>
@@ -210,13 +210,6 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
       ) : (
         <JournalTable entries={history} />
       )}
-
-      {awaitsDecision ? (
-        <>
-          <h2 className="font-display text-h2 text-texte"><KeepWords text={a.dossier.sections.decision} /></h2>
-          {decision}
-        </>
-      ) : null}
     </>
   );
 }

@@ -10,11 +10,12 @@ import { ADMIN_SUBSCRIPTIONS_PATH } from "@/lib/abonnements/paths";
 import { ACTIVE_FILTER } from "@/lib/abonnements/rules";
 import { activeSubscriptionCount } from "@/lib/abonnements/subscriptions";
 import { recentAccounts, recentPaymentCount } from "@/lib/admin/accounts";
-import { bookingCount, reportCount } from "@/lib/admin/lists";
+import { bookingCount, reportCount, requestCount } from "@/lib/admin/lists";
 import {
   ADMIN_BOOKINGS_PATH,
   ADMIN_FILES_PATH,
   ADMIN_REPORTS_PATH,
+  ADMIN_REQUESTS_PATH,
   ADMIN_USERS_PATH,
   adminUserPath,
 } from "@/lib/admin/paths";
@@ -49,8 +50,9 @@ export default async function AdminPage() {
   const user = await requireAccess(SPACES.admin);
   const now = new Date();
 
-  const [queue, bookings, reports, payments, subscriptions, accounts] = await Promise.all([
+  const [queue, requests, bookings, reports, payments, subscriptions, accounts] = await Promise.all([
     loadQueue(),
+    requestCount("ouverte"),
     bookingCount("en-cours"),
     reportCount(),
     recentPaymentCount(now),
@@ -59,12 +61,13 @@ export default async function AdminPage() {
   ]);
 
   const blocks = [
-    { key: "dossiers", n: queue.length, href: ADMIN_FILES_PATH },
-    { key: "reservations", n: bookings, href: listHref(ADMIN_BOOKINGS_PATH, { etat: "en-cours" }) },
-    { key: "signalements", n: reports, href: ADMIN_REPORTS_PATH },
-    { key: "paiements", n: payments, href: ADMIN_PAYMENTS_PATH },
-    { key: "abonnements", n: subscriptions, href: listHref(ADMIN_SUBSCRIPTIONS_PATH, { statut: ACTIVE_FILTER }) },
-  ] as const;
+    { key: "dossiers", title: a.vueEnsemble.blocs.dossiers, precision: a.vueEnsemble.precisions.dossiers, n: queue.length, href: ADMIN_FILES_PATH },
+    { key: "demandes", title: a.vueEnsemble.demandesOuvertes, precision: null, n: requests, href: listHref(ADMIN_REQUESTS_PATH, { etat: "ouverte" }) },
+    { key: "reservations", title: a.vueEnsemble.blocs.reservations, precision: a.vueEnsemble.precisions.reservations, n: bookings, href: listHref(ADMIN_BOOKINGS_PATH, { etat: "en-cours" }) },
+    { key: "signalements", title: a.vueEnsemble.blocs.signalements, precision: a.vueEnsemble.precisions.signalements, n: reports, href: ADMIN_REPORTS_PATH },
+    { key: "paiements", title: a.vueEnsemble.blocs.paiements, precision: a.vueEnsemble.precisions.paiements, n: payments, href: ADMIN_PAYMENTS_PATH },
+    { key: "abonnements", title: a.vueEnsemble.blocs.abonnements, precision: a.vueEnsemble.precisions.abonnements, n: subscriptions, href: listHref(ADMIN_SUBSCRIPTIONS_PATH, { statut: ACTIVE_FILTER }) },
+  ];
 
   return (
     <>
@@ -75,15 +78,15 @@ export default async function AdminPage() {
             key={block.key}
             className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8"
           >
-            <h2 className="text-h3 font-bold text-texte">{a.vueEnsemble.blocs[block.key]}</h2>
+            <h2 className="text-h3 font-bold text-texte">{block.title}</h2>
             <p className="font-display text-h1 text-texte">{block.n}</p>
-            <p className="text-corps text-texte">{a.vueEnsemble.precisions[block.key]}</p>
+            {block.precision ? <p className="text-corps text-texte">{block.precision}</p> : null}
             <Link
               href={block.href}
               className="self-start text-corps font-semibold text-texte underline underline-offset-4"
             >
               {a.vueEnsemble.voir}
-              <span className="sr-only">{` : ${a.vueEnsemble.blocs[block.key]}`}</span>
+              <span className="sr-only">{` : ${block.title}`}</span>
             </Link>
           </li>
         ))}

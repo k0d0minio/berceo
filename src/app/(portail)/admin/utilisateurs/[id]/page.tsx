@@ -268,7 +268,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
           ) : (
             <ul className={`${card} flex list-disc flex-col gap-3 pl-10 text-corps text-texte md:pl-12`}>
               {view.upcoming.map((garde, index) => (
-                <li key={garde.bookingId} className="flex flex-col gap-2">
+                <li key={garde.bookingId} className="flex flex-col items-start gap-2">
                   <Link href={adminBookingPath(garde.bookingId)} className={`${link} self-start`}>
                     {upcoming[index].line}
                   </Link>

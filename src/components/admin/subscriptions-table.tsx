@@ -31,7 +31,7 @@ function SubscriptionsTable({ rows }: { rows: AdminSubscription[] }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-texte">
+      <Table className="text-corps text-texte [&_td]:whitespace-normal [&_td]:break-words">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.famille}</TableHead>
@@ -103,7 +103,7 @@ function NightPassesTable({ rows }: { rows: AdminNightPass[] }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-texte">
+      <Table className="text-corps text-texte [&_td]:whitespace-normal [&_td]:break-words">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.famille}</TableHead>

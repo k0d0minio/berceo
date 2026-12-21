@@ -8,6 +8,7 @@ import { FieldError, FormMessage } from "@/components/auth/field"
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 import { Input } from "@/components/ui/input"
+import { KeepWords } from "@/components/ui/keep-words"
 import { admin } from "@/content/admin"
 import { fill, words } from "@/content/locale"
 import { CANCELLATION_DELAY_MAX, CANCELLATION_DELAY_MIN, isCancellationDelay } from "@/lib/gardes/rules"
@@ -60,7 +61,7 @@ function CancellationDelay({
 
   return (
     <section className="flex flex-col gap-4 rounded-carte bg-blanc p-6 md:p-8">
-      <h2 className="text-h3 font-bold text-texte">{t.titre}</h2>
+      <h2 className="font-display text-h3 text-texte"><KeepWords text={t.titre} /></h2>
       <p className="max-w-2xl text-corps text-texte">{t.description}</p>
       <p className="text-corps font-semibold text-texte">{fill(t.actuel, { heures: String(value) })}</p>
       <p className="text-legende text-texte">

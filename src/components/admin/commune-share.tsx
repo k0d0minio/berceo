@@ -3,6 +3,7 @@ import * as React from "react"
 import { CopyLinkButton } from "@/components/admin/copy-link-button"
 import { admin } from "@/content/admin"
 import { fill, words } from "@/content/locale"
+import { deCommune } from "@/lib/recherche/rules"
 
 /*
  * The share area of one commune (JAM-361): the full address of its public page
@@ -28,7 +29,7 @@ function CommuneShare({
         <CopyLinkButton
           url={url}
           label={t.copier}
-          ariaLabel={fill(t.copierDe, { commune })}
+          ariaLabel={fill(t.copierDe, { commune: deCommune(commune) })}
           copied={t.copie}
           failed={t.echec}
         />
@@ -36,7 +37,7 @@ function CommuneShare({
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={fill(t.ouvrirDe, { commune })}
+          aria-label={fill(t.ouvrirDe, { commune: deCommune(commune) })}
           className="text-corps font-semibold text-texte underline underline-offset-4"
         >
           {t.ouvrir}

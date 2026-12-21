@@ -1,6 +1,7 @@
 import { admin } from "@/content/admin"
 import { fill, words } from "@/content/locale"
 import { communeQrPath } from "@/lib/admin/commune-qr"
+import { deCommune } from "@/lib/recherche/rules"
 
 const link = "text-corps font-semibold text-texte underline underline-offset-4"
 
@@ -20,7 +21,7 @@ function CommuneQr({ commune, slug }: { commune: string; slug: string }) {
 
   return (
     <details data-slot="commune-qr">
-      <summary className="cursor-pointer text-legende font-semibold text-texte">{t.afficher}</summary>
+      <summary className="cursor-pointer text-legende font-semibold text-texte">{fill(t.afficher, { commune: deCommune(commune) })}</summary>
       <div className="flex flex-col gap-3 pt-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- a private image made per request by the admin route, never optimised */}
         <img
@@ -33,10 +34,10 @@ function CommuneQr({ commune, slug }: { commune: string; slug: string }) {
           className="size-40 max-w-none"
         />
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <a href={communeQrPath(slug, "svg", true)} download aria-label={fill(t.svgDe, { commune })} className={link}>
+          <a href={communeQrPath(slug, "svg", true)} download aria-label={fill(t.svgDe, { commune: deCommune(commune) })} className={link}>
             {t.svg}
           </a>
-          <a href={communeQrPath(slug, "png", true)} download aria-label={fill(t.pngDe, { commune })} className={link}>
+          <a href={communeQrPath(slug, "png", true)} download aria-label={fill(t.pngDe, { commune: deCommune(commune) })} className={link}>
             {t.png}
           </a>
         </div>
