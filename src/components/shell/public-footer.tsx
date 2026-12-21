@@ -2,6 +2,7 @@ import Link from "next/link"
 
 import { BerceoWordmark } from "@/components/berceo-logo"
 import { FacebookIcon, InstagramIcon } from "@/components/icons"
+import { LinkPending } from "@/components/shell/link-pending"
 import { common } from "@/content/common"
 import { words } from "@/content/locale"
 import { sleepConsultationEnabled } from "@/lib/consultation-sommeil/config"
@@ -57,6 +58,7 @@ function PublicFooter() {
   const links = [
     t.pages.commentCaMarche,
     t.pages.tarifs,
+    t.pages.carteCadeau,
     t.pages.quiSommesNous,
     t.pages.faq,
     ...(sleepConsultationEnabled() ? [t.pages.consultationSommeil] : []),
@@ -83,6 +85,7 @@ function PublicFooter() {
                   className="text-corps underline-offset-4 hover:underline"
                 >
                   {link.label}
+                  <LinkPending />
                 </Link>
               </li>
             ))}

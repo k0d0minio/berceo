@@ -14,6 +14,7 @@ import {
   isChangeable,
   isDateInWindow,
   isEditable,
+  orderForList,
   isDigestTime,
   areFeedings,
   EXTRA_HOURS,
@@ -286,6 +287,30 @@ describe("a night that has started", () => {
     expect(displayStatus(booked, evening)).toBe("attribuee");
     expect(isChangeable(booked, evening)).toBe(false);
     expect(isEditable(booked, 0, evening)).toBe(false);
+  });
+
+  it("reads a booked request whose night has started as « terminée »", () => {
+    const booked = { status: "attribuee" as const, nightDate: "2026-09-25", startTime: "20:00:00" };
+    expect(displayStatus(booked, evening)).toBe("terminee");
+    expect(isChangeable(booked, evening)).toBe(false);
+  });
+
+  it("orders the nights to come, nearest first, then the past ones, latest first", () => {
+    const night = (nightDate: string) => ({ nightDate, startTime: "20:00:00" });
+    const rows = [
+      night("2026-09-20"),
+      night("2026-09-30"),
+      night("2026-09-26"),
+      night("2026-09-24"),
+      night("2026-10-02"),
+    ];
+    expect(orderForList(rows, evening).map((r) => r.nightDate)).toEqual([
+      "2026-09-26",
+      "2026-09-30",
+      "2026-10-02",
+      "2026-09-24",
+      "2026-09-20",
+    ]);
   });
 
   it("locks editing while an answer is pending, not cancelling", () => {

@@ -60,26 +60,26 @@ function ProfessionalTeaser({
   return (
     <article className="flex flex-col gap-6 rounded-carte bg-blanc px-6 py-8 [--ring:var(--sauge)] md:px-10">
       <div className="flex min-w-0 flex-col gap-1">
-        <Heading className={cn("font-display break-words text-taupe uppercase", level === 1 ? "text-h1" : "text-h2")}>
+        <Heading className={cn("font-display break-words text-texte uppercase", level === 1 ? "text-h1" : "text-h2")}>
           <KeepWords text={firstName} />
         </Heading>
-        <p className="text-intro text-taupe">{professionLabel(profession)}</p>
-        <p className="text-legende font-semibold text-taupe">{t.carte.verifie}</p>
+        <p className="text-intro text-texte">{professionLabel(profession)}</p>
+        <p className="text-legende font-semibold text-texte">{t.carte.verifie}</p>
         {isStudent(profession) ? null : (
-          <p className="text-legende font-semibold text-taupe">{t.carte.diplomeVerifie}</p>
+          <p className="text-legende font-semibold text-texte">{t.carte.diplomeVerifie}</p>
         )}
       </div>
       <NoteDisplay note={note} />
       <div className="flex flex-col gap-4">
         {zone.length > 0 ? (
           <div className="flex flex-col gap-1">
-            <Label className="text-legende font-semibold text-taupe">{t.fiche.zone}</Label>
-            <p className="text-corps break-words text-taupe">
+            <Label className="text-legende font-semibold text-texte">{t.fiche.zone}</Label>
+            <p className="text-corps break-words text-texte">
               {zone.map((commune, i) => (
                 <span key={commune.name}>
                   {i > 0 ? ", " : null}
                   {commune.href ? (
-                    <Link href={commune.href} className="text-taupe underline underline-offset-4">
+                    <Link href={commune.href} className="text-texte underline underline-offset-4">
                       {commune.name}
                     </Link>
                   ) : (
@@ -88,19 +88,19 @@ function ProfessionalTeaser({
                 </span>
               ))}
             </p>
-            {reach ? <p className="text-corps break-words text-taupe">{reach}</p> : null}
+            {reach ? <p className="text-corps break-words text-texte">{reach}</p> : null}
           </div>
         ) : null}
         {formations ? (
           <div className="flex flex-col gap-1">
-            <Label className="text-legende font-semibold text-taupe">{t.fiche.formations}</Label>
-            <p className="text-corps break-words whitespace-pre-line text-taupe">{formations}</p>
+            <Label className="text-legende font-semibold text-texte">{t.fiche.formations}</Label>
+            <p className="text-corps break-words whitespace-pre-line text-texte">{formations}</p>
           </div>
         ) : null}
         {bio ? (
           <div className="flex flex-col gap-1">
-            <Label className="text-legende font-semibold text-taupe">{t.fiche.bio}</Label>
-            <p className="text-corps break-words whitespace-pre-line text-taupe">{bio}</p>
+            <Label className="text-legende font-semibold text-texte">{t.fiche.bio}</Label>
+            <p className="text-corps break-words whitespace-pre-line text-texte">{bio}</p>
           </div>
         ) : null}
       </div>
@@ -132,12 +132,12 @@ function PublicProfessional({
       />
 
       <section className="flex flex-col items-start gap-4 rounded-carte bg-blanc px-6 py-8 [--ring:var(--sauge)] md:px-10">
-        <h2 className="text-legende font-semibold text-taupe"><KeepWords text={t.fiche.ctaTitre} /></h2>
-        <p className="text-corps text-taupe">{t.fiche.ctaTexte}</p>
+        <h2 className="text-legende font-semibold text-texte"><KeepWords text={t.fiche.ctaTitre} /></h2>
+        <p className="text-corps text-texte">{t.fiche.ctaTexte}</p>
         <Button asChild variant="sauge" className="max-w-full">
           <Link href={signUpHref}>{t.fiche.ctaBouton}</Link>
         </Button>
-        <p className="text-legende text-taupe">{c.cta.creerCompteFamilleSuite}</p>
+        <p className="text-legende text-texte">{c.cta.creerCompteFamilleSuite}</p>
       </section>
     </div>
     </div>

@@ -97,10 +97,10 @@ function AvailabilityCalendar({
       aria-busy={pending}
       className="flex max-w-md flex-col gap-6 rounded-carte bg-blanc px-4 py-6 md:px-8 md:py-8"
     >
-      <p className="text-corps text-taupe">{p.legende}</p>
+      <p className="text-corps text-texte">{p.legende}</p>
 
       <div className="flex flex-col gap-2">
-        <ul className="flex flex-wrap gap-x-4 gap-y-2 text-legende text-taupe">
+        <ul className="flex flex-wrap gap-x-4 gap-y-2 text-legende text-texte">
           <li className="flex items-center gap-2">
             <span
               aria-hidden="true"
@@ -122,7 +122,7 @@ function AvailabilityCalendar({
             {p.aspects.selectionnee}
           </li>
         </ul>
-        <p className="text-legende text-taupe">{p.aspects.indisponible}</p>
+        <p className="text-legende text-texte">{p.aspects.indisponible}</p>
       </div>
 
       <div
@@ -132,12 +132,12 @@ function AvailabilityCalendar({
       >
         {months.map((month) => (
           <div key={month.month} className="flex flex-col gap-0.5">
-            <p className="pb-1 text-h3 font-bold text-taupe">
+            <p className="pb-1 text-h3 font-bold text-texte">
               {monthHeading(month.month)}
             </p>
             <div
               aria-hidden="true"
-              className="grid grid-cols-7 gap-0.5 pb-1 text-center text-legende text-taupe"
+              className="grid grid-cols-7 gap-0.5 pb-1 text-center text-legende text-texte"
             >
               {t.nuits.joursCourts.map((day) => (
                 <span key={day}>{day}</span>
@@ -172,7 +172,7 @@ function AvailabilityCalendar({
                         "flex min-h-11 min-w-0 items-center justify-center rounded-md text-corps font-semibold transition-colors duration-200 ease-out",
                         isMarked
                           ? "bg-sauge text-blanc"
-                          : "bg-perle text-taupe",
+                          : "bg-perle text-texte",
                         isSelected &&
                           "outline-[3px] outline-offset-[-3px] outline-solid",
                         // The inset outline sits on the cell's own fill: butter on the ink, ink on butter.

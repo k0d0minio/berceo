@@ -16,7 +16,7 @@ export default async function NotFound() {
   return (
     <>
       <SpaceHeading user={user} title={t.title} />
-      <div className="flex flex-col items-start gap-6 text-taupe">
+      <div className="flex flex-col items-start gap-6 text-texte">
         <p>{t.texte}</p>
         <Button asChild>
           <Link href={SPACES.parent}>{t.monEspace}</Link>

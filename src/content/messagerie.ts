@@ -81,6 +81,10 @@ export const messagerie = catalogue({
       champ: "Votre message",
       /** @relecture Surya — le bouton d'envoi. */
       envoyer: "Envoyer",
+      /** @relecture Surya — le bouton d'envoi pendant l'envoi. */
+      envoiEnCours: "Envoi en cours",
+      /** @relecture Surya — le compteur sous le champ, lu par les lecteurs d'écran. */
+      compteur: "{n} caractères sur 2 000",
       /** @relecture Surya — la conversation n'accepte plus de message (D-89). */
       fermee: "Cette conversation est fermée. Vous pouvez toujours la relire.",
       /** @relecture Surya — le rappel, sans la mention d'assurance du guide (D-8, D-88). */

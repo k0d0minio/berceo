@@ -29,6 +29,10 @@ export const designSystem = catalogue({
         { token: "taupe", name: "Gris taupe", role: "Couleur de soutien, surface éditoriale", share: "15 %" },
         { token: "perle", name: "Gris perle", role: "Fond discret", share: "5 %" },
         { token: "beurre", name: "Jaune beurre", role: "Couleur d'accent", share: "5 %" },
+        /** The text colours the code uses, outside the DA's list (src/app/globals.css). @relecture Surya — explication interne. */
+        { token: "texte", name: "Texte", role: "Le texte sur fond blanc : un taupe assombri, au contraste AA", share: "" },
+        /** @relecture Surya — explication interne. */
+        { token: "encre-sauge", name: "Encre sauge", role: "Le texte sur le bloc sauge", share: "" },
         /** The DA's confirmation colours (JAM-300). @relecture Surya — explication interne. */
         { token: "rouge-confirmation", name: "Rouge de confirmation", role: "Choix importants : annuler, refuser", share: "" },
         /** @relecture Surya — explication interne. */

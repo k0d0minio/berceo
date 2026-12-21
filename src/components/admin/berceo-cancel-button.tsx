@@ -61,7 +61,7 @@ function BerceoCancelButton({
         errors={a.note}
       />
       {message ? (
-        <p role="status" className="max-w-xs text-legende text-taupe">
+        <p role="status" className="max-w-xs text-legende text-texte">
           {message}
         </p>
       ) : null}

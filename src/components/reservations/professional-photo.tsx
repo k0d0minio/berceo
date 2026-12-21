@@ -20,7 +20,7 @@ function ProfessionalPhoto({
   const base = cn("aspect-square shrink-0 rounded-full bg-perle object-cover", className)
   if (!photoId) {
     return (
-      <span aria-hidden className={cn(base, "flex items-center justify-center text-h3 font-bold text-taupe")}>
+      <span aria-hidden className={cn(base, "flex items-center justify-center text-h3 font-bold text-texte")}>
         {prenom.charAt(0).toUpperCase()}
       </span>
     )
