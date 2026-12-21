@@ -32,7 +32,7 @@ export const consultationSommeil = catalogue({
       /** @relecture Surya — texte du bloc qui porte le bouton. */
       paragraphs: [
         "Les nuits avec un bébé soulèvent beaucoup de questions. Alix et Jordane prennent le temps de vous écouter et de regarder avec vous ce qui peut aider votre famille à mieux se reposer.",
-        "Le rendez-vous se prend en ligne, dans leur agenda Calendly. Vous y trouverez les créneaux disponibles et toutes les informations pratiques.",
+        "Le rendez-vous se prend en ligne, dans leur agenda en ligne. Vous y trouverez les créneaux disponibles et toutes les informations pratiques.",
       ],
       /** @relecture Surya — bouton qui affiche l'agenda dans la page (JAM-352). */
       bouton: "Choisir un créneau",
@@ -65,7 +65,7 @@ export const consultationSommeil = catalogue({
       items: [
         {
           title: "Choisissez votre créneau",
-          text: "Le bouton affiche sur cette page Calendly, l'agenda en ligne d'Alix et Jordane. Retenez le moment qui vous convient.",
+          text: "Le bouton affiche sur cette page l'agenda d'Alix et Jordane. Retenez le moment qui vous convient.",
         },
         {
           title: "Recevez votre e-mail",

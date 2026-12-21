@@ -30,7 +30,7 @@ function Submit({ marked, prenom, compact }: { marked: boolean; prenom: string; 
       disabled={pending}
       aria-label={compact ? label : undefined}
       title={compact ? label : undefined}
-      className="w-fit"
+      className={compact ? "size-12" : "w-fit max-w-full"}
     >
       <HeartIcon aria-hidden="true" className={cn(marked && "text-icone")} />
       {compact ? null : marked ? t.retirer : t.ajouter}
@@ -50,7 +50,7 @@ function MarkButton({
   onToggle: () => Promise<void>
 }) {
   return (
-    <form action={onToggle}>
+    <form action={onToggle} className="max-w-full">
       <Submit marked={marked} prenom={prenom} compact={compact} />
     </form>
   )

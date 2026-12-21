@@ -40,7 +40,7 @@ describe("the sleep consultation's words", () => {
   it("say how the booking goes in three steps: the slot on Calendly, the e-mail, the consultation", () => {
     const steps = t.etapes.items;
     expect(steps).toHaveLength(3);
-    expect(steps[0].text).toContain("Calendly");
+    expect(steps[0].text).not.toContain("Calendly");
     expect(steps[0].text).toContain("sur cette page");
     expect(steps[1].title).toBe("Recevez votre e-mail");
     expect(steps[1].text).toMatch(/^Une fois votre créneau choisi, Calendly vous envoie un e-mail de confirmation/);

@@ -7,7 +7,6 @@ import type { ProfileState } from "@/app/(portail)/espace/famille/profil/actions
 import { BlockingCount, Field, FieldError, FieldLabel, FormMessage, TextareaField, useFocusFirstBlocking } from "@/components/auth/field"
 import { CommuneCombobox } from "@/components/famille/commune-combobox"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { comptes } from "@/content/comptes"
 import { famille } from "@/content/famille"
 import { fill, words } from "@/content/locale"
@@ -99,15 +98,13 @@ function ProfileForm({
         {/* Not a form field: the server never reads an e-mail from this form. */}
         <div className="flex flex-col gap-2">
           <FieldLabel htmlFor="champ-email">{c.champs.email}</FieldLabel>
-          <Input
+          <output
             id="champ-email"
-            type="email"
-            value={defaults.email}
-            readOnly
-            aria-readonly
             aria-describedby="champ-email-aide"
-            className="bg-perle"
-          />
+            className="flex min-h-12 w-full min-w-0 items-center rounded-capsule border border-solid border-input bg-perle px-6 py-2 font-sans text-champ break-all text-texte"
+          >
+            {defaults.email}
+          </output>
           <p id="champ-email-aide" className="px-6 text-legende text-texte">
             {t.aides.email}
           </p>
