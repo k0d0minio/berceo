@@ -128,7 +128,7 @@ function AccountActions({
             <Button type="button" variant="raye" disabled aria-describedby={`${userId}-suppression`}>
               {t.supprimer}
             </Button>
-            <p id={`${userId}-suppression`} className="px-2 text-legende text-taupe">
+            <p id={`${userId}-suppression`} className="px-2 text-legende text-texte">
               {t.indisponible[deleteBlocked]}
             </p>
           </div>
@@ -195,7 +195,7 @@ function ReverificationDialog({
       cancel={{ label: c.non, tone: "confirmation" }}
     >
       <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-motif`} className="text-corps font-semibold text-taupe">
+        <label htmlFor={`${id}-motif`} className="text-corps font-semibold text-texte">
           {c.suspendreMotif}
         </label>
         <Textarea
@@ -206,7 +206,7 @@ function ReverificationDialog({
           onChange={(event) => setReason(event.target.value)}
           aria-describedby={`${id}-aide`}
         />
-        <p id={`${id}-aide`} className="px-6 text-legende text-taupe">
+        <p id={`${id}-aide`} className="px-6 text-legende text-texte">
           {c.suspendreMotifAide}
         </p>
       </div>
@@ -260,7 +260,7 @@ function SuspendDialog({
       cancel={{ label: c.non, tone: "confirmation" }}
     >
       <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-motif`} className="text-corps font-semibold text-taupe">
+        <label htmlFor={`${id}-motif`} className="text-corps font-semibold text-texte">
           {c.suspendreMotif}
         </label>
         <Textarea
@@ -271,12 +271,12 @@ function SuspendDialog({
           onChange={(event) => setReason(event.target.value)}
           aria-describedby={`${id}-aide`}
         />
-        <p id={`${id}-aide`} className="px-6 text-legende text-taupe">
+        <p id={`${id}-aide`} className="px-6 text-legende text-texte">
           {c.suspendreMotifAide}
         </p>
       </div>
       {upcoming.length > 0 ? (
-        <div className="flex flex-col gap-2 text-corps text-taupe">
+        <div className="flex flex-col gap-2 text-corps text-texte">
           <p className="font-semibold">{c.suspendreGardes}</p>
           <ul className="flex list-disc flex-col gap-1 pl-6">
             {upcoming.map(({ line, record }) => (
@@ -365,7 +365,7 @@ function ContactDialog({
       <div className="flex flex-col gap-4">
         {failure ? <FormMessage>{failure}</FormMessage> : null}
         <div className="flex flex-col gap-2">
-          <label htmlFor={`${id}-objet`} className="text-corps font-semibold text-taupe">
+          <label htmlFor={`${id}-objet`} className="text-corps font-semibold text-texte">
             {k.objet}
           </label>
           <Input
@@ -383,7 +383,7 @@ function ContactDialog({
           ) : null}
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor={`${id}-message`} className="text-corps font-semibold text-taupe">
+          <label htmlFor={`${id}-message`} className="text-corps font-semibold text-texte">
             {k.message}
           </label>
           <Textarea
@@ -395,7 +395,7 @@ function ContactDialog({
             aria-invalid={errors.message ? true : undefined}
             aria-describedby={[`${id}-aide`, errors.message ? `${id}-message-erreur` : ""].filter(Boolean).join(" ")}
           />
-          <p id={`${id}-aide`} className="px-6 text-legende text-taupe">
+          <p id={`${id}-aide`} className="px-6 text-legende text-texte">
             {k.messageAide}
           </p>
           {errors.message ? (

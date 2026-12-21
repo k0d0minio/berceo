@@ -130,44 +130,44 @@ export default async function ProfilProfessionnellePage({
         <div className="flex flex-wrap items-center gap-6">
           <ProfessionalPhoto photoId={profile.photoId} prenom={profile.firstName} className="size-28" />
           <div className="flex flex-col gap-1">
-            <h2 className="font-display text-h2 text-taupe uppercase"><KeepWords text={profile.firstName} /></h2>
-            <p className="text-corps text-taupe">{professionLabel(profile.profession)}</p>
-            <p className="text-legende font-semibold text-taupe">{r.profil.verifie}</p>
+            <h2 className="font-display text-h2 text-texte uppercase"><KeepWords text={profile.firstName} /></h2>
+            <p className="text-corps text-texte">{professionLabel(profile.profession)}</p>
+            <p className="text-legende font-semibold text-texte">{r.profil.verifie}</p>
           </div>
         </div>
         <NoteDisplay note={profile.note} />
         {profile.nightRateEur ? (
-          <p className="text-corps font-semibold text-taupe">{rateLine(profile.nightRateEur)}</p>
+          <p className="text-corps font-semibold text-texte">{rateLine(profile.nightRateEur)}</p>
         ) : null}
         {profile.extraHourRateEur ? (
-          <p className="text-corps font-semibold text-taupe">{extraHourLine(profile.extraHourRateEur)}</p>
+          <p className="text-corps font-semibold text-texte">{extraHourLine(profile.extraHourRateEur)}</p>
         ) : null}
         <dl className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
-            <dt className="text-legende font-semibold text-taupe">{r.profil.zone}</dt>
-            <dd className="text-corps text-taupe">{communes.join(", ")}</dd>
-            {reach ? <dd className="text-corps text-taupe">{reach}</dd> : null}
+            <dt className="text-legende font-semibold text-texte">{r.profil.zone}</dt>
+            <dd className="text-corps text-texte">{communes.join(", ")}</dd>
+            {reach ? <dd className="text-corps text-texte">{reach}</dd> : null}
           </div>
           {profile.formationsComplementaires ? (
             <div className="flex flex-col gap-1">
-              <dt className="text-legende font-semibold text-taupe">{r.profil.formations}</dt>
-              <dd className="text-corps break-words whitespace-pre-line text-taupe">
+              <dt className="text-legende font-semibold text-texte">{r.profil.formations}</dt>
+              <dd className="text-corps break-words whitespace-pre-line text-texte">
                 {profile.formationsComplementaires}
               </dd>
             </div>
           ) : null}
           {langues.length > 0 ? (
             <div className="flex flex-col gap-1">
-              <dt className="text-legende font-semibold text-taupe">{r.profil.langues}</dt>
-              <dd className="text-corps text-taupe">
+              <dt className="text-legende font-semibold text-texte">{r.profil.langues}</dt>
+              <dd className="text-corps text-texte">
                 {langues.join(", ")}
               </dd>
             </div>
           ) : null}
           {profile.bio ? (
             <div className="flex flex-col gap-1">
-              <dt className="text-legende font-semibold text-taupe">{r.profil.bio}</dt>
-              <dd className="text-corps whitespace-pre-line text-taupe">{profile.bio}</dd>
+              <dt className="text-legende font-semibold text-texte">{r.profil.bio}</dt>
+              <dd className="text-corps whitespace-pre-line text-texte">{profile.bio}</dd>
             </div>
           ) : null}
         </dl>
@@ -179,7 +179,7 @@ export default async function ProfilProfessionnellePage({
 
       {answer && request && !hasAddress ? (
         <div className="flex max-w-2xl flex-col gap-3">
-          <p className="text-corps text-taupe">{r.famille.adresseRequise}</p>
+          <p className="text-corps text-texte">{r.famille.adresseRequise}</p>
           <Button asChild variant="raye" className="w-fit">
             <Link href={PROFILE_PATH}>{r.famille.completerAdresse}</Link>
           </Button>

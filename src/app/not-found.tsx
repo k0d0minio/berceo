@@ -11,6 +11,8 @@ import { words } from "@/content/locale";
 const c = words(common);
 const t = c.introuvable;
 
+export const metadata = { title: t.title };
+
 /* Any unknown address: the public frame, a short text and the way back home. /admin's 404 uses it too and names nothing. */
 export default function NotFound() {
   return (

@@ -16,6 +16,7 @@ import {
   checkProfile,
   checkUpload,
   firstIncompleteStep,
+  isInDeclarationsGrace,
   isStudent,
   missingDocuments,
   missingProfile,
@@ -546,4 +547,37 @@ describe("replacesPhotos", () => {
       expect(replacesPhotos(kind, "limite")).toBe(false);
     }
   });
+});
+
+describe("the garde that stays open while her declarations are old", () => {
+  // 21:00 in Brussels on 2026-12-20.
+  const now = new Date("2026-12-20T20:00:00Z");
+  const garde = { status: "confirmee" as const, nightDate: "2026-12-21", startTime: "20:00", extraHours: 0 };
+
+  it("opens a confirmed garde that starts within 24 hours for a valide profile", () => {
+    expect(isInDeclarationsGrace("valide", garde, now)).toBe(true);
+  });
+
+  it("opens a night already under way, until it ends", () => {
+    expect(isInDeclarationsGrace("valide", { ...garde, nightDate: "2026-12-20" }, now)).toBe(true);
+  });
+
+  it("closes a garde that starts after the next 24 hours", () => {
+    expect(isInDeclarationsGrace("valide", { ...garde, nightDate: "2026-12-22" }, now)).toBe(false);
+  });
+
+  it("closes a garde whose night has ended", () => {
+    expect(isInDeclarationsGrace("valide", { ...garde, nightDate: "2026-12-19" }, now)).toBe(false);
+  });
+
+  it("closes a garde that is not confirmed", () => {
+    expect(isInDeclarationsGrace("valide", { ...garde, status: "annulee" }, now)).toBe(false);
+  });
+
+  it.each(["en_attente", "complement_demande", "brouillon", "refuse"] as const)(
+    "closes it for a profile that is %s",
+    (status) => {
+      expect(isInDeclarationsGrace(status, garde, now)).toBe(false);
+    },
+  );
 });

@@ -18,6 +18,16 @@ export const professionnelle = catalogue({
       dossier: "Mon dossier",
     },
 
+    /** Les titres du dossier une fois envoyé ; ceux de l'inscription restent dans `etapes`. */
+    dossier: {
+      titres: {
+        /** @relecture Surya — titre du formulaire de profil sur la page du dossier. */
+        profil: "Mon profil",
+        /** @relecture Surya — titre des justificatifs sur la page du dossier. */
+        justificatifs: "Mes justificatifs",
+      },
+    },
+
     etapes: {
       titres: {
         compte: "Créez votre compte",
@@ -35,7 +45,7 @@ export const professionnelle = catalogue({
 
     champs: {
       /** @relecture Surya — le mot qui suit le libellé d'un champ facultatif, entre parenthèses. */
-      facultatif: "Facultatif",
+      facultatif: "facultatif",
       profession: "Ma profession",
       /** @relecture Surya — le statut de l'étape 4 (answers-2026-12-18). */
       statut: "Mon statut",
@@ -58,7 +68,7 @@ export const professionnelle = catalogue({
 
     aides: {
       /** @relecture Surya — les formations sont facultatives, en texte libre. */
-      formations: "Facultatif. Citez les formations que vous avez suivies, avec vos mots.",
+      formations: "Citez les formations que vous avez suivies, avec vos mots.",
       /** @relecture Surya — compteur sous le champ. */
       formationsRestant: "{n} caractères restants",
       /** @relecture Surya — la recherche de communes (D-11), au pluriel : elle peut en choisir plusieurs (retour 2, JAM-301). */
@@ -209,6 +219,9 @@ export const professionnelle = catalogue({
       /** @relecture Surya — introduction de cette page. */
       nouvellesIntro:
         "Berceo a mis à jour les déclarations. Pour continuer, indiquez votre statut, confirmez chacune des déclarations suivantes, puis lisez et acceptez la charte. Votre profil reste tel qu'il est.",
+      /** @relecture Surya — bandeau de la page d'une garde des prochaines 24 heures, tant qu'elle n'a pas accepté les nouvelles déclarations. */
+      bandeauGarde:
+        "Berceo a mis à jour ses déclarations. Vous gardez l'accès à cette garde ; confirmez vos déclarations pour retrouver le reste de votre espace.",
       /** @relecture Surya — bouton de cette page. */
       confirmer: "Confirmer mes déclarations",
       /** @relecture Surya — titre de la liste des déclarations sur la page du dossier. */
@@ -317,7 +330,8 @@ export const professionnelle = catalogue({
 
     reouverture: {
       /** @relecture Surya — bouton qui déverrouille profession et justificatifs d'un profil validé. */
-      bouton: "Modifier mon dossier",
+      /** @relecture Surya — nom proposé : le bouton rouvre le dossier pour une nouvelle vérification. */
+      bouton: "Rouvrir mon dossier pour une nouvelle vérification",
       /** @relecture Surya — la confirmation que demande le spec. */
       titre: "Votre profil sera vérifié à nouveau",
       /** @relecture Surya — la dernière phrase annonce le retrait de ses disponibilités en attente (reservations-reponse-suspendue, D-147). */

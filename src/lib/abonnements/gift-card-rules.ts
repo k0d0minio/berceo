@@ -60,17 +60,19 @@ export type GiftCardFormInput = { plan: string; buyerName: string; recipientEmai
 export type GiftCardFormError = "formule" | "nom" | "email" | "message";
 export type GiftCardDraft = { plan: SignupChoice; buyerName: string; recipientEmail: string; message: string };
 
-/** The purchase form, read again on the server: nothing else is accepted. */
+/** The purchase form, read again on the server: nothing else is accepted. Every error is returned, in the form's order. */
 export function parseGiftCardForm(
   input: GiftCardFormInput,
-): { ok: true; draft: GiftCardDraft } | { ok: false; error: GiftCardFormError } {
-  if (!isSignupChoice(input.plan)) return { ok: false, error: "formule" };
+): { ok: true; draft: GiftCardDraft } | { ok: false; errors: GiftCardFormError[] } {
+  const errors: GiftCardFormError[] = [];
+  if (!isSignupChoice(input.plan)) errors.push("formule");
   const buyerName = input.buyerName.trim();
-  if (buyerName === "" || buyerName.length > GIFT_CARD_NAME_MAX) return { ok: false, error: "nom" };
+  if (buyerName === "" || buyerName.length > GIFT_CARD_NAME_MAX) errors.push("nom");
   const recipientEmail = input.recipientEmail.trim();
-  if (recipientEmail.length > GIFT_CARD_EMAIL_MAX || !isValidEmail(recipientEmail)) return { ok: false, error: "email" };
+  if (recipientEmail.length > GIFT_CARD_EMAIL_MAX || !isValidEmail(recipientEmail)) errors.push("email");
   const message = input.message.trim();
-  if (message.length > GIFT_CARD_MESSAGE_MAX) return { ok: false, error: "message" };
+  if (message.length > GIFT_CARD_MESSAGE_MAX) errors.push("message");
+  if (errors.length > 0 || !isSignupChoice(input.plan)) return { ok: false, errors };
   return { ok: true, draft: { plan: input.plan, buyerName, recipientEmail, message } };
 }
 

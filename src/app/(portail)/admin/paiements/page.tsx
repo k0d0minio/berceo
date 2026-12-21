@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { PaymentsTable } from "@/components/admin/payments-table";
 import { RecentPaymentsTable } from "@/components/admin/recent-payments-table";
@@ -20,10 +20,13 @@ import { isToRefundFilter, TO_REFUND } from "@/lib/paiements/rules";
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.paiements.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(ADMIN_PAYMENTS_PATH);
+  return {
+    title: a.paiements.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -75,14 +78,15 @@ export default async function PaiementsPage({
   const empty = { tous: t.vide, recents: t.videRecents, aRembourser: t.videARembourser }[filter];
 
   return (
-    <AdminShell user={user} title={t.titre} current="paiements">
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.recents.titre} /></h2>
+    <>
+      <SpaceHeading user={user} title={t.titre} />
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={t.recents.titre} /></h2>
       {recent.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={t.recents.vide} className="max-w-none" />
       ) : (
         <RecentPaymentsTable rows={recent} />
       )}
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={t.titre} /></h2>
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={t.titre} /></h2>
       <ListPending>
       <FilterLinks
         label={t.filtres.libelle}
@@ -99,7 +103,7 @@ export default async function PaiementsPage({
         <PaymentsTable rows={rows} now={now} />
       )}
       <Pager page={page} pages={pages} href={(n) => href(n)} />
-      <h2 className="font-display text-h2 text-taupe"><KeepWords text={a.fraisInscription.listeTitre} /></h2>
+      <h2 className="font-display text-h2 text-texte"><KeepWords text={a.fraisInscription.listeTitre} /></h2>
       {registrationFeeRows.length === 0 ? (
         <EmptyState icon={DocumentIcon} text={a.fraisInscription.vide} className="max-w-none" />
       ) : (
@@ -107,6 +111,6 @@ export default async function PaiementsPage({
       )}
       </ListArea>
       </ListPending>
-    </AdminShell>
+    </>
   );
 }

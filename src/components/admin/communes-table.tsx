@@ -19,7 +19,7 @@ function CommunesTable({ rows }: { rows: CommuneRow[] }) {
     <>
       <ul className="flex flex-col gap-3 sm:hidden">
         {rows.map((row) => (
-          <li key={row.ins} className="flex flex-col gap-2 rounded-carte bg-blanc p-4 text-corps text-taupe">
+          <li key={row.ins} className="flex flex-col gap-2 rounded-carte bg-blanc p-4 text-corps text-texte">
             <p className="font-semibold">{row.name}</p>
             <p>
               <span className="font-semibold">{t.colonnes.codesPostaux}</span>
@@ -38,7 +38,7 @@ function CommunesTable({ rows }: { rows: CommuneRow[] }) {
         ))}
       </ul>
     <div className="hidden rounded-carte bg-blanc p-4 sm:block md:p-6">
-      <Table className="text-corps text-taupe">
+      <Table className="text-corps text-texte">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.commune}</TableHead>

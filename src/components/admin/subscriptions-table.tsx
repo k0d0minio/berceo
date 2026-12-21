@@ -10,7 +10,7 @@ import { eurosFromCents } from "@/lib/paiements/rules"
 import { NO_VALUE } from "@/lib/admin/format"
 
 const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "short", timeZone: "Europe/Brussels" })
-const link = "font-semibold text-taupe underline underline-offset-4"
+const link = "font-semibold text-texte underline underline-offset-4"
 
 /*
  * Every subscription, newest first (abonnements-back-office): the family,
@@ -31,7 +31,7 @@ function SubscriptionsTable({ rows }: { rows: AdminSubscription[] }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-taupe [&_td]:whitespace-normal [&_td]:break-words">
+      <Table className="text-corps text-texte [&_td]:whitespace-normal [&_td]:break-words">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.famille}</TableHead>
@@ -103,7 +103,7 @@ function NightPassesTable({ rows }: { rows: AdminNightPass[] }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-taupe [&_td]:whitespace-normal [&_td]:break-words">
+      <Table className="text-corps text-texte [&_td]:whitespace-normal [&_td]:break-words">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.famille}</TableHead>

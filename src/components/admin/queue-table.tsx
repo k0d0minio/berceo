@@ -29,7 +29,7 @@ function QueueTable({ rows, studentsAdmitted }: { rows: QueueRow[]; studentsAdmi
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-taupe">
+      <Table className="text-corps text-texte">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.nom}</TableHead>
@@ -48,7 +48,7 @@ function QueueTable({ rows, studentsAdmitted }: { rows: QueueRow[]; studentsAdmi
               <TableCell>
                 <Link
                   href={`/admin/dossiers/${row.profileId}`}
-                  className="font-semibold text-taupe underline underline-offset-4"
+                  className="font-semibold text-texte underline underline-offset-4"
                 >
                   {row.firstName} {row.lastName}
                 </Link>

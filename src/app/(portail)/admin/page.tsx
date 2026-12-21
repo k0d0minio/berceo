@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { listHref } from "@/components/admin/list-controls";
 import { admin } from "@/content/admin";
 import { comptes } from "@/content/comptes";
@@ -28,10 +28,13 @@ const a = words(admin);
 
 const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "short", timeZone: "Europe/Brussels" });
 
-export const metadata: Metadata = {
-  title: words(comptes).espaces.admin.title,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(SPACES.admin);
+  return {
+    title: words(comptes).espaces.admin.title,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -67,19 +70,20 @@ export default async function AdminPage() {
   ];
 
   return (
-    <AdminShell user={user} title={a.vueEnsemble.titre} current="vueEnsemble">
+    <>
+      <SpaceHeading user={user} title={a.vueEnsemble.titre} />
       <ul className="grid gap-6 sm:grid-cols-2">
         {blocks.map((block) => (
           <li
             key={block.key}
             className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8"
           >
-            <h2 className="text-h3 font-bold text-taupe">{block.title}</h2>
-            <p className="font-display text-h1 text-taupe">{block.n}</p>
-            {block.precision ? <p className="text-corps text-taupe">{block.precision}</p> : null}
+            <h2 className="text-h3 font-bold text-texte">{block.title}</h2>
+            <p className="font-display text-h1 text-texte">{block.n}</p>
+            {block.precision ? <p className="text-corps text-texte">{block.precision}</p> : null}
             <Link
               href={block.href}
-              className="self-start text-corps font-semibold text-taupe underline underline-offset-4"
+              className="self-start text-corps font-semibold text-texte underline underline-offset-4"
             >
               {a.vueEnsemble.voir}
               <span className="sr-only">{` : ${block.title}`}</span>
@@ -87,11 +91,11 @@ export default async function AdminPage() {
           </li>
         ))}
         <li className="flex flex-col gap-3 rounded-carte bg-blanc p-6 md:p-8">
-          <h2 className="text-h3 font-bold text-taupe">{a.vueEnsemble.blocs.comptes}</h2>
-          <p className="text-corps text-taupe">{a.vueEnsemble.precisions.comptes}</p>
+          <h2 className="text-h3 font-bold text-texte">{a.vueEnsemble.blocs.comptes}</h2>
+          <p className="text-corps text-texte">{a.vueEnsemble.precisions.comptes}</p>
           <ul className="flex flex-col gap-2">
             {accounts.map((account) => (
-              <li key={account.id} className="flex flex-wrap items-baseline gap-x-3 text-corps text-taupe">
+              <li key={account.id} className="flex flex-wrap items-baseline gap-x-3 text-corps text-texte">
                 <Link href={adminUserPath(account.id)} className="font-semibold underline underline-offset-4">
                   {`${account.firstName} ${account.lastName}`.trim()}
                 </Link>
@@ -102,13 +106,13 @@ export default async function AdminPage() {
           </ul>
           <Link
             href={ADMIN_USERS_PATH}
-            className="self-start text-corps font-semibold text-taupe underline underline-offset-4"
+            className="self-start text-corps font-semibold text-texte underline underline-offset-4"
           >
             {a.vueEnsemble.voir}
             <span className="sr-only">{` : ${a.vueEnsemble.blocs.comptes}`}</span>
           </Link>
         </li>
       </ul>
-    </AdminShell>
+    </>
   );
 }

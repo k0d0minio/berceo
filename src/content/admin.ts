@@ -114,6 +114,8 @@ export const admin = catalogue({
       /** @relecture Surya — les justificatifs. */
       ouvrir: "Ouvrir dans un nouvel onglet",
       pdfIndisponible: "L'aperçu n'est pas disponible sur cet appareil.",
+      /** @relecture Surya — photo du dossier que le serveur ne sert pas. */
+      photoIndisponible: "Cette photo ne s'affiche pas. Ouvrez-la dans un nouvel onglet ou demandez-la à la professionnelle.",
       aucunDocument: "Aucun fichier déposé.",
       /** @relecture Surya — déclarations. */
       accepteeLe: "Acceptée le {date} (version {version})",
@@ -587,6 +589,8 @@ export const admin = catalogue({
         prixTitre: "Prix de vente des cartes",
         prixIntro:
           "Par défaut, une carte coûte le prix de sa formule. Saisissez un prix plus bas pour la vendre moins cher, ou videz le champ pour revenir au prix de la formule.",
+        /** @relecture Surya — à côté du champ vide : la carte se vend au prix de la formule. */
+        prixDeLaFormule: "Prix de la formule",
         prixColonnes: { formule: "Formule", valeur: "Prix de la formule", prix: "Prix de la carte" },
         /** @relecture Surya — le champ de prix, en euros, sans le symbole. */
         prixChamp: "Prix de la carte {formule}, en euros",

@@ -83,6 +83,8 @@ export type AdminRequestRow = {
   family: string;
   familySuspended: boolean;
   answers: number;
+  /** The request's booking (the confirmed one, else the latest), or null when it has none. */
+  bookingId: string | null;
   /** The family's optional reason (demande-motif-facultatif), shown under the row. */
   reason: string | null;
 };
@@ -95,6 +97,7 @@ export async function readRequests(
 ): Promise<{ rows: AdminRequestRow[]; pages: number }> {
   const where = requestCondition(filter, familyUserId);
   const answers = sql<number>`(select count(*)::int from ${careRequestApplications} where ${careRequestApplications.requestId} = ${careRequests.id})`;
+  const bookingId = sql<string | null>`(select b.id from ${bookings} b where b.request_id = ${careRequests.id} order by (b.status = 'confirmee') desc, b.confirmed_at desc limit 1)`;
   const [rows, [total]] = await Promise.all([
     db
       .select({
@@ -111,6 +114,7 @@ export async function readRequests(
         familyLast: familyUser.lastName,
         familySuspendedAt: familyUser.suspendedAt,
         answers,
+        bookingId,
         reason: careRequests.reason,
       })
       .from(careRequests)

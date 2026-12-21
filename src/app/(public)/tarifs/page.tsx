@@ -49,7 +49,7 @@ export default function TarifsPage() {
       />
 
       <VitrineSection title={t.abonnements.title}>
-        <div className="flex max-w-(--mesure) flex-col gap-4 text-taupe">
+        <div className="flex max-w-(--mesure) flex-col gap-4 text-texte">
           {t.abonnements.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -58,7 +58,7 @@ export default function TarifsPage() {
           {cards.map((plan) => (
             <li key={plan.name} className="relative">
               {plan.populaire ? (
-                <p className="absolute -top-3 left-8 w-fit rounded-full bg-beurre px-3 py-1 text-legende font-semibold text-taupe">
+                <p className="absolute -top-3 left-8 w-fit rounded-full bg-beurre px-3 py-1 text-legende font-semibold text-texte">
                   {a.populaire}
                 </p>
               ) : null}
@@ -113,7 +113,7 @@ export default function TarifsPage() {
           </div>
           <Link
             href={c.pages.faq.href}
-            className="font-semibold text-taupe underline underline-offset-4"
+            className="font-semibold text-texte underline underline-offset-4"
           >
             {t.faq}
           </Link>

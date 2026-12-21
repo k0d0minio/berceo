@@ -216,6 +216,20 @@ export function signupReminderEmail(input: {
   };
 }
 
+/** The notice before a new version of the declarations: what changes and what she does at her next sign-in. */
+export function declarationsNoticeEmail(input: { siteUrl: string; prenom: string; resume: string }): RenderedEmail {
+  const v = t.avisDeclarations;
+  return {
+    subject: v.objet,
+    ...layout({
+      siteUrl: input.siteUrl,
+      prenom: input.prenom,
+      paragraphs: [fill(v.corps, { resume: input.resume }), v.suite],
+      note: v.merci,
+    }),
+  };
+}
+
 /** The file's receipt, sent when she submits it: the delay and the way back to her space. */
 export function fileReceivedEmail(input: {
   siteUrl: string;
@@ -545,6 +559,28 @@ export function giftCardEmail(input: {
       ],
       emphasis: input.code,
       cta: { label: r.cta, href: input.url },
+      note: fill(r.validite, { date: input.date }),
+    }),
+  };
+}
+
+/** The buyer's copy of a gift card: the formule, the recipient's address and the end date, never the code. */
+export function giftCardCopyEmail(input: {
+  siteUrl: string;
+  /** The buyer's name. */
+  acheteur: string;
+  formule: string;
+  destinataire: string;
+  /** « 18/12/2027 ». */
+  date: string;
+}): RenderedEmail {
+  const r = t.carteCadeauCopie;
+  return {
+    subject: r.objet,
+    ...layout({
+      siteUrl: input.siteUrl,
+      prenom: input.acheteur,
+      paragraphs: [fill(r.corps, { formule: input.formule, destinataire: input.destinataire })],
       note: fill(r.validite, { date: input.date }),
     }),
   };

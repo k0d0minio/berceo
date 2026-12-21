@@ -18,7 +18,7 @@ function AccountsTable({ rows }: { rows: AccountRow[] }) {
 
   return (
     <div className="rounded-carte bg-blanc p-4 md:p-6">
-      <Table className="text-corps text-taupe [&_td]:whitespace-normal [&_td]:break-words">
+      <Table className="text-corps text-texte [&_td]:whitespace-normal [&_td]:break-words">
         <TableHeader>
           <TableRow>
             <TableHead>{t.colonnes.nom}</TableHead>
@@ -35,7 +35,7 @@ function AccountsTable({ rows }: { rows: AccountRow[] }) {
               <TableCell>
                 <Link
                   href={adminUserPath(row.id)}
-                  className="font-semibold text-taupe underline underline-offset-4"
+                  className="font-semibold text-texte underline underline-offset-4"
                 >
                   {`${row.firstName} ${row.lastName}`.trim()}
                 </Link>

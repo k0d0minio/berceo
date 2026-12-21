@@ -4,7 +4,7 @@ import { admin } from "@/content/admin"
 import { fill, words } from "@/content/locale"
 import { FilterLinks, ListArea, ListPending } from "./list-filters"
 
-const link = "text-corps font-semibold text-taupe underline underline-offset-4"
+const link = "text-corps font-semibold text-texte underline underline-offset-4"
 
 /** A list's address with these parameters, empty ones left out. */
 export function listHref(path: string, params: Record<string, string | null | undefined>): string {
@@ -19,7 +19,7 @@ function Pager({ page, pages, href }: { page: number; pages: number; href: (page
   const t = words(admin).pages
   if (pages <= 1) return null
   return (
-    <nav aria-label={t.libelle} className="flex flex-wrap items-center gap-6 text-corps text-taupe">
+    <nav aria-label={t.libelle} className="flex flex-wrap items-center gap-6 text-corps text-texte">
       {page > 1 ? (
         <Link href={href(page - 1)} className={link}>
           {t.precedente}

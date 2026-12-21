@@ -85,16 +85,16 @@ export default async function CommunePage({ params }: { params: Promise<{ commun
       </VitrineSection>
 
       <VitrineSection title={fill(t.ctaTitre, { commune: name })}>
-        <p className="max-w-(--mesure) text-corps text-taupe">{t.ctaTexte}</p>
+        <p className="max-w-(--mesure) text-corps text-texte">{t.ctaTexte}</p>
         <Button asChild variant="sauge" className="self-start">
           <Link href={signUp}>{t.ctaBouton}</Link>
         </Button>
         <nav aria-label={t.enSavoirPlus} className="flex flex-col gap-2">
-          <p className="text-legende font-semibold text-taupe">{t.enSavoirPlus}</p>
+          <p className="text-legende font-semibold text-texte">{t.enSavoirPlus}</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {[c.pages.commentCaMarche, c.pages.tarifs].map((page) => (
               <li key={page.href}>
-                <Link href={page.href} className="text-corps text-taupe underline underline-offset-4">
+                <Link href={page.href} className="text-corps text-texte underline underline-offset-4">
                   {page.label}
                 </Link>
               </li>

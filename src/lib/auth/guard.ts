@@ -7,7 +7,7 @@ import { familiesOpen } from "@/flags";
 import { feeOwedNow } from "@/lib/frais-inscription/fees";
 import { FEE_PATH } from "@/lib/frais-inscription/paths";
 import { isFeeGated } from "@/lib/frais-inscription/rules";
-import { mustRenewDeclarations } from "@/lib/professionnelle/declarations";
+import { declarationsGrace, mustRenewDeclarations } from "@/lib/professionnelle/declarations";
 import { NEW_DECLARATIONS_PATH } from "@/lib/professionnelle/paths";
 
 import { currentUser } from "./current-user";
@@ -26,6 +26,10 @@ import { isOwnPause, PAUSE_PATH, SUSPENDED_PATH } from "./suspension";
  * A professional whose submitted file carries declarations of an older
  * version accepts the new ones before any other page of her space opens, at
  * sign-in and on every later visit (onboarding-retour-1).
+ *
+ * Her garde of the next 24 hours, and that booking's conversation, stay open
+ * while she owes them (`declarationsGrace`): the address of tonight's garde is
+ * never hidden behind the renewal. Every other page still redirects.
  *
  * A professional or a founder whose device owes the code (comptes-2fa) goes
  * to the code page first, with the way back, before the declarations. Her
@@ -59,7 +63,8 @@ export async function requireAccess(path: string): Promise<User> {
   if (
     who.user.role === "professionnel" &&
     pathname !== NEW_DECLARATIONS_PATH &&
-    (await mustRenewDeclarations(who.user.id))
+    (await mustRenewDeclarations(who.user.id)) &&
+    !(await declarationsGrace(who.user.id, pathname))
   ) {
     redirect(NEW_DECLARATIONS_PATH);
   }

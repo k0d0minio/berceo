@@ -13,6 +13,8 @@ artistique web.pdf`) as the code applies it. The live reference is `/design-syst
 | identity | `sauge` (`bg-sauge`, `border-sauge`, `primary`) | surfaces, outlines, the zone cards sit on (`CardField`); never text |
 | icon | `icone` (`text-icone`) | an icon in the identity colour: the only sage `text-` may paint |
 | text and support | `taupe` (`text-taupe`, `bg-taupe`, `foreground`) | all text on white, pearl and butter; editorial blocks with white text |
+| text on white | `texte` (`text-texte`) | text on white: a darkened taupe, AA contrast |
+| text on sage | `encre-sauge` (`text-encre-sauge`) | the text on the sage block |
 | discreet surface | `perle` (`bg-perle`, `border-perle`, `border`, `muted`) | small surfaces (chip, field, calendar day), separators, card edges |
 | accent | `beurre` (`bg-beurre`, `accent`) | hover of buttons, warning blocks, illustrative icons on taupe |
 | field border | `input` (= taupe, `border-input`) | the border of a field |

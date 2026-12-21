@@ -18,19 +18,19 @@ const t = words(disponibilites).famille
 function ProchainesDisponibilites({ nights }: { nights: readonly string[] }) {
   return (
     <section className="flex flex-col gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
-      <h3 className="text-h3 font-bold text-taupe">{t.titre}</h3>
+      <h3 className="text-h3 font-bold text-texte">{t.titre}</h3>
       {nights.length === 0 ? (
-        <p className="text-corps text-taupe">{t.vide}</p>
+        <p className="text-corps text-texte">{t.vide}</p>
       ) : (
         <>
           <ul className="flex flex-col gap-1">
             {nights.map((night) => (
-              <li key={night} className="text-corps font-semibold text-taupe">
+              <li key={night} className="text-corps font-semibold text-texte">
                 {nightName(night)}
               </li>
             ))}
           </ul>
-          <p className="text-legende text-taupe">{t.avertissement}</p>
+          <p className="text-legende text-texte">{t.avertissement}</p>
         </>
       )}
     </section>
