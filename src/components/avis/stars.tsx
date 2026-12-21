@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 
 /*
  * The stars (avis-etoiles, D-9, D-119): filled and rounded, as every icon of
- * the DA (JAM-300). A given star is sage, an empty one pearl. No outline, no
+ * the DA (JAM-300). A given star is sage, an empty one `texte` (pearl and taupe are under 3:1 on white). No outline, no
  * new colour, never red or green, no shadow. With `tone="beurre"` a given star
  * is butter yellow and an empty one taupe: the deck's testimonial stars
  * (slide 27, JAM-327), for a sage or taupe surface only, never white or pearl. `NoteDisplay` is a person's note wherever it shows, with
@@ -20,7 +20,7 @@ const STAR_PATH =
 type StarTone = "sauge" | "beurre"
 
 const starTones: Record<StarTone, { filled: string; empty: string }> = {
-  sauge: { filled: "text-icone", empty: "text-perle" },
+  sauge: { filled: "text-icone", empty: "text-texte" },
   beurre: { filled: "text-beurre", empty: "text-texte" },
 }
 

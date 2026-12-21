@@ -5,9 +5,9 @@ import { describe, expect, it } from "vitest";
 
 /*
  * JAM-1000: text on white, pearl and butter is `texte` and held to AA here.
- * The pairs this ticket leaves out (white on sage, the sage and taupe
- * surfaces and outlines, the `boundary` pairs) are skipped, with the note
- * JAM-1004, until the DA's light surfaces are reviewed.
+ * JAM-1004 adds the header and menu, the empty state, the empty star and the
+ * error text. The pairs left out (white on sage, error red, the field border
+ * and the focus ring) are skipped below.
  */
 
 /**
@@ -111,6 +111,17 @@ const pairs: Pair[] = [
   // The light sage band: only its heading sits on it, as large text.
   ["sage band heading", "encre-sauge", "sauge", "large"],
 
+  // JAM-1004: the header and menu, the empty state, the empty star, the error text.
+  ["header and menu ink on the sage ink surface (Mon espace, Se déconnecter, links)", "blanc", "encre-sauge", "body"],
+  ["empty-state ink on its white block", "texte", "blanc", "body"],
+  ["empty-state buttons: white on the sage ink", "blanc", "encre-sauge", "body"],
+  ["empty-state buttons hovered: texte on butter", "texte", "beurre", "body"],
+  ["current admin tab: texte on butter", "texte", "beurre", "body"],
+  ["admin tab: texte on white", "texte", "blanc", "body"],
+  ["empty star on white", "texte", "blanc", "boundary"],
+  ["error text on white (field messages)", "rouge-erreur", "blanc", "body"],
+  ["error text on the sage band's white card", "rouge-erreur", "card", "body"],
+
   // The shadcn contract.
   ["card", "card-foreground", "card", "body"],
   ["popover", "popover-foreground", "popover", "body"],
@@ -198,7 +209,7 @@ describe("contrast: the tokens", () => {
     });
   });
 
-  it("declares the two inks", () => {
+  it("declares the inks", () => {
     expect(hex("encre-sauge")).toBe("#3c584b");
     expect(hex("texte")).toBe("#5f5e55");
   });

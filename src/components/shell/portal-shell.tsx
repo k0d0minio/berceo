@@ -4,6 +4,7 @@ import Link from "next/link"
 import { BerceoLogomark, BerceoWordmark } from "@/components/berceo-logo"
 import { MobileMenu, NavLinks, type MenuLink } from "@/components/shell/mobile-menu"
 import { FooterSocial } from "@/components/shell/public-footer"
+import { cn } from "@/lib/utils"
 import { common } from "@/content/common"
 import { portal } from "@/content/portal"
 import { words } from "@/content/locale"
@@ -52,7 +53,7 @@ function PortalShell({
 
   return (
     <div className="espace-blanc flex min-h-dvh flex-col bg-blanc">
-      <header className="bg-sauge text-blanc [--ring:var(--blanc)]">
+      <header className="bg-encre-sauge text-blanc [--ring:var(--blanc)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3 md:px-8">
           <Link
             href={home}
@@ -69,7 +70,7 @@ function PortalShell({
           </nav>
 
           <div className="flex items-center gap-3">
-            {actions ? <div className={always ? undefined : "hidden xl:block"}>{actions}</div> : null}
+            {actions ? <div className={cn("[&_button]:bg-encre-sauge [&_button:hover]:text-texte", always ? undefined : "hidden xl:block")}>{actions}</div> : null}
             <div className={always ? undefined : "xl:hidden"}>
               <MobileMenu
                 variant="sauge"
