@@ -1,4 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { NEW_DECLARATIONS_PATH } from "@/lib/professionnelle/paths";
+import { withReturn } from "./routing";
 
 /*
  * Spec (JAM-709): while `families-open` is off, `requireAccess` sends a
@@ -113,12 +115,12 @@ describe("requireAccess and the garde of the next 24 hours", () => {
     "/espace/professionnelle/profil",
     "/espace/professionnelle/gardes/another-booking",
   ])("still sends her from %s to the declarations", async (path) => {
-    expect(await outcome(path)).toEqual({ redirect: "/espace/professionnelle/declarations" });
+    expect(await outcome(path)).toEqual({ redirect: withReturn(NEW_DECLARATIONS_PATH, path) });
   });
 
   it("sends her from her garde to the declarations when the helper says it is not hers or not within 24 hours", async () => {
     m.declarationsGrace.mockResolvedValue(false);
-    expect(await outcome(GARDE)).toEqual({ redirect: "/espace/professionnelle/declarations" });
+    expect(await outcome(GARDE)).toEqual({ redirect: withReturn(NEW_DECLARATIONS_PATH, GARDE) });
   });
 
   it("asks nothing of the grace when she owes no declarations", async () => {

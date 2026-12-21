@@ -20,7 +20,13 @@ import { Button } from "@/components/ui/button"
  */
 
 /** A link; `badge` is a count beside it (the unread conversations), hidden at zero. */
-type MenuLink = { label: string; href: string; badge?: { count: number; label: string } }
+type MenuLink = {
+  label: string
+  href: string
+  badge?: { count: number; label: string }
+  /** On this page the link is shown unavailable: greyed, not a link. */
+  unavailableOn?: string
+}
 
 /** The count beside a link: butter yellow, like the other marks; its words for screen readers. */
 function Badge({ count, label }: { count: number; label: string }) {
@@ -54,6 +60,18 @@ function NavLinks({
     <>
       {links.map((link) => {
         const current = isCurrent(pathname, link.href, link.href === "/" || link.href === home)
+        if (link.unavailableOn === pathname) {
+          return (
+            <li key={link.href}>
+              <span
+                aria-disabled="true"
+                className="flex cursor-not-allowed items-center gap-2 rounded-capsule px-2 py-2 font-display text-nav whitespace-nowrap opacity-50"
+              >
+                {link.label}
+              </span>
+            </li>
+          )
+        }
         return (
           <li key={link.href}>
             <Link
@@ -155,6 +173,18 @@ function MobileMenu({
             <ul className="flex flex-col gap-1">
               {links.map((link) => {
                 const current = isCurrent(pathname, link.href, link.href === "/" || link.href === home)
+                if (link.unavailableOn === pathname) {
+                  return (
+                    <li key={link.href}>
+                      <span
+                        aria-disabled="true"
+                        className="flex cursor-not-allowed items-center gap-2 rounded-capsule px-4 py-3 font-display text-nav text-texte opacity-50"
+                      >
+                        {link.label}
+                      </span>
+                    </li>
+                  )
+                }
                 return (
                   <li key={link.href}>
                     <Link

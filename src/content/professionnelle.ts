@@ -49,6 +49,8 @@ export const professionnelle = catalogue({
       profession: "Ma profession",
       /** @relecture Surya — le statut de l'étape 4 (answers-2026-12-18). */
       statut: "Mon statut",
+      /** @relecture Surya — pourquoi Berceo demande le statut, sous « Mon statut ». */
+      statutAide: "Berceo vous le demande pour vérifier que vous pouvez exercer. Vous le retrouvez dans Mon dossier.",
       /** Le mot des fondatrices (retour 1, onboarding-retour-1). */
       formations: "Formations complémentaires",
       /** @relecture Surya — les langues qu'elle parle, à cocher (profil-langues). */
@@ -218,7 +220,7 @@ export const professionnelle = catalogue({
       nouvelles: "Vos déclarations ont changé",
       /** @relecture Surya — introduction de cette page. */
       nouvellesIntro:
-        "Berceo a mis à jour les déclarations. Pour continuer, indiquez votre statut, confirmez chacune des déclarations suivantes, puis lisez et acceptez la charte. Votre profil reste tel qu'il est.",
+        "Berceo a mis à jour les déclarations. Les autres pages de votre espace s'ouvrent dès que vous les avez confirmées : indiquez votre statut, confirmez chacune des déclarations suivantes, puis lisez et acceptez la charte. Votre profil reste tel qu'il est.",
       /** @relecture Surya — bandeau de la page d'une garde des prochaines 24 heures, tant qu'elle n'a pas accepté les nouvelles déclarations. */
       bandeauGarde:
         "Berceo a mis à jour ses déclarations. Vous gardez l'accès à cette garde ; confirmez vos déclarations pour retrouver le reste de votre espace.",
@@ -248,6 +250,8 @@ export const professionnelle = catalogue({
       /** Le message du guide après l'envoi du dossier. */
       envoye:
         "Votre dossier est bien reçu. Nous le vérifierons dans les 24 heures ouvrables. Vous recevrez un e-mail dès que votre profil sera activé.",
+      /** @relecture Surya — ligne affichée après la confirmation des nouvelles déclarations. */
+      declarationsConfirmees: "Vos déclarations sont confirmées.",
       /** @relecture Surya — lien de l'espace vers le dossier. */
       modifierDossier: "Modifier mon dossier",
       /** @relecture Surya — bloc en haut de l'espace : sa prochaine garde. */

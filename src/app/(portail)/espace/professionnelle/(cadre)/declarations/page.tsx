@@ -7,7 +7,7 @@ import { SpaceHeading } from "@/components/shell/space-shell";
 import { words } from "@/content/locale";
 import { professionnelle } from "@/content/professionnelle";
 import { requireAccess } from "@/lib/auth/guard";
-import { SPACES } from "@/lib/auth/routing";
+import { SPACES, safeReturnPath, withReturn } from "@/lib/auth/routing";
 import { mustRenewDeclarations } from "@/lib/professionnelle/declarations";
 import { NEW_DECLARATIONS_PATH } from "@/lib/professionnelle/paths";
 
@@ -26,14 +26,19 @@ export const dynamic = "force-dynamic";
  * her status, the eight declarations and the charter again, and her file keeps its status.
  * A file with nothing to renew goes to her space.
  */
-export default async function NewDeclarationsPage() {
-  const user = await requireAccess(NEW_DECLARATIONS_PATH);
+export default async function NewDeclarationsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ retour?: string }>;
+}) {
+  const { retour } = await searchParams;
+  const user = await requireAccess(withReturn(NEW_DECLARATIONS_PATH, retour));
   if (!(await mustRenewDeclarations(user.id))) redirect(SPACES.professionnel);
 
   return (
     <>
       <SpaceHeading user={user} title={t.declarations.nouvelles} />
-      <DeclarationsForm mode="renouvellement" charte={<Charte level={2} id={CHARTER_TITLE_ID} />} />
+      <DeclarationsForm mode="renouvellement" retour={safeReturnPath(retour) ?? undefined} charte={<Charte level={2} id={CHARTER_TITLE_ID} />} />
     </>
   );
 }
