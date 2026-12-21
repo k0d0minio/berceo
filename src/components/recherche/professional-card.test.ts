@@ -88,6 +88,8 @@ describe("the name of a card's link", () => {
       }),
     );
     expect(html).toContain("Voir son profil, Emma");
+    // The link is named by that label alone, not by the whole card.
+    expect(html).toContain('aria-label="Voir son profil, Emma"');
   });
 });
 

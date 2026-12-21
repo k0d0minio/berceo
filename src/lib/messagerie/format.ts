@@ -72,6 +72,11 @@ export function messageTime(at: Date): string {
   return formatTime(brusselsNow(at).time);
 }
 
+/** When the last message was sent, for the list: its time if it is from today in Brussels, else its date. */
+export function messageWhen(at: Date, now: Date): string {
+  return messageDay(at) === messageDay(now) ? messageTime(at) : messageDay(at);
+}
+
 /** The list's preview: the first line of the last message, or a word for Berceo's. */
 export function preview(last: LastMessage | null): string {
   if (!last) return "";

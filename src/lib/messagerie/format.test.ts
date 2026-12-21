@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { conversationNight, conversationTitle, listNight, messageDay, messageTime, preview, unreadLabel } from "./format";
+import { conversationNight, conversationTitle, listNight, messageDay, messageTime, messageWhen, preview, unreadLabel } from "./format";
 
 /**
  * Spec (messagerie): the night as the conversation names it, a message's day
@@ -51,6 +51,12 @@ describe("how a conversation reads", () => {
     const at = new Date("2026-09-30T23:30:00Z");
     expect(messageDay(at)).toBe("01/10/2026");
     expect(messageTime(at)).toBe("1h30");
+  });
+
+  it("gives the time of a message from today and the date of an older one", () => {
+    const now = new Date("2026-10-01T10:00:00Z");
+    expect(messageWhen(new Date("2026-10-01T08:15:00Z"), now)).toBe("10h15");
+    expect(messageWhen(new Date("2026-09-30T08:15:00Z"), now)).toBe("30/09/2026");
   });
 
   it("previews the first line of the last message", () => {

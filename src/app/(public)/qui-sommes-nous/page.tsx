@@ -14,7 +14,7 @@ const c = words(common);
 export const metadata = pageMetadata(t.meta, c.pages.quiSommesNous.href);
 
 const BLOCK =
-  "relative flex w-full flex-col gap-5 rounded-carte bg-taupe p-6 text-blanc [--ring:var(--blanc)] md:px-16 md:py-12";
+  "relative flex w-full flex-col gap-5 rounded-carte border-2 border-blanc bg-taupe p-6 text-blanc [--ring:var(--blanc)] md:px-16 md:py-12";
 
 /** One section of the founders' text: its H2, then its paragraphs or its four named values. */
 function Section({ section }: { section: (typeof t.sections)[number] }) {
@@ -65,18 +65,18 @@ export default function QuiSommesNousPage() {
             <h1 className="relative font-display text-h1 text-balance"><KeepWords text={t.title} /></h1>
           </div>
           <Section section={first} />
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Button asChild variant="taupe">
-              <Link href={c.pages.inscriptionProfessionnelle.href}>
-                {c.cta.rejoindreReseau}
-              </Link>
-            </Button>
+          <div className="flex flex-wrap items-start gap-4 pt-2">
             <div className="flex max-w-full flex-col items-start gap-2">
               <Button asChild variant="taupe">
                 <Link href={c.pages.inscriptionFamille.href}>{t.boutons.trouver}</Link>
               </Button>
               <p className="text-legende">{c.cta.creerCompteFamilleSuite}</p>
             </div>
+            <Button asChild variant="taupe">
+              <Link href={c.pages.inscriptionProfessionnelle.href}>
+                {c.cta.rejoindreReseau}
+              </Link>
+            </Button>
             <PiedsIcon aria-hidden className="size-16 text-beurre max-md:hidden" />
           </div>
         </div>

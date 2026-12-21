@@ -11,7 +11,7 @@ import { messagerie } from "@/content/messagerie"
 import { NEW_REQUEST_PATH } from "@/lib/demandes/paths"
 import { professionLabel } from "@/lib/reservations/format"
 import { conversationList } from "@/lib/messagerie/conversations"
-import { listNight, preview } from "@/lib/messagerie/format"
+import { listNight, messageWhen, preview } from "@/lib/messagerie/format"
 import { conversationPath } from "@/lib/messagerie/paths"
 import { isConversationOpen, type Side } from "@/lib/messagerie/rules"
 
@@ -59,6 +59,9 @@ async function ConversationList({ userId, side }: { userId: string; side: Side }
                   {!isConversationOpen(row, now) ? (
                     <Mark className="border border-solid border-taupe bg-blanc">{t.liste.fermee}</Mark>
                   ) : null}
+                  <time dateTime={row.lastMessageAt.toISOString()} className="ml-auto text-legende text-texte">
+                    {messageWhen(row.lastMessageAt, now)}
+                  </time>
                 </span>
                 {row.profession ? (
                   <span className="text-corps text-texte">{professionLabel(row.profession)}</span>

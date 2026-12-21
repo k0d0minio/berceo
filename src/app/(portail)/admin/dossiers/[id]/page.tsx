@@ -29,6 +29,7 @@ import { REQUIREMENTS, isStudent, zoneChoice } from "@/lib/professionnelle/rules
 import { declarationText } from "@/lib/professionnelle/wording";
 import { studentsAdmitted } from "@/lib/settings";
 import { KeepWords } from "@/components/ui/keep-words";
+import { rateAmount } from "@/lib/reservations/format";
 
 const a = words(admin);
 const p = words(professionnelle);
@@ -155,11 +156,11 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
           {p.rayons[zoneChoice({ radiusKm: profile.zoneRadiusKm, wholeBelgium: profile.zoneWholeBelgium })]}
         </DetailRow>
         <DetailRow label={a.dossier.champs.tarif}>
-          {profile.nightRateEur !== null ? fill(a.dossier.tarif, { montant: String(profile.nightRateEur) }) : unset}
+          {profile.nightRateEur !== null ? fill(a.dossier.tarif, { montant: rateAmount(profile.nightRateEur) }) : unset}
         </DetailRow>
         <DetailRow label={a.dossier.champs.tarifHeure}>
           {profile.extraHourRateEur !== null
-            ? fill(a.dossier.tarifHeure, { montant: String(profile.extraHourRateEur) })
+            ? fill(a.dossier.tarifHeure, { montant: rateAmount(profile.extraHourRateEur) })
             : unset}
         </DetailRow>
         <DetailRow label={a.dossier.champs.bio}>

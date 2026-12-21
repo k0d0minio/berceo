@@ -56,7 +56,8 @@ export const comptes = catalogue({
        * @relecture Surya — la phrase du guide sans « Votre numéro sera vérifié par SMS » :
        * le numéro n'est pas vérifié en V1 (D-27).
        */
-      telephone: "Il ne sera jamais partagé avec des tiers.",
+      telephone:
+        "L'équipe Berceo l'utilise pour vous joindre au sujet de votre dossier et de vos gardes. Il n'est jamais partagé avec des tiers.",
       /** @relecture Surya — à quoi sert le téléphone de la famille. */
       telephoneFamille:
         "La professionnelle que vous réservez le reçoit pour vous joindre la nuit de la garde. Il n'est jamais partagé avec des tiers.",
@@ -83,7 +84,7 @@ export const comptes = catalogue({
     inscription: {
       /** La phrase du guide, écrite pour la famille : la nuit de repos est la sienne. */
       message:
-        "L'inscription prend 3 minutes. Votre première nuit de repos est plus proche que vous ne le pensez.",
+        "L'inscription prend trois minutes. Votre première nuit de repos est plus proche que vous ne le pensez.",
       famille: {
         /** @relecture Surya — H1 de la page d'inscription famille. */
         title: "Trouvez une aide la nuit pour votre nourrisson",

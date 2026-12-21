@@ -21,6 +21,7 @@ import { requireAccess } from "@/lib/auth/guard";
 import { formatDate, formatTime, extraHoursLabel } from "@/lib/demandes/format";
 import { adminFamilyProfile } from "@/lib/famille/profile";
 import { agreedStartLine } from "@/lib/reservations/format";
+import { rateAmount } from "@/lib/reservations/format";
 
 const a = words(admin);
 const t = a.reservations.page;
@@ -117,10 +118,10 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
           {record ? <span className="block text-legende">{record}</span> : null}
         </DetailRow>
         <DetailRow label={t.champs.heuresSupplementaires}>{extraHoursLabel(booking.extraHours)}</DetailRow>
-        <DetailRow label={t.champs.tarifNuit}>{fill(a.paiements.montant, { montant: String(booking.nightRateEur) })}</DetailRow>
+        <DetailRow label={t.champs.tarifNuit}>{fill(a.paiements.montant, { montant: rateAmount(booking.nightRateEur) })}</DetailRow>
         {booking.extraHourRateEur !== null ? (
           <DetailRow label={t.champs.tarifHeure}>
-            {fill(a.paiements.montant, { montant: String(booking.extraHourRateEur) })}
+            {fill(a.paiements.montant, { montant: rateAmount(booking.extraHourRateEur) })}
           </DetailRow>
         ) : null}
         <DetailRow label={t.champs.statutDemande}>{words(demandes).statuts[booking.requestStatus]}</DetailRow>

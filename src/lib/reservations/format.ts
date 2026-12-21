@@ -17,14 +17,19 @@ import { isAdapted, requestedStart, type AdaptedNight } from "./rules";
 const t = words(reservations);
 const professions = words(professionnelle).professions;
 
+/** A rate in euros with the thousands set apart by a non-breaking space (« 8 000 »). */
+export function rateAmount(eur: number): string {
+  return new Intl.NumberFormat("fr-BE").format(eur);
+}
+
 /** « 150 € pour la garde de nuit »: her rate, the euro after the number (D-4). */
 export function rateLine(nightRateEur: number): string {
-  return fill(t.tarif, { montant: String(nightRateEur) });
+  return fill(t.tarif, { montant: rateAmount(nightRateEur) });
 }
 
 /** « 15 € par heure supplémentaire »: her rate for each hour past the night's 11 (profil-tarifs). */
 export function extraHourLine(extraHourRateEur: number): string {
-  return fill(t.tarifHeure, { montant: String(extraHourRateEur) });
+  return fill(t.tarifHeure, { montant: rateAmount(extraHourRateEur) });
 }
 
 /** « Sage-femme », as a label. */
