@@ -41,7 +41,7 @@ function RequestsTable({ rows, now }: { rows: AdminRequestRow[]; now: Date }) {
               <TableRow className={row.reason ? "border-b-0" : undefined}>
                 <TableCell>
                   {row.status === "attribuee" && row.bookingId ? (
-                    <Link href={adminBookingPath(row.bookingId)} className="text-taupe underline underline-offset-4">
+                    <Link href={adminBookingPath(row.bookingId)} className="underline underline-offset-4">
                       {fill(t.nuit, { date: formatDate(row.nightDate), heure: formatTime(row.startTime) })}
                     </Link>
                   ) : (
