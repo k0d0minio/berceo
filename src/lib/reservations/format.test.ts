@@ -27,6 +27,11 @@ describe("the answer and the booking, as they read", () => {
     expect(extraHourLine(15)).toBe("15 € par heure supplémentaire");
   });
 
+  it("sets the thousands of a rate apart with a non-breaking space", () => {
+    expect(rateLine(8000)).toMatch(/^8[\u00a0\u202f]000 € pour la garde de nuit$/);
+    expect(extraHourLine(1000)).toMatch(/^1[\u00a0\u202f]000 € par heure supplémentaire$/);
+  });
+
   it("writes the récapitulatif's date, hours and duration", () => {
     expect(recapNight("2026-09-30", "20:00:00", 0)).toEqual({
       date: "30/09/2026",

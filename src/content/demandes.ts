@@ -193,6 +193,8 @@ export const demandes = catalogue({
         precedent: "Mois précédent",
         /** @relecture Surya — ajouté au nom du bouton d'une nuit où elle a déjà une demande. */
         dejaDemandee: "déjà demandée",
+        /** @relecture Surya — sous le calendrier : ce que veut dire le point sur une nuit. */
+        legendeDejaDemandee: "• déjà demandée : une demande est déjà ouverte ou attribuée pour cette nuit",
         /** @relecture Surya — bouton du calendrier de la date, pour les lecteurs d'écran. */
         suivant: "Mois suivant",
         /** @relecture Surya — compte des nuits régulières cochées, une seule. */

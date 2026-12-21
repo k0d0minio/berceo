@@ -11,7 +11,7 @@ import { familyMayNow } from "@/lib/abonnements/subscriptions";
 import { requireAccess } from "@/lib/auth/guard";
 import { placeLine } from "@/lib/demandes/format";
 import { familyRequestPath } from "@/lib/demandes/paths";
-import { ownRequest } from "@/lib/demandes/requests";
+import { liveRequestsFrom, ownRequest } from "@/lib/demandes/requests";
 import { dateWindow, isEditable, toHourMinute } from "@/lib/demandes/rules";
 import { ownRequestAddress } from "@/lib/famille/request-address";
 import { answersEver } from "@/lib/reservations/answers";
@@ -58,6 +58,11 @@ export default async function ModifierDemandePage({ params }: { params: Promise<
   const answered = await answersEver(user.id, request.id);
   if (!isEditable(request, answered, now)) redirect(`${familyRequestPath(request.id)}?erreur=nonModifiable`);
   const address = await ownRequestAddress(user.id, request.id);
+  const dates = dateWindow(request.urgent, now);
+  // The family's other open or booked nights: marked in the calendar, the edited request's own night not.
+  const requested = Object.fromEntries(
+    Object.entries(await liveRequestsFrom(user.id, dates.min)).filter(([, requestId]) => requestId !== request.id),
+  );
 
   return (
     <>
@@ -65,7 +70,8 @@ export default async function ModifierDemandePage({ params }: { params: Promise<
       <RequestForm
         action={updateRequestAction}
         mode="modification"
-        dates={dateWindow(request.urgent, now)}
+        dates={dates}
+        requested={requested}
         commune={placeLine(request.postcode, request.locality)}
         id={request.id}
         defaults={{

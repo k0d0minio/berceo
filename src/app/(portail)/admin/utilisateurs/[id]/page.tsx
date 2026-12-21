@@ -34,6 +34,7 @@ import { formatDate } from "@/lib/demandes/format";
 import { loadFileById } from "@/lib/professionnelle/file";
 import { REQUIREMENTS, zoneChoice } from "@/lib/professionnelle/rules";
 import { KeepWords } from "@/components/ui/keep-words";
+import { rateAmount } from "@/lib/reservations/format";
 
 const a = words(admin);
 const p = words(professionnelle);
@@ -179,7 +180,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
               <DetailRow label={t.champs.tarif}>
                 {view.professional.nightRateEur === null
                   ? t.nonRenseigne
-                  : fill(a.dossier.tarif, { montant: String(view.professional.nightRateEur) })}
+                  : fill(a.dossier.tarif, { montant: rateAmount(view.professional.nightRateEur) })}
               </DetailRow>
               <DetailRow label={t.champs.note}>
                 {view.professional.note.note === null
@@ -204,7 +205,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
               <DetailRow label={a.dossier.champs.tarifHeure}>
                 {file.profile.extraHourRateEur === null
                   ? t.nonRenseigne
-                  : fill(a.dossier.tarifHeure, { montant: String(file.profile.extraHourRateEur) })}
+                  : fill(a.dossier.tarifHeure, { montant: rateAmount(file.profile.extraHourRateEur) })}
               </DetailRow>
               <DetailRow label={a.dossier.champs.bio}>
                 <span className="whitespace-pre-line">{file.profile.bio ?? t.nonRenseigne}</span>

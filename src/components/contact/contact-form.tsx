@@ -61,6 +61,8 @@ function ContactForm({
   const [cut, setCut] = useState(false)
   // The answer whose e-mail error the visitor has corrected: a new answer is a new object, so it shows again.
   const [emailCleared, setEmailCleared] = useState<ContactState>()
+  // The address left badly formed, before any send: the browser's own check of an e-mail field.
+  const [emailMalformed, setEmailMalformed] = useState(false)
   const extra = words(contact).champs
 
   if (state.sent) return <FormMessage>{t.confirmation}</FormMessage>
@@ -96,8 +98,12 @@ function ContactForm({
         label={t.champs.email}
         autoComplete="email"
         defaultValue={state.values?.email}
-        onChange={() => setEmailCleared(state)}
-        error={state.errors?.email && emailCleared !== state ? t.erreurs.email : undefined}
+        onChange={() => {
+          setEmailCleared(state)
+          setEmailMalformed(false)
+        }}
+        onBlur={(event) => setEmailMalformed(event.currentTarget.validity.typeMismatch)}
+        error={emailMalformed || (state.errors?.email && emailCleared !== state) ? t.erreurs.email : undefined}
         required
       />
       <TextareaField

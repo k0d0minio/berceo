@@ -39,7 +39,7 @@ export const contact = catalogue({
     /** @relecture Surya — bouton pendant l'envoi. */
     enCours: "Envoi en cours",
     /** @relecture Surya — confirmation après l'envoi. */
-    confirmation: "Votre message est envoyé. Nous vous répondons par e-mail dès que possible.",
+    confirmation: "Votre message est envoyé. Nous vous répondons par e-mail dans les 24 heures ouvrables.",
     erreurs: {
       /** @relecture Surya — champ vide. */
       nom: "Indiquez votre nom.",

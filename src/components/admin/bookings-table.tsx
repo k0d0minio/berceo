@@ -10,6 +10,7 @@ import { formatDate, formatTime } from "@/lib/demandes/format"
 import { agreedStartLine } from "@/lib/reservations/format"
 
 import { BerceoCancelButton } from "./berceo-cancel-button"
+import { rateAmount } from "@/lib/reservations/format";
 
 /*
  * Every booking (back-office-admin): the night, the family and the
@@ -58,7 +59,7 @@ function BookingsTable({ rows }: { rows: AdminBookingRow[] }) {
               </TableCell>
               <TableCell>{person(row.family)}</TableCell>
               <TableCell>{person(row.professional)}</TableCell>
-              <TableCell>{fill(p.montant, { montant: String(row.nightRateEur) })}</TableCell>
+              <TableCell>{fill(p.montant, { montant: rateAmount(row.nightRateEur) })}</TableCell>
               <TableCell>{etats[row.state]}</TableCell>
               <TableCell>
                 {row.state === "a_venir" || row.state === "en_cours" ? (

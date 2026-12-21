@@ -49,11 +49,11 @@ const CAPSULE =
   "mt-auto inline-flex min-h-12 items-center justify-center self-center rounded-capsule border border-solid border-sauge px-7 text-bouton font-semibold text-texte"
 
 /** The capsule: its visible words, and the link's name, which starts with them and ends with her name. */
-function Capsule({ visible, name }: { visible: string; name: string }) {
+function Capsule({ visible, name }: { visible: string; name?: string }) {
   return (
     <span className={CAPSULE}>
       <span aria-hidden>{visible}</span>
-      <span className="sr-only">{name}</span>
+      {name ? <span className="sr-only">{name}</span> : null}
     </span>
   )
 }
@@ -62,16 +62,19 @@ function CardFrame({
   href,
   children,
   footer,
+  label,
   className,
 }: {
   href: string
   children: React.ReactNode
   footer?: React.ReactNode
+  /** The link's own name, when the card's whole text would make it too long. */
+  label?: string
   className?: string
 }) {
   if (!footer) {
     return (
-      <Link href={href} className={cn(CARD, className)}>
+      <Link href={href} aria-label={label} className={cn(CARD, className)}>
         {children}
       </Link>
     )
@@ -185,11 +188,15 @@ function ProfessionalCard({
 /** A public teaser card (a commune page): no photo, no availability (D-126). */
 function TeaserCard(props: CardProps) {
   return (
-    <CardFrame href={props.href} className={props.className}>
+    <CardFrame
+      href={props.href}
+      label={fill(t.voirSonNom, { prenom: capitalizeName(props.firstName) })}
+      className={props.className}
+    >
       <Identity firstName={props.firstName} profession={props.profession} />
       <Zone zone={props.zone} reach={props.reach} />
       <Rating note={props.note} />
-      <Capsule visible={t.voirSon} name={fill(t.voirSonNom, { prenom: capitalizeName(props.firstName) })} />
+      <Capsule visible={t.voirSon} />
     </CardFrame>
   )
 }

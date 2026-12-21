@@ -230,6 +230,8 @@ function NightPicker({
         ))}
       </div>
 
+      {marked && marked.length > 0 ? <p className="px-2 text-legende text-texte">{t.legendeDejaDemandee}</p> : null}
+
       {selected.length > 0 ? (
         <p aria-live="polite" className="px-2 text-corps font-semibold text-texte">
           {!multiple

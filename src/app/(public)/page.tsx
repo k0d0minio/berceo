@@ -150,7 +150,7 @@ export default function AccueilPage() {
             </Link>
           </li>
         </ul>
-        <h3 className="font-display text-h3 text-balance">
+        <h3 className="font-sans text-h3 font-bold text-balance">
           <KeepWords text={t.etapes.recherche.title} />
         </h3>
         <CommuneFinder />

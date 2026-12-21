@@ -6,6 +6,7 @@ import type { AdminPayment } from "@/lib/paiements/payments"
 import { effectiveStatus, eurosFromCents, isRefundable } from "@/lib/paiements/rules"
 
 import { RefundButton } from "./refund-button"
+import { rateAmount } from "@/lib/reservations/format";
 
 const day = new Intl.DateTimeFormat("fr-BE", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Brussels" })
 const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "short", timeZone: "Europe/Brussels" })
@@ -50,7 +51,7 @@ function PaymentsTable({ rows, now }: { rows: AdminPayment[]; now: Date }) {
                 <TableCell>{family}</TableCell>
                 <TableCell>{row.professional ?? p.inconnu}</TableCell>
                 <TableCell>{formatDate(row.nightDate)}</TableCell>
-                <TableCell>{fill(p.montant, { montant: String(row.nightRateEur) })}</TableCell>
+                <TableCell>{fill(p.montant, { montant: rateAmount(row.nightRateEur) })}</TableCell>
                 <TableCell className="whitespace-normal">
                   {euros(row.amountCents)}
                   {row.creditCents > 0 ? (
