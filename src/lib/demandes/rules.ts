@@ -273,17 +273,33 @@ export type RequestStatus = "ouverte" | "annulee" | "attribuee";
 
 /**
  * What the family sees: the stored status, or « passée » once an open night
- * has started. A booked request stays « attribuée »: its garde's own states
- * come with cycle-de-garde-et-annulation.
+ * has started, or « terminée » once a booked night has started, as « Mes
+ * réservations » reads it.
  */
-export type DisplayStatus = "ouverte" | "annulee" | "attribuee" | "passee";
+export type DisplayStatus = "ouverte" | "annulee" | "attribuee" | "passee" | "terminee";
 
 export function displayStatus(
   request: { status: RequestStatus; nightDate: string; startTime: string },
   now: Date,
 ): DisplayStatus {
-  if (request.status !== "ouverte") return request.status;
-  return hasNightStarted(request.nightDate, request.startTime, now) ? "passee" : "ouverte";
+  if (request.status === "annulee") return request.status;
+  const started = hasNightStarted(request.nightDate, request.startTime, now);
+  if (request.status === "attribuee") return started ? "terminee" : "attribuee";
+  return started ? "passee" : "ouverte";
+}
+
+/**
+ * « Mes demandes » in order: the nights not yet started, the nearest first,
+ * then the nights that have started, the latest first.
+ */
+export function orderForList<T extends { nightDate: string; startTime: string }>(rows: readonly T[], now: Date): T[] {
+  const key = (r: T) => `${r.nightDate}T${r.startTime}`;
+  const coming = rows.filter((r) => !hasNightStarted(r.nightDate, r.startTime, now));
+  const past = rows.filter((r) => hasNightStarted(r.nightDate, r.startTime, now));
+  return [
+    ...coming.sort((a, b) => key(a).localeCompare(key(b))),
+    ...past.sort((a, b) => key(b).localeCompare(key(a))),
+  ];
 }
 
 /**

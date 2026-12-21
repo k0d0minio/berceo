@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AccountsTable } from "@/components/admin/accounts-table";
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { OursonIcon } from "@/components/berceo-icons";
 import { Button } from "@/components/ui/button";
@@ -17,10 +17,13 @@ import { requireAccess } from "@/lib/auth/guard";
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.utilisateurs.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(ADMIN_USERS_PATH);
+  return {
+    title: a.utilisateurs.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -47,7 +50,8 @@ export default async function UtilisateursPage({
     listHref(ADMIN_USERS_PATH, { q, role: next, page: n > 1 ? String(n) : null });
 
   return (
-    <AdminShell user={user} title={t.titre} current="utilisateurs">
+    <>
+      <SpaceHeading user={user} title={t.titre} />
       <form action={ADMIN_USERS_PATH} method="get" role="search" className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="flex flex-1 flex-col gap-2">
           <label htmlFor="recherche-utilisateur" className="text-corps font-semibold text-texte">
@@ -85,6 +89,6 @@ export default async function UtilisateursPage({
       <Pager page={page} pages={pages} href={(n) => href(role, n)} />
       </ListArea>
       </ListPending>
-    </AdminShell>
+    </>
   );
 }

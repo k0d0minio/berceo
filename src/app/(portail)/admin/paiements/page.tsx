@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { FilterLinks, ListArea, ListPending, listHref, Pager } from "@/components/admin/list-controls";
 import { PaymentsTable } from "@/components/admin/payments-table";
 import { RegistrationFeesTable } from "@/components/admin/registration-fees-table";
@@ -18,10 +18,13 @@ import { isToRefundFilter, TO_REFUND } from "@/lib/paiements/rules";
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.paiements.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(ADMIN_PAYMENTS_PATH);
+  return {
+    title: a.paiements.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -69,7 +72,8 @@ export default async function PaiementsPage({
   const empty = { tous: t.vide, recents: t.videRecents, aRembourser: t.videARembourser }[filter];
 
   return (
-    <AdminShell user={user} title={t.titre} current="paiements">
+    <>
+      <SpaceHeading user={user} title={t.titre} />
       <ListPending>
       <FilterLinks
         label={t.filtres.libelle}
@@ -94,6 +98,6 @@ export default async function PaiementsPage({
       )}
       </ListArea>
       </ListPending>
-    </AdminShell>
+    </>
   );
 }

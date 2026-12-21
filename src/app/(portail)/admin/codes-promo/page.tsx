@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { GiftCardPrices, GiftCardsTable } from "@/components/admin/gift-cards";
 import { PromoCodeForm } from "@/components/admin/promo-code-form";
 import { PromoCodesTable } from "@/components/admin/promo-codes-table";
@@ -16,10 +16,13 @@ import { requireAccess } from "@/lib/auth/guard";
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.codesPromo.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(ADMIN_PROMO_CODES_PATH);
+  return {
+    title: a.codesPromo.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +46,8 @@ export default async function CodesPromoPage() {
   ]);
 
   return (
-    <AdminShell user={user} title={t.titre} current="codesPromo">
+    <>
+      <SpaceHeading user={user} title={t.titre} />
       <p className="max-w-2xl text-corps text-texte">{t.intro}</p>
       <PromoCodeForm />
       {rows === null ? (
@@ -64,6 +68,6 @@ export default async function CodesPromoPage() {
       <h2 className="font-display text-h3 text-texte"><KeepWords text={t.cartes.prixTitre} /></h2>
       <p className="max-w-2xl text-corps text-texte">{t.cartes.prixIntro}</p>
       <GiftCardPrices offers={offers} />
-    </AdminShell>
+    </>
   );
 }

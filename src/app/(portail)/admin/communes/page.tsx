@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { AdminShell } from "@/components/admin/admin-shell";
+import { SpaceHeading } from "@/components/shell/space-shell";
 import { CommunesTable } from "@/components/admin/communes-table";
 import { listHref, Pager } from "@/components/admin/list-controls";
 import { OursonIcon } from "@/components/berceo-icons";
@@ -18,10 +18,13 @@ import { siteOrigin } from "@/lib/site-origin";
 
 const a = words(admin);
 
-export const metadata: Metadata = {
-  title: a.communes.titre,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await requireAccess(ADMIN_COMMUNES_PATH);
+  return {
+    title: a.communes.titre,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -48,7 +51,8 @@ export default async function CommunesPage({
   const t = a.communes;
 
   return (
-    <AdminShell user={user} title={t.titre} current="communes">
+    <>
+      <SpaceHeading user={user} title={t.titre} />
       <p className="max-w-2xl text-corps text-texte">{t.intro}</p>
       <form action={ADMIN_COMMUNES_PATH} method="get" role="search" className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="flex flex-1 flex-col gap-2">
@@ -76,6 +80,6 @@ export default async function CommunesPage({
         </>
       )}
       <Pager page={page} pages={pages} href={(n) => listHref(ADMIN_COMMUNES_PATH, { q, page: String(n) })} />
-    </AdminShell>
+    </>
   );
 }

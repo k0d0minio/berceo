@@ -23,9 +23,19 @@ export type Author = Side | "berceo";
 
 type BodyResult = { ok: true; body: string } | { ok: false; reason: "vide" | "tropLong" };
 
+/** The text as it is stored: line breaks as `\n`, trimmed. */
+function cleanBody(raw: string): string {
+  return raw.replace(/\r\n?/g, "\n").trim();
+}
+
+/** How many characters the server counts in the text (an emoji counts for one). */
+export function bodyLength(raw: string): number {
+  return Array.from(cleanBody(raw)).length;
+}
+
 /** Trims the text, keeps its line breaks (as `\n`), and holds it to 1 to 2 000 characters. */
 export function normalizeBody(raw: string): BodyResult {
-  const body = raw.replace(/\r\n?/g, "\n").trim();
+  const body = cleanBody(raw);
   const length = Array.from(body).length;
   if (length === 0) return { ok: false, reason: "vide" };
   if (length > MESSAGE_MAX) return { ok: false, reason: "tropLong" };

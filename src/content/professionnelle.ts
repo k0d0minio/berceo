@@ -18,6 +18,16 @@ export const professionnelle = catalogue({
       dossier: "Mon dossier",
     },
 
+    /** Les titres du dossier une fois envoyé ; ceux de l'inscription restent dans `etapes`. */
+    dossier: {
+      titres: {
+        /** @relecture Surya — titre du formulaire de profil sur la page du dossier. */
+        profil: "Mon profil",
+        /** @relecture Surya — titre des justificatifs sur la page du dossier. */
+        justificatifs: "Mes justificatifs",
+      },
+    },
+
     etapes: {
       titres: {
         compte: "Créez votre compte",
@@ -317,7 +327,8 @@ export const professionnelle = catalogue({
 
     reouverture: {
       /** @relecture Surya — bouton qui déverrouille profession et justificatifs d'un profil validé. */
-      bouton: "Modifier mon dossier",
+      /** @relecture Surya — nom proposé : le bouton rouvre le dossier pour une nouvelle vérification. */
+      bouton: "Rouvrir mon dossier pour une nouvelle vérification",
       /** @relecture Surya — la confirmation que demande le spec. */
       titre: "Votre profil sera vérifié à nouveau",
       /** @relecture Surya — la dernière phrase annonce le retrait de ses disponibilités en attente (reservations-reponse-suspendue, D-147). */
