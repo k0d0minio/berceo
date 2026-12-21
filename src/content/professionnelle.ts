@@ -219,6 +219,9 @@ export const professionnelle = catalogue({
       /** @relecture Surya — introduction de cette page. */
       nouvellesIntro:
         "Berceo a mis à jour les déclarations. Pour continuer, indiquez votre statut, confirmez chacune des déclarations suivantes, puis lisez et acceptez la charte. Votre profil reste tel qu'il est.",
+      /** @relecture Surya — bandeau de la page d'une garde des prochaines 24 heures, tant qu'elle n'a pas accepté les nouvelles déclarations. */
+      bandeauGarde:
+        "Berceo a mis à jour ses déclarations. Vous gardez l'accès à cette garde ; confirmez vos déclarations pour retrouver le reste de votre espace.",
       /** @relecture Surya — bouton de cette page. */
       confirmer: "Confirmer mes déclarations",
       /** @relecture Surya — titre de la liste des déclarations sur la page du dossier. */

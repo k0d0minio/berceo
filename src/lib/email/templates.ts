@@ -216,6 +216,20 @@ export function signupReminderEmail(input: {
   };
 }
 
+/** The notice before a new version of the declarations: what changes and what she does at her next sign-in. */
+export function declarationsNoticeEmail(input: { siteUrl: string; prenom: string; resume: string }): RenderedEmail {
+  const v = t.avisDeclarations;
+  return {
+    subject: v.objet,
+    ...layout({
+      siteUrl: input.siteUrl,
+      prenom: input.prenom,
+      paragraphs: [fill(v.corps, { resume: input.resume }), v.suite],
+      note: v.merci,
+    }),
+  };
+}
+
 /** The file's receipt, sent when she submits it: the delay and the way back to her space. */
 export function fileReceivedEmail(input: {
   siteUrl: string;

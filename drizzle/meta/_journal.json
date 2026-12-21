@@ -344,6 +344,13 @@
       "when": 1797777053080,
       "tag": "0048_professional-langues",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1797863453080,
+      "tag": "0049_declarations-notice",
+      "breakpoints": true
     }
   ]
 }

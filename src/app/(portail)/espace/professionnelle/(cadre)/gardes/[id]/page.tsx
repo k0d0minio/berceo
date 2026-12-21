@@ -15,6 +15,7 @@ import { avis } from "@/content/avis";
 import { gardes } from "@/content/gardes";
 import { fill, words } from "@/content/locale";
 import { messagerie } from "@/content/messagerie";
+import { professionnelle } from "@/content/professionnelle";
 import { reservations } from "@/content/reservations";
 import { requireAccess } from "@/lib/auth/guard";
 import { withQuery } from "@/lib/auth/routing";
@@ -27,6 +28,8 @@ import { conversationOfBooking } from "@/lib/messagerie/conversations";
 import { conversationPath } from "@/lib/messagerie/paths";
 import { cancelledLine, disputeLine, reasonLine } from "@/lib/gardes/format";
 import { canCancel, canContest, canReportAbsence, gardeDisplayState, isAddressVisible } from "@/lib/gardes/rules";
+import { mustRenewDeclarations } from "@/lib/professionnelle/declarations";
+import { NEW_DECLARATIONS_PATH } from "@/lib/professionnelle/paths";
 import { professionalBooking } from "@/lib/reservations/bookings";
 import { recapNight } from "@/lib/reservations/format";
 import { PROFESSIONAL_BOOKINGS_PATH, professionalBookingPath } from "@/lib/reservations/paths";
@@ -36,6 +39,7 @@ import { cancelGardeAction, contestAbsenceAction, reportAbsenceAction } from "@/
 const t = words(reservations);
 const m = words(messagerie);
 const g = words(gardes);
+const d = words(professionnelle).declarations;
 
 type Notice = { annulee?: string; absence?: string; contestation?: string; erreur?: string };
 
@@ -97,6 +101,8 @@ export default async function GardePage({
   const user = await requireAccess(withQuery(professionalBookingPath(id), query));
   const booking = await professionalBooking(user.id, id);
   if (!booking) notFound();
+  // The guard let her in on this garde only because it starts within 24 hours; the banner asks her to renew.
+  const owesDeclarations = await mustRenewDeclarations(user.id);
 
   const { family } = booking;
   const conversationId = await conversationOfBooking(user.id, "professionnelle", id);
@@ -125,6 +131,16 @@ export default async function GardePage({
     <>
       <SpaceHeading user={user} title={t.meta.garde} />
       {notice ? <FormMessage>{notice}</FormMessage> : null}
+      {owesDeclarations ? (
+        <div className="flex max-w-2xl flex-col gap-3 rounded-carte bg-blanc px-6 py-6 md:px-8">
+          <p className="text-corps font-semibold text-texte">{d.bandeauGarde}</p>
+          <div>
+            <Button asChild>
+              <Link href={NEW_DECLARATIONS_PATH}>{d.confirmer}</Link>
+            </Button>
+          </div>
+        </div>
+      ) : null}
       <div className="flex max-w-2xl flex-col gap-3">
         <GardeStateMark state={gardeDisplayState({ ...facts, ...booking.garde }, now)} />
         <RequestCard
