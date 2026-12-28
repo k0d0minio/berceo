@@ -18,6 +18,7 @@ import { professionalRatingPath } from "@/lib/avis/paths";
 import { noteOfUser, ratingsGiven } from "@/lib/avis/ratings";
 import { canRate } from "@/lib/avis/rules";
 import { formatDate } from "@/lib/demandes/format";
+import { PROFESSIONAL_REQUESTS_PATH } from "@/lib/demandes/paths";
 import { hasNightStarted } from "@/lib/demandes/rules";
 import { communeName } from "@/lib/communes";
 import { feeOwedNow } from "@/lib/frais-inscription/fees";
@@ -178,6 +179,11 @@ export default async function EspaceProfessionnellePage({
       ) : null}
       {owesFee ? <FeeBlock words={p.frais} action={startFeeAction} /> : null}
       <div className="flex flex-wrap gap-3">
+        {status === "valide" && !owesFee ? (
+          <Button asChild variant="taupe">
+            <Link href={PROFESSIONAL_REQUESTS_PATH}>{p.messages.voirDemandes}</Link>
+          </Button>
+        ) : null}
         {status !== "refuse" ? (
           <Button asChild variant={status === "valide" ? "raye" : "blanc"}>
             <Link href={`${SPACES.professionnel}/profil`}>{p.messages.modifierDossier}</Link>

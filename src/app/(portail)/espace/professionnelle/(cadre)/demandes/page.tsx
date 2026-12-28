@@ -105,6 +105,7 @@ export default async function DemandesProfessionnellePage({
                       <RequestCard
                         request={entry.request}
                         href={professionalRequestPath(entry.request.id)}
+                        hrefVariant="raye"
                         showPublished
                         priority={entry.request.priority}
                         rate={rates.nightRateEur}
