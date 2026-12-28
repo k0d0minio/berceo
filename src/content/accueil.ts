@@ -32,11 +32,11 @@ export const accueil = catalogue({
       /** @relecture Surya — nom du logotype, lu par les lecteurs d'écran. */
       logo: "Berceo",
       /**
-       * The founders' sentence (feedback round 1), word for word, as in
-       * comment-ca-marche.ts `familles.intro` (JAM-822, choice 3).
+       * The founders' sentence (feedback round 1) lives on /comment-ca-marche
+       * (`familles.intro`); the home page words it otherwise (JAM-1070).
        * @relecture Surya — écriture inclusive du guide.
        */
-      text: "La première plateforme belge à mettre en relation des familles avec des professionnel/les de santé diplômées, pour des nuits de repos à domicile, avec autant de compétence que de douceur.",
+      text: "Des nuits de repos à domicile, confiées à des professionnelles de santé diplômées, avec autant de compétence que de douceur.",
       /** @relecture Surya — l'entrée professionnelle du hero (JAM-822). */
       entrees: {
         professionnelle: "Je suis professionnelle",
@@ -85,15 +85,15 @@ export const accueil = catalogue({
       /** @relecture Surya — descriptions des étapes rédigées d'après le guide. */
       steps: [
         {
-          title: "Créez votre compte",
-          text: "Créez votre compte, puis choisissez et réglez votre formule.",
+          title: "Inscrivez-vous",
+          text: "Ouvrez votre compte, puis choisissez et réglez votre formule.",
         },
         {
-          title: "Publiez votre demande",
+          title: "Faites votre demande",
           text: "Indiquez la date, l'heure de début et votre commune.",
         },
         {
-          title: "Choisissez votre professionnelle",
+          title: "Retenez votre professionnelle",
           text: "Parmi celles qui vous répondent, vous choisissez votre professionnelle après avoir lu leurs profils.",
         },
       ],
@@ -118,7 +118,7 @@ export const accueil = catalogue({
           text: "Notre équipe vérifie le diplôme de chaque professionnelle.",
         },
         {
-          title: "Des professionnelles de santé",
+          title: "Une formation de santé",
           /** @relecture Surya — idem. */
           text: "Formées à reconnaître ce qui ne va pas.",
         },

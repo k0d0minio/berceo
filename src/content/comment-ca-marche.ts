@@ -60,7 +60,7 @@ export const commentCaMarche = catalogue({
         /** @relecture Surya — titre du bloc de fin. */
         title: "Reposez-vous enfin, votre bébé est entre de bonnes mains",
         /** @relecture Surya — texte du bloc de fin. */
-        text: "Des professionnelles de santé veillent sur votre bébé pour que vous puissiez enfin dormir.",
+        text: "Une professionnelle de santé veille sur votre bébé, et vous pouvez enfin dormir.",
       },
     },
 
@@ -100,7 +100,7 @@ export const commentCaMarche = catalogue({
         /** @relecture Surya — titre du bloc de fin. */
         title: "Rejoignez le réseau Berceo",
         /** @relecture Surya — texte du bloc de fin. */
-        text: "Recevez les demandes de garde de nuit des familles de vos communes et choisissez les nuits qui vous conviennent.",
+        text: "Les familles de vos communes publient leurs demandes. Vous répondez à celles qui vous conviennent.",
       },
     },
 
