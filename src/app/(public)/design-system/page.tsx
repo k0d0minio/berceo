@@ -248,6 +248,23 @@ export default function DesignSystemPage() {
               </p>
             </div>
           ))}
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-center gap-6 rounded-carte border border-perle bg-blanc p-8">
+              <div className="flex flex-col gap-2">
+                <p className="text-legende">{t.buttons.rule.primary}</p>
+                <Button variant="taupe">{t.buttons.sample}</Button>
+              </div>
+              <div className="flex flex-col gap-2">
+                <p className="text-legende">{t.buttons.rule.secondary}</p>
+                <Button variant="raye">{t.buttons.sample}</Button>
+              </div>
+            </div>
+            <ul className="flex flex-col gap-1 text-legende">
+              {t.buttons.rule.legend.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
 
