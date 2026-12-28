@@ -85,7 +85,7 @@ function DecisionPanel({
           <div className="flex flex-wrap gap-4">
             <ConfirmDialog
               trigger={
-                <Button type="button" disabled={pending || held}>
+                <Button type="button" variant="taupe" disabled={pending || held}>
                   {d.valider}
                 </Button>
               }
@@ -107,7 +107,7 @@ function DecisionPanel({
             />
             <ReasonDialog
               trigger={
-                <Button type="button" variant="rouge" disabled={pending}>
+                <Button type="button" variant="raye" disabled={pending}>
                   {d.refuser}
                 </Button>
               }
