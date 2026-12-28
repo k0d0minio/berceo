@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { useActionState } from "react"
+import Link from "next/link"
 
 import { saveDocuments, type DocumentsState } from "@/app/(portail)/espace/professionnelle/actions"
 import { BlockingCount, Field, FormMessage, useFocusFirstBlocking } from "@/components/auth/field"
@@ -9,6 +10,7 @@ import { FileSlot } from "@/components/professionnelle/file-slot"
 import { Button } from "@/components/ui/button"
 import { words } from "@/content/locale"
 import { professionnelle } from "@/content/professionnelle"
+import { SPACES } from "@/lib/auth/routing"
 import type { Profession } from "@/db/schema"
 import { REQUIREMENTS } from "@/lib/professionnelle/rules"
 
@@ -87,15 +89,18 @@ function DocumentsForm({
 
       <BlockingCount count={blocking} />
 
-      <div className="flex flex-wrap gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         {mode === "onboarding" ? (
           <>
-            <Button type="submit" name="intent" value="continuer" disabled={pending}>
+            <Button type="submit" name="intent" value="continuer" variant="taupe" disabled={pending}>
               {pending ? t.boutons.enCours : t.boutons.continuer}
             </Button>
             <Button type="submit" name="intent" value="plus-tard" variant="raye" disabled={pending}>
               {t.boutons.plusTard}
             </Button>
+            <Link href={`${SPACES.professionnel}/inscription/profil`} className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4">
+              {t.boutons.retour}
+            </Link>
           </>
         ) : requirement.inami && !locked ? (
           <Button type="submit" name="intent" value="enregistrer" disabled={pending}>
