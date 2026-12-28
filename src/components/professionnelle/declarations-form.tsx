@@ -1,6 +1,7 @@
 "use client"
 
 import { useActionState, useRef, type ReactNode } from "react"
+import Link from "next/link"
 
 import {
   renewDeclarations,
@@ -12,6 +13,7 @@ import { CHARTER_TITLE_ID } from "@/components/professionnelle/charte"
 import { Button } from "@/components/ui/button"
 import { words } from "@/content/locale"
 import { professionnelle } from "@/content/professionnelle"
+import { SPACES } from "@/lib/auth/routing"
 import { DECLARATIONS, PROFESSIONAL_STATUSES } from "@/lib/professionnelle/rules"
 
 /*
@@ -139,9 +141,16 @@ function DeclarationsForm({
 
       <BlockingCount count={empty.length + (noStatus ? 1 : 0)} />
 
-      <Button type="submit" disabled={pending} className="self-start">
-        {pending ? t.boutons.enCours : mode === "inscription" ? t.declarations.envoyer : t.declarations.confirmer}
-      </Button>
+      <div className="flex flex-wrap items-center gap-4">
+        <Button type="submit" variant="taupe" disabled={pending}>
+          {pending ? t.boutons.enCours : mode === "inscription" ? t.declarations.envoyer : t.declarations.confirmer}
+        </Button>
+        {mode === "inscription" ? (
+          <Link href={`${SPACES.professionnel}/inscription/justificatifs`} className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4">
+            {t.boutons.retour}
+          </Link>
+        ) : null}
+      </div>
     </form>
   )
 }
