@@ -168,7 +168,7 @@ function SignUpForm({
             required
             aria-invalid={e.consentement ? true : undefined}
             aria-describedby={e.consentement ? "champ-consentement-erreur" : undefined}
-            className="mt-1 size-5 shrink-0 accent-sauge"
+            className="case-alignee size-5 shrink-0 accent-sauge"
           />
           <span>
             {t.inscription.consentement.avant}
