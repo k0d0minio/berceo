@@ -100,7 +100,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
         </FormMessage>
       ) : null}
       {nextHref ? (
-        <Button asChild className="self-start">
+        <Button asChild variant="sauge" className="self-start">
           <Link href={nextHref}>{nextHref === NEW_REQUEST_PATH ? t.espace.suite.demande : t.espace.suite.profil}</Link>
         </Button>
       ) : null}
