@@ -78,6 +78,16 @@ export const designSystem = catalogue({
         rouge: "Refuser, dans l'espace des fondatrices",
       },
       sample: "Je cherche une garde de nuit",
+      rule: {
+        primary: "Action principale",
+        secondary: "Action secondaire",
+        legend: [
+          "Une page a au plus un bouton plein : son action principale.",
+          "Toute autre action est un bouton blanc ou rayé, ou un lien texte.",
+          "Dans une liste de cartes, chaque carte a au plus une action, la même sur toutes les cartes.",
+          "Le bouton principal est taupe sur fond blanc, perle ou sauge, et sauge sur une photo.",
+        ],
+      },
       /** The DA's own column names (Boutons et actions, p. 23). */
       states: { default: "Par défaut", hover: "Au survol" },
     },

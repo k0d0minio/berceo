@@ -76,6 +76,11 @@ never over stripes), `espace-blanc` (signed-in spaces: a white panel gets a pear
   `Select`. A blocking field turns its border `destructive` and shows
   `FieldError` under it; `BlockingCount` above the buttons; a refused submit focuses the first
   blocking field. A message for the whole form is `FormMessage`.
+- **Action principale**: a page has at most one filled button, its main action. Every other action
+  is a `blanc` or `raye` (outline) button, or a text link. In a list of cards, each card has at most
+  one action, the same on every card. The main button's colour follows its background: `taupe` on
+  white, pearl or sage; `sauge` on a photo (the top of the home page). `EmptyState` already ends on
+  a `taupe` button. Shown on `/design-system`, in the buttons section.
 - **Empty states**: `EmptyState`, with one illustrative icon and the way out as a `taupe` Button.
 - **Loading and pending**: the family space's frame (header, menu, footer) stays while a page loads, and only the
   content shows the spinner (`role="status"`, from each `loading.tsx`). While an action runs, its button is
