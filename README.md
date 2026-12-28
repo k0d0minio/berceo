@@ -1219,7 +1219,7 @@ names her.
 
 - **The deck's screens (JAM-327).** The site follows Surya's deck `Direction artistique
   web.pdf`. The public header is its slide 19: the white logomark, « Accueil », « Histoire »,
-  « Nos gardes de nuit », « Contact » in white capitals and one account icon, which opens
+  « Demander une garde », « Contact » in white capitals and one account icon, which opens
   `/connexion`. It lies on the home's photograph and on a sage band on every other page
   (`header-frame.tsx`). « Tarifs » and « FAQ » are in the footer. The home's hero is the
   photograph and the white logotype alone. The first block on the stripes carries the page's
