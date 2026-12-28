@@ -42,6 +42,8 @@ export const demandes = catalogue({
       voir: "Voir la demande",
       /** @relecture Surya — retour à la liste. */
       retour: "Retour à mes demandes",
+      /** Lien de la page de modification vers la demande. */
+      retourDemande: "Retour à ma demande",
     },
 
     formulaire: {

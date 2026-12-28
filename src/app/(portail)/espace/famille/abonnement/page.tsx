@@ -166,7 +166,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
                   <p className="text-corps text-texte">{t.espace.uneNuit.texte}</p>
                   <p className="text-corps font-semibold text-texte">{uneNuit.prix}</p>
                   <form action={startNightPassAction} className="mt-auto">
-                    <SubmitButton>
+                    <SubmitButton chosen={toFinish === NIGHT_PASS_CHOICE}>
                       {toFinish === NIGHT_PASS_CHOICE ? t.espace.finaliser : fill(t.espace.choisir, { plan: uneNuit.name })}
                     </SubmitButton>
                   </form>
@@ -185,7 +185,7 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
                     <p className="text-corps font-semibold text-texte">{prix}</p>
                     {parMois ? <p className="text-corps text-texte">{parMois}</p> : null}
                     <form action={startSubscriptionAction.bind(null, plan)} className="mt-auto">
-                      <SubmitButton>
+                      <SubmitButton chosen={toFinish === plan}>
                         {toFinish === plan ? t.espace.finaliser : fill(t.espace.choisir, { plan: name })}
                       </SubmitButton>
                     </form>

@@ -311,9 +311,12 @@ export default async function EspaceFamillePage() {
           {words(consultationSommeil).espace.lien}
         </Link>
       ) : null}
-      <Button asChild variant="blanc" className="self-start">
-        <Link href={FAMILY_CHARTER_PATH}>{f.charte}</Link>
-      </Button>
+      <Link
+        href={FAMILY_CHARTER_PATH}
+        className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
+      >
+        {f.charte}
+      </Link>
       {note.gardes > 0 ? <OwnNote note={note} /> : null}
     </>
   );

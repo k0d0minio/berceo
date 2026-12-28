@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import { SubscriptionRequired } from "@/components/abonnements/subscription-required";
@@ -67,6 +68,12 @@ export default async function ModifierDemandePage({ params }: { params: Promise<
   return (
     <>
       <SpaceHeading user={user} title={t.formulaire.titreModification} />
+      <Link
+        href={familyRequestPath(request.id)}
+        className="w-fit rounded-md text-corps font-semibold text-texte underline underline-offset-4"
+      >
+        {t.boutons.retourDemande}
+      </Link>
       <RequestForm
         action={updateRequestAction}
         mode="modification"
