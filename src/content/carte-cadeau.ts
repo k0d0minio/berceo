@@ -35,8 +35,6 @@ export const carteCadeau = catalogue({
         "Accès aux profils complets des professionnelles et à leur contact, avec autant de demandes que nécessaire, pendant {duree}.",
       /** @relecture Surya — la garde n'est pas comprise dans la carte. */
       garde: "La garde elle-même se règle à la professionnelle.",
-      /** @relecture Surya — le lien vers /tarifs. */
-      comparer: "Comparer les formules",
     },
     champs: {
       /** @relecture Surya — vos coordonnées et celles de la personne qui reçoit la carte. */

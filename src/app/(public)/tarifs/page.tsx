@@ -74,7 +74,11 @@ export default function TarifsPage() {
                     {plan.prix}
                   </p>
                   {plan.parMois ? <p>{plan.parMois}</p> : null}
-                  <Button asChild variant="blanc" className="mt-auto self-start">
+                  <Button
+                    asChild
+                    variant="blanc"
+                    className="mt-auto self-start border-blanc bg-encre-sauge text-blanc hover:border-beurre hover:bg-beurre hover:text-encre-sauge focus-visible:border-beurre focus-visible:bg-beurre focus-visible:text-encre-sauge"
+                  >
                     <Link href={`${c.pages.inscriptionFamille.href}?formule=${plan.value}`}>
                       {a.choisirCetteFormule}
                       <span className="sr-only"> {plan.name}</span>
@@ -110,12 +114,6 @@ export default function TarifsPage() {
               </Link>
             </Button>
           </div>
-          <Link
-            href={c.pages.faq.href}
-            className="font-semibold text-texte underline underline-offset-4"
-          >
-            {t.faq}
-          </Link>
         </div>
       </VitrineSection>
     </>
