@@ -728,7 +728,7 @@ function RequestForm({
               defaultChecked={state.values?.confirmation}
               aria-invalid={e.confirmation ? true : undefined}
               aria-describedby={e.confirmation ? "champ-confirmation-erreur" : undefined}
-              className="mt-1 size-5 shrink-0 accent-sauge"
+              className="case-alignee size-5 shrink-0 accent-sauge"
             />
             <span>
               {t.formulaire.confirmation} ({t.formulaire.requis})

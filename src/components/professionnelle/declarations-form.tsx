@@ -69,7 +69,7 @@ function DeclarationsForm({
             defaultChecked={state.ticked?.includes(key)}
             aria-invalid={blocks ? true : undefined}
             aria-describedby={blocks ? errorId : undefined}
-            className="mt-1 size-5 shrink-0 accent-sauge"
+            className="case-alignee size-5 shrink-0 accent-sauge"
           />
           <span>{t.declarations.textes[key]}</span>
         </label>
@@ -113,7 +113,7 @@ function DeclarationsForm({
               defaultChecked={state.statut === value}
               aria-invalid={noStatus && i === 0 ? true : undefined}
               aria-describedby={noStatus ? "statut-erreur" : undefined}
-              className="mt-1 size-5 shrink-0 accent-sauge"
+              className="case-alignee size-5 shrink-0 accent-sauge"
             />
             <span>{t.statuts[value]}</span>
           </label>

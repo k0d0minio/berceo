@@ -85,6 +85,19 @@ export default function AccueilPage() {
         </div>
       </section>
 
+      {/* Slide 15: the wide taupe block. */}
+      <VitrineSection>
+        <Card tone="taupe" className="items-start gap-5 px-6 md:px-16 md:py-12">
+          <h2 className="font-display text-h2 text-balance">
+            <KeepWords text={t.moonies.title} />
+          </h2>
+          <p className="max-w-4xl">{t.moonies.text}</p>
+          <Button asChild variant="taupe">
+            <Link href={c.pages.commentCaMarche.href}>{t.moonies.bouton}</Link>
+          </Button>
+        </Card>
+      </VitrineSection>
+
       {/* Slide 20: the translucent card on a photograph, with three functional icons. */}
       <section className="relative isolate w-full overflow-hidden">
         <Photo
@@ -112,19 +125,6 @@ export default function AccueilPage() {
           </TranslucentBlock>
         </div>
       </section>
-
-      {/* Slide 15: the wide taupe block. */}
-      <VitrineSection>
-        <Card tone="taupe" className="items-start gap-5 px-6 md:px-16 md:py-12">
-          <h2 className="font-display text-h2 text-balance">
-            <KeepWords text={t.moonies.title} />
-          </h2>
-          <p className="max-w-4xl">{t.moonies.text}</p>
-          <Button asChild variant="taupe">
-            <Link href={c.pages.commentCaMarche.href}>{t.moonies.bouton}</Link>
-          </Button>
-        </Card>
-      </VitrineSection>
 
       <VitrineSection title={t.etapes.title}>
         <StepList

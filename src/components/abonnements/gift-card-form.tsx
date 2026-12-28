@@ -67,7 +67,7 @@ function GiftCardForm({ offers }: { offers: readonly GiftCardOffer[] }) {
           <label key={offer.plan} className="flex items-start gap-3 text-corps text-texte">
             <input
               type="radio"
-              className="accent-sauge"
+              className="case-alignee size-5 shrink-0 accent-sauge"
               name="formule"
               value={offer.plan}
               checked={plan === offer.plan}

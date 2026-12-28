@@ -119,7 +119,7 @@ function ProfileForm({
       >
         <legend className={legend}>{t.champs.profession}</legend>
         {professions.map((key) => (
-          <label key={key} className="flex items-center gap-3 text-corps text-texte">
+          <label key={key} className="flex items-start gap-3 text-corps text-texte">
             <input
               type="radio"
               name="profession"
@@ -127,7 +127,7 @@ function ProfileForm({
               defaultChecked={profession === key}
               aria-invalid={e.profession ? true : undefined}
               required
-              className="size-5 shrink-0 accent-sauge"
+              className="case-alignee size-5 shrink-0 accent-sauge"
             />
             {t.professions[key]}
           </label>
@@ -170,13 +170,13 @@ function ProfileForm({
       <fieldset data-champ className="flex flex-col gap-3" aria-describedby={e.langues ? "champ-langues-erreur" : undefined}>
         <legend className={legend}>{optional(t.champs.langues, t.champs.facultatif)}</legend>
         {LANGUES.map((key) => (
-          <label key={key} className="flex items-center gap-3 text-corps text-texte">
+          <label key={key} className="flex items-start gap-3 text-corps text-texte">
             <input
               type="checkbox"
               name="langues"
               value={key}
               defaultChecked={langues.includes(key)}
-              className="size-5 shrink-0 accent-sauge"
+              className="case-alignee size-5 shrink-0 accent-sauge"
             />
             {key}
           </label>
@@ -215,13 +215,13 @@ function ProfileForm({
       >
         <legend className={legend}>{optional(t.champs.rayon, t.champs.facultatif)}</legend>
         {ZONE_CHOICES.map((choice) => (
-          <label key={choice} className="flex items-center gap-3 text-corps text-texte">
+          <label key={choice} className="flex items-start gap-3 text-corps text-texte">
             <input
               type="radio"
               name="rayon"
               value={choice}
               defaultChecked={rayon === choice}
-              className="size-5 shrink-0 accent-sauge"
+              className="case-alignee size-5 shrink-0 accent-sauge"
             />
             {t.rayons[choice]}
           </label>

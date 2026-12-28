@@ -238,6 +238,15 @@
  * Motif rayé — white and taupe, full width, continuous. Text never sits on it
  * directly: it goes in a white block (see src/components/ui/striped-section.tsx).
  */
+/*
+ * A box before a text of several lines sits level with the text's first line:
+ * the label is `items-start`, the box takes half the gap between its height
+ * (1.25 rem) and the body line (size x 1.6).
+ */
+@utility case-alignee {
+  margin-top: calc((var(--taille-corps) * 1.6 - 1.25rem) / 2);
+}
+
 @utility motif-raye {
   background-color: var(--blanc);
   background-image: repeating-linear-gradient(
