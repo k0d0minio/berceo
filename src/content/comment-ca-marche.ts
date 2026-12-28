@@ -41,6 +41,8 @@ export const commentCaMarche = catalogue({
         "La première plateforme belge à mettre en relation des familles avec des professionnel/les de santé diplômées, pour des nuits de repos à domicile, avec autant de compétence que de douceur.",
       /** @relecture Surya — titre de section. */
       stepsTitle: "Pour les familles",
+      /** Titre de la recherche par commune, propre à ce guide (JAM-1070). */
+      communeTitle: "Votre commune, vos moonies",
       /** @relecture Surya — descriptions des étapes. */
       steps: [
         {
@@ -60,7 +62,7 @@ export const commentCaMarche = catalogue({
         /** @relecture Surya — titre du bloc de fin. */
         title: "Reposez-vous enfin, votre bébé est entre de bonnes mains",
         /** @relecture Surya — texte du bloc de fin. */
-        text: "Des professionnelles de santé veillent sur votre bébé pour que vous puissiez enfin dormir.",
+        text: "Une professionnelle de santé veille sur votre bébé, et vous pouvez enfin dormir.",
       },
     },
 
@@ -100,7 +102,7 @@ export const commentCaMarche = catalogue({
         /** @relecture Surya — titre du bloc de fin. */
         title: "Rejoignez le réseau Berceo",
         /** @relecture Surya — texte du bloc de fin. */
-        text: "Recevez les demandes de garde de nuit des familles de vos communes et choisissez les nuits qui vous conviennent.",
+        text: "Les familles de vos communes publient leurs demandes. Vous répondez à celles qui vous conviennent.",
       },
     },
 
