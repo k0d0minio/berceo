@@ -48,8 +48,5 @@ export const tarifs = catalogue({
         "Vous la rémunérez directement, après la garde. Berceo est un intermédiaire : la plateforme ne perçoit pas ce montant.",
       ],
     },
-
-    /** @relecture Surya — lien vers la FAQ. */
-    faq: "Lire les questions fréquentes",
   },
 });

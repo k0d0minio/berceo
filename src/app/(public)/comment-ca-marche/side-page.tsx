@@ -110,14 +110,6 @@ export function SidePage({ side }: { side: Side }) {
             <Link href={sides[side].cta.href}>{sides[side].cta.label}</Link>
           </Button>
         </Card>
-        {side === "familles" ? (
-          <Link
-            href={sides.professionnelles.cta.href}
-            className="self-start rounded-md font-semibold underline underline-offset-4"
-          >
-            {sides.professionnelles.cta.label}
-          </Link>
-        ) : null}
       </VitrineSection>
     </>
   );
