@@ -113,7 +113,7 @@ export const commentCaMarche = catalogue({
        */
       charte: "Lire la charte",
       /**
-       * @relecture Surya — éléments de réassurance du guide, sans l'assurance (D-8), avec l'adresse (D-15) et le paiement direct (D-1).
+       * @relecture Surya — éléments de réassurance du guide, sans l'assurance (D-8) et avec le paiement direct (D-1).
        */
       items: [
         {
@@ -127,10 +127,6 @@ export const commentCaMarche = catalogue({
         {
           title: "Des profils transparents",
           text: "Photo, prénom, profession, zone et note : vous savez qui vient chez vous.",
-        },
-        {
-          title: "Une adresse protégée",
-          text: "Votre adresse n'est partagée avec la professionnelle qu'une fois la réservation confirmée.",
         },
         {
           title: "Une professionnelle indépendante",
