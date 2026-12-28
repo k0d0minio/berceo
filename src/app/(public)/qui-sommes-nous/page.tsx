@@ -67,11 +67,15 @@ export default function QuiSommesNousPage() {
           <Section section={first} />
           <div className="flex flex-wrap items-start gap-4 pt-2">
             <div className="flex max-w-full flex-col items-start gap-2">
-              <Button asChild variant="blanc" className="border-blanc hover:border-beurre hover:bg-beurre">
+              <Button asChild variant="taupe">
                 <Link href={c.pages.inscriptionFamille.href}>{t.boutons.trouver}</Link>
               </Button>
             </div>
-            <Button asChild variant="taupe">
+            <Button
+              asChild
+              variant="blanc"
+              className="border-blanc bg-transparent text-blanc hover:border-beurre hover:bg-beurre hover:text-texte"
+            >
               <Link href={c.pages.inscriptionProfessionnelle.href}>
                 {c.cta.rejoindreReseau}
               </Link>
