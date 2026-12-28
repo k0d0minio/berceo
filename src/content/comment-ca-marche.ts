@@ -44,16 +44,16 @@ export const commentCaMarche = catalogue({
       /** @relecture Surya — descriptions des étapes. */
       steps: [
         {
+          title: "Créez votre compte",
+          text: "Créez votre compte et confirmez votre adresse e-mail, puis choisissez et réglez votre formule.",
+        },
+        {
           title: "Publiez votre demande",
-          text: "Indiquez la date, l'heure de début, l'âge de votre bébé et votre commune. Votre adresse reste privée.",
+          text: "Berceo vous demande votre commune et votre adresse avant votre première demande. Indiquez ensuite la date, l'heure de début et l'âge de votre bébé. Votre adresse reste privée.",
         },
         {
           title: "Choisissez votre professionnelle",
           text: "Les professionnelles disponibles dans votre commune vous répondent. Vous comparez leurs profils et vous choisissez.",
-        },
-        {
-          title: "Reposez-vous enfin",
-          text: "Votre professionnelle arrive chez vous pour une nuit de onze heures. Votre bébé est entre de bonnes mains, vous vous reposez.",
         },
       ],
       appel: {
