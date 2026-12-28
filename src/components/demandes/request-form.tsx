@@ -742,7 +742,7 @@ function RequestForm({
         </div>
       )}
 
-      <Button type="submit" disabled={pending} className="self-start">
+      <Button type="submit" variant="taupe" disabled={pending} className="self-start">
         {pending ? t.boutons.enCours : submitLabel}
       </Button>
     </form>

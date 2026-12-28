@@ -10,10 +10,10 @@ import { Button } from "@/components/ui/button";
  * clickable again while its server action runs (same model as the favoris
  * MarkButton).
  */
-export function SubmitButton({ children }: { children: ReactNode }) {
+export function SubmitButton({ children, chosen = false }: { children: ReactNode; chosen?: boolean }) {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending} aria-busy={pending}>
+    <Button type="submit" variant={chosen ? "taupe" : "raye"} disabled={pending} aria-busy={pending}>
       {children}
     </Button>
   );
