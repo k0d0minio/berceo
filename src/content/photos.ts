@@ -3,7 +3,8 @@ import { catalogue } from "./locale";
 /**
  * The DA's image bank as the vitrine uses it (operator decision in Define,
  * V-3): four generated close-ups, committed as WebP under `public/photos/`.
- * Every photograph is 1600 × 900. The alt texts follow the guide's rule: say
+ * The four close-ups are 1600 × 900; the founders' photo is a smaller
+ * stand-in (`fondatricesSize`). The alt texts follow the guide's rule: say
  * what is seen and its context, one natural keyword, never a copy of the text
  * around the image.
  *
@@ -27,8 +28,18 @@ export const photos = catalogue({
       src: "/photos/ours-berceau.webp",
       alt: "Un ours en peluche posé dans un berceau en bois, dans une chambre de bébé",
     },
+    /**
+     * @relecture Surya — photo provisoire de 263 × 240 ; à remplacer par la version grand format d'Alix.
+     */
+    fondatrices: {
+      src: "/photos/fondatrices.png",
+      alt: "Alix et Jordane, fondatrices de Berceo, échangent un sourire complice",
+    },
   },
 });
 
 /** The size every photograph was exported at, for `next/image`. */
 export const photoSize = { width: 1600, height: 900 } as const;
+
+/** The real size of the founders' photo, `public/photos/fondatrices.png`. */
+export const fondatricesSize = { width: 263, height: 240 } as const;
