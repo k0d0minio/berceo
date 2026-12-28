@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/vitrine/page-header";
 import { VitrineSection } from "@/components/vitrine/section";
 import { common } from "@/content/common";
@@ -76,6 +77,14 @@ export default function FaqPage() {
           </div>
         </VitrineSection>
       ))}
+
+      <VitrineSection>
+        <Button asChild variant="taupe" className="self-start">
+          <Link href={c.pages.inscriptionFamille.href}>
+            {c.cta.creerCompteFamille}
+          </Link>
+        </Button>
+      </VitrineSection>
     </>
   );
 }
