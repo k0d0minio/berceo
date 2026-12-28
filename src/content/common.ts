@@ -78,7 +78,7 @@ export const common = catalogue({
     nav: {
       accueil: { label: "Accueil", href: "/" },
       histoire: { label: "Histoire", href: "/qui-sommes-nous" },
-      gardesDeNuit: { label: "Nos gardes de nuit", href: "/comment-ca-marche" },
+      gardesDeNuit: { label: "Demander une garde", href: "/inscription-famille" },
       contact: { label: "Contact", href: "/contact" },
     },
 
