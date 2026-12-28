@@ -40,7 +40,7 @@ export const carteCadeau = catalogue({
     },
     champs: {
       /** @relecture Surya — vos coordonnées et celles de la personne qui reçoit la carte. */
-      titre: "Pour qui, et de la part de qui ?",
+      titre: "Pour qui, et de la part de qui",
       nom: "Votre nom",
       email: "Adresse e-mail de la personne qui reçoit la carte",
       emailAide: "Elle reçoit le code à cette adresse, juste après votre paiement.",
@@ -73,7 +73,7 @@ export const carteCadeau = catalogue({
       /** @relecture Surya — la formule et le montant payés, lus chez Stripe. */
       formuleMontant: "Formule offerte : {formule}. Montant payé : {montant}.",
       /** @relecture Surya — que faire si l'e-mail n'arrive pas. */
-      emailAbsent: "Le code n'est pas arrivé ? Vérifiez les courriers indésirables, puis ",
+      emailAbsent: "Le code n'est pas arrivé : vérifiez les courriers indésirables, puis ",
       /** @relecture Surya — le lien vers la page Contact. */
       emailAbsentLien: "contactez-nous",
       /** @relecture Surya — le lien de retour. */

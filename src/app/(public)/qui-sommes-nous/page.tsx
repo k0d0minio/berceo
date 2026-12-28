@@ -70,7 +70,6 @@ export default function QuiSommesNousPage() {
               <Button asChild variant="taupe">
                 <Link href={c.pages.inscriptionFamille.href}>{t.boutons.trouver}</Link>
               </Button>
-              <p className="text-legende">{c.cta.creerCompteFamilleSuite}</p>
             </div>
             <Button asChild variant="taupe">
               <Link href={c.pages.inscriptionProfessionnelle.href}>
@@ -92,7 +91,6 @@ export default function QuiSommesNousPage() {
                 >
                   {c.cta.creerCompteFamille}
                 </Link>
-                <p className="text-legende">{c.cta.creerCompteFamilleSuite}</p>
               </div>
             ) : null}
           </div>

@@ -34,7 +34,7 @@ function CommuneCombobox({
 }: {
   name: string
   label: string
-  help: string
+  help?: string
   /** A second help line under the first, also tied to the field. */
   note?: string
   error?: string
@@ -47,7 +47,7 @@ function CommuneCombobox({
 }) {
   const id = `champ-${name}`
   const listId = `${id}-liste`
-  const helpId = `${id}-aide`
+  const helpId = help ? `${id}-aide` : undefined
   const noteId = note ? `${id}-note` : undefined
   const errorId = error ? `${id}-erreur` : undefined
 
@@ -147,9 +147,11 @@ function CommuneCombobox({
           </ul>
         ) : null}
       </div>
-      <p id={helpId} className="px-6 text-legende text-texte">
-        {help}
-      </p>
+      {help ? (
+        <p id={helpId} className="px-6 text-legende text-texte">
+          {help}
+        </p>
+      ) : null}
       {note ? (
         <p id={noteId} className="px-6 text-legende text-texte">
           {note}

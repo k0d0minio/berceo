@@ -137,7 +137,6 @@ function PublicProfessional({
         <Button asChild variant="sauge" className="max-w-full">
           <Link href={signUpHref}>{t.fiche.ctaBouton}</Link>
         </Button>
-        <p className="text-legende text-texte">{c.cta.creerCompteFamilleSuite}</p>
       </section>
     </div>
     </div>

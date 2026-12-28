@@ -17,7 +17,7 @@ export const consultationSommeil = catalogue({
       title: "Consultation sommeil | Alix et Jordane, sages-femmes Berceo",
       /** @relecture Surya — description de la page (140 à 160 caractères). */
       description:
-        "Le sommeil de votre bébé vous pose question ? Alix et Jordane, les deux sages-femmes à l'origine de Berceo, proposent une consultation sommeil sur rendez-vous.",
+        "Le sommeil de votre bébé vous pose question. Alix et Jordane, les deux sages-femmes à l'origine de Berceo, proposent une consultation sommeil sur rendez-vous.",
     },
 
     /** @relecture Surya — titre de la page. */

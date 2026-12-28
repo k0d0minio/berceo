@@ -4,6 +4,7 @@ import { PLAN_MONTHS, POPULAR_PLAN } from "@/lib/abonnements/rules";
 
 import { abonnements } from "./abonnements";
 import { accueil } from "./accueil";
+import { carteCadeau } from "./carte-cadeau";
 import { charte } from "./charte";
 import { comptes } from "./comptes";
 import { commentCaMarche } from "./comment-ca-marche";
@@ -243,5 +244,27 @@ describe("« Qui sommes-nous »", () => {
       ]),
     ].join("");
     expect(text.length).toBeLessThanOrEqual(3000);
+  });
+});
+
+describe("the public, sign-up and sign-in pages' texts", () => {
+  /* The FAQ's questions and the confirmation dialogs' stay (JAM-1074). */
+  const public_ = [
+    ...strings(words(accueil), "accueil"),
+    ...strings(words(carteCadeau), "carteCadeau"),
+    ...strings(words(commentCaMarche), "commentCaMarche"),
+    ...strings(words(common), "common"),
+    ...strings(words(consultationSommeil), "consultationSommeil"),
+    ...strings(words(contact), "contact"),
+    ...strings(words(partenaires), "partenaires"),
+    ...strings(words(quiSommesNous), "quiSommesNous"),
+    ...strings(words(tarifs), "tarifs"),
+    ...strings(words(abonnements).inscription, "abonnements.inscription"),
+    ...strings(comptesWords, "comptes"),
+  ].filter(([path, text]) => !/\.(href|src)$/.test(path) && !/^Souhaitez-vous vraiment/.test(text));
+
+  it("holds no question", () => {
+    expect(public_.length).toBeGreaterThan(50);
+    expect(public_.filter(([, text]) => text.includes("?"))).toEqual([]);
   });
 });

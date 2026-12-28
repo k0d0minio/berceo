@@ -104,7 +104,7 @@ export const accueil = catalogue({
       },
       recherche: {
         /** @relecture Surya — titre de la recherche par commune, à défaut d'un texte de sa part. */
-        title: "Des moonies près de chez vous ?",
+        title: "Des moonies près de chez vous",
       },
     },
 

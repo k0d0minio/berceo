@@ -14,7 +14,7 @@ export const partenaires = catalogue({
       title: "Nos partenaires | Marques qui travaillent avec Berceo",
       /** @relecture Surya — description de la page des partenaires. */
       description:
-        "Votre marque accompagne les jeunes parents ? Présentez-la à Berceo, la garde de nuit à domicile en Belgique, avec ce formulaire. Nous vous répondons par e-mail.",
+        "Votre marque accompagne les jeunes parents. Présentez-la à Berceo, la garde de nuit à domicile en Belgique, avec ce formulaire. Nous vous répondons par e-mail.",
     },
     /** @relecture Surya — titre de la page des partenaires. */
     title: "Nos partenaires",
@@ -32,7 +32,7 @@ export const partenaires = catalogue({
       titre: "Devenir partenaire",
       /** @relecture Surya — introduction du formulaire des marques. */
       intro:
-        "Votre marque souhaite travailler avec Berceo ? Présentez-la en quelques lignes. L'équipe vous répond par e-mail.",
+        "Votre marque souhaite travailler avec Berceo. Présentez-la en quelques lignes. L'équipe vous répond par e-mail.",
     },
     champs: {
       /** @relecture Surya — champ du formulaire des marques. */

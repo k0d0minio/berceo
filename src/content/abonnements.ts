@@ -168,7 +168,7 @@ export const abonnements = catalogue({
         "Vous réglez votre formule sur la page sécurisée de Stripe, après la confirmation de votre adresse e-mail. Un abonnement se renouvelle automatiquement à la fin de chaque période. La formule Une nuit est un paiement unique.",
       /** @relecture Surya — le code promo, sur la page de Stripe ; les abonnements seulement (JAM-629). */
       codePromo:
-        "Vous avez un code promo ? Vous le saisissez sur la page de paiement de Stripe, pour un abonnement. Il ne s'applique pas à la formule Une nuit.",
+        "Vous avez un code promo : vous le saisissez sur la page de paiement de Stripe, pour un abonnement. Il ne s'applique pas à la formule Une nuit.",
     },
 
     /** Le bloc de l'accueil de l'espace famille. */

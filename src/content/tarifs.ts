@@ -22,7 +22,7 @@ export const tarifs = catalogue({
     },
 
     /** @relecture Surya — H1. */
-    title: "Prix d'une garde de nuit bébé à domicile",
+    title: "Nos tarifs",
     /** @relecture Surya — introduction réécrite sans les frais de service (JAM-623). */
     intro:
       "Le prix d'une garde de nuit tient en deux éléments : votre abonnement et le tarif de la professionnelle.",
