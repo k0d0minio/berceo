@@ -254,6 +254,8 @@ export const professionnelle = catalogue({
       declarationsConfirmees: "Vos déclarations sont confirmées.",
       /** @relecture Surya — lien de l'espace vers le dossier. */
       modifierDossier: "Modifier mon dossier",
+      /** Le bouton plein de l'accueil, vers les demandes de ses communes. */
+      voirDemandes: "Voir les demandes",
       /** @relecture Surya — bloc en haut de l'espace : sa prochaine garde. */
       prochaineGarde: "Prochaine garde : {date} à {commune}.",
       /** @relecture Surya — lien du bloc vers la garde. */

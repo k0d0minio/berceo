@@ -38,6 +38,7 @@ function RequestCard({
   request,
   status,
   href,
+  hrefVariant = "sauge",
   showPublished = false,
   titledByNight = false,
   priority = false,
@@ -54,6 +55,8 @@ function RequestCard({
   status?: DisplayStatus
   /** The family's view: a link to the request. */
   href?: string
+  /** The link's button: the family's list keeps it filled; her list outlines it, her answer is the filled one. */
+  hrefVariant?: "sauge" | "raye"
   showPublished?: boolean
   /** The family's list: the title names the night, « Nuit du 29 au 30 décembre », the commune stays on its line below. */
   titledByNight?: boolean
@@ -128,7 +131,7 @@ function RequestCard({
       {note ? <p className="text-corps font-semibold">{note}</p> : null}
       {proposal ? <p className="text-corps">{proposal}</p> : null}
       {href ? (
-        <Button asChild variant="sauge" className="mt-auto self-start">
+        <Button asChild variant={hrefVariant} className="mt-auto self-start">
           <Link href={href}>{t.boutons.voir}</Link>
         </Button>
       ) : null}
