@@ -13,6 +13,9 @@ import { NIGHT_PASS_CHOICE, PLANS, planToFinish, signupChoiceOf, subscriptionSta
 import { familyNightPass, hasCompletedCheckout, liveSubscription, unpaidInvoiceUrl } from "@/lib/abonnements/subscriptions";
 import { requireAccess } from "@/lib/auth/guard";
 import { withQuery } from "@/lib/auth/routing";
+import { NEW_REQUEST_PATH } from "@/lib/demandes/paths";
+import { profileReturningTo } from "@/lib/famille/paths";
+import { familyCommune } from "@/lib/famille/profile";
 import { isSessionId } from "@/lib/paiements/rules";
 
 import { SubmitButton } from "./submit-button";
@@ -59,6 +62,13 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
   const user = await requireAccess(withQuery(SUBSCRIPTION_PATH, query));
   const live = await liveSubscription(user.id);
   const notice = noticeKey(query.retour);
+  // Just paid: the next step is the request, through the profile while the commune is missing.
+  const nextHref =
+    notice === "active" || notice === "nuitActive"
+      ? (await familyCommune(user.id))
+        ? NEW_REQUEST_PATH
+        : profileReturningTo({})
+      : null;
   const running = live && (live.status === "active" || live.status === "impayee") ? live : null;
   const pending = live?.status === "en_attente" && live.stripeSubscriptionId !== null;
   const state = running ? subscriptionState(running, new Date()) : null;
@@ -88,6 +98,11 @@ export default async function AbonnementPage({ searchParams }: { searchParams: P
             </>
           ) : null}
         </FormMessage>
+      ) : null}
+      {nextHref ? (
+        <Button asChild className="self-start">
+          <Link href={nextHref}>{nextHref === NEW_REQUEST_PATH ? t.espace.suite.demande : t.espace.suite.profil}</Link>
+        </Button>
       ) : null}
 
       {running && state ? (

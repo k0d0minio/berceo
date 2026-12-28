@@ -62,6 +62,13 @@ export const abonnements = catalogue({
       intro: "Choisissez la formule qui vous convient. Votre abonnement se renouvelle automatiquement à la fin de chaque période.",
       /** @relecture Surya — la durée d'une formule (« Pour 3 mois »). */
       duree: "Pour {duree}",
+      /** Après le paiement : le bouton vers l'étape suivante. */
+      suite: {
+        /** @relecture Surya — la commune n'est pas encore indiquée. */
+        profil: "Compléter mon profil",
+        /** @relecture Surya — le profil est complet. */
+        demande: "Publier une demande de garde",
+      },
       /** @relecture Surya — le bouton qui ouvre la page de paiement. */
       choisir: "Choisir {plan}",
       /** @relecture Surya — la formule choisie à l'inscription, pas encore payée. */
