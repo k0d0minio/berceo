@@ -160,6 +160,7 @@ export default async function ReservationPage({
   ]);
   const mayRepublish = familyMay("publier", { subscribed });
   const myRating = given.get(booking.id) ?? null;
+  const rateable = canRate(facts, myRating !== null, now);
   const cancelled = cancelledLine(booking.garde, "famille", professional.firstName);
   const reason = reasonLine(booking.garde);
   const dispute = disputeLine(booking.garde);
@@ -213,8 +214,8 @@ export default async function ReservationPage({
       ) : null}
       {republishable && !liveRequest && !mayRepublish ? <SubscriptionRequired action={requis.republier} /> : null}
       <div className="flex flex-wrap gap-3">
-        {canRate(facts, myRating !== null, now) ? (
-          <Button asChild>
+        {rateable ? (
+          <Button asChild variant="taupe">
             <Link href={familyRatingPath(booking.id)}>{words(avis).lien}</Link>
           </Button>
         ) : null}
@@ -228,7 +229,7 @@ export default async function ReservationPage({
           ) : null
         ) : null}
         {conversationId ? (
-          <Button asChild variant="taupe">
+          <Button asChild variant={rateable ? "raye" : "taupe"}>
             <Link href={conversationPath("famille", conversationId)} prefetch={false}>
               {fill(m.liens.ecrire, { prenom: professional.firstName })}
             </Link>

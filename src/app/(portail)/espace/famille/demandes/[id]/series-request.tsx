@@ -225,7 +225,7 @@ export async function SeriesRequest({
       {republishable && !mayRepublish && answers.length === 0 ? <SubscriptionRequired action={requis.republier} /> : null}
       <div className="flex flex-wrap gap-3">
         {editable && familyMay("modifier", { subscribed }) ? (
-          <Button asChild>
+          <Button asChild variant="raye">
             <Link href={`${familyRequestPath(request.id)}/modifier`}>{t.boutons.modifier}</Link>
           </Button>
         ) : null}
