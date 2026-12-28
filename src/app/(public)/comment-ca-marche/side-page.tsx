@@ -106,7 +106,7 @@ export function SidePage({ side }: { side: Side }) {
             <KeepWords text={page.appel.title} />
           </h2>
           <p className="max-w-4xl">{page.appel.text}</p>
-          <Button asChild variant="taupe">
+          <Button asChild variant="sauge">
             <Link href={sides[side].cta.href}>{sides[side].cta.label}</Link>
           </Button>
         </Card>
