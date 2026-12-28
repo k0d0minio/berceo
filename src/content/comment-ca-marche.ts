@@ -41,6 +41,8 @@ export const commentCaMarche = catalogue({
         "La première plateforme belge à mettre en relation des familles avec des professionnel/les de santé diplômées, pour des nuits de repos à domicile, avec autant de compétence que de douceur.",
       /** @relecture Surya — titre de section. */
       stepsTitle: "Pour les familles",
+      /** Titre de la recherche par commune, propre à ce guide (JAM-1070). */
+      communeTitle: "Votre commune, vos moonies",
       /** @relecture Surya — descriptions des étapes. */
       steps: [
         {

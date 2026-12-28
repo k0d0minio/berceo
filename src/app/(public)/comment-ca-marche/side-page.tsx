@@ -16,13 +16,11 @@ import { PersonaSwitch } from "@/components/vitrine/persona-switch";
 import { ReasonGrid } from "@/components/vitrine/reason-grid";
 import { VitrineSection } from "@/components/vitrine/section";
 import { StepList } from "@/components/vitrine/step-list";
-import { accueil } from "@/content/accueil";
 import { commentCaMarche } from "@/content/comment-ca-marche";
 import { common } from "@/content/common";
 import { words } from "@/content/locale";
 
 const t = words(commentCaMarche);
-const home = words(accueil);
 const c = words(common);
 
 /**
@@ -84,7 +82,7 @@ export function SidePage({ side }: { side: Side }) {
         {side === "familles" ? (
           <>
             <h3 id="recherche-commune" className="font-display text-h3 text-balance">
-              <KeepWords text={home.etapes.recherche.title} />
+              <KeepWords text={t.familles.communeTitle} />
             </h3>
             <CommuneFinder aria-labelledby="recherche-commune" />
           </>
