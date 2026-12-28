@@ -13,13 +13,13 @@ export const contact = catalogue({
       title: "Contact | Écrire à l'équipe Berceo, garde de nuit bébé",
       /** @relecture Surya — description de la page de contact. */
       description:
-        "Une question sur les gardes de nuit à domicile, sur votre compte ou sur le réseau des professionnelles ? Écrivez à l'équipe Berceo avec ce formulaire.",
+        "Une question sur les gardes de nuit à domicile, sur votre compte ou sur le réseau des professionnelles : écrivez à l'équipe Berceo avec ce formulaire.",
     },
     /** The deck's navigation label (slide 19). */
     title: "Contact",
     /** @relecture Surya — introduction de la page de contact. */
     intro:
-      "Une question ? Écrivez-nous. L'équipe Berceo vous répond par e-mail dans les 24 heures ouvrables.",
+      "Une question : écrivez-nous. L'équipe Berceo vous répond par e-mail dans les 24 heures ouvrables.",
     champs: {
       /** @relecture Surya — champ du formulaire de contact. */
       nom: "Votre nom",

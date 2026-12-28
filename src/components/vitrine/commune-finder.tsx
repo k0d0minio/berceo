@@ -38,7 +38,6 @@ function CommuneFinder({ "aria-labelledby": labelledBy }: { "aria-labelledby"?: 
       <CommuneCombobox
         name="commune"
         label={t.label}
-        help={t.aide}
         error={error}
         placeholder={t.placeholder}
         emptyText={t.aucuneSuggestion}

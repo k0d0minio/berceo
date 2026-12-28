@@ -87,7 +87,7 @@ export const comptes = catalogue({
         "L'inscription prend trois minutes. Votre première nuit de repos est plus proche que vous ne le pensez.",
       famille: {
         /** @relecture Surya — H1 de la page d'inscription famille. */
-        title: "Trouvez une aide la nuit pour votre nourrisson",
+        title: "Créez votre compte famille",
         accroche:
           "Accédez aux profils des professionnelles de santé disponibles pour des gardes de nuit à domicile.",
         /** @relecture Surya — la phrase du guide SEO sur la vérification des profils. */
@@ -100,7 +100,7 @@ export const comptes = catalogue({
           texte:
             "Berceo accueille d'abord les professionnelles de santé. Les familles pourront créer leur compte très prochainement.",
           /** @relecture Alix — lien vers l'inscription professionnelle. */
-          lien: "Vous êtes une professionnelle ? Créez votre compte",
+          lien: "Vous êtes une professionnelle : créez votre compte",
         },
       },
       professionnelle: {
@@ -138,7 +138,7 @@ export const comptes = catalogue({
       succes:
         "Votre compte est créé. Vérifiez votre boîte e-mail pour activer votre accès.",
       /** @relecture Surya — lien vers la connexion sous le formulaire. */
-      dejaInscrit: "Vous avez déjà un compte ?",
+      dejaInscrit: "Vous avez déjà un compte :",
       /** @relecture Surya — lien vers la connexion. */
       seConnecter: "Se connecter",
     },
@@ -152,9 +152,9 @@ export const comptes = catalogue({
       enCours: "Connexion en cours",
       /** @relecture Surya — ligne au-dessus du formulaire quand une page demande de se connecter. */
       connexionRequise: "Connectez-vous pour accéder à votre espace",
-      oublie: "Mot de passe oublié ?",
+      oublie: "Mot de passe oublié",
       /** @relecture Surya — invitation à s'inscrire sous le formulaire. */
-      pasDeCompte: "Pas encore de compte ?",
+      pasDeCompte: "Pas encore de compte :",
       /** @relecture Surya — bouton pour renvoyer le lien de vérification. */
       renvoyer: "Renvoyer le lien",
       /** @relecture Surya — confirmation neutre après le renvoi du lien. */
@@ -248,11 +248,11 @@ export const comptes = catalogue({
       /** @relecture Surya — délai de l'e-mail et durée du lien (une heure, réglage par défaut de Neon Auth). */
       delai: "L'e-mail arrive en général en quelques minutes ; le lien reste valable une heure.",
       /** @relecture Surya — lien vers le contact quand l'e-mail n'arrive pas. */
-      contact: "Toujours rien après quelques minutes ? Écrivez-nous",
-      aide: "Vous ne le trouvez pas ? Pensez à regarder dans vos courriers indésirables.",
+      contact: "Toujours rien après quelques minutes : écrivez-nous",
+      aide: "Vous ne le trouvez pas : pensez à regarder dans vos courriers indésirables.",
       /** @relecture Surya — aide sans adresse nommée : se lit seule, renvoie le lien par le champ. */
       aideSansAdresse:
-        "Vous ne trouvez pas l'e-mail ? Pensez à regarder dans vos courriers indésirables, ou saisissez votre adresse pour recevoir un nouveau lien.",
+        "Vous ne trouvez pas l'e-mail : pensez à regarder dans vos courriers indésirables, ou saisissez votre adresse pour recevoir un nouveau lien.",
     },
 
     erreurs: {

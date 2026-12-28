@@ -71,7 +71,6 @@ export default function AccueilPage() {
                 {t.premier.bouton}
               </Link>
             </Button>
-            <p className="text-legende">{c.cta.creerCompteFamilleSuite}</p>
           </div>
           <Link
             href={c.pages.inscriptionProfessionnelle.href}
