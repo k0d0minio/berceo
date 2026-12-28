@@ -21,12 +21,12 @@ function ResumeForm({ onSignOut }: { onSignOut: () => Promise<void> }) {
       {state.failed ? <FormMessage>{t.erreur}</FormMessage> : null}
       <div className="flex flex-wrap gap-4">
         <form action={submit}>
-          <Button type="submit" variant="blanc" disabled={pending}>
+          <Button type="submit" variant="taupe" disabled={pending}>
             {t.reactiver}
           </Button>
         </form>
         <form action={onSignOut}>
-          <Button type="submit" variant="sauge" disabled={pending}>
+          <Button type="submit" variant="blanc" disabled={pending}>
             {t.deconnecter}
           </Button>
         </form>
