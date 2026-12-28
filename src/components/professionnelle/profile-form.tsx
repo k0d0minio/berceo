@@ -310,7 +310,7 @@ function ProfileForm({
             </Button>
           </>
         ) : (
-          <Button type="submit" name="intent" value="enregistrer" disabled={pending || photoBusy}>
+          <Button type="submit" name="intent" value="enregistrer" variant="taupe" disabled={pending || photoBusy}>
             {pending ? t.boutons.enCours : t.boutons.enregistrer}
           </Button>
         )}

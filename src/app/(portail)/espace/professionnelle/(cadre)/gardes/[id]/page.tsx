@@ -201,12 +201,12 @@ export default async function GardePage({
       ) : null}
       <div className="flex flex-wrap gap-3">
         {canRate(facts, myRating !== null, now) ? (
-          <Button asChild>
+          <Button asChild variant="taupe">
             <Link href={professionalRatingPath(booking.id)}>{words(avis).lien}</Link>
           </Button>
         ) : null}
         {conversationId ? (
-          <Button asChild>
+          <Button asChild variant={canRate(facts, myRating !== null, now) ? "blanc" : "taupe"}>
             <Link href={conversationPath("professionnelle", conversationId)} prefetch={false}>
               {m.liens.voir}
             </Link>
