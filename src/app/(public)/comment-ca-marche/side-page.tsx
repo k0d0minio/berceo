@@ -94,7 +94,7 @@ export function SidePage({ side }: { side: Side }) {
       <VitrineSection title={t.garanties.title} tone="sauge">
         <ReasonGrid items={side === "familles" ? t.garanties.items : t.garanties.itemsProfessionnelles} />
         {side === "familles" ? (
-          <Button asChild variant="sauge" className="self-start">
+          <Button asChild variant="raye" className="self-start">
             <Link href={c.pages.charte.href}>{t.garanties.charte}</Link>
           </Button>
         ) : null}
@@ -106,7 +106,7 @@ export function SidePage({ side }: { side: Side }) {
             <KeepWords text={page.appel.title} />
           </h2>
           <p className="max-w-4xl">{page.appel.text}</p>
-          <Button asChild variant="taupe">
+          <Button asChild variant="sauge">
             <Link href={sides[side].cta.href}>{sides[side].cta.label}</Link>
           </Button>
         </Card>

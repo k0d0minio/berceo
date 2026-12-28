@@ -92,7 +92,7 @@ export default function AccueilPage() {
             <KeepWords text={t.moonies.title} />
           </h2>
           <p className="max-w-4xl">{t.moonies.text}</p>
-          <Button asChild variant="taupe">
+          <Button asChild variant="raye">
             <Link href={c.pages.commentCaMarche.href}>{t.moonies.bouton}</Link>
           </Button>
         </Card>
@@ -168,7 +168,7 @@ export default function AccueilPage() {
           <KeepWords text={t.professionnelles.title} />
         </h2>
         <p className="max-w-(--mesure)">{t.professionnelles.text}</p>
-        <Button asChild variant="taupe">
+        <Button asChild variant="raye">
           <Link href={c.pages.inscriptionProfessionnelle.href}>
             {c.cta.rejoindreReseau}
           </Link>
