@@ -15,7 +15,7 @@ function NoResult({
   className,
 }: {
   text: string
-  children: React.ReactNode
+  children?: React.ReactNode
   className?: string
 }) {
   return (

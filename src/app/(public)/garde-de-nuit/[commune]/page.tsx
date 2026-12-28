@@ -56,11 +56,7 @@ export default async function CommunePage({ params }: { params: Promise<{ commun
       <VitrineSection tone="sauge" title={fill(t.liste, { commune: name })}>
         <p className="max-w-(--mesure) text-corps text-blanc">{t.verification}</p>
         {teasers.length === 0 ? (
-          <NoResult text={a.texteCommune} className="bg-blanc">
-            <Button asChild variant="sauge">
-              <Link href={signUp}>{t.ctaBouton}</Link>
-            </Button>
-          </NoResult>
+          <NoResult text={a.texteCommune} className="bg-blanc" />
         ) : (
           <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {teasers.map((teaser) => (
