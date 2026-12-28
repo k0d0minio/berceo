@@ -193,8 +193,8 @@ export function AnswerFooter({
       ) : (
         <form action={answerRequestAction.bind(null, request.id, from)} className="flex w-full flex-col items-start gap-4">
           <ProposalFields nights={[request]} />
-          {/* Her answer is the card's one filled button, on her list and on the request's page. */}
-          <Button type="submit" variant="taupe">
+          {/* Taupe on her list, where it is the card's one filled button; the request's page keeps its sage. */}
+          <Button type="submit" variant={from === "liste" ? "taupe" : "sauge"}>
             {r.disponible}
           </Button>
         </form>
@@ -262,7 +262,7 @@ export function SeriesAnswerFooter({
           className="flex w-full flex-col items-start gap-4"
         >
           <ProposalFields nights={nights ?? [request]} />
-          <Button type="submit" variant="taupe">
+          <Button type="submit" variant="sauge">
             {r.disponibleSerie}
           </Button>
         </form>
