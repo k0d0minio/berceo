@@ -85,16 +85,16 @@ export const accueil = catalogue({
       /** @relecture Surya — descriptions des étapes rédigées d'après le guide. */
       steps: [
         {
+          title: "Créez votre compte",
+          text: "Créez votre compte, puis choisissez et réglez votre formule.",
+        },
+        {
           title: "Publiez votre demande",
           text: "Indiquez la date, l'heure de début et votre commune.",
         },
         {
           title: "Choisissez votre professionnelle",
-          text: "Elles vous répondent depuis votre zone. Vous lisez leurs profils à votre rythme.",
-        },
-        {
-          title: "Reposez-vous enfin",
-          text: "Votre professionnelle veille sur votre bébé pendant onze heures. Votre bébé est entre de bonnes mains.",
+          text: "Parmi celles qui vous répondent, vous choisissez votre professionnelle après avoir lu leurs profils.",
         },
       ],
       /** @relecture Surya — liens internes vers les pages principales. */
